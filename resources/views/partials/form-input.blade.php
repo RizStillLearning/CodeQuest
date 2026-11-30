@@ -5,6 +5,7 @@
         'name' => 'email',             required
         'label' => 'Email',            required
         'type' => 'email',             default: text
+        'value' => $user->email,       optional, starting value; what the learner last typed wins
         'hint' => '...',               optional, shown under the field
         'revealable' => true,          optional, adds a show/hide button (password fields)
         'autocomplete' => 'email',     optional
@@ -19,7 +20,7 @@
     <div @class(['cq-input-wrap', 'has-reveal' => $revealable ?? false])>
         <input id="field-{{ $name }}" name="{{ $name }}" type="{{ $type ?? 'text' }}" required
                @class(['form-control', 'is-invalid' => $errors->has($name)])
-               @if (($type ?? 'text') !== 'password') value="{{ old($name) }}" @endif
+               @if (($type ?? 'text') !== 'password') value="{{ old($name, $value ?? null) }}" @endif
                @isset($autocomplete) autocomplete="{{ $autocomplete }}" @endisset
                @isset($inputmode) inputmode="{{ $inputmode }}" @endisset
                @isset($minlength) minlength="{{ $minlength }}" @endisset

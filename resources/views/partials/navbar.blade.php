@@ -58,6 +58,12 @@
                             </li>
                             <li><hr class="dropdown-divider"></li>
                             <li>
+                                <a @class(['dropdown-item', 'active' => request()->routeIs('profile.edit')]) href="{{ route('profile.edit') }}"
+                                   @if (request()->routeIs('profile.edit')) aria-current="page" @endif>
+                                    <i class="pixelart-icons-font-user" aria-hidden="true"></i> Profil
+                                </a>
+                            </li>
+                            <li>
                                 <form method="POST" action="{{ route('logout') }}">
                                     @csrf
                                     <button type="submit" class="dropdown-item">

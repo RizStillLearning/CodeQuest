@@ -26,7 +26,7 @@ return Application::configure(basePath: dirname(__DIR__))
             }
 
             return redirect()->back()
-                ->withInput($request->except(['_token', 'password', 'password_confirmation']))
+                ->withInput($request->except(['_token', 'current_password', 'password', 'password_confirmation']))
                 ->with('status', 'Halaman ini sudah terlalu lama dibuka. Silakan kirim ulang formulirnya.');
         });
     })->create();

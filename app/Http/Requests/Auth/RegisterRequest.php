@@ -41,14 +41,4 @@ class RegisterRequest extends FormRequest
             'password_confirmation' => ['required', 'string', 'same:password'],
         ];
     }
-
-    /**
-     * @return array<string, string>
-     */
-    public function messages(): array
-    {
-        return [
-            'password_confirmation.same' => 'Kata sandi tidak cocok. Ketik ulang kata sandi yang sama.',
-        ];
-    }
 }

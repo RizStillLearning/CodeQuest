@@ -25,9 +25,12 @@
             'revealable' => true,
         ])
 
-        <div class="form-check mb-4">
-            <input class="form-check-input" type="checkbox" name="remember" id="field-remember" value="1" @checked(old('remember'))>
-            <label class="form-check-label" for="field-remember">Ingat saya di perangkat ini</label>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="remember" id="field-remember" value="1" @checked(old('remember'))>
+                <label class="form-check-label" for="field-remember">Ingat saya di perangkat ini</label>
+            </div>
+            <a href="{{ route('password.request') }}">Lupa kata sandi?</a>
         </div>
 
         <button type="submit" class="btn btn-primary btn-lg w-100" data-loading-text="Memproses…">Masuk</button>
