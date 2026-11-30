@@ -165,6 +165,13 @@ small {
     background-size: 100% 4px;
 }
 
+/* Scanlines make code hard to read, so code blocks sit just above them. */
+.cq-code,
+.cq-lesson-body pre {
+    position: relative;
+    z-index: 51;
+}
+
 .cq-status {
     display: none;
 }
