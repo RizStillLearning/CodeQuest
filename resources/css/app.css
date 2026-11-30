@@ -18,7 +18,7 @@
     --cq-mint: #a8e6cf;
     --cq-coral: #ffb8a1;
     --cq-ink: #4a3b52;
-    /* Text selection only: no surface uses it, so selected text shows up everywhere. */
+    /* Text selection and focused text fields only: no surface uses it, so both show up everywhere. */
     --cq-cyan: #7fe3f5;
 
     --cq-font-pixel: 'Press Start 2P', monospace;
@@ -370,9 +370,16 @@ small {
 
 .form-control:focus {
     border-color: var(--cq-ink);
-    background-color: var(--cq-peach);
+    background-color: var(--cq-cyan);
     color: var(--cq-ink);
     box-shadow: var(--cq-shadow-sm);
+}
+
+/* Cyan selection would vanish on a cyan field. */
+.form-control::selection,
+.cq-terminal-input::selection {
+    background: var(--cq-ink);
+    color: var(--cq-cyan);
 }
 
 .form-control.is-invalid,
@@ -1082,6 +1089,10 @@ small {
 .cq-terminal-input::placeholder {
     color: var(--cq-ink);
     opacity: .5;
+}
+
+.cq-terminal-input:focus {
+    background: var(--cq-cyan);
 }
 
 .cq-terminal-input.is-valid {
