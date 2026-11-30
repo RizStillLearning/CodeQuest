@@ -11,7 +11,7 @@ theoretical, losing motivation, and not knowing what to learn next.
 
 ## Features
 
-- **Accounts:** register, sign in, and sign out.
+- **Accounts:** register, sign in, and sign out; reset a forgotten password by email; a profile page (behind a password check) to change name or email or delete the account; a separate page to change the password. Auth was scaffolded with Laravel Breeze and restyled to the site's theme.
 - **Languages:** Python, Java, and C, each with its own learning path.
 - **Learning path:** one node per level. Each level opens a page with its lessons and
   practice, also drawn as a path.

@@ -23,7 +23,8 @@ class AuthenticationTest extends TestCase
         $this->get('/login')
             ->assertOk()
             ->assertSee('Masuk ke CodeQuest')
-            ->assertSee('Ingat saya di perangkat ini');
+            ->assertSee('Ingat saya di perangkat ini')
+            ->assertSee(route('password.request'));
     }
 
     public function test_user_can_sign_in(): void
@@ -131,6 +132,7 @@ class AuthenticationTest extends TestCase
             ->assertSeeInOrder(['Belajar', 'Progres', 'Peringkat', 'Diskusi'])
             ->assertSee(route('leaderboard'))
             ->assertSee(route('forum'))
+            ->assertSee(route('profile.edit'))
             ->assertSee('Keluar')
             ->assertDontSee('Cara Kerja')
             ->assertDontSee('Daftar sekarang');

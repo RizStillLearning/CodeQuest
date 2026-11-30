@@ -1,5 +1,6 @@
 {{--
-    Login and register pages: the form card on the left, the "why an account" panel on the right.
+    Account forms (login, register, and the password pages): the form card on the left,
+    the "why an account" panel on the right.
     Pages use:
         @extends('layouts.auth')
         @section('title', 'Masuk · CodeQuest')

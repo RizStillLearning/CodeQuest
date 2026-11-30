@@ -57,12 +57,19 @@ return [
         'email' => [
             'unique' => 'Email ini sudah terdaftar. Coba masuk, atau pakai email lain.',
         ],
+        'password_confirmation' => [
+            'same' => 'Kata sandi tidak cocok. Ketik ulang kata sandi yang sama.',
+        ],
+        'confirm_delete' => [
+            'accepted' => 'Centang kotak ini dulu kalau kamu yakin ingin menghapus akun.',
+        ],
     ],
 
     'attributes' => [
         'answer' => 'jawaban',
         'name' => 'nama',
         'email' => 'email',
+        'current_password' => 'kata sandi saat ini',
         'password' => 'kata sandi',
         'password_confirmation' => 'konfirmasi kata sandi',
     ],
