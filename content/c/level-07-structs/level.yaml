@@ -1,0 +1,6 @@
+id: c-l7
+title: Struct
+order: 7
+description: Kelompokkan beberapa data menjadi satu struct, simpan banyak struct dalam array, dan kirim struct ke fungsi.
+unlock:
+  min_score: 70  # sementara: % jawaban benar untuk membuka Level 8

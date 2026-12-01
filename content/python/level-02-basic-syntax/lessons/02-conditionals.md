@@ -30,13 +30,14 @@ Jika `False`, Python menjalankan kode di bawah `else`.
 | Bagian | Fungsinya |
 |---|---|
 | `if score >= 70:` | Kondisi yang diperiksa. Diakhiri titik dua `:`. |
-| `print("Lulus!")` (menjorok 4 spasi) | Dijalankan jika kondisinya `True`. |
+| `print("Lulus!")` (diawali 4 spasi) | Dijalankan jika kondisinya `True`. |
 | `else:` | Pilihan lain jika kondisinya `False`. `else` boleh tidak ditulis. |
 
-## Indentasi itu penting
+## Spasi di awal baris itu penting
 
-Python memakai **indentasi** (spasi di awal baris, biasanya 4 spasi) untuk menandai
-kode mana yang termasuk di dalam `if`:
+Python melihat **spasi di awal baris** untuk tahu baris mana yang termasuk isi `if`.
+Baris yang diawali 4 spasi (jadi agak masuk ke kanan) adalah isi `if`. Spasi ini disebut
+**indentasi**:
 
 ```python
 score = 50
@@ -52,10 +53,10 @@ Output:
 Selesai
 ```
 
-`print("Lulus!")` ada di dalam `if`, jadi tidak dijalankan. `print("Selesai")` tidak
-menjorok, jadi selalu dijalankan.
+`print("Lulus!")` diawali 4 spasi, jadi ia isi `if`. Kondisinya `False`, jadi baris itu
+dilewati. `print("Selesai")` ditulis rata kiri, jadi bukan isi `if` dan selalu dijalankan.
 
-Lupa memberi indentasi menyebabkan error:
+Lupa memberi spasi di awal baris menyebabkan error:
 
 ```python
 if score >= 70:
@@ -95,4 +96,4 @@ Jika urutannya dibalik, XP 250 akan masuk ke `Level 2`.
 - `if` menjalankan kode hanya jika kondisinya `True`.
 - `else` dijalankan jika semua kondisi sebelumnya `False`.
 - `elif` menambah pilihan. Hanya bagian pertama yang `True` yang dijalankan.
-- Kode di dalam `if` harus menjorok (indentasi).
+- Isi `if` ditulis dengan 4 spasi di awal barisnya (indentasi).

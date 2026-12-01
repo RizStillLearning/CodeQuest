@@ -1,0 +1,198 @@
+- id: c-l9-q01
+  type: multiple_choice
+  prompt: Apa yang dikembalikan malloc jika memorinya tidak cukup?
+  options:
+    - "NULL"
+    - "Alamat memori berukuran 0 byte"
+    - "Tidak ada, program langsung berhenti dengan pesan error"
+    - "Array yang semua isinya 0"
+  answer: "NULL"
+  explanation: >-
+    malloc mengembalikan NULL jika gagal. Karena itu, hasil malloc harus diperiksa sebelum dipakai.
+  xp: 5
+
+- id: c-l9-q02
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    int count = 3;
+    int *scores = malloc(count * sizeof(int));
+    if (scores == NULL) {
+        return 1;
+    }
+    for (int i = 0; i < count; i++) {
+        scores[i] = (i + 1) * 10;
+    }
+    printf("%d\n", scores[0] + scores[2]);
+    free(scores);
+  answer: "40"
+  explanation: >-
+    Perulangan mengisi scores dengan 10, 20, dan 30. scores[0] + scores[2] = 10 + 30 = 40.
+  xp: 10
+
+- id: c-l9-q03
+  type: fill_in
+  prompt: Lengkapi kode agar memori dari malloc dikembalikan setelah selesai dipakai.
+  code: |
+    int *scores = malloc(3 * sizeof(int));
+    if (scores == NULL) {
+        return 1;
+    }
+    scores[0] = 80;
+    printf("%d\n", scores[0]);
+    ____(scores);
+  answer: "free"
+  explanation: >-
+    Setiap malloc harus punya pasangan free, agar memorinya dikembalikan dan tidak terjadi memory leak.
+  xp: 10
+
+- id: c-l9-q04
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    FILE *f = fopen("data.txt", "w");
+    fprintf(f, "%d\n", 80);
+    fprintf(f, "%d\n", 95);
+    fclose(f);
+
+    f = fopen("data.txt", "r");
+    int score = 0;
+    int total = 0;
+    while (fscanf(f, "%d", &score) == 1) {
+        total += score;
+    }
+    fclose(f);
+    printf("%d\n", total);
+  answer: "175"
+  explanation: >-
+    80 dan 95 ditulis ke file, lalu dibaca kembali satu per satu selama fscanf berhasil
+    membaca 1 nilai. 80 + 95 = 175.
+  xp: 10
+
+- id: c-l9-q05
+  type: multiple_choice
+  prompt: Apa hasil fopen jika file yang dibuka dengan mode "r" tidak ada?
+  options:
+    - "NULL"
+    - "File kosong yang baru dibuat"
+    - "Angka 0"
+    - "Program langsung berhenti"
+  answer: "NULL"
+  explanation: >-
+    Mode "r" hanya membaca file yang sudah ada. Jika tidak ada, fopen mengembalikan NULL,
+    jadi selalu periksa if (f == NULL) sebelum memakai f.
+  xp: 5
+
+- id: c-l9-q06
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        struct Player *p = malloc(sizeof(struct Player));
+        if (p == NULL) {
+            return 1;
+        }
+        strcpy(p->name, "Budi");
+        p->xp = 120;
+        printf("%s %d\n", p->name, p->xp);
+        free(p);
+        return 0;
+    }
+  answer: "Budi 120"
+  explanation: >-
+    malloc meminta memori untuk satu struct Player. Karena p adalah pointer, anggotanya
+    diisi dan diambil dengan ->.
+  xp: 10
+
+- id: c-l9-q07
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    FILE *f = fopen("log.txt", "w");
+    fprintf(f, "Kuis 1\n");
+    fclose(f);
+
+    f = fopen("log.txt", "a");
+    fprintf(f, "Kuis 2\n");
+    fclose(f);
+
+    f = fopen("log.txt", "r");
+    char line[50];
+    int lines = 0;
+    while (fgets(line, sizeof(line), f) != NULL) {
+        lines++;
+    }
+    fclose(f);
+    printf("%d\n", lines);
+  answer: "2"
+  explanation: >-
+    Mode "a" menambah Kuis 2 di akhir file tanpa menghapus Kuis 1, jadi file-nya berisi
+    2 baris. fgets membaca satu baris setiap kali, sampai menghasilkan NULL.
+  xp: 10
+
+- id: c-l9-q08
+  type: multiple_choice
+  prompt: Apa yang terjadi jika memori dari malloc tidak pernah di-free?
+  options:
+    - "Memorinya tetap terpakai sampai program selesai (memory leak)"
+    - "Program langsung crash"
+    - "C mengembalikannya otomatis setelah fungsinya selesai"
+    - "Isi memorinya berubah menjadi 0"
+  answer: "Memorinya tetap terpakai sampai program selesai (memory leak)"
+  explanation: >-
+    C tidak mengembalikan memori dari malloc secara otomatis. Jika terus terjadi, misalnya di
+    dalam perulangan, program bisa memakai memori semakin banyak.
+  xp: 5
+
+- id: c-l9-q09
+  type: fill_in
+  prompt: Lengkapi kode untuk membuka file scores.txt agar bisa ditulis.
+  code: |
+    FILE *f = ____("scores.txt", "w");
+    if (f == NULL) {
+        printf("Gagal membuka file\n");
+        return 1;
+    }
+    fprintf(f, "%d\n", 90);
+    fclose(f);
+    printf("Tersimpan\n");
+  answer: "fopen"
+  explanation: >-
+    fopen membuka file dengan mode tertentu, di sini "w" untuk menulis, dan menghasilkan
+    pointer FILE yang dipakai oleh fprintf dan fclose.
+  xp: 10
+
+- id: c-l9-q10
+  type: case_study
+  scenario: |-
+    Andi membaca skor kuis dari file scores.txt, yang berisi 80, 95, dan 70 di baris yang
+    berbeda. Totalnya seharusnya 245, tetapi programnya menampilkan 315.
+  code: |
+    FILE *f = fopen("scores.txt", "r");
+    int score = 0;
+    int total = 0;
+    while (!feof(f)) {
+        fscanf(f, "%d", &score);
+        total += score;
+    }
+    fclose(f);
+    printf("%d\n", total);
+  prompt: Bagaimana cara memperbaikinya?
+  options:
+    - "Ganti perulangannya menjadi while (fscanf(f, \"%d\", &score) == 1) { total += score; }"
+    - "Ganti while (!feof(f)) menjadi while (feof(f))"
+    - "Ganti total += score; menjadi total = score;"
+    - "Tambahkan if (score > 0) sebelum total += score;"
+  answer: "Ganti perulangannya menjadi while (fscanf(f, \"%d\", &score) == 1) { total += score; }"
+  explanation: >-
+    feof baru bernilai benar setelah pembacaan gagal. Setelah 70 dibaca, perulangan berjalan
+    sekali lagi, fscanf gagal, score masih 70, dan 70 ditambahkan lagi: 245 + 70 = 315.
+    Memeriksa hasil fscanf secara langsung membuat perulangan berhenti tepat setelah data
+    terakhir. while (feof(f)) tidak pernah berjalan, total = score hanya menyimpan satu skor,
+    dan score masih 70 saat fscanf gagal, jadi if (score > 0) tidak membantu.
+  xp: 15

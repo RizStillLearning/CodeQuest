@@ -41,7 +41,7 @@ class PathPageTest extends TestCase
                     'Dasar Pemrograman',
                     'is-level is-locked',
                     '(terkunci)',
-                    'Sintaks Dasar',
+                    'Hitung, Pilih, dan Ulangi',
                     'is-soon is-locked',
                     'Level '.($levelCount + 1),
                 ], false)

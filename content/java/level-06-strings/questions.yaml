@@ -1,0 +1,144 @@
+- id: java-l6-q01
+  type: multiple_choice
+  prompt: Bagaimana cara mengetahui jumlah karakter String word?
+  options:
+    - "word.length()"
+    - "word.length"
+    - "word.size()"
+    - "len(word)"
+  answer: "word.length()"
+  explanation: >-
+    String memakai length() dengan tanda kurung. length tanpa tanda kurung hanya untuk array.
+  xp: 5
+
+- id: java-l6-q02
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    String word = "Java";
+    System.out.println(word.charAt(0));
+    System.out.println(word.length());
+  answer: |-
+    J
+    4
+  explanation: >-
+    charAt(0) mengambil karakter pertama, yaitu J. Java terdiri dari 4 karakter.
+  xp: 10
+
+- id: java-l6-q03
+  type: fill_in
+  prompt: Lengkapi kode agar menampilkan Quest.
+  code: |
+    String word = "CodeQuest";
+    System.out.println(word.____(4));
+  answer: "substring"
+  explanation: >-
+    substring(4) mengambil karakter dari indeks 4 sampai akhir. Indeks 4 adalah huruf Q.
+  xp: 10
+
+- id: java-l6-q04
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    String answer = "  Java  ";
+    System.out.println(answer.trim().equalsIgnoreCase("JAVA"));
+  answer: "true"
+  explanation: >-
+    trim() membuang spasi menjadi "Java". equalsIgnoreCase tidak peduli huruf besar atau
+    kecil, jadi "Java" dianggap sama dengan "JAVA".
+  xp: 10
+
+- id: java-l6-q05
+  type: multiple_choice
+  prompt: Apa hasil dari "CodeQuest".substring(0, 4)?
+  options:
+    - "Code"
+    - "CodeQ"
+    - "odeQ"
+    - "Quest"
+  answer: "Code"
+  explanation: >-
+    substring(0, 4) mengambil indeks 0 sampai sebelum 4, yaitu indeks 0, 1, 2, dan 3.
+    Indeks akhir tidak ikut.
+  xp: 5
+
+- id: java-l6-q06
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    String name = "Budi";
+    int xp = 120;
+    System.out.println(String.format("%s punya %d XP", name, xp + 30));
+  answer: "Budi punya 150 XP"
+  explanation: >-
+    %s diganti dengan name (Budi), dan %d diganti dengan xp + 30, yaitu 150.
+  xp: 10
+
+- id: java-l6-q07
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    String word = "banana";
+    int count = 0;
+    for (int i = 0; i < word.length(); i++) {
+        if (word.charAt(i) == 'a') {
+            count++;
+        }
+    }
+    System.out.println(count);
+  answer: "3"
+  explanation: >-
+    Perulangan memeriksa setiap karakter di banana. Huruf a muncul 3 kali, jadi count menjadi 3.
+  xp: 10
+
+- id: java-l6-q08
+  type: multiple_choice
+  prompt: Apa output dari System.out.println("CodeQuest".indexOf("Q"));?
+  options:
+    - "4"
+    - "5"
+    - "3"
+    - "-1"
+  answer: "4"
+  explanation: >-
+    indexOf mengembalikan indeks pertama tempat Q ditemukan. Indeks dimulai dari 0,
+    jadi Q ada di indeks 4. -1 hanya muncul jika teksnya tidak ditemukan.
+  xp: 5
+
+- id: java-l6-q09
+  type: fill_in
+  prompt: Lengkapi kode agar menampilkan true jika judulnya berisi kata Java.
+  code: |
+    String title = "Belajar Java Dasar";
+    System.out.println(title.____("Java"));
+  answer: "contains"
+  explanation: >-
+    contains() memeriksa apakah sebuah teks ada di dalam teks lain, dan hasilnya true atau false.
+  xp: 10
+
+- id: java-l6-q10
+  type: case_study
+  scenario: |-
+    Dimas membuat kuis. Pengguna mengetik jawaban "  JAVA  ", tetapi programnya menampilkan
+    Salah, padahal Dimas sudah memanggil trim() dan toLowerCase().
+  code: |
+    String answer = "  JAVA  ";
+    answer.trim();
+    answer.toLowerCase();
+    if (answer.equals("java")) {
+        System.out.println("Benar!");
+    } else {
+        System.out.println("Salah");
+    }
+  prompt: Bagaimana cara memperbaikinya?
+  options:
+    - "Simpan hasilnya: answer = answer.trim().toLowerCase();"
+    - "Ganti answer.equals(\"java\") menjadi answer == \"java\""
+    - "Panggil toLowerCase() lebih dulu, baru trim()"
+    - "Ganti \"java\" menjadi \"JAVA\" di dalam equals"
+  answer: "Simpan hasilnya: answer = answer.trim().toLowerCase();"
+  explanation: >-
+    trim() dan toLowerCase() menghasilkan String baru, tetapi hasilnya tidak disimpan,
+    jadi answer tetap "  JAVA  ". Dengan answer = answer.trim().toLowerCase();, answer
+    menjadi "java". Opsi lainnya tidak menyimpan hasilnya, dan == tidak membandingkan isi String.
+  xp: 15

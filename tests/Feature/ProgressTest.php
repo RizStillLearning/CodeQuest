@@ -149,7 +149,7 @@ class ProgressTest extends TestCase
             ->assertSee('Level selesai')
             ->assertSee('Ulangi Level 1')
             ->assertSeeInOrder(['is-level is-open is-done', '(selesai)', 'Dasar Pemrograman'], false)
-            ->assertSeeInOrder(['is-level is-open is-current', 'Lanjutkan', 'Sintaks Dasar'], false)
+            ->assertSeeInOrder(['is-level is-open is-current', 'Lanjutkan', 'Hitung, Pilih, dan Ulangi'], false)
             ->assertSee('href="'.url('/belajar/python/2').'" class="btn w-100 btn-primary"', false);
 
         $this->get('/belajar/python/2')

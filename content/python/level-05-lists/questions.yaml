@@ -1,0 +1,148 @@
+- id: python-l5-q01
+  type: multiple_choice
+  prompt: Elemen pertama sebuah list ada di indeks berapa?
+  options:
+    - "0"
+    - "1"
+    - "-1"
+    - "Tergantung isi list-nya"
+  answer: "0"
+  explanation: >-
+    Indeks list selalu dimulai dari 0. Jadi elemen pertama adalah list[0], elemen kedua
+    list[1], dan seterusnya.
+  xp: 5
+
+- id: python-l5-q02
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    levels = ["Dasar", "Sintaks", "Input"]
+    print(levels[1])
+    print(len(levels))
+  answer: |-
+    Sintaks
+    3
+  explanation: >-
+    Indeks dimulai dari 0, jadi levels[1] adalah elemen kedua, yaitu Sintaks.
+    len(levels) menghitung jumlah elemennya, yaitu 3.
+  xp: 10
+
+- id: python-l5-q03
+  type: fill_in
+  prompt: Lengkapi kode agar 90 ditambahkan di akhir list.
+  code: |
+    scores = [80, 70]
+    scores.____(90)
+    print(scores)
+  answer: "append"
+  explanation: >-
+    append() menambahkan sebuah elemen di akhir list, jadi hasilnya [80, 70, 90].
+  xp: 10
+
+- id: python-l5-q04
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    scores = [10, 20, 30]
+    scores[0] = 50
+    print(scores[0] + scores[-1])
+  answer: "80"
+  explanation: >-
+    scores[0] diganti menjadi 50. scores[-1] adalah elemen terakhir, yaitu 30.
+    Jadi 50 + 30 = 80.
+  xp: 10
+
+- id: python-l5-q05
+  type: multiple_choice
+  prompt: Apa yang terjadi saat kode ini dijalankan?
+  code: |
+    scores = [80, 95, 70]
+    print(scores[3])
+  options:
+    - "IndexError, karena indeks terakhirnya adalah 2"
+    - "Menampilkan 70"
+    - "Menampilkan 0"
+    - "Menampilkan None"
+  answer: "IndexError, karena indeks terakhirnya adalah 2"
+  explanation: >-
+    List berisi 3 elemen punya indeks 0, 1, dan 2. Indeks 3 tidak ada, jadi Python berhenti
+    dengan IndexError.
+  xp: 5
+
+- id: python-l5-q06
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    total = 0
+    for xp in [10, 20, 30]:
+        total += xp
+    print(total)
+  answer: "60"
+  explanation: >-
+    Perulangan mengambil 10, 20, lalu 30, dan menambahkannya ke total satu per satu.
+    10 + 20 + 30 = 60.
+  xp: 10
+
+- id: python-l5-q07
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    scores = [55, 80, 90, 40, 75]
+    passed = 0
+    for score in scores:
+        if score >= 75:
+            passed += 1
+    print(passed)
+  answer: "3"
+  explanation: >-
+    Skor yang minimal 75 adalah 80, 90, dan 75. passed bertambah 1 untuk setiap skor itu,
+    jadi hasilnya 3.
+  xp: 10
+
+- id: python-l5-q08
+  type: multiple_choice
+  prompt: Saat mencari nilai terbesar, mengapa highest sebaiknya dimulai dari scores[0], bukan 0?
+  options:
+    - "Agar hasilnya tetap benar walaupun semua nilai di list negatif"
+    - "Karena variabel tidak boleh bernilai 0"
+    - "Agar perulangannya berjalan lebih cepat"
+    - "Karena scores[0] selalu nilai yang terbesar"
+  answer: "Agar hasilnya tetap benar walaupun semua nilai di list negatif"
+  explanation: >-
+    Jika list-nya [-5, -2, -9] dan highest dimulai dari 0, tidak ada elemen yang lebih besar
+    dari 0, jadi hasilnya 0, padahal 0 tidak ada di list. Dimulai dari scores[0], hasilnya
+    benar: -2.
+  xp: 5
+
+- id: python-l5-q09
+  type: fill_in
+  prompt: Lengkapi kode agar menampilkan True jika "Juara" ada di dalam badges.
+  code: |
+    badges = ["Pemula", "Rajin", "Juara"]
+    print("Juara" ____ badges)
+  answer: "in"
+  explanation: >-
+    in memeriksa apakah sebuah nilai ada di dalam list. "Juara" ada di badges, jadi hasilnya True.
+  xp: 10
+
+- id: python-l5-q10
+  type: case_study
+  scenario: |-
+    Rina ingin menampilkan skor kuis terakhir dari sebuah list. Tetapi programnya
+    berhenti dengan IndexError: list index out of range.
+  code: |
+    scores = [80, 95, 70, 88]
+    print(scores[len(scores)])
+  prompt: Baris mana yang benar untuk menampilkan skor terakhir?
+  options:
+    - "print(scores[-1])"
+    - "print(scores[len(scores) + 1])"
+    - "print(scores[4])"
+    - "print(scores[0])"
+  answer: "print(scores[-1])"
+  explanation: >-
+    len(scores) adalah 4, tetapi indeks terakhirnya 3, karena indeks dimulai dari 0.
+    scores[-1] selalu mengambil elemen terakhir, apa pun panjang list-nya.
+    scores[len(scores) - 1] juga benar. scores[4] dan scores[len(scores) + 1] berada di luar
+    list, sedangkan scores[0] adalah elemen pertama.
+  xp: 15

@@ -1,0 +1,154 @@
+- id: c-l6-q01
+  type: multiple_choice
+  prompt: Berapa ukuran array char word[] = "Halo";?
+  options:
+    - "5"
+    - "4"
+    - "3"
+    - "6"
+  answer: "5"
+  explanation: >-
+    Halo terdiri dari 4 huruf, dan C menambahkan penanda akhir teks '\0' di belakangnya.
+    Jadi ukuran array-nya 5.
+  xp: 5
+
+- id: c-l6-q02
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    char word[] = "Python";
+    int length = strlen(word);
+    printf("%c\n", word[0]);
+    printf("%d\n", length);
+  answer: |-
+    P
+    6
+  explanation: >-
+    word[0] adalah karakter pertama, yaitu P. strlen menghitung jumlah karakter tanpa '\0',
+    yaitu 6.
+  xp: 10
+
+- id: c-l6-q03
+  type: fill_in
+  prompt: Lengkapi kode agar menampilkan Benar! jika kedua teks sama persis.
+  code: |
+    char answer[] = "java";
+    if (strcmp(answer, "java") ____ 0) {
+        printf("Benar!\n");
+    }
+  answer: "=="
+  explanation: >-
+    strcmp menghasilkan 0 jika kedua teks sama persis, jadi kondisinya strcmp(...) == 0.
+  xp: 10
+
+- id: c-l6-q04
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    char greeting[20] = "Halo, ";
+    strcat(greeting, "Budi");
+    printf("%s\n", greeting);
+  answer: "Halo, Budi"
+  explanation: >-
+    strcat menambahkan "Budi" di akhir isi greeting, jadi greeting menjadi "Halo, Budi".
+  xp: 10
+
+- id: c-l6-q05
+  type: multiple_choice
+  prompt: Apa artinya jika strcmp(a, b) menghasilkan 0?
+  options:
+    - "Kedua teks sama persis"
+    - "Kedua teks berbeda"
+    - "Teks a kosong"
+    - "Terjadi error"
+  answer: "Kedua teks sama persis"
+  explanation: >-
+    strcmp menghasilkan 0 jika kedua teks sama persis, dan angka selain 0 jika berbeda.
+    Karena itu kondisinya ditulis strcmp(a, b) == 0.
+  xp: 5
+
+- id: c-l6-q06
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    char word[] = "kuis";
+    for (int i = 0; word[i] != '\0'; i++) {
+        word[i] = toupper(word[i]);
+    }
+    printf("%s\n", word);
+  answer: "KUIS"
+  explanation: >-
+    Perulangan mengubah setiap karakter menjadi huruf kapital dengan toupper, sampai
+    bertemu penanda akhir teks '\0'.
+  xp: 10
+
+- id: c-l6-q07
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    char code[] = "A1B22C3";
+    int digits = 0;
+    for (int i = 0; code[i] != '\0'; i++) {
+        if (isdigit(code[i])) {
+            digits++;
+        }
+    }
+    printf("%d\n", digits);
+  answer: "4"
+  explanation: >-
+    isdigit memeriksa apakah sebuah karakter adalah angka. Angkanya adalah 1, 2, 2, dan 3,
+    jadi digits menjadi 4.
+  xp: 10
+
+- id: c-l6-q08
+  type: multiple_choice
+  prompt: Kode char name[10]; name = "Budi"; menyebabkan error. Bagaimana cara yang benar untuk mengisi name?
+  options:
+    - 'strcpy(name, "Budi");'
+    - "name = 'Budi';"
+    - 'name[10] = "Budi";'
+    - 'strcmp(name, "Budi");'
+  answer: 'strcpy(name, "Budi");'
+  explanation: >-
+    Array tidak bisa diisi dengan =. strcpy menyalin teks "Budi" ke dalam array name.
+    strcmp hanya membandingkan, dan dua opsi lainnya tetap memakai = pada array.
+  xp: 5
+
+- id: c-l6-q09
+  type: fill_in
+  prompt: Lengkapi kode agar teks Siti disalin ke dalam name.
+  code: |
+    char name[20] = "";
+    ____(name, "Siti");
+    printf("Halo, %s!\n", name);
+  answer: "strcpy"
+  explanation: >-
+    strcpy(a, b) menyalin teks b ke dalam array a. Kode ini menampilkan Halo, Siti!
+  xp: 10
+
+- id: c-l6-q10
+  type: case_study
+  scenario: |-
+    Andi membuat kuis. Saat pengguna mengetik java, programnya tetap menampilkan Salah.
+  input: "java"
+  code: |
+    char answer[20] = "";
+    scanf("%19s", answer);
+    if (answer == "java") {
+        printf("Benar!\n");
+    } else {
+        printf("Salah\n");
+    }
+  prompt: Bagaimana cara memperbaikinya?
+  options:
+    - 'Ganti kondisinya menjadi strcmp(answer, "java") == 0'
+    - 'Ganti kondisinya menjadi strcmp(answer, "java")'
+    - 'Ganti kondisinya menjadi answer = "java"'
+    - "Ganti %19s menjadi %s di scanf"
+  answer: 'Ganti kondisinya menjadi strcmp(answer, "java") == 0'
+  explanation: >-
+    == pada teks membandingkan alamat memorinya, bukan isinya, jadi hasilnya selalu salah.
+    strcmp membandingkan isi teks dan menghasilkan 0 jika sama. Tanpa == 0, kondisinya
+    justru benar saat teksnya berbeda. answer = "java" menyebabkan error, dan mengganti
+    %19s tidak mengubah cara membandingkan.
+  xp: 15

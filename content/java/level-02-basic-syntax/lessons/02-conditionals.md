@@ -38,8 +38,8 @@ Jika `false`, Java menjalankan kode di dalam `else`.
 | `{ ... }` setelah `if` | Dijalankan jika kondisinya `true`. |
 | `else { ... }` | Pilihan lain jika kondisinya `false`. `else` boleh tidak ditulis. |
 
-Java tidak mewajibkan indentasi, tetapi tetap beri indentasi pada kode di dalam `{ }`
-agar mudah dibaca.
+Java tidak mewajibkan spasi di awal baris, tetapi tetap tulis isi `{ }` agak masuk ke kanan
+(diawali beberapa spasi) agar kodenya mudah dibaca. Spasi ini disebut **indentasi**.
 
 ## Lebih dari dua pilihan: `else if`
 
@@ -77,7 +77,8 @@ if (score = 70) { // Error: = menyimpan nilai, bukan membandingkan
 ```
 
 Untuk membandingkan, pakai `==`: `if (score == 70)`. Java menolak `=` di dalam `if`
-untuk `int`, jadi kesalahan ini langsung ketahuan saat compile.
+untuk `int`, jadi kesalahan ini langsung ketahuan saat **compile**, yaitu saat Java memeriksa
+dan menerjemahkan kodemu sebelum programnya dijalankan.
 
 ## Ingat
 

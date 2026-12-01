@@ -18,7 +18,8 @@
     --cq-mint: #a8e6cf;
     --cq-coral: #ffb8a1;
     --cq-ink: #4a3b52;
-    /* Text selection and focused text fields only: no surface uses it, so both show up everywhere. */
+    /* Where the learner is pointing: text selection, focused text fields, and hovered answer
+       options. No surface uses it, so it never looks like a state (selected, correct, wrong). */
     --cq-cyan: #7fe3f5;
 
     --cq-font-pixel: 'Press Start 2P', monospace;
@@ -572,6 +573,32 @@ small {
     transform: translateY(3px);
 }
 
+/* Total XP, always in view (the survey's strongest motivator); opens the progress page. */
+.cq-xp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    padding: .25rem .75rem;
+    border: 2px solid var(--cq-ink);
+    background: var(--cq-mint);
+    color: var(--cq-ink);
+    font-size: 1.5rem;
+    line-height: 2rem;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 4px 0 0 var(--cq-coral);
+}
+
+.cq-xp-badge:hover {
+    background: var(--cq-peach);
+    color: var(--cq-ink);
+}
+
+.cq-xp-badge:active {
+    box-shadow: 0 1px 0 0 var(--cq-coral);
+    transform: translateY(3px);
+}
+
 .cq-avatar {
     display: grid;
     flex-shrink: 0;
@@ -713,6 +740,44 @@ small {
 
 .cq-chip-xp.is-earned {
     animation: cq-pop .5s steps(3);
+}
+
+/* XP just earned: under a finished lesson's title and in a correct answer's feedback. */
+.cq-xp-earned {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin: 0 0 1.5rem;
+    padding: .5rem .75rem;
+    border: 2px solid var(--cq-ink);
+    background: var(--cq-peach);
+    font-family: var(--cq-font-pixel);
+    font-size: .625rem;
+    line-height: 1.6;
+    text-transform: uppercase;
+    box-shadow: var(--cq-shadow-sm);
+    animation: cq-pop .5s steps(3);
+}
+
+.cq-xp-earned i {
+    font-size: 16px;
+    vertical-align: 0;
+}
+
+.cq-xp-note {
+    margin: .75rem 0 0;
+    font-size: 1.125rem;
+}
+
+.cq-results-xp {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    width: fit-content;
+    padding: .375rem .75rem;
+    border: 2px dashed var(--cq-ink);
+    background: var(--cq-peach);
+    font-size: 1.25rem;
 }
 
 .cq-kicker {
@@ -1126,7 +1191,7 @@ small {
 }
 
 .cq-option:hover:not(:disabled) {
-    background: var(--cq-peach);
+    background: var(--cq-cyan);
 }
 
 .cq-option:active:not(:disabled) {
@@ -1555,6 +1620,253 @@ small {
     margin-bottom: .75rem;
 }
 
+/* ==========================================================================
+   Progress page
+   ========================================================================== */
+
+.cq-progress-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0 0 2.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+@media (min-width: 992px) {
+    .cq-progress-stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+.cq-progress-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .5rem;
+    padding: 1.25rem;
+    border: 4px solid var(--cq-ink);
+    background: var(--cq-lavender);
+    font-size: 1.25rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+    box-shadow: var(--cq-shadow-sm);
+}
+
+.cq-progress-stat i {
+    font-size: 32px;
+}
+
+.cq-progress-stat strong {
+    font-family: var(--cq-font-pixel);
+    font-size: clamp(1.125rem, 1.5vw + .5rem, 1.75rem);
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.cq-progress-stat.is-xp {
+    background: var(--cq-peach);
+    box-shadow: var(--cq-shadow);
+}
+
+.cq-progress-heading {
+    margin-bottom: 1.25rem;
+    font-size: .875rem;
+}
+
+.cq-progress-tracks {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.cq-progress-tracks .cq-lang-card {
+    display: grid;
+    gap: 1rem;
+}
+
+.cq-progress-tracks .cq-stats {
+    margin: 0;
+}
+
+.cq-progress-track-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.cq-progress-track-head h3 {
+    margin-bottom: .375rem;
+}
+
+/* Seven columns, one per day; bar heights are relative to the best day. */
+.cq-xp-chart {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: .5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cq-xp-chart li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .25rem;
+}
+
+.cq-xp-chart-value {
+    font-size: 1.125rem;
+}
+
+.cq-xp-chart-track {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    height: 7rem;
+    border-bottom: 2px solid var(--cq-ink);
+}
+
+/* A day without XP still shows a stub, so the week reads as seven days. */
+.cq-xp-chart-bar {
+    width: 100%;
+    min-height: 4px;
+    border: 2px solid var(--cq-ink);
+    border-bottom: 0;
+    background: var(--cq-mint);
+}
+
+.cq-xp-chart-day {
+    font-size: 1.125rem;
+    text-transform: uppercase;
+}
+
+.cq-xp-chart .is-today .cq-xp-chart-bar {
+    background: var(--cq-peach);
+}
+
+.cq-xp-chart .is-today .cq-xp-chart-day {
+    padding: 0 .25rem;
+    background: var(--cq-ink);
+    color: var(--cq-peach);
+}
+
+/* ==========================================================================
+   Leaderboard
+   ========================================================================== */
+
+.cq-leaderboard {
+    max-width: 46rem;
+}
+
+.cq-period-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.cq-period-tabs a {
+    padding: .625rem 1rem;
+    border: 2px solid var(--cq-ink);
+    background: var(--cq-lavender);
+    color: var(--cq-ink);
+    font-family: var(--cq-font-pixel);
+    font-size: .625rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    box-shadow: 0 6px 0 0 var(--cq-coral);
+}
+
+.cq-period-tabs a:hover {
+    background: var(--cq-peach);
+}
+
+.cq-period-tabs a.is-active {
+    background: var(--cq-peach);
+    box-shadow: 0 2px 0 0 var(--cq-coral);
+    transform: translateY(4px);
+}
+
+.cq-rank-summary,
+.cq-rank-note {
+    text-align: center;
+}
+
+.cq-rank-note {
+    margin: 1.5rem 0 0;
+    font-size: 1.125rem;
+}
+
+.cq-rank-list {
+    display: grid;
+    gap: .75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cq-rank-row {
+    display: grid;
+    grid-template-columns: 4rem auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .75rem;
+    padding: .625rem 1rem;
+    border: 2px solid var(--cq-ink);
+    background: var(--cq-lavender);
+    box-shadow: var(--cq-shadow-sm);
+}
+
+.cq-rank-row.is-top {
+    background: var(--cq-mint);
+}
+
+.cq-rank-row.is-me {
+    background: var(--cq-peach);
+    box-shadow: var(--cq-shadow);
+}
+
+.cq-rank-number,
+.cq-rank-xp {
+    font-family: var(--cq-font-pixel);
+    font-size: .75rem;
+    white-space: nowrap;
+}
+
+.cq-rank-number i {
+    font-size: 16px;
+    vertical-align: -2px;
+}
+
+.cq-rank-name {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-width: 0;
+    font-size: 1.5rem;
+}
+
+.cq-rank-name > span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cq-rank-gap {
+    margin: .5rem 0;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.cq-rank-invite {
+    margin: 1.5rem 0 0;
+    padding: .75rem 1rem;
+    border: 2px dashed var(--cq-ink);
+    text-align: center;
+}
+
 .cq-locked-hint {
     margin: .5rem 0 0;
     font-size: 1.125rem;
@@ -1922,11 +2234,6 @@ a.cq-path-link:hover .cq-path-title {
     list-style: square;
 }
 
-.cq-lesson-body :not(pre) > code {
-    padding: 0 .25rem;
-    background: var(--cq-peach);
-}
-
 .cq-lesson-body pre {
     margin: 0 0 1.5rem;
     padding: 1rem 1.25rem;
@@ -2010,7 +2317,7 @@ label.cq-choice {
 }
 
 label.cq-choice:hover {
-    background: var(--cq-peach);
+    background: var(--cq-cyan);
 }
 
 .cq-choice:has(input:checked) {

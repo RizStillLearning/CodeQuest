@@ -78,7 +78,7 @@ class LessonPageTest extends TestCase
     public function test_unknown_language_level_or_lesson_is_not_found(): void
     {
         $this->get('/belajar/ruby/1/pelajaran/1')->assertNotFound();
-        $this->get('/belajar/python/9/pelajaran/1')->assertNotFound();
+        $this->get('/belajar/python/99/pelajaran/1')->assertNotFound();
         $this->get('/belajar/python/1/pelajaran/99')->assertNotFound();
         $this->get('/belajar/python/abc/pelajaran/1')->assertNotFound();
     }

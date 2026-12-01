@@ -1,0 +1,144 @@
+- id: python-l6-q01
+  type: multiple_choice
+  prompt: Apa hasil dari "CodeQuest"[4:]?
+  options:
+    - "Quest"
+    - "CodeQ"
+    - "Code"
+    - "uest"
+  answer: "Quest"
+  explanation: >-
+    [4:] mengambil karakter dari indeks 4 sampai akhir. Indeks 4 adalah huruf Q,
+    jadi hasilnya Quest.
+  xp: 5
+
+- id: python-l6-q02
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    word = "Python"
+    print(word[0])
+    print(word[-1])
+    print(len(word))
+  answer: |-
+    P
+    n
+    6
+  explanation: >-
+    word[0] adalah karakter pertama (P), word[-1] adalah karakter terakhir (n), dan
+    Python terdiri dari 6 karakter.
+  xp: 10
+
+- id: python-l6-q03
+  type: fill_in
+  prompt: Lengkapi kode agar menampilkan CODEQUEST.
+  code: |
+    word = "CodeQuest"
+    print(word.____())
+  answer: "upper"
+  explanation: >-
+    upper() mengubah semua huruf menjadi huruf kapital.
+  xp: 10
+
+- id: python-l6-q04
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    answer = "  Java  "
+    print(answer.strip().lower() == "java")
+  answer: "True"
+  explanation: >-
+    strip() membuang spasi di awal dan akhir menjadi "Java", lalu lower() mengubahnya
+    menjadi "java". Hasilnya sama dengan "java", jadi True.
+  xp: 10
+
+- id: python-l6-q05
+  type: multiple_choice
+  prompt: Apa yang terjadi saat kode ini dijalankan?
+  code: |
+    word = "Code"
+    word[0] = "M"
+  options:
+    - "TypeError, karena isi string tidak bisa diubah"
+    - "word menjadi Mode"
+    - "word menjadi MCode"
+    - "Tidak terjadi apa-apa"
+  answer: "TypeError, karena isi string tidak bisa diubah"
+  explanation: >-
+    Karakter di dalam string tidak bisa diganti satu per satu. Untuk mendapat Mode,
+    buat string baru: word = "M" + word[1:].
+  xp: 5
+
+- id: python-l6-q06
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    name = "Budi"
+    xp = 120
+    print(f"{name} punya {xp + 30} XP")
+  answer: "Budi punya 150 XP"
+  explanation: >-
+    Di dalam f-string, {name} diganti dengan Budi, dan {xp + 30} dihitung dulu menjadi 150.
+  xp: 10
+
+- id: python-l6-q07
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    word = "banana"
+    count = 0
+    for ch in word:
+        if ch == "a":
+            count += 1
+    print(count)
+  answer: "3"
+  explanation: >-
+    Perulangan memeriksa setiap karakter di banana. Huruf a muncul 3 kali, jadi count menjadi 3.
+    Hasil yang sama bisa didapat dengan word.count("a").
+  xp: 10
+
+- id: python-l6-q08
+  type: multiple_choice
+  prompt: Apa output dari print(f"{80 / 3:.1f}")?
+  options:
+    - "26.7"
+    - "26.6"
+    - "26.66"
+    - "27"
+  answer: "26.7"
+  explanation: >-
+    80 / 3 adalah 26.666... dan :.1f menampilkan 1 angka desimal yang sudah dibulatkan,
+    jadi hasilnya 26.7.
+  xp: 5
+
+- id: python-l6-q09
+  type: fill_in
+  prompt: Lengkapi kode agar teks dipecah menjadi list di setiap koma.
+  code: |
+    languages = "Python,Java,C"
+    print(languages.____(","))
+  answer: "split"
+  explanation: >-
+    split(",") memecah teks di setiap koma, dan hasilnya list ['Python', 'Java', 'C'].
+  xp: 10
+
+- id: python-l6-q10
+  type: case_study
+  scenario: |-
+    Rina ingin menampilkan sapaan dengan nama pengguna. Tetapi yang muncul justru tulisan
+    Halo, {name}! apa adanya, bukan nama penggunanya.
+  code: |
+    name = "Rina"
+    print("Halo, {name}!")
+  prompt: Bagaimana cara memperbaikinya?
+  options:
+    - 'Tambahkan huruf f sebelum tanda kutip: print(f"Halo, {name}!")'
+    - 'Hapus kurung kurawalnya: print("Halo, name!")'
+    - "Ganti tanda kutip dua dengan tanda kutip satu"
+    - 'Tulis print("Halo, " {name} "!")'
+  answer: 'Tambahkan huruf f sebelum tanda kutip: print(f"Halo, {name}!")'
+  explanation: >-
+    Tanpa huruf f, Python menganggap {name} sebagai teks biasa. Dengan f di depan tanda
+    kutip, {name} diganti dengan Rina. Menghapus kurung kurawal menampilkan kata name,
+    tanda kutip satu tidak mengubah apa-apa, dan opsi terakhir menyebabkan SyntaxError.
+  xp: 15

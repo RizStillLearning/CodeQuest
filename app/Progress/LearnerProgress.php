@@ -101,6 +101,43 @@ final class LearnerProgress
         return false;
     }
 
+    public function lessonsDone(): int
+    {
+        $done = 0;
+
+        foreach ($this->language->levels as $level) {
+            foreach ($level->lessons as $lesson) {
+                $done += (int) $this->isLessonDone($lesson);
+            }
+        }
+
+        return $done;
+    }
+
+    public function practicesDone(): int
+    {
+        return count(array_filter($this->language->levels, fn (Level $level) => $this->isPracticeDone($level)));
+    }
+
+    public function levelsDone(): int
+    {
+        return count(array_filter($this->language->levels, fn (Level $level) => $this->isLevelDone($level)));
+    }
+
+    /**
+     * Lessons plus practice sets in the language, to set steps done against.
+     */
+    public function stepCount(): int
+    {
+        $steps = 0;
+
+        foreach ($this->language->levels as $level) {
+            $steps += count($level->lessons) + (int) ($level->questions !== []);
+        }
+
+        return $steps;
+    }
+
     public function isLevelDone(Level $level): bool
     {
         foreach ($level->lessons as $lesson) {

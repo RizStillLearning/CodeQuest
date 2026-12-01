@@ -1,0 +1,192 @@
+- id: python-l10-q01
+  type: multiple_choice
+  prompt: Dalam proyek ini, mengapa setiap soal disimpan sebagai dictionary di dalam list?
+  options:
+    - "Agar pertanyaan dan jawaban setiap soal tersimpan bersama, dan semua soal bisa ditelusuri dengan for"
+    - "Karena input() hanya bisa membaca dictionary"
+    - "Agar jawabannya tidak bisa dilihat pengguna"
+    - "Karena list tidak bisa berisi teks"
+  answer: "Agar pertanyaan dan jawaban setiap soal tersimpan bersama, dan semua soal bisa ditelusuri dengan for"
+  explanation: >-
+    Setiap dictionary menyimpan satu soal lengkap. Karena semuanya ada di satu list, for bisa
+    menampilkan soal satu per satu, dan soal baru cukup ditambahkan ke list.
+  xp: 5
+
+- id: python-l10-q02
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    def check_answer(user_answer, correct_answer):
+        return user_answer.strip().lower() == correct_answer.lower()
+
+    print(check_answer("  PRINT ", "print"))
+    print(check_answer("prin", "print"))
+  answer: |-
+    True
+    False
+  explanation: >-
+    "  PRINT " dibersihkan menjadi "print", jadi sama dengan jawabannya. "prin" tetap berbeda
+    dari "print", jadi hasilnya False.
+  xp: 10
+
+- id: python-l10-q03
+  type: fill_in
+  prompt: Lengkapi kode agar bonus hanya diberikan jika semua jawaban benar.
+  code: |
+    def calculate_xp(score, total):
+        xp = score * 10
+        if score ____ total:
+            xp += 20
+        return xp
+
+    print(calculate_xp(3, 3))
+  answer: "=="
+  explanation: >-
+    Semua jawaban benar artinya skor sama dengan jumlah soal, jadi kondisinya score == total.
+    Kode ini menampilkan 50.
+  xp: 10
+
+- id: python-l10-q04
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    def calculate_xp(score, total):
+        xp = score * 10
+        if score == total:
+            xp += 20
+        return xp
+
+    print(calculate_xp(3, 3))
+    print(calculate_xp(2, 3))
+    print(calculate_xp(0, 3))
+  answer: |-
+    50
+    20
+    0
+  explanation: >-
+    3 dari 3 benar: 30 + bonus 20 = 50. 2 dari 3 benar: 20, tanpa bonus. 0 benar: 0.
+  xp: 10
+
+- id: python-l10-q05
+  type: multiple_choice
+  prompt: Mengapa save_xp memakai mode "w", bukan "a"?
+  options:
+    - "Karena file hanya menyimpan satu angka total XP, jadi isi lamanya memang harus diganti"
+    - "Karena mode a tidak bisa menulis angka"
+    - "Karena mode w lebih cepat"
+    - "Karena mode a akan menghapus file-nya"
+  answer: "Karena file hanya menyimpan satu angka total XP, jadi isi lamanya memang harus diganti"
+  explanation: >-
+    Total XP yang baru sudah termasuk XP yang lama. Dengan mode "a", angka baru akan ditulis
+    di belakang angka lama, misalnya 50 lalu 100 menjadi 50100.
+  xp: 5
+
+- id: python-l10-q06
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    def get_level(xp):
+        return xp // 100 + 1
+
+    print(get_level(0))
+    print(get_level(99))
+    print(get_level(100))
+    print(get_level(250))
+  answer: |-
+    1
+    1
+    2
+    3
+  explanation: >-
+    // membagi lalu membulatkan ke bawah. 0 // 100 dan 99 // 100 sama-sama 0, jadi levelnya 1.
+    100 // 100 = 1, jadi level 2, dan 250 // 100 = 2, jadi level 3.
+  xp: 10
+
+- id: python-l10-q07
+  type: predict_output
+  prompt: Jika file test.txt belum ada, apa output dari kode ini?
+  code: |
+    def load_xp(filename):
+        try:
+            with open(filename) as f:
+                return int(f.read())
+        except FileNotFoundError:
+            return 0
+
+    def save_xp(filename, xp):
+        with open(filename, "w") as f:
+            f.write(str(xp))
+
+    print(load_xp("test.txt"))
+    save_xp("test.txt", 70)
+    print(load_xp("test.txt"))
+  answer: |-
+    0
+    70
+  explanation: >-
+    Saat pertama dimuat, test.txt belum ada, jadi load_xp menangkap FileNotFoundError dan
+    mengembalikan 0. Setelah save_xp menulis 70, load_xp membacanya kembali.
+  xp: 10
+
+- id: python-l10-q08
+  type: multiple_choice
+  prompt: Apa yang terjadi jika try dan except FileNotFoundError dihapus dari load_xp, lalu program dijalankan untuk pertama kali?
+  options:
+    - "Program berhenti dengan FileNotFoundError, karena progress.txt belum ada"
+    - "load_xp mengembalikan 0"
+    - "File progress.txt dibuat otomatis"
+    - "Program tetap berjalan, tetapi XP-nya None"
+  answer: "Program berhenti dengan FileNotFoundError, karena progress.txt belum ada"
+  explanation: >-
+    Saat pertama kali dijalankan, file progresnya belum pernah disimpan. Membuka file yang tidak
+    ada dengan mode baca menyebabkan FileNotFoundError, dan tanpa except, program berhenti.
+  xp: 5
+
+- id: python-l10-q09
+  type: fill_in
+  prompt: Lengkapi operator agar level naik satu setiap 100 XP.
+  code: |
+    def get_level(xp):
+        return xp ____ 100 + 1
+
+    print(get_level(250))
+  answer: "//"
+  explanation: >-
+    // membagi lalu membulatkan ke bawah, jadi 250 // 100 = 2 dan levelnya 3. Dengan /,
+    hasilnya 3.5, padahal level seharusnya bilangan bulat.
+  xp: 10
+
+- id: python-l10-q10
+  type: case_study
+  scenario: |-
+    Rina menjalankan kuisnya untuk pertama kali, dan semuanya berjalan normal. Tetapi saat
+    dijalankan untuk kedua kalinya, programnya berhenti dengan TypeError: can only concatenate str (not "int") to str.
+  code: |
+    def load_xp(filename):
+        try:
+            with open(filename) as f:
+                return f.read()
+        except FileNotFoundError:
+            return 0
+
+    def save_xp(filename, xp):
+        with open(filename, "w") as f:
+            f.write(str(xp))
+
+    total_xp = load_xp("progress.txt")
+    total_xp += 50
+    save_xp("progress.txt", total_xp)
+    print(total_xp)
+  prompt: Bagaimana cara memperbaikinya?
+  options:
+    - "Ganti return f.read() menjadi return int(f.read())"
+    - "Ganti f.write(str(xp)) menjadi f.write(xp)"
+    - 'Ganti mode "w" menjadi "a" di save_xp'
+    - 'Ganti return 0 menjadi return "0"'
+  answer: "Ganti return f.read() menjadi return int(f.read())"
+  explanation: >-
+    Saat pertama kali, file belum ada, jadi load_xp mengembalikan angka 0. Saat kedua kali,
+    load_xp mengembalikan teks "50" dari file, dan "50" + 50 menyebabkan TypeError. int() mengubah
+    teks itu menjadi angka. f.write(xp) gagal karena write butuh teks, mode "a" tidak mengubah
+    hasil f.read() yang tetap teks, dan return "0" justru membuat error sejak pertama kali.
+  xp: 15

@@ -143,8 +143,7 @@
 - id: python-l4-q10
   type: case_study
   scenario: |-
-    Budi membuat fungsi untuk menghitung XP bonus dari streak, lalu menjumlahkannya dengan
-    XP pengguna. Programnya menampilkan 15, lalu muncul error
+    Budi membuat fungsi untuk menghitung XP bonus dari streak, lalu menjumlahkannya dengan XP pengguna. Programnya menampilkan 15, lalu muncul error
     TypeError: unsupported operand type(s) for +: 'int' and 'NoneType', dan program berhenti.
   code: |
     def bonus_xp(streak):

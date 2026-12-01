@@ -1,9 +1,6 @@
 # CodeQuest
 
-CodeQuest is a gamified web platform for learning basic programming. Learners pick a
-language, then work through a path of levels: short, practical lessons followed by
-practice questions with immediate feedback. The interface is in Indonesian and styled
-like a retro terminal.
+CodeQuest is a gamified web platform for learning basic programming. Learners pick a language, then work through a path of levels: short, practical lessons followed by practice questions with immediate feedback. The interface is in Indonesian and styled like a retro terminal.
 
 It is built for university and school students, from complete beginners to fairly
 confident learners, and aims at the problems they reported most: material that is too
@@ -23,9 +20,17 @@ theoretical, losing motivation, and not knowing what to learn next.
   The practice passes with at least the level's minimum score (70% for now), and
   finished steps stay open for review.
 - **Saved progress:** every completed lesson and every answer is saved straight away.
+- **XP:** a lesson gives its XP the first time it's finished, and a practice question
+  the first time it's answered correctly. Each is earned once, so retries can't farm
+  XP. The total is always in the navbar.
+- **Progress page:** total XP and finished lessons, practice, and levels; each
+  language's progress and XP; XP earned on each of the last 7 days; and practice
+  with wrong answers to review.
+- **Leaderboard:** learners ranked by XP this week (a fresh start every Monday) or of
+  all time. It shows the top 10, the learner's own position, and first names with a
+  last-name initial.
 
-Not built yet: XP totals, the progress page, the leaderboard, and the forum. Their
-pages show "segera hadir".
+Not built yet: the forum. Its page shows "segera hadir".
 
 ## Tech stack
 

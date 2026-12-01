@@ -1,0 +1,212 @@
+- id: c-l7-q01
+  type: multiple_choice
+  prompt: Jika p adalah sebuah struct Player, bagaimana cara mengambil anggota xp-nya?
+  options:
+    - "p.xp"
+    - "p[xp]"
+    - "xp.p"
+    - "p(xp)"
+  answer: "p.xp"
+  explanation: >-
+    Anggota struct diambil dengan tanda titik: nama variabel struct, titik, lalu nama anggotanya.
+  xp: 5
+
+- id: c-l7-q02
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        struct Player p = {"Budi", 120};
+        p.xp += 30;
+        printf("%s %d\n", p.name, p.xp);
+        return 0;
+    }
+  answer: "Budi 150"
+  explanation: >-
+    Nilai awal diisi sesuai urutan anggota: name berisi Budi dan xp berisi 120.
+    Setelah p.xp += 30, xp menjadi 150.
+  xp: 10
+
+- id: c-l7-q03
+  type: fill_in
+  prompt: Lengkapi kode untuk membuat variabel bertipe struct Player.
+  code: |
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        ____ Player p = {"Siti", 95};
+        printf("%s\n", p.name);
+        return 0;
+    }
+  answer: "struct"
+  explanation: >-
+    Nama tipenya adalah struct Player, jadi kata struct harus ikut ditulis saat membuat variabel.
+  xp: 10
+
+- id: c-l7-q04
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        struct Player players[3] = {{"Budi", 120}, {"Siti", 95}, {"Rina", 50}};
+        int total = 0;
+        for (int i = 0; i < 3; i++) {
+            total += players[i].xp;
+        }
+        printf("%d\n", total);
+        return 0;
+    }
+  answer: "265"
+  explanation: >-
+    Perulangan menjumlahkan xp setiap pemain: 120 + 95 + 50 = 265.
+  xp: 10
+
+- id: c-l7-q05
+  type: multiple_choice
+  prompt: Bagaimana cara yang benar untuk mengganti nama pemain p menjadi Siti?
+  options:
+    - 'strcpy(p.name, "Siti");'
+    - 'p.name = "Siti";'
+    - 'p.name == "Siti";'
+    - 'p = "Siti";'
+  answer: 'strcpy(p.name, "Siti");'
+  explanation: >-
+    Anggota name adalah array char, dan array tidak bisa diisi dengan =. Pakai strcpy,
+    sama seperti mengisi teks di Level 6.
+  xp: 5
+
+- id: c-l7-q06
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        struct Player players[3] = {{"Budi", 120}, {"Siti", 150}, {"Rina", 90}};
+        int best = 0;
+        for (int i = 1; i < 3; i++) {
+            if (players[i].xp > players[best].xp) {
+                best = i;
+            }
+        }
+        printf("%s\n", players[best].name);
+        return 0;
+    }
+  answer: "Siti"
+  explanation: >-
+    best dimulai dari indeks 0 (Budi, 120). Siti punya 150, jadi best menjadi 1.
+    Rina punya 90, jadi best tetap 1, dan yang ditampilkan Siti.
+  xp: 10
+
+- id: c-l7-q07
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        struct Player a = {"Budi", 120};
+        struct Player b = a;
+        b.xp = 200;
+        printf("%d %d\n", a.xp, b.xp);
+        return 0;
+    }
+  answer: "120 200"
+  explanation: >-
+    struct Player b = a; membuat salinan yang terpisah. Mengubah b.xp tidak mengubah a.xp,
+    jadi a tetap 120.
+  xp: 10
+
+- id: c-l7-q08
+  type: multiple_choice
+  prompt: Pada struct Player players[3];, bagaimana cara mengambil xp milik pemain kedua?
+  options:
+    - "players[1].xp"
+    - "players.xp[1]"
+    - "players[2].xp"
+    - "players.xp"
+  answer: "players[1].xp"
+  explanation: >-
+    Pilih pemainnya dulu dengan indeks, lalu anggotanya dengan titik. Indeks dimulai dari 0,
+    jadi pemain kedua ada di indeks 1.
+  xp: 5
+
+- id: c-l7-q09
+  type: fill_in
+  prompt: Lengkapi kode agar fungsi mengembalikan pemain yang XP-nya sudah ditambah.
+  code: |
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    struct Player add_xp(struct Player p, int bonus) {
+        p.xp += bonus;
+        ____ p;
+    }
+
+    int main(void) {
+        struct Player budi = {"Budi", 120};
+        budi = add_xp(budi, 30);
+        printf("%d\n", budi.xp);
+        return 0;
+    }
+  answer: "return"
+  explanation: >-
+    Fungsi mengubah salinan p, lalu return p mengembalikannya. Hasilnya disimpan lagi ke budi,
+    jadi XP-nya menjadi 150.
+  xp: 10
+
+- id: c-l7-q10
+  type: case_study
+  scenario: |-
+    Andi membuat fungsi untuk memberi bonus 50 XP kepada seorang pemain. Tetapi setelah
+    fungsinya dipanggil, XP pemain itu tetap 120, bukan 170.
+  code: |
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    void add_bonus(struct Player p) {
+        p.xp += 50;
+    }
+
+    int main(void) {
+        struct Player budi = {"Budi", 120};
+        add_bonus(budi);
+        printf("%d\n", budi.xp);
+        return 0;
+    }
+  prompt: Bagaimana cara memperbaikinya?
+  options:
+    - "Ubah fungsinya agar mengembalikan struct: struct Player add_bonus(struct Player p) { p.xp += 50; return p; }, lalu tulis budi = add_bonus(budi);"
+    - "Ganti p.xp += 50; menjadi budi.xp += 50; di dalam fungsi"
+    - "Panggil add_bonus(budi); dua kali"
+    - "Ganti nama parameter p menjadi budi"
+  answer: "Ubah fungsinya agar mengembalikan struct: struct Player add_bonus(struct Player p) { p.xp += 50; return p; }, lalu tulis budi = add_bonus(budi);"
+  explanation: >-
+    add_bonus menerima salinan budi, jadi yang bertambah hanya salinannya. Dengan return p,
+    salinan yang sudah diubah dikembalikan dan disimpan lagi ke budi. budi tidak dikenal di
+    dalam fungsi, sehingga opsi kedua menyebabkan error. Memanggil dua kali atau mengganti
+    nama parameter tetap hanya mengubah salinan.
+  xp: 15

@@ -8,7 +8,7 @@
     - "Method ini tidak bisa dipanggil"
   answer: "Method ini tidak mengembalikan nilai"
   explanation: >-
-    void adalah return type yang berarti "tidak ada nilai yang dikembalikan". Tanda kurung
+    void adalah tipe hasil yang berarti "tidak ada nilai yang dikembalikan". Tanda kurung
     kosong () yang menunjukkan bahwa method ini tidak punya parameter.
   xp: 5
 
@@ -38,7 +38,7 @@
 
 - id: java-l4-q03
   type: fill_in
-  prompt: Lengkapi return type agar method mengembalikan hasil perkalian dua bilangan bulat.
+  prompt: Lengkapi tipe hasil agar method mengembalikan hasil perkalian dua bilangan bulat.
   code: |
     static ____ multiply(int a, int b) {
         return a * b;
@@ -49,7 +49,7 @@
     }
   answer: "int"
   explanation: >-
-    a * b dengan dua int menghasilkan int, jadi return type-nya int. Dengan void, method
+    a * b dengan dua int menghasilkan int, jadi tipe hasilnya int. Dengan void, method
     tidak boleh mengembalikan nilai.
   xp: 10
 
@@ -72,7 +72,7 @@
 
 - id: java-l4-q05
   type: multiple_choice
-  prompt: Apa yang terjadi jika kode ini di-compile?
+  prompt: Apa yang terjadi jika kode ini dijalankan?
   code: |
     for (int i = 0; i < 3; i++) {
         System.out.println(i);
@@ -86,7 +86,7 @@
   answer: "Error, karena i hanya ada di dalam perulangan for"
   explanation: >-
     i dibuat di dalam for, jadi hanya ada di dalam perulangan itu. Baris terakhir memakai i
-    di luar perulangan, sehingga Java menolak meng-compile kode ini.
+    di luar perulangan, sehingga Java menolak menjalankan kode ini.
   xp: 5
 
 - id: java-l4-q06
@@ -141,7 +141,7 @@
     - "static int add(int a, int b) { a + b; }"
   answer: "static int add(int a, int b) { return a + b; }"
   explanation: >-
-    Method yang mengembalikan int harus punya return type int, setiap parameter harus ditulis
+    Method yang mengembalikan int harus punya tipe hasil int, setiap parameter harus ditulis
     dengan tipenya, dan hasilnya harus dikembalikan dengan return. Ketiga opsi lainnya
     menyebabkan error saat compile.
   xp: 5
@@ -167,7 +167,7 @@
   type: case_study
   scenario: |-
     Siti menulis method untuk menentukan nilai huruf. Menurutnya, ketiga kondisi sudah
-    mencakup semua skor. Tetapi programnya tidak bisa di-compile, dan muncul error
+    mencakup semua skor. Tetapi programnya tidak bisa dijalankan, dan muncul error
     missing return statement.
   code: |
     static String getGrade(int score) {

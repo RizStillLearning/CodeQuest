@@ -45,4 +45,16 @@ return [
         'demo_question' => 'python-l1-q06',
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Learners' timezone
+    |--------------------------------------------------------------------------
+    |
+    | Where a day starts and ends when the progress page counts XP per day.
+    | Times are still stored in the app timezone (UTC, config/app.php).
+    |
+    */
+
+    'timezone' => 'Asia/Jakarta',
+
 ];

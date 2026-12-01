@@ -153,7 +153,7 @@
   type: case_study
   scenario: |-
     Rina menulis program yang membaca skor kuis, lalu menampilkannya. Saat ia mengetik 85
-    dan menekan Enter, programnya langsung crash dan berhenti.
+    dan menekan Enter, programnya langsung berhenti tiba-tiba.
   code: |
     int score = 0;
     printf("Skor: ");
@@ -168,6 +168,6 @@
   answer: 'Tambahkan & sebelum score di scanf: scanf("%d", &score);'
   explanation: >-
     Tanpa &, scanf menerima nilai score (0), bukan alamatnya, lalu mencoba menyimpan 85 ke
-    alamat yang salah, sehingga program crash. printf tidak memerlukan &, karena printf hanya
+    alamat yang salah, sehingga program berhenti tiba-tiba. printf tidak memerlukan &, karena printf hanya
     membaca nilainya. %s untuk teks, dan menghapus nilai awal tidak memperbaiki apa-apa.
   xp: 15

@@ -38,8 +38,8 @@ tipe   nama    nilai
 
 ## Menampilkan variabel
 
-`printf` memakai **placeholder** untuk menampilkan nilai variabel. `%d` adalah
-placeholder untuk `int`. Variabelnya ditulis setelah teks, dipisahkan koma:
+`printf` memakai **placeholder**, yaitu tanda yang "memesan tempat" untuk sebuah nilai di
+dalam teks. `%d` adalah placeholder untuk `int`. Variabelnya ditulis setelah teks, dipisahkan koma:
 
 ```c
 printf("Umur: %d\n", age);

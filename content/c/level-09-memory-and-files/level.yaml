@@ -1,0 +1,6 @@
+id: c-l9
+title: Memori Dinamis dan File
+order: 9
+description: Minta memori saat program berjalan dengan malloc, kembalikan dengan free, lalu simpan dan baca data dari file.
+unlock:
+  min_score: 70  # sementara: % jawaban benar untuk membuka Level 10

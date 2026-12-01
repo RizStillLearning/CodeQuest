@@ -1,0 +1,6 @@
+id: python-l7
+title: Dictionary dan Tuple
+order: 7
+description: Simpan data berpasangan dengan dictionary, kelompokkan nilai dengan tuple, dan susun data pemain seperti di papan peringkat.
+unlock:
+  min_score: 70  # sementara: % jawaban benar untuk membuka Level 8

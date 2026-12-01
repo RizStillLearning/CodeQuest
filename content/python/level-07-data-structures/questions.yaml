@@ -1,0 +1,152 @@
+- id: python-l7-q01
+  type: multiple_choice
+  prompt: Bagaimana cara mengambil nilai milik key "Budi" dari dictionary xp?
+  options:
+    - 'xp["Budi"]'
+    - "xp[0]"
+    - "xp.Budi"
+    - 'xp("Budi")'
+  answer: 'xp["Budi"]'
+  explanation: >-
+    Nilai di dictionary diambil dengan key-nya, di dalam kurung siku. xp[0] mencari key
+    bernama 0, bukan elemen pertama.
+  xp: 5
+
+- id: python-l7-q02
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    xp = {"Budi": 120, "Siti": 95}
+    xp["Siti"] += 10
+    xp["Rina"] = 50
+    print(xp["Siti"])
+    print(len(xp))
+  answer: |-
+    105
+    3
+  explanation: >-
+    Nilai Siti bertambah 10 menjadi 105. Key Rina belum ada, jadi pasangan baru ditambahkan,
+    dan dictionary-nya sekarang berisi 3 pasangan.
+  xp: 10
+
+- id: python-l7-q03
+  type: fill_in
+  prompt: Lengkapi kode agar menampilkan 0 jika key Dewi tidak ada, tanpa error.
+  code: |
+    xp = {"Budi": 120, "Siti": 95}
+    print(xp.____("Dewi", 0))
+  answer: "get"
+  explanation: >-
+    get(key, default) mengembalikan nilai default, di sini 0, jika key-nya tidak ada.
+  xp: 10
+
+- id: python-l7-q04
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    xp = {"Budi": 120, "Siti": 95, "Rina": 50}
+    total = 0
+    for value in xp.values():
+        total += value
+    print(total)
+  answer: "265"
+  explanation: >-
+    values() mengambil semua nilai: 120, 95, dan 50. Jumlahnya 265.
+  xp: 10
+
+- id: python-l7-q05
+  type: multiple_choice
+  prompt: Apa yang terjadi saat kode ini dijalankan?
+  code: |
+    xp = {"Budi": 120}
+    print(xp["Siti"])
+  options:
+    - 'KeyError, karena key "Siti" tidak ada'
+    - "Menampilkan 0"
+    - "Menampilkan None"
+    - "Menampilkan 120"
+  answer: 'KeyError, karena key "Siti" tidak ada'
+  explanation: >-
+    Mengambil key yang tidak ada dengan kurung siku menyebabkan KeyError. Pakai
+    xp.get("Siti", 0) jika key-nya mungkin tidak ada.
+  xp: 5
+
+- id: python-l7-q06
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    answers = ["A", "B", "A", "C", "A"]
+    count = {}
+    for a in answers:
+        count[a] = count.get(a, 0) + 1
+    print(count["A"])
+    print(count["B"])
+  answer: |-
+    3
+    1
+  explanation: >-
+    Setiap jawaban menambah 1 pada hitungannya. A muncul 3 kali dan B muncul 1 kali.
+  xp: 10
+
+- id: python-l7-q07
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    def min_max(scores):
+        return min(scores), max(scores)
+
+    low, high = min_max([70, 95, 80])
+    print(high - low)
+  answer: "25"
+  explanation: >-
+    Fungsi mengembalikan tuple (70, 95). Isinya dimasukkan ke low dan high, jadi
+    high - low = 95 - 70 = 25.
+  xp: 10
+
+- id: python-l7-q08
+  type: multiple_choice
+  prompt: Apa perbedaan utama tuple dan list?
+  options:
+    - "Isi tuple tidak bisa diubah setelah dibuat"
+    - "Tuple hanya bisa berisi angka"
+    - "Tuple tidak punya indeks"
+    - "Tuple ditulis dengan kurung kurawal { }"
+  answer: "Isi tuple tidak bisa diubah setelah dibuat"
+  explanation: >-
+    Tuple dan list sama-sama punya indeks dan boleh berisi apa saja. Bedanya, isi tuple
+    tidak bisa diubah, dan tuple ditulis dengan kurung biasa ( ).
+  xp: 5
+
+- id: python-l7-q09
+  type: fill_in
+  prompt: Lengkapi kode agar perulangan mendapat key dan value sekaligus.
+  code: |
+    xp = {"Budi": 120, "Siti": 95}
+    for name, value in xp.____():
+        print(name, value)
+  answer: "items"
+  explanation: >-
+    items() menghasilkan pasangan key dan value, jadi name berisi nama dan value berisi XP-nya.
+  xp: 10
+
+- id: python-l7-q10
+  type: case_study
+  scenario: |-
+    Rina menulis program untuk menampilkan XP seorang pemain. Saat mencari pemain yang
+    belum pernah bermain, programnya berhenti dengan KeyError: 'Dewi'.
+  code: |
+    xp = {"Budi": 120, "Siti": 95}
+    name = "Dewi"
+    print(name, xp[name])
+  prompt: Baris mana yang menampilkan Dewi 0 untuk pemain yang belum ada, tanpa error?
+  options:
+    - "print(name, xp.get(name, 0))"
+    - "print(name, xp[0])"
+    - "print(name, xp(name))"
+    - 'print(name, xp["dewi"])'
+  answer: "print(name, xp.get(name, 0))"
+  explanation: >-
+    xp[name] menyebabkan KeyError karena key Dewi tidak ada. get(name, 0) mengembalikan 0
+    jika key-nya tidak ada. xp[0] mencari key 0 yang juga tidak ada, xp(name) menyebabkan
+    TypeError, dan "dewi" dengan huruf kecil juga tidak ada di dictionary.
+  xp: 15

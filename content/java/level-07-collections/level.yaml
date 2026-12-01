@@ -1,0 +1,6 @@
+id: java-l7
+title: ArrayList dan HashMap
+order: 7
+description: Simpan daftar yang ukurannya bisa berubah dengan ArrayList, dan data berpasangan dengan HashMap.
+unlock:
+  min_score: 70  # sementara: % jawaban benar untuk membuka Level 8

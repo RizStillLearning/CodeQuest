@@ -74,6 +74,17 @@ class LearnerProgressTest extends TestCase
         $this->assertTrue((new LearnerProgress($language, [], ['python-l2']))->hasStarted());
     }
 
+    public function test_counts_what_is_done_in_this_language_only(): void
+    {
+        $fresh = new LearnerProgress($this->language());
+
+        $this->assertSame([0, 0, 0, 6], [$fresh->lessonsDone(), $fresh->practicesDone(), $fresh->levelsDone(), $fresh->stepCount()]);
+
+        $progress = new LearnerProgress($this->language(), ['python-l1-a', 'python-l1-b', 'python-l2-a', 'java-l1-a'], ['python-l1', 'java-l1']);
+
+        $this->assertSame([3, 1, 1, 6], [$progress->lessonsDone(), $progress->practicesDone(), $progress->levelsDone(), $progress->stepCount()]);
+    }
+
     /**
      * @param  list<string>  $lessons
      * @param  list<string>  $practices

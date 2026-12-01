@@ -1,0 +1,6 @@
+id: java-l8
+title: Class dan Object
+order: 8
+description: Buat cetakan sendiri dengan class, buat object darinya, dan lindungi datanya dengan private.
+unlock:
+  min_score: 70  # sementara: % jawaban benar untuk membuka Level 9

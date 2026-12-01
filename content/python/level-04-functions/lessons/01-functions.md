@@ -32,8 +32,8 @@ Selamat belajar di CodeQuest.
 
 | Bagian | Fungsinya |
 |---|---|
-| `def greet():` | Membuat (mendefinisikan) fungsi bernama `greet`. Diakhiri titik dua `:`. |
-| kode yang menjorok di bawahnya | Isi fungsi, yang dijalankan setiap kali fungsinya dipanggil. |
+| `def greet():` | Membuat fungsi bernama `greet`. Diakhiri titik dua `:`. |
+| baris di bawahnya yang diawali 4 spasi | Isi fungsi. Dijalankan setiap kali fungsinya dipanggil. |
 | `greet()` | Memanggil fungsi. Jangan lupa tanda kurungnya. |
 
 Kamu sebenarnya sudah memakai fungsi sejak Level 1: `print()`, `input()`, `int()`,
@@ -77,6 +77,6 @@ seperti `show_score` atau `add_xp`.
 
 ## Ingat
 
-- `def nama():` membuat fungsi. Isinya ditulis menjorok di bawahnya.
+- `def nama():` membuat fungsi. Isinya ditulis di bawahnya, diawali 4 spasi.
 - `nama()` memanggil fungsi, dan isinya dijalankan setiap kali dipanggil.
 - Buat fungsi sebelum memanggilnya.

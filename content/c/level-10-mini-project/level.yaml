@@ -1,0 +1,6 @@
+id: c-l10
+title: "Proyek Mini: Kuis CodeQuest"
+order: 10
+description: Gabungkan semua yang sudah kamu pelajari untuk membuat kuis sendiri, lengkap dengan XP, level, dan progres yang tersimpan.
+unlock:
+  min_score: 70  # sementara: % jawaban benar untuk menyelesaikan jalur belajar C
