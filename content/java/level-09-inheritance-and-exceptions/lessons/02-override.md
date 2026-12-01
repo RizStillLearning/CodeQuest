@@ -1,0 +1,123 @@
+---
+id: java-l9-override
+title: Override dan Polimorfisme
+order: 2
+xp: 20
+---
+
+## Coba ini
+
+```java
+import java.util.ArrayList;
+
+class Player {
+    String name;
+
+    Player(String name) {
+        this.name = name;
+    }
+
+    String role() {
+        return "Pemain";
+    }
+
+    String info() {
+        return name + " (" + role() + ")";
+    }
+}
+
+class Mentor extends Player {
+    Mentor(String name) {
+        super(name);
+    }
+
+    @Override
+    String role() {
+        return "Mentor";
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        ArrayList<Player> members = new ArrayList<>();
+        members.add(new Player("Budi"));
+        members.add(new Mentor("Siti"));
+
+        for (Player m : members) {
+            System.out.println(m.info());
+        }
+    }
+}
+```
+
+Output:
+
+```
+Budi (Pemain)
+Siti (Mentor)
+```
+
+## Override: mengganti method induk
+
+`Mentor` menulis ulang method `role()` milik `Player` dengan nama, parameter, dan tipe
+hasil yang **sama persis**. Ini disebut **override**. Untuk object `Mentor`, yang dipakai
+adalah versi milik `Mentor`.
+
+`@Override` di atas method meminta Java memeriksa bahwa method itu memang mengganti method
+induk. Jika kamu salah ketik, misalnya `String rol()`, Java langsung memberi error,
+daripada diam-diam membuat method baru.
+
+## Polimorfisme
+
+Perhatikan `ArrayList<Player>` pada contoh di atas: isinya boleh `Player` maupun `Mentor`,
+karena seorang mentor juga seorang pemain. Saat `m.info()` memanggil `role()`, Java memakai
+versi milik **object yang sebenarnya**:
+
+| Object | `role()` yang dipakai | Hasil `info()` |
+|---|---|---|
+| `new Player("Budi")` | milik `Player` | `Budi (Pemain)` |
+| `new Mentor("Siti")` | milik `Mentor` | `Siti (Mentor)` |
+
+Kemampuan satu perintah yang sama bekerja berbeda sesuai object-nya disebut **polimorfisme**.
+
+## Override `toString`
+
+Setiap class di Java mewarisi method `toString()`, yang dipakai saat object ditampilkan
+dengan `println`. Itulah sumber teks aneh seperti `[I@6d06d69c` di Level 5. Override
+`toString()` agar object-mu tampil rapi:
+
+```java
+class Player {
+    String name;
+
+    Player(String name) {
+        this.name = name;
+    }
+
+    @Override
+    public String toString() {
+        return "Pemain " + name;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(new Player("Rina"));
+    }
+}
+```
+
+Output:
+
+```
+Pemain Rina
+```
+
+`toString` harus ditulis `public`, karena versi induknya juga `public`.
+
+## Ingat
+
+- Override: tulis ulang method induk dengan nama, parameter, dan tipe hasil yang sama.
+- Tulis `@Override` agar Java memeriksa bahwa method-nya benar-benar mengganti method induk.
+- Variabel bertipe induk boleh berisi object anak, dan method yang dipakai sesuai object sebenarnya.
+- Override `public String toString()` agar `println(object)` tampil rapi.

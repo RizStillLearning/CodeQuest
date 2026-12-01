@@ -1,0 +1,6 @@
+id: c-l6
+title: String
+order: 6
+description: Simpan teks sebagai array char, olah dengan fungsi dari string.h, dan periksa karakter satu per satu.
+unlock:
+  min_score: 70  # sementara: % jawaban benar untuk membuka Level 7

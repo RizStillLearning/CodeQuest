@@ -1,0 +1,6 @@
+id: java-l9
+title: Inheritance dan Exception
+order: 9
+description: Buat class baru dari class yang sudah ada, ganti perilakunya dengan override, dan tangani error dengan try dan catch.
+unlock:
+  min_score: 70  # sementara: % jawaban benar untuk membuka Level 10

@@ -1,0 +1,265 @@
+- id: java-l10-q01
+  type: multiple_choice
+  prompt: Mengapa method check memakai userAnswer.trim().equalsIgnoreCase(answer)?
+  options:
+    - "Agar spasi tambahan dan perbedaan huruf besar atau kecil tidak membuat jawaban yang benar dianggap salah"
+    - "Agar jawaban yang salah tetap dianggap benar"
+    - "Karena String hanya bisa dibandingkan jika sudah di-trim"
+    - "Agar program berjalan lebih cepat"
+  answer: "Agar spasi tambahan dan perbedaan huruf besar atau kecil tidak membuat jawaban yang benar dianggap salah"
+  explanation: >-
+    Pengguna sering mengetik spasi atau huruf kapital tanpa sengaja. trim() membuang spasinya,
+    dan equalsIgnoreCase membandingkan isi teks tanpa peduli huruf besar atau kecil.
+  xp: 5
+
+- id: java-l10-q02
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    class Question {
+        String text;
+        String answer;
+
+        Question(String text, String answer) {
+            this.text = text;
+            this.answer = answer;
+        }
+
+        boolean check(String userAnswer) {
+            return userAnswer.trim().equalsIgnoreCase(answer);
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Question q = new Question("Tipe data untuk true dan false?", "boolean");
+            System.out.println(q.check("  Boolean "));
+            System.out.println(q.check("bool"));
+        }
+    }
+  answer: |-
+    true
+    false
+  explanation: >-
+    "  Boolean " di-trim menjadi "Boolean", dan equalsIgnoreCase menganggapnya sama dengan
+    "boolean". "bool" tetap berbeda dari "boolean".
+  xp: 10
+
+- id: java-l10-q03
+  type: fill_in
+  prompt: Lengkapi kode agar bonus hanya diberikan jika semua jawaban benar.
+  code: |
+    static int calculateXp(int score, int total) {
+        int xp = score * 10;
+        if (score ____ total) {
+            xp += 20;
+        }
+        return xp;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(calculateXp(3, 3));
+    }
+  answer: "=="
+  explanation: >-
+    Semua jawaban benar artinya skor sama dengan jumlah soal, jadi kondisinya score == total.
+    Kode ini menampilkan 50.
+  xp: 10
+
+- id: java-l10-q04
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    static int calculateXp(int score, int total) {
+        int xp = score * 10;
+        if (score == total) {
+            xp += 20;
+        }
+        return xp;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(calculateXp(3, 3));
+        System.out.println(calculateXp(2, 3));
+    }
+  answer: |-
+    50
+    20
+  explanation: >-
+    3 dari 3 benar: 30 + bonus 20 = 50. 2 dari 3 benar: 20, tanpa bonus.
+  xp: 10
+
+- id: java-l10-q05
+  type: multiple_choice
+  prompt: Mengapa field xp di class Player dibuat private?
+  options:
+    - "Agar XP hanya bisa diubah lewat addXp, yang menolak jumlah negatif"
+    - "Agar XP tidak bisa ditampilkan sama sekali"
+    - "Karena field int harus selalu private"
+    - "Agar XP otomatis tersimpan ke file"
+  answer: "Agar XP hanya bisa diubah lewat addXp, yang menolak jumlah negatif"
+  explanation: >-
+    Dengan private, kode di luar class tidak bisa menulis player.xp = 999. XP tetap bisa
+    dibaca lewat getXp(), tetapi hanya bisa bertambah lewat aturan di addXp.
+  xp: 5
+
+- id: java-l10-q06
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    class Player {
+        private int xp;
+
+        Player(int xp) {
+            this.xp = xp;
+        }
+
+        int getLevel() {
+            return xp / 100 + 1;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            System.out.println(new Player(0).getLevel());
+            System.out.println(new Player(99).getLevel());
+            System.out.println(new Player(100).getLevel());
+            System.out.println(new Player(250).getLevel());
+        }
+    }
+  answer: |-
+    1
+    1
+    2
+    3
+  explanation: >-
+    xp dan 100 sama-sama int, jadi pembagiannya membuang desimal. 0 / 100 dan 99 / 100
+    sama-sama 0, jadi levelnya 1. 100 / 100 = 1, jadi level 2, dan 250 / 100 = 2, jadi level 3.
+  xp: 10
+
+- id: java-l10-q07
+  type: predict_output
+  prompt: Jika file test.txt belum ada, apa output dari kode ini?
+  code: |
+    static int loadXp(String filename) {
+        try {
+            return Integer.parseInt(Files.readString(Path.of(filename)).trim());
+        } catch (IOException e) {
+            return 0;
+        }
+    }
+
+    static void saveXp(String filename, int xp) {
+        try {
+            Files.writeString(Path.of(filename), String.valueOf(xp));
+        } catch (IOException e) {
+            System.out.println("Gagal menyimpan");
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println(loadXp("test.txt"));
+        saveXp("test.txt", 70);
+        System.out.println(loadXp("test.txt"));
+    }
+  answer: |-
+    0
+    70
+  explanation: >-
+    Saat pertama dimuat, test.txt belum ada, jadi readString melempar IOException dan loadXp
+    mengembalikan 0. Setelah saveXp menulis 70, loadXp membacanya kembali.
+  xp: 10
+
+- id: java-l10-q08
+  type: multiple_choice
+  prompt: Apa yang terjadi jika Files.readString dipanggil tanpa try dan catch untuk IOException?
+  options:
+    - "Kodenya tidak bisa di-compile, karena Java mewajibkan IOException ditangani"
+    - "Programnya berjalan normal"
+    - "Java otomatis mengembalikan teks kosong"
+    - "File-nya dibuat otomatis"
+  answer: "Kodenya tidak bisa di-compile, karena Java mewajibkan IOException ditangani"
+  explanation: >-
+    Membaca file bisa gagal, jadi Java mewajibkan IOException ditangani. Tanpa try dan catch,
+    Java menolak kodenya, bahkan sebelum program dijalankan.
+  xp: 5
+
+- id: java-l10-q09
+  type: fill_in
+  prompt: Lengkapi kode agar XP yang didapat ditambahkan ke pemain.
+  code: |
+    class Player {
+        private int xp;
+
+        void addXp(int amount) {
+            if (amount > 0) {
+                xp += amount;
+            }
+        }
+
+        int getXp() {
+            return xp;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Player player = new Player();
+            int earned = 50;
+            player.____(earned);
+            System.out.println(player.getXp());
+        }
+    }
+  answer: "addXp"
+  explanation: >-
+    xp bersifat private, jadi XP ditambahkan lewat method addXp. Kode ini menampilkan 50.
+  xp: 10
+
+- id: java-l10-q10
+  type: case_study
+  scenario: |-
+    Siti mengetik println sebagai jawaban, dan jawabannya memang benar. Tetapi programnya
+    tetap menampilkan Salah.
+  input: "println"
+  code: |
+    import java.util.Scanner;
+
+    class Question {
+        String text;
+        String answer;
+
+        Question(String text, String answer) {
+            this.text = text;
+            this.answer = answer;
+        }
+
+        boolean check(String userAnswer) {
+            return userAnswer == answer;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            Question q = new Question("Method untuk menampilkan teks lalu pindah baris?", "println");
+            System.out.print(q.text + " ");
+            if (q.check(input.nextLine())) {
+                System.out.println("Benar!");
+            } else {
+                System.out.println("Salah");
+            }
+        }
+    }
+  prompt: Bagaimana cara memperbaiki method check?
+  options:
+    - "Ganti isinya menjadi return userAnswer.trim().equalsIgnoreCase(answer);"
+    - "Ganti isinya menjadi return userAnswer.trim() == answer;"
+    - "Ganti isinya menjadi return userAnswer = answer;"
+    - "Ganti isinya menjadi return userAnswer.length() == answer.length();"
+  answer: "Ganti isinya menjadi return userAnswer.trim().equalsIgnoreCase(answer);"
+  explanation: >-
+    == memeriksa apakah dua String adalah object yang sama, bukan apakah isinya sama. Teks dari
+    Scanner selalu object baru, jadi hasilnya false. equalsIgnoreCase membandingkan isinya.
+    trim() tetap memakai ==, return userAnswer = answer; tidak bisa dijalankan, dan
+    membandingkan panjang teks akan menganggap jawaban salah seperti printf! sebagai benar.
+  xp: 15

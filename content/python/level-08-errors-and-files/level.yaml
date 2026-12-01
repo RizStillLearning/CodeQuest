@@ -1,0 +1,6 @@
+id: python-l8
+title: Error dan File
+order: 8
+description: Tangani error agar program tidak berhenti tiba-tiba, lalu simpan dan baca data dari file.
+unlock:
+  min_score: 70  # sementara: % jawaban benar untuk membuka Level 9

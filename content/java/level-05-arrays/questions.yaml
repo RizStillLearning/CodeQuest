@@ -1,0 +1,155 @@
+- id: java-l5-q01
+  type: multiple_choice
+  prompt: Bagaimana cara mengetahui jumlah elemen array scores?
+  options:
+    - "scores.length"
+    - "scores.size()"
+    - "len(scores)"
+    - "scores.count"
+  answer: "scores.length"
+  explanation: >-
+    Di Java, jumlah elemen array ada di .length, ditulis tanpa tanda kurung.
+  xp: 5
+
+- id: java-l5-q02
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    String[] levels = {"Dasar", "Sintaks", "Input"};
+    System.out.println(levels[1]);
+    System.out.println(levels.length);
+  answer: |-
+    Sintaks
+    3
+  explanation: >-
+    Indeks dimulai dari 0, jadi levels[1] adalah elemen kedua, yaitu Sintaks.
+    levels.length adalah jumlah elemennya, yaitu 3.
+  xp: 10
+
+- id: java-l5-q03
+  type: fill_in
+  prompt: Lengkapi kode agar perulangan menampilkan semua elemen array.
+  code: |
+    int[] scores = {80, 90, 70};
+    for (int i = 0; i < scores.____; i++) {
+        System.out.println(scores[i]);
+    }
+  answer: "length"
+  explanation: >-
+    scores.length adalah 3, jadi i bernilai 0, 1, dan 2, yaitu semua indeks array ini.
+  xp: 10
+
+- id: java-l5-q04
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    int[] scores = new int[3];
+    scores[0] = 50;
+    scores[2] = 30;
+    System.out.println(scores[0] + scores[1] + scores[2]);
+  answer: "80"
+  explanation: >-
+    new int[3] membuat 3 elemen bernilai 0. scores[1] tidak pernah diisi, jadi tetap 0.
+    50 + 0 + 30 = 80.
+  xp: 10
+
+- id: java-l5-q05
+  type: multiple_choice
+  prompt: Apa yang terjadi saat kode ini dijalankan?
+  code: |
+    int[] scores = {80, 95, 70};
+    System.out.println(scores[3]);
+  options:
+    - "Error ArrayIndexOutOfBoundsException, karena indeks terakhirnya adalah 2"
+    - "Menampilkan 70"
+    - "Menampilkan 0"
+    - "Menampilkan null"
+  answer: "Error ArrayIndexOutOfBoundsException, karena indeks terakhirnya adalah 2"
+  explanation: >-
+    Array berisi 3 elemen punya indeks 0, 1, dan 2. Indeks 3 tidak ada, jadi Java berhenti
+    dengan ArrayIndexOutOfBoundsException.
+  xp: 5
+
+- id: java-l5-q06
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    int[] xp = {10, 20, 30};
+    int total = 0;
+    for (int x : xp) {
+        total += x;
+    }
+    System.out.println(total);
+  answer: "60"
+  explanation: >-
+    for-each mengambil 10, 20, lalu 30, dan menambahkannya ke total satu per satu.
+    10 + 20 + 30 = 60.
+  xp: 10
+
+- id: java-l5-q07
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    int[] scores = {55, 80, 90, 40, 75};
+    int passed = 0;
+    for (int score : scores) {
+        if (score >= 75) {
+            passed++;
+        }
+    }
+    System.out.println(passed);
+  answer: "3"
+  explanation: >-
+    Skor yang minimal 75 adalah 80, 90, dan 75. passed bertambah 1 untuk setiap skor itu,
+    jadi hasilnya 3.
+  xp: 10
+
+- id: java-l5-q08
+  type: multiple_choice
+  prompt: Saat mencari nilai terbesar, mengapa highest sebaiknya dimulai dari scores[0], bukan 0?
+  options:
+    - "Agar hasilnya tetap benar walaupun semua nilai di array negatif"
+    - "Karena variabel int tidak boleh bernilai 0"
+    - "Agar perulangannya berjalan lebih cepat"
+    - "Karena scores[0] selalu nilai yang terbesar"
+  answer: "Agar hasilnya tetap benar walaupun semua nilai di array negatif"
+  explanation: >-
+    Jika array-nya {-5, -2, -9} dan highest dimulai dari 0, tidak ada elemen yang lebih besar
+    dari 0, jadi hasilnya 0, padahal 0 tidak ada di array. Dimulai dari scores[0], hasilnya
+    benar: -2.
+  xp: 5
+
+- id: java-l5-q09
+  type: fill_in
+  prompt: Lengkapi kode for-each agar menampilkan setiap skor.
+  code: |
+    int[] scores = {80, 90, 70};
+    for (int score ____ scores) {
+        System.out.println(score);
+    }
+  answer: ":"
+  explanation: >-
+    for-each ditulis for (tipe nama : array). Titik dua dibaca "di dalam": untuk setiap
+    score di dalam scores.
+  xp: 10
+
+- id: java-l5-q10
+  type: case_study
+  scenario: |-
+    Siti ingin menampilkan semua skor kuisnya. Tetapi yang muncul bukan angka-angkanya,
+    melainkan teks aneh seperti [I@6d06d69c.
+  code: |
+    int[] scores = {80, 95, 70};
+    System.out.println(scores);
+  prompt: Bagaimana cara memperbaikinya?
+  options:
+    - "Ganti menjadi System.out.println(Arrays.toString(scores)); dan tambahkan import java.util.Arrays;"
+    - "Ganti menjadi System.out.println(scores.length);"
+    - "Ganti menjadi System.out.println(scores[3]);"
+    - 'Ganti menjadi System.out.println("" + scores);'
+  answer: "Ganti menjadi System.out.println(Arrays.toString(scores)); dan tambahkan import java.util.Arrays;"
+  explanation: >-
+    println tidak menampilkan isi array, tetapi kode pengenal array-nya. Arrays.toString(scores)
+    mengubah isinya menjadi teks [80, 95, 70]. scores.length hanya menampilkan 3, scores[3]
+    berada di luar array, dan "" + scores tetap menampilkan teks aneh yang sama.
+  xp: 15

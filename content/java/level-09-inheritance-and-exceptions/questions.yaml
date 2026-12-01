@@ -1,0 +1,248 @@
+- id: java-l9-q01
+  type: multiple_choice
+  prompt: Apa arti class Mentor extends Player?
+  options:
+    - "Mentor mewarisi field dan method milik Player"
+    - "Player mewarisi field dan method milik Mentor"
+    - "Mentor dan Player adalah class yang sama"
+    - "Mentor menghapus class Player"
+  answer: "Mentor mewarisi field dan method milik Player"
+  explanation: >-
+    extends membuat Mentor menjadi class anak dari Player. Mentor otomatis punya semua field
+    dan method milik Player, dan boleh menambah miliknya sendiri.
+  xp: 5
+
+- id: java-l9-q02
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    class Player {
+        String name;
+        int xp;
+
+        Player(String name) {
+            this.name = name;
+        }
+
+        void addXp(int amount) {
+            xp += amount;
+        }
+    }
+
+    class Mentor extends Player {
+        Mentor(String name) {
+            super(name);
+        }
+
+        void help(Player p) {
+            p.addXp(10);
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Mentor m = new Mentor("Siti");
+            Player b = new Player("Budi");
+            m.help(b);
+            m.addXp(5);
+            System.out.println(b.xp + " " + m.xp);
+        }
+    }
+  answer: "10 5"
+  explanation: >-
+    m.help(b) menambah 10 XP pada b. m.addXp(5) memakai method addXp yang diwarisi dari
+    Player, jadi XP milik m menjadi 5.
+  xp: 10
+
+- id: java-l9-q03
+  type: fill_in
+  prompt: Lengkapi constructor Mentor agar memanggil constructor milik Player.
+  code: |
+    class Player {
+        String name;
+
+        Player(String name) {
+            this.name = name;
+        }
+    }
+
+    class Mentor extends Player {
+        Mentor(String name) {
+            ____(name);
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Mentor m = new Mentor("Siti");
+            System.out.println(m.name);
+        }
+    }
+  answer: "super"
+  explanation: >-
+    super(name) menjalankan constructor milik Player, sehingga name milik mentor ikut terisi.
+    Kode ini menampilkan Siti.
+  xp: 10
+
+- id: java-l9-q04
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    class Player {
+        String role() {
+            return "Pemain";
+        }
+    }
+
+    class Mentor extends Player {
+        @Override
+        String role() {
+            return "Mentor";
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Player a = new Player();
+            Player b = new Mentor();
+            System.out.println(a.role());
+            System.out.println(b.role());
+        }
+    }
+  answer: |-
+    Pemain
+    Mentor
+  explanation: >-
+    Walaupun b bertipe Player, object sebenarnya adalah Mentor. Java memakai role() milik
+    object sebenarnya, jadi hasilnya Mentor. Inilah polimorfisme.
+  xp: 10
+
+- id: java-l9-q05
+  type: multiple_choice
+  prompt: Apa fungsi @Override di atas sebuah method?
+  options:
+    - "Meminta Java memeriksa bahwa method itu benar-benar mengganti method milik class induk"
+    - "Membuat method itu menjadi private"
+    - "Menghapus method milik class induk"
+    - "Membuat object baru dari class induk"
+  answer: "Meminta Java memeriksa bahwa method itu benar-benar mengganti method milik class induk"
+  explanation: >-
+    Dengan @Override, salah ketik pada nama atau parameter method langsung menjadi error saat
+    compile, daripada diam-diam membuat method baru yang tidak pernah dipakai.
+  xp: 5
+
+- id: java-l9-q06
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    try {
+        int n = Integer.parseInt("12a");
+        System.out.println(n);
+    } catch (NumberFormatException e) {
+        System.out.println("Bukan angka");
+    }
+    System.out.println("Selesai");
+  answer: |-
+    Bukan angka
+    Selesai
+  explanation: >-
+    "12a" bukan angka, jadi parseInt melempar NumberFormatException. Java melompat ke catch
+    dan melewati println(n), lalu program lanjut menampilkan Selesai.
+  xp: 10
+
+- id: java-l9-q07
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    int[] scores = {80, 95};
+    try {
+        System.out.println(scores[2]);
+    } catch (ArrayIndexOutOfBoundsException e) {
+        System.out.println("Indeks salah");
+    } finally {
+        System.out.println("Selalu dijalankan");
+    }
+  answer: |-
+    Indeks salah
+    Selalu dijalankan
+  explanation: >-
+    scores[2] berada di luar array, jadi catch dijalankan. finally selalu dijalankan setelahnya.
+  xp: 10
+
+- id: java-l9-q08
+  type: multiple_choice
+  prompt: Kapan kode di dalam blok finally dijalankan?
+  options:
+    - "Selalu, baik terjadi exception maupun tidak"
+    - "Hanya jika terjadi exception"
+    - "Hanya jika tidak terjadi exception"
+    - "Tidak pernah, kecuali dipanggil secara manual"
+  answer: "Selalu, baik terjadi exception maupun tidak"
+  explanation: >-
+    finally dipakai untuk kode yang harus selalu dijalankan, misalnya menampilkan pesan
+    penutup atau menutup file, apa pun yang terjadi di dalam try.
+  xp: 5
+
+- id: java-l9-q09
+  type: fill_in
+  prompt: Lengkapi kode agar method melempar exception jika jumlah XP tidak lebih dari 0.
+  code: |
+    static void addXp(int amount) {
+        if (amount <= 0) {
+            ____ new IllegalArgumentException("XP harus positif");
+        }
+        System.out.println("Tambah " + amount);
+    }
+
+    public static void main(String[] args) {
+        try {
+            addXp(-5);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+  answer: "throw"
+  explanation: >-
+    throw melempar exception, jadi method langsung berhenti dan catch di main menangkapnya.
+    Kode ini menampilkan XP harus positif.
+  xp: 10
+
+- id: java-l9-q10
+  type: case_study
+  scenario: |-
+    Dimas membuat class Mentor yang mewarisi Player. Tetapi programnya tidak bisa
+    dijalankan, dan muncul error constructor Player in class Player cannot be applied to given types.
+  code: |
+    class Player {
+        String name;
+
+        Player(String name) {
+            this.name = name;
+        }
+    }
+
+    class Mentor extends Player {
+        Mentor(String name) {
+            this.name = name;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Mentor m = new Mentor("Siti");
+            System.out.println(m.name);
+        }
+    }
+  prompt: Bagaimana cara memperbaikinya?
+  options:
+    - "Ganti isi constructor Mentor menjadi super(name);"
+    - "Tambahkan super(); sebagai baris pertama constructor Mentor"
+    - "Ganti this.name = name; menjadi name = name;"
+    - "Hapus kata extends Player"
+  answer: "Ganti isi constructor Mentor menjadi super(name);"
+  explanation: >-
+    Constructor anak selalu memanggil constructor induk lebih dulu. Karena Player hanya punya
+    constructor yang membutuhkan name, Mentor harus memanggil super(name). super() tanpa
+    argumen tidak ada di Player, mengganti baris this.name tidak menyelesaikan masalahnya, dan
+    tanpa extends, Mentor tidak lagi punya field name.
+  xp: 15

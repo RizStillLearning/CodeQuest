@@ -1,0 +1,167 @@
+- id: python-l8-q01
+  type: multiple_choice
+  prompt: Error apa yang muncul dari int("abc")?
+  options:
+    - "ValueError"
+    - "TypeError"
+    - "KeyError"
+    - "IndexError"
+  answer: "ValueError"
+  explanation: >-
+    int() tidak bisa mengubah teks "abc" menjadi angka, jadi Python berhenti dengan ValueError.
+  xp: 5
+
+- id: python-l8-q02
+  type: predict_output
+  prompt: Jika pengguna mengetik abc, apa output dari kode ini?
+  input: "abc"
+  code: |
+    try:
+        number = int(input())
+        print(number * 2)
+    except ValueError:
+        print("Bukan angka")
+  answer: "Bukan angka"
+  explanation: >-
+    int("abc") menyebabkan ValueError, jadi Python langsung melompat ke except.
+    print(number * 2) tidak pernah dijalankan.
+  xp: 10
+
+- id: python-l8-q03
+  type: fill_in
+  prompt: Lengkapi kode agar error pembagian dengan nol ditangani.
+  code: |
+    try:
+        print(10 / 0)
+    ____ ZeroDivisionError:
+        print("Tidak bisa membagi dengan nol")
+  answer: "except"
+  explanation: >-
+    except ZeroDivisionError: menangkap error saat membagi dengan nol, jadi program menampilkan
+    pesan tanpa berhenti.
+  xp: 10
+
+- id: python-l8-q04
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    with open("data.txt", "w") as f:
+        f.write("Budi\n")
+        f.write("Siti\n")
+
+    with open("data.txt", "r") as f:
+        lines = f.readlines()
+    print(len(lines))
+  answer: "2"
+  explanation: >-
+    Dua baris ditulis ke data.txt. readlines() menghasilkan list berisi setiap baris, jadi
+    panjangnya 2.
+  xp: 10
+
+- id: python-l8-q05
+  type: multiple_choice
+  prompt: Apa yang terjadi pada isi file yang sudah ada jika dibuka dengan mode "w"?
+  options:
+    - "Isi lamanya dihapus, lalu diganti dengan yang baru ditulis"
+    - "Isi baru ditambahkan di akhir file"
+    - "File hanya bisa dibaca"
+    - "Muncul error karena file-nya sudah ada"
+  answer: "Isi lamanya dihapus, lalu diganti dengan yang baru ditulis"
+  explanation: >-
+    Mode "w" selalu mulai dari file kosong. Untuk menambah di akhir tanpa menghapus isi lama,
+    pakai mode "a".
+  xp: 5
+
+- id: python-l8-q06
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    try:
+        print("A")
+        x = int("10a")
+        print("B")
+    except ValueError:
+        print("C")
+    print("D")
+  answer: |-
+    A
+    C
+    D
+  explanation: >-
+    A ditampilkan, lalu int("10a") menyebabkan ValueError. Python melompat ke except dan
+    melewati print("B"). Setelah except selesai, program lanjut dan menampilkan D.
+  xp: 10
+
+- id: python-l8-q07
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    with open("scores.txt", "w") as f:
+        f.write("80\n95\n70\n")
+
+    total = 0
+    with open("scores.txt") as f:
+        for line in f:
+            total += int(line)
+    print(total)
+  answer: "245"
+  explanation: >-
+    Setiap baris dibaca sebagai teks, lalu diubah dengan int(). int() juga membuang "\n" di
+    akhirnya. 80 + 95 + 70 = 245.
+  xp: 10
+
+- id: python-l8-q08
+  type: multiple_choice
+  prompt: Apa keuntungan memakai with open(...) as f:?
+  options:
+    - "File otomatis ditutup setelah blok with selesai"
+    - "File dibuka lebih cepat"
+    - "File tidak bisa dihapus"
+    - "Isi file otomatis diurutkan"
+  answer: "File otomatis ditutup setelah blok with selesai"
+  explanation: >-
+    with menutup file secara otomatis, bahkan jika terjadi error di dalamnya. Kamu tidak perlu
+    ingat memanggil f.close().
+  xp: 5
+
+- id: python-l8-q09
+  type: fill_in
+  prompt: Lengkapi mode file agar setiap nama ditambahkan di akhir file tanpa menghapus yang lama.
+  code: |
+    for name in ["Budi", "Siti"]:
+        with open("log.txt", "____") as f:
+            f.write(name + "\n")
+
+    with open("log.txt") as f:
+        print(f.read().strip())
+  answer: "a"
+  explanation: >-
+    Mode "a" menambah isi baru di akhir file, jadi Budi dan Siti sama-sama tersimpan.
+    Dengan "w", hanya Siti yang tersisa.
+  xp: 10
+
+- id: python-l8-q10
+  type: case_study
+  scenario: |-
+    Rina menyimpan skor ke file setiap kali kuis selesai. Setelah tiga kuis, ia membuka
+    scores.txt, tetapi isinya hanya skor yang terakhir.
+  code: |
+    def save_score(score):
+        with open("scores.txt", "w") as f:
+            f.write(str(score) + "\n")
+
+    save_score(80)
+    save_score(95)
+    save_score(70)
+  prompt: Bagaimana cara memperbaikinya agar semua skor tersimpan?
+  options:
+    - 'Ganti mode "w" menjadi "a"'
+    - 'Ganti mode "w" menjadi "r"'
+    - 'Hapus + "\n" dari f.write'
+    - "Ganti str(score) menjadi score"
+  answer: 'Ganti mode "w" menjadi "a"'
+  explanation: >-
+    Setiap kali dibuka dengan "w", isi lama scores.txt dihapus, jadi hanya skor terakhir yang
+    tersisa. Mode "a" menambah skor baru di akhir file. Mode "r" hanya untuk membaca, menghapus
+    "\n" tidak mencegah penghapusan, dan write tanpa str() menyebabkan TypeError.
+  xp: 15

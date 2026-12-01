@@ -67,15 +67,17 @@ class ContentFilesTest extends TestCase
         }
     }
 
-    public function test_predict_output_questions_say_what_the_user_types_when_the_code_reads_input(): void
+    public function test_questions_say_what_the_user_types_when_the_code_reads_input(): void
     {
         foreach ($this->allQuestions() as $question) {
             $readsInput = (bool) preg_match('/\binput\(|\bscanf\(|\.next(Int|Line|Double)?\(/', (string) $question->code);
 
             if ($question->input !== null) {
-                $this->assertSame('predict_output', $question->type->value, "{$question->id}: only predict_output questions have an input");
+                $this->assertContains($question->type->value, ['predict_output', 'case_study'], "{$question->id}: only predict_output and case_study questions have an input");
                 $this->assertTrue($readsInput, "{$question->id}: has an input but its code doesn't read one");
             } elseif ($question->type->value === 'predict_output') {
+                // The output can't be predicted without knowing what was typed; a case study's
+                // scenario may describe the input in words instead.
                 $this->assertFalse($readsInput, "{$question->id}: code reads input but the question has no input");
             }
         }

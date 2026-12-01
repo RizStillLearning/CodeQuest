@@ -1,0 +1,248 @@
+- id: java-l8-q01
+  type: multiple_choice
+  prompt: Apa hubungan antara class dan object?
+  options:
+    - "Class adalah cetakan, dan object adalah benda yang dibuat dari cetakan itu"
+    - "Class dan object adalah hal yang sama"
+    - "Object adalah cetakan, dan class adalah benda yang dibuat darinya"
+    - "Satu class hanya bisa membuat satu object"
+  answer: "Class adalah cetakan, dan object adalah benda yang dibuat dari cetakan itu"
+  explanation: >-
+    Class menjelaskan data dan method apa saja yang dimiliki. Dari satu class, kamu bisa
+    membuat banyak object dengan new, dan setiap object punya datanya sendiri.
+  xp: 5
+
+- id: java-l8-q02
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    class Player {
+        String name;
+        int xp;
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Player a = new Player();
+            a.name = "Budi";
+            a.xp = 120;
+
+            Player b = new Player();
+            b.name = "Siti";
+            b.xp = a.xp + 30;
+
+            System.out.println(b.name + " " + b.xp);
+        }
+    }
+  answer: "Siti 150"
+  explanation: >-
+    a dan b adalah dua object terpisah. b.xp diisi dengan a.xp + 30, yaitu 150.
+  xp: 10
+
+- id: java-l8-q03
+  type: fill_in
+  prompt: Lengkapi kode untuk membuat object Player baru.
+  code: |
+    class Player {
+        String name;
+        int xp;
+
+        Player(String name, int xp) {
+            this.name = name;
+            this.xp = xp;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Player budi = ____ Player("Budi", 120);
+            System.out.println(budi.name);
+        }
+    }
+  answer: "new"
+  explanation: >-
+    new membuat object baru dan menjalankan constructor-nya dengan argumen "Budi" dan 120.
+  xp: 10
+
+- id: java-l8-q04
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    class Player {
+        String name;
+        int xp;
+
+        Player(String name, int xp) {
+            this.name = name;
+            this.xp = xp;
+        }
+
+        void addXp(int amount) {
+            xp += amount;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Player p = new Player("Rina", 50);
+            p.addXp(30);
+            p.addXp(20);
+            System.out.println(p.xp);
+        }
+    }
+  answer: "100"
+  explanation: >-
+    Constructor mengisi xp dengan 50. Setiap pemanggilan addXp menambah xp milik object p:
+    50 + 30 + 20 = 100.
+  xp: 10
+
+- id: java-l8-q05
+  type: multiple_choice
+  prompt: Pada this.name = name; di dalam constructor, apa yang ditunjuk oleh this.name?
+  options:
+    - "Field name milik object ini"
+    - "Parameter name"
+    - "Object baru yang lain"
+    - "Nama class-nya"
+  answer: "Field name milik object ini"
+  explanation: >-
+    this.name adalah field milik object ini, sedangkan name tanpa this adalah parameter.
+    Jadi field-nya diisi dengan nilai dari parameter.
+  xp: 5
+
+- id: java-l8-q06
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    class Player {
+        String name;
+        int xp;
+
+        Player(String name, int xp) {
+            this.name = name;
+            this.xp = xp;
+        }
+
+        void addXp(int amount) {
+            xp += amount;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Player a = new Player("Budi", 100);
+            Player b = new Player("Siti", 100);
+            a.addXp(50);
+            System.out.println(a.xp + " " + b.xp);
+        }
+    }
+  answer: "150 100"
+  explanation: >-
+    a dan b punya xp-nya masing-masing. a.addXp(50) hanya mengubah xp milik a, jadi
+    xp milik b tetap 100.
+  xp: 10
+
+- id: java-l8-q07
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    class Player {
+        private int xp;
+
+        void addXp(int amount) {
+            if (amount > 0) {
+                xp += amount;
+            }
+        }
+
+        int getXp() {
+            return xp;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Player p = new Player();
+            p.addXp(50);
+            p.addXp(-20);
+            System.out.println(p.getXp());
+        }
+    }
+  answer: "50"
+  explanation: >-
+    xp dimulai dari nilai bawaan 0. addXp(50) menambah 50, tetapi addXp(-20) ditolak karena
+    jumlahnya tidak lebih dari 0. Jadi xp tetap 50.
+  xp: 10
+
+- id: java-l8-q08
+  type: multiple_choice
+  prompt: Jika field xp di class Player ditulis private, apa yang terjadi pada p.xp = 999; di dalam main?
+  options:
+    - "Error saat compile, karena xp hanya bisa diakses dari dalam class Player"
+    - "xp menjadi 999"
+    - "xp menjadi 0"
+    - "Program tetap berjalan, tetapi baris itu dilewati"
+  answer: "Error saat compile, karena xp hanya bisa diakses dari dalam class Player"
+  explanation: >-
+    Field private hanya bisa diakses dari dalam class-nya sendiri. Dari luar, xp hanya bisa
+    diubah lewat method seperti addXp.
+  xp: 5
+
+- id: java-l8-q09
+  type: fill_in
+  prompt: Lengkapi kode agar main menampilkan XP pemain lewat getter.
+  code: |
+    class Player {
+        private int xp = 50;
+
+        int getXp() {
+            return xp;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Player p = new Player();
+            System.out.println(p.____());
+        }
+    }
+  answer: "getXp"
+  explanation: >-
+    xp bersifat private, jadi main membacanya lewat getter getXp(). Kode ini menampilkan 50.
+  xp: 10
+
+- id: java-l8-q10
+  type: case_study
+  scenario: |-
+    Siti membuat class Player dengan constructor. Tetapi saat data pemainnya ditampilkan,
+    yang muncul justru null punya 0 XP.
+  code: |
+    class Player {
+        String name;
+        int xp;
+
+        Player(String name, int xp) {
+            name = name;
+            xp = xp;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Player p = new Player("Siti", 95);
+            System.out.println(p.name + " punya " + p.xp + " XP");
+        }
+    }
+  prompt: Bagaimana cara memperbaikinya?
+  options:
+    - "Tulis this.name = name; dan this.xp = xp; di dalam constructor"
+    - "Tulis name = this.name; dan xp = this.xp; di dalam constructor"
+    - 'Ganti new Player("Siti", 95) menjadi new Player()'
+    - "Hapus baris String name; dan int xp; di bagian atas class"
+  answer: "Tulis this.name = name; dan this.xp = xp; di dalam constructor"
+  explanation: >-
+    Tanpa this, name = name; hanya mengisi parameter dengan dirinya sendiri, jadi field-nya
+    tetap null dan 0. this.name menunjuk ke field milik object. Opsi kedua justru mengisi
+    parameter dengan field yang masih kosong, new Player() tidak ada karena class ini hanya
+    punya constructor dengan dua parameter, dan tanpa field, p.name menjadi error.
+  xp: 15

@@ -1,0 +1,6 @@
+id: c-l8
+title: Pointer
+order: 8
+description: Pahami alamat memori, ubah variabel dari dalam fungsi dengan pointer, dan lihat hubungan pointer dengan array.
+unlock:
+  min_score: 70  # sementara: % jawaban benar untuk membuka Level 9

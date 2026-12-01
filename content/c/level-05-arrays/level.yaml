@@ -1,0 +1,6 @@
+id: c-l5
+title: Array
+order: 5
+description: Simpan banyak nilai dalam satu variabel, telusuri isinya dengan perulangan, dan cari nilai di dalamnya.
+unlock:
+  min_score: 70  # sementara: % jawaban benar untuk membuka Level 6

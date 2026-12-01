@@ -52,12 +52,16 @@ Every question has `id`, `type`, `prompt`, `answer`, `explanation`, and `xp`.
 | `multiple_choice` | `options`, optional `code` | one of the options, written exactly the same |
 | `case_study` | `scenario`, `options`, optional `code` | one of the options, written exactly the same |
 
-- `predict_output` questions whose code reads keyboard input have an `input` field: what
-  the user types, shown to the learner (for example "Jika pengguna mengetik 7, ...").
+- `predict_output` and `case_study` questions whose code reads keyboard input have an
+  `input` field: what the user types, shown to the learner (for example "Jika pengguna mengetik 7, ...").
 - In Java and C questions, `code` shows only the lines inside `main()`, unless the
   question is about the program's structure. Java code assumes `import java.util.Scanner;`.
 - From Level 4, code that defines functions shows the functions and `main()` together:
   in Java without the `public class Main { }` around them, and in C without the `#include` lines.
+- From Level 8, Java code that defines its own classes is shown in full: `class Player { }`
+  followed by `public class Main { }`, in one file.
+- C code that is shown without `#include` lines assumes `stdio.h`, `stdbool.h`, `string.h`,
+  `ctype.h`, and `stdlib.h`. Java code assumes `import java.util.*;` (Scanner, Arrays, ArrayList, HashMap).
 - Answers are compared after trimming whitespace at the start and end.
 - `explanation` is shown after the user answers, whether they were right or wrong.
 

@@ -1,0 +1,186 @@
+- id: python-l9-q01
+  type: multiple_choice
+  prompt: Apa fungsi method __init__ di dalam class?
+  options:
+    - "Dijalankan otomatis saat object dibuat, biasanya untuk mengisi atributnya"
+    - "Menghapus object"
+    - "Menampilkan object dengan print"
+    - "Hanya dijalankan jika dipanggil secara manual"
+  answer: "Dijalankan otomatis saat object dibuat, biasanya untuk mengisi atributnya"
+  explanation: >-
+    Setiap kali kamu menulis Player(...), Python membuat object baru dan langsung menjalankan
+    __init__ untuk mengisi atribut-atributnya.
+  xp: 5
+
+- id: python-l9-q02
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    class Player:
+        def __init__(self, name, xp):
+            self.name = name
+            self.xp = xp
+
+    a = Player("Budi", 120)
+    b = Player("Siti", 95)
+    b.xp += 30
+    print(a.xp, b.xp)
+  answer: "120 125"
+  explanation: >-
+    a dan b adalah dua object terpisah. b.xp += 30 hanya mengubah xp milik b menjadi 125,
+    jadi xp milik a tetap 120.
+  xp: 10
+
+- id: python-l9-q03
+  type: fill_in
+  prompt: Lengkapi parameter pertama __init__.
+  code: |
+    class Player:
+        def __init__(____, name):
+            self.name = name
+
+    p = Player("Rina")
+    print(p.name)
+  answer: "self"
+  explanation: >-
+    Parameter pertama setiap method, termasuk __init__, adalah self, yaitu object itu sendiri.
+  xp: 10
+
+- id: python-l9-q04
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    class Player:
+        def __init__(self, name):
+            self.name = name
+            self.xp = 0
+
+        def add_xp(self, amount):
+            if amount > 0:
+                self.xp += amount
+
+    p = Player("Rina")
+    p.add_xp(50)
+    p.add_xp(-10)
+    p.add_xp(20)
+    print(p.xp)
+  answer: "70"
+  explanation: >-
+    xp dimulai dari 0. add_xp menambah 50 dan 20, tetapi menolak -10 karena tidak lebih dari 0.
+    0 + 50 + 20 = 70.
+  xp: 10
+
+- id: python-l9-q05
+  type: multiple_choice
+  prompt: Saat memanggil rina.add_xp(50), apa isi self di dalam method add_xp?
+  options:
+    - "Object rina"
+    - "Angka 50"
+    - "Class Player"
+    - "None"
+  answer: "Object rina"
+  explanation: >-
+    Python otomatis mengisi self dengan object yang memanggil method, yaitu rina.
+    Angka 50 masuk ke parameter berikutnya, amount.
+  xp: 5
+
+- id: python-l9-q06
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    class Player:
+        def __init__(self, name, xp):
+            self.name = name
+            self.xp = xp
+
+        def __str__(self):
+            return f"{self.name} ({self.xp} XP)"
+
+    p = Player("Budi", 120)
+    print(p)
+  answer: "Budi (120 XP)"
+  explanation: >-
+    print(p) memakai method __str__ untuk menentukan teks yang ditampilkan.
+  xp: 10
+
+- id: python-l9-q07
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    class Player:
+        def __init__(self, name, xp):
+            self.name = name
+            self.xp = xp
+
+    players = [Player("Budi", 120), Player("Siti", 150), Player("Rina", 90)]
+    best = players[0]
+    for p in players:
+        if p.xp > best.xp:
+            best = p
+    print(best.name)
+  answer: "Siti"
+  explanation: >-
+    best dimulai dari Budi (120). Siti punya 150, jadi best menjadi Siti. Rina punya 90,
+    jadi best tetap Siti.
+  xp: 10
+
+- id: python-l9-q08
+  type: multiple_choice
+  prompt: Jika class Player tidak punya method __str__, apa yang ditampilkan print(p)?
+  options:
+    - "Teks seperti <__main__.Player object at 0x...>"
+    - "Nama pemainnya"
+    - "Error"
+    - "None"
+  answer: "Teks seperti <__main__.Player object at 0x...>"
+  explanation: >-
+    Tanpa __str__, Python tidak tahu cara menampilkan object-mu dengan rapi, jadi yang
+    ditampilkan hanya nama class dan alamat memorinya.
+  xp: 5
+
+- id: python-l9-q09
+  type: fill_in
+  prompt: Lengkapi kode untuk membuat object pemain baru.
+  code: |
+    class Player:
+        def __init__(self, name, xp):
+            self.name = name
+            self.xp = xp
+
+    budi = ____("Budi", 120)
+    print(budi.name, budi.xp)
+  answer: "Player"
+  explanation: >-
+    Object dibuat dengan memanggil nama class-nya seperti fungsi. Argumennya dikirim ke __init__.
+  xp: 10
+
+- id: python-l9-q10
+  type: case_study
+  scenario: |-
+    Budi membuat class Player dengan method add_xp. Tetapi saat ia memanggil p.add_xp(50),
+    programnya berhenti dengan TypeError: Player.add_xp() takes 1 positional argument but 2 were given.
+  code: |
+    class Player:
+        def __init__(self, name):
+            self.name = name
+            self.xp = 0
+
+        def add_xp(amount):
+            self.xp += amount
+
+    p = Player("Budi")
+    p.add_xp(50)
+    print(p.xp)
+  prompt: Bagaimana cara memperbaikinya?
+  options:
+    - "Ganti def add_xp(amount): menjadi def add_xp(self, amount):"
+    - "Ganti p.add_xp(50) menjadi Player.add_xp(50)"
+    - "Ganti p.add_xp(50) menjadi p.add_xp()"
+    - "Ganti self.xp += amount menjadi xp += amount"
+  answer: "Ganti def add_xp(amount): menjadi def add_xp(self, amount):"
+  explanation: >-
+    Python selalu mengirim object-nya sebagai argumen pertama, jadi p.add_xp(50) mengirim
+    2 argumen: p dan 50. Method harus menyediakan self untuk menerima p. Dua opsi berikutnya
+    membuat self tidak dikenal di dalam method, dan opsi terakhir tetap menyisakan TypeError
+    yang sama.
+  xp: 15

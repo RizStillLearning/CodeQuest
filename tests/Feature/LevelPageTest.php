@@ -79,6 +79,6 @@ class LevelPageTest extends TestCase
     public function test_unknown_language_or_level_is_not_found(): void
     {
         $this->get('/belajar/ruby/1')->assertNotFound();
-        $this->get('/belajar/python/9')->assertNotFound();
+        $this->get('/belajar/python/99')->assertNotFound();
     }
 }

@@ -1,0 +1,91 @@
+---
+id: python-l6-methods
+title: Method String
+order: 2
+xp: 20
+---
+
+## Coba ini
+
+```python
+answer = "  PyThOn  "
+clean = answer.strip().lower()
+
+print(clean)
+print(clean == "python")
+```
+
+Output:
+
+```
+python
+True
+```
+
+## Method untuk mengolah teks
+
+**Method** adalah fungsi yang dipanggil dari sebuah nilai dengan tanda titik, seperti
+`answer.lower()`. Kamu sudah memakai satu di Level 5: `scores.append()`.
+
+| Method | Fungsinya | Contoh | Hasil |
+|---|---|---|---|
+| `upper()` | semua huruf menjadi kapital | `"kuis".upper()` | `KUIS` |
+| `lower()` | semua huruf menjadi kecil | `"KUIS".lower()` | `kuis` |
+| `strip()` | membuang spasi di awal dan akhir | `"  hai  ".strip()` | `hai` |
+| `replace(a, b)` | mengganti `a` dengan `b` | `"saya suka C".replace("C", "Java")` | `saya suka Java` |
+| `count(x)` | menghitung berapa kali `x` muncul | `"banana".count("a")` | `3` |
+| `startswith(x)` | apakah teks diawali `x` | `"CodeQuest".startswith("Code")` | `True` |
+
+`answer.strip().lower()` menjalankan dua method berurutan: buang spasi dulu, lalu
+ubah menjadi huruf kecil. Ini cara yang bagus untuk memeriksa jawaban kuis, karena
+pengguna sering mengetik spasi atau huruf kapital tanpa sengaja.
+
+## Mencari teks di dalam teks
+
+Operator `in` juga bisa dipakai untuk teks:
+
+```python
+title = "Belajar Python Dasar"
+print("Python" in title)  # True
+print("Java" in title)    # False
+```
+
+## Memecah teks: `split()`
+
+```python
+languages = "Python,Java,C"
+parts = languages.split(",")
+print(parts)
+print(len(parts))
+```
+
+Output:
+
+```
+['Python', 'Java', 'C']
+3
+```
+
+`split(",")` memecah teks di setiap koma dan menghasilkan **list**. Tanpa argumen,
+`split()` memecah di setiap spasi.
+
+## Hati-hati: method tidak mengubah teks aslinya
+
+```python
+word = "kuis"
+word.upper()
+print(word)          # kuis, bukan KUIS
+
+word = word.upper()
+print(word)          # KUIS
+```
+
+Karena isi string tidak bisa diubah, method string selalu menghasilkan **string baru**.
+Simpan hasilnya ke variabel jika ingin memakainya.
+
+## Ingat
+
+- `upper()`, `lower()`, dan `strip()` membantu menyamakan teks sebelum dibandingkan.
+- `teks_kecil in teks` memeriksa apakah sebuah teks ada di dalam teks lain.
+- `split()` memecah teks menjadi list.
+- Method string menghasilkan string baru. Simpan hasilnya: `word = word.upper()`.

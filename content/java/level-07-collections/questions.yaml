@@ -1,0 +1,164 @@
+- id: java-l7-q01
+  type: multiple_choice
+  prompt: Mana penulisan yang benar untuk membuat ArrayList berisi bilangan bulat?
+  options:
+    - "ArrayList<Integer> scores = new ArrayList<>();"
+    - "ArrayList<int> scores = new ArrayList<>();"
+    - "ArrayList scores = {80, 90};"
+    - "int[] scores = new ArrayList<>();"
+  answer: "ArrayList<Integer> scores = new ArrayList<>();"
+  explanation: >-
+    ArrayList tidak bisa berisi tipe dasar int, jadi ditulis Integer. ArrayList juga tidak bisa
+    diisi dengan { } seperti array, dan array tidak bisa diisi dengan ArrayList.
+  xp: 5
+
+- id: java-l7-q02
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    ArrayList<String> names = new ArrayList<>();
+    names.add("Budi");
+    names.add("Siti");
+    names.add("Rina");
+    names.remove(0);
+    System.out.println(names.get(0));
+    System.out.println(names.size());
+  answer: |-
+    Siti
+    2
+  explanation: >-
+    remove(0) menghapus Budi, lalu elemen lainnya bergeser maju. Siti sekarang ada di
+    indeks 0, dan isinya tinggal 2 elemen.
+  xp: 10
+
+- id: java-l7-q03
+  type: fill_in
+  prompt: Lengkapi kode agar menampilkan jumlah elemen di dalam ArrayList.
+  code: |
+    ArrayList<String> badges = new ArrayList<>();
+    badges.add("Pemula");
+    badges.add("Rajin");
+    System.out.println(badges.____());
+  answer: "size"
+  explanation: >-
+    size() menghitung jumlah elemen ArrayList, jadi kode ini menampilkan 2. Array memakai
+    length, tetapi ArrayList memakai size().
+  xp: 10
+
+- id: java-l7-q04
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    HashMap<String, Integer> xp = new HashMap<>();
+    xp.put("Budi", 120);
+    xp.put("Siti", 95);
+    xp.put("Budi", 150);
+    System.out.println(xp.get("Budi"));
+    System.out.println(xp.size());
+  answer: |-
+    150
+    2
+  explanation: >-
+    Key Budi sudah ada, jadi put("Budi", 150) mengganti nilainya, bukan menambah Budi kedua.
+    HashMap-nya tetap berisi 2 pasangan.
+  xp: 10
+
+- id: java-l7-q05
+  type: multiple_choice
+  prompt: Jika key Dewi tidak ada di HashMap xp, apa hasil dari xp.getOrDefault("Dewi", 0)?
+  options:
+    - "0"
+    - "null"
+    - "Error"
+    - "-1"
+  answer: "0"
+  explanation: >-
+    getOrDefault mengembalikan nilai kedua, di sini 0, jika key-nya tidak ada.
+    xp.get("Dewi") yang menghasilkan null.
+  xp: 5
+
+- id: java-l7-q06
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    String[] answers = {"A", "B", "A", "C", "A"};
+    HashMap<String, Integer> count = new HashMap<>();
+    for (String a : answers) {
+        count.put(a, count.getOrDefault(a, 0) + 1);
+    }
+    System.out.println(count.get("A"));
+    System.out.println(count.get("B"));
+  answer: |-
+    3
+    1
+  explanation: >-
+    Setiap jawaban menambah 1 pada hitungannya. A muncul 3 kali dan B muncul 1 kali.
+  xp: 10
+
+- id: java-l7-q07
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    HashMap<String, Integer> xp = new HashMap<>();
+    xp.put("Budi", 120);
+    xp.put("Siti", 95);
+    xp.put("Rina", 50);
+    int total = 0;
+    for (int value : xp.values()) {
+        total += value;
+    }
+    System.out.println(total);
+  answer: "265"
+  explanation: >-
+    values() mengambil semua nilai: 120, 95, dan 50. Urutannya tidak dijamin, tetapi
+    jumlahnya tetap 265.
+  xp: 10
+
+- id: java-l7-q08
+  type: multiple_choice
+  prompt: Saat HashMap ditampilkan, mengapa urutannya bisa berbeda dari urutan put?
+  options:
+    - "HashMap tidak menyimpan urutan saat data dimasukkan"
+    - "HashMap selalu mengurutkan key dari A sampai Z"
+    - "HashMap menghapus data yang lama"
+    - "Urutannya pasti sama dengan urutan put"
+  answer: "HashMap tidak menyimpan urutan saat data dimasukkan"
+  explanation: >-
+    HashMap mengatur isinya dengan caranya sendiri agar pencarian dengan key cepat, jadi
+    urutannya tidak dijamin. Jangan menulis program yang bergantung pada urutan isi HashMap.
+  xp: 5
+
+- id: java-l7-q09
+  type: fill_in
+  prompt: Lengkapi kode agar menampilkan true jika key Budi ada di dalam HashMap.
+  code: |
+    HashMap<String, Integer> xp = new HashMap<>();
+    xp.put("Budi", 120);
+    System.out.println(xp.____("Budi"));
+  answer: "containsKey"
+  explanation: >-
+    containsKey memeriksa apakah sebuah key ada di dalam HashMap, dan hasilnya true atau false.
+  xp: 10
+
+- id: java-l7-q10
+  type: case_study
+  scenario: |-
+    Siti menulis program untuk menampilkan XP seorang pemain. Saat mencari pemain yang
+    belum pernah bermain, programnya berhenti dengan NullPointerException.
+  code: |
+    HashMap<String, Integer> xp = new HashMap<>();
+    xp.put("Budi", 120);
+    int dewiXp = xp.get("Dewi");
+    System.out.println(dewiXp);
+  prompt: Baris mana yang menampilkan 0 untuk pemain yang belum ada, tanpa error?
+  options:
+    - 'int dewiXp = xp.getOrDefault("Dewi", 0);'
+    - 'int dewiXp = (int) xp.get("Dewi");'
+    - "int dewiXp = xp.get(0);"
+    - 'int dewiXp = xp.contains("Dewi");'
+  answer: 'int dewiXp = xp.getOrDefault("Dewi", 0);'
+  explanation: >-
+    Key Dewi tidak ada, jadi xp.get("Dewi") menghasilkan null, dan null tidak bisa disimpan
+    ke int. getOrDefault mengembalikan 0 jika key-nya tidak ada. (int) tetap mencoba mengubah
+    null, xp.get(0) juga menghasilkan null, dan HashMap tidak punya method contains.
+  xp: 15

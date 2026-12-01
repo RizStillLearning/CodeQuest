@@ -1,0 +1,235 @@
+- id: c-l10-q01
+  type: multiple_choice
+  prompt: Mengapa jawaban pengguna diubah dengan to_lower sebelum dibandingkan dengan strcmp?
+  options:
+    - "Agar PRINTF, Printf, dan printf sama-sama dianggap benar"
+    - "Karena strcmp hanya bisa membandingkan huruf kecil"
+    - "Agar jawaban yang salah tetap dianggap benar"
+    - "Karena scanf selalu membaca huruf kapital"
+  answer: "Agar PRINTF, Printf, dan printf sama-sama dianggap benar"
+  explanation: >-
+    strcmp membedakan huruf besar dan kecil. Jawaban di data ditulis dengan huruf kecil, jadi
+    jawaban pengguna juga diubah menjadi huruf kecil sebelum dibandingkan.
+  xp: 5
+
+- id: c-l10-q02
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    void to_lower(char text[]) {
+        for (int i = 0; text[i] != '\0'; i++) {
+            text[i] = tolower(text[i]);
+        }
+    }
+
+    int main(void) {
+        char a[] = "PrintF";
+        to_lower(a);
+        printf("%s\n", a);
+        printf("%d\n", strcmp(a, "printf") == 0);
+        return 0;
+    }
+  answer: |-
+    printf
+    1
+  explanation: >-
+    to_lower mengubah setiap huruf menjadi huruf kecil, jadi a menjadi "printf". strcmp
+    menghasilkan 0 karena keduanya sama, jadi perbandingan == 0 bernilai 1.
+  xp: 10
+
+- id: c-l10-q03
+  type: fill_in
+  prompt: Lengkapi kode agar bonus hanya diberikan jika semua jawaban benar.
+  code: |
+    int calculate_xp(int score, int total) {
+        int xp = score * 10;
+        if (score ____ total) {
+            xp += 20;
+        }
+        return xp;
+    }
+
+    int main(void) {
+        printf("%d\n", calculate_xp(3, 3));
+        return 0;
+    }
+  answer: "=="
+  explanation: >-
+    Semua jawaban benar artinya skor sama dengan jumlah soal, jadi kondisinya score == total.
+    Kode ini menampilkan 50.
+  xp: 10
+
+- id: c-l10-q04
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    int calculate_xp(int score, int total) {
+        int xp = score * 10;
+        if (score == total) {
+            xp += 20;
+        }
+        return xp;
+    }
+
+    int main(void) {
+        printf("%d\n", calculate_xp(3, 3));
+        printf("%d\n", calculate_xp(2, 3));
+        return 0;
+    }
+  answer: |-
+    50
+    20
+  explanation: >-
+    3 dari 3 benar: 30 + bonus 20 = 50. 2 dari 3 benar: 20, tanpa bonus.
+  xp: 10
+
+- id: c-l10-q05
+  type: multiple_choice
+  prompt: Mengapa to_lower(answer) bisa mengubah isi array answer milik fungsi yang memanggilnya?
+  options:
+    - "Karena array dikirim sebagai alamat elemen pertamanya, bukan salinan"
+    - "Karena to_lower mengembalikan teks baru dengan return"
+    - "Karena answer adalah variabel global"
+    - "Karena tolower selalu mengubah semua variabel"
+  answer: "Karena array dikirim sebagai alamat elemen pertamanya, bukan salinan"
+  explanation: >-
+    Seperti di Level 8, saat array dikirim ke fungsi, yang dikirim adalah alamatnya. to_lower
+    bekerja langsung pada array yang asli.
+  xp: 5
+
+- id: c-l10-q06
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    int get_level(int xp) {
+        return xp / 100 + 1;
+    }
+
+    int main(void) {
+        printf("%d\n", get_level(0));
+        printf("%d\n", get_level(99));
+        printf("%d\n", get_level(100));
+        printf("%d\n", get_level(250));
+        return 0;
+    }
+  answer: |-
+    1
+    1
+    2
+    3
+  explanation: >-
+    xp dan 100 sama-sama int, jadi pembagiannya membuang desimal. 0 / 100 dan 99 / 100
+    sama-sama 0, jadi levelnya 1. 100 / 100 = 1, jadi level 2, dan 250 / 100 = 2, jadi level 3.
+  xp: 10
+
+- id: c-l10-q07
+  type: predict_output
+  prompt: Jika file test.txt belum ada, apa output dari kode ini?
+  code: |
+    int load_xp(char filename[]) {
+        FILE *f = fopen(filename, "r");
+        if (f == NULL) {
+            return 0;
+        }
+        int xp = 0;
+        if (fscanf(f, "%d", &xp) != 1) {
+            xp = 0;
+        }
+        fclose(f);
+        return xp;
+    }
+
+    void save_xp(char filename[], int xp) {
+        FILE *f = fopen(filename, "w");
+        if (f == NULL) {
+            return;
+        }
+        fprintf(f, "%d\n", xp);
+        fclose(f);
+    }
+
+    int main(void) {
+        printf("%d\n", load_xp("test.txt"));
+        save_xp("test.txt", 70);
+        printf("%d\n", load_xp("test.txt"));
+        return 0;
+    }
+  answer: |-
+    0
+    70
+  explanation: >-
+    Saat pertama dimuat, test.txt belum ada, jadi fopen menghasilkan NULL dan load_xp
+    mengembalikan 0. Setelah save_xp menulis 70, load_xp membacanya kembali.
+  xp: 10
+
+- id: c-l10-q08
+  type: multiple_choice
+  prompt: Apa yang terjadi jika load_xp tidak memeriksa f == NULL, lalu program dijalankan untuk pertama kali?
+  options:
+    - "fscanf mencoba membaca dari NULL, dan programnya bisa crash"
+    - "load_xp otomatis mengembalikan 0"
+    - "File progress.txt dibuat otomatis"
+    - "Tidak ada bedanya"
+  answer: "fscanf mencoba membaca dari NULL, dan programnya bisa crash"
+  explanation: >-
+    Saat pertama kali dijalankan, progress.txt belum ada, jadi fopen dengan mode "r"
+    menghasilkan NULL. Memakai pointer NULL seperti file sungguhan bisa membuat program berhenti tiba-tiba.
+  xp: 5
+
+- id: c-l10-q09
+  type: fill_in
+  prompt: Lengkapi kode agar XP ditulis ke file.
+  code: |
+    void save_xp(char filename[], int xp) {
+        FILE *f = fopen(filename, "w");
+        if (f == NULL) {
+            return;
+        }
+        ____(f, "%d\n", xp);
+        fclose(f);
+    }
+
+    int main(void) {
+        save_xp("test.txt", 90);
+        FILE *f = fopen("test.txt", "r");
+        int xp = 0;
+        fscanf(f, "%d", &xp);
+        fclose(f);
+        printf("%d\n", xp);
+        return 0;
+    }
+  answer: "fprintf"
+  explanation: >-
+    fprintf bekerja seperti printf, tetapi menulis ke file f. Kode ini menyimpan 90, lalu
+    membacanya kembali.
+  xp: 10
+
+- id: c-l10-q10
+  type: case_study
+  scenario: |-
+    Andi menyelesaikan kuis dan mendapat 50 XP, dan layar menampilkan Total XP: 50.
+    Tetapi setiap kali programnya dijalankan lagi, XP yang dimuat dari file tetap 0.
+  code: |
+    int main(void) {
+        int total_xp = load_xp("progress.txt");
+        printf("XP dari file: %d\n", total_xp);
+
+        int earned = 50;
+        save_xp("progress.txt", total_xp);
+        total_xp += earned;
+        printf("Total XP: %d\n", total_xp);
+        return 0;
+    }
+  prompt: Bagaimana cara memperbaikinya? (load_xp dan save_xp sama seperti di pelajaran.)
+  options:
+    - "Pindahkan save_xp(\"progress.txt\", total_xp); ke setelah total_xp += earned;"
+    - "Ganti mode \"w\" menjadi \"a\" di save_xp"
+    - "Panggil load_xp dua kali di awal main"
+    - "Ganti total_xp += earned; menjadi total_xp = earned;"
+  answer: "Pindahkan save_xp(\"progress.txt\", total_xp); ke setelah total_xp += earned;"
+  explanation: >-
+    save_xp dipanggil sebelum XP ditambahkan, jadi yang tersimpan selalu XP lama, yaitu 0.
+    Setelah urutannya dibalik, total yang baru yang tersimpan. Mode "a" hanya menambahkan
+    angka 0 lagi di file, memanggil load_xp dua kali tetap membaca 0, dan total_xp = earned
+    tetap disimpan setelah save_xp dipanggil.
+  xp: 15

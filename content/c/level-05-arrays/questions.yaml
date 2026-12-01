@@ -1,0 +1,165 @@
+- id: c-l5-q01
+  type: multiple_choice
+  prompt: Pada int scores[5];, indeks berapa saja yang boleh dipakai?
+  options:
+    - "0 sampai 4"
+    - "1 sampai 5"
+    - "0 sampai 5"
+    - "1 sampai 4"
+  answer: "0 sampai 4"
+  explanation: >-
+    Indeks dimulai dari 0. Array berisi 5 elemen punya indeks 0, 1, 2, 3, dan 4.
+  xp: 5
+
+- id: c-l5-q02
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    int levels[] = {10, 20, 30};
+    printf("%d\n", levels[1]);
+    printf("%d\n", levels[0] + levels[2]);
+  answer: |-
+    20
+    40
+  explanation: >-
+    levels[1] adalah elemen kedua, yaitu 20. levels[0] + levels[2] adalah 10 + 30 = 40.
+  xp: 10
+
+- id: c-l5-q03
+  type: fill_in
+  prompt: Lengkapi kondisi perulangan agar ketiga elemen ditampilkan tanpa keluar dari array.
+  code: |
+    int scores[3] = {80, 90, 70};
+    for (int i = 0; i ____ 3; i++) {
+        printf("%d\n", scores[i]);
+    }
+  answer: "<"
+  explanation: >-
+    Dengan i < 3, i bernilai 0, 1, dan 2, yaitu semua indeks array ini. Dengan <=, i juga
+    bernilai 3 dan membaca di luar array.
+  xp: 10
+
+- id: c-l5-q04
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    int scores[] = {80, 95, 70, 88};
+    int count = sizeof(scores) / sizeof(scores[0]);
+    printf("%d\n", count);
+  answer: "4"
+  explanation: >-
+    sizeof(scores) adalah ukuran seluruh array, dan sizeof(scores[0]) adalah ukuran satu
+    elemen. Hasil baginya adalah jumlah elemen, yaitu 4.
+  xp: 10
+
+- id: c-l5-q05
+  type: multiple_choice
+  prompt: Apa yang terjadi jika program membaca scores[3] dari int scores[3] = {80, 95, 70};?
+  options:
+    - "Tidak ada error, tetapi hasilnya nilai acak, atau programnya bisa crash"
+    - "Menampilkan 70"
+    - "Menampilkan 0"
+    - "Program pasti berhenti dengan pesan error yang jelas"
+  answer: "Tidak ada error, tetapi hasilnya nilai acak, atau programnya bisa crash"
+  explanation: >-
+    C tidak memeriksa indeks. scores[3] berada di luar array, jadi C membaca memori lain.
+    Hasilnya tidak bisa ditebak, jadi pastikan indeksnya selalu 0 sampai 2.
+  xp: 5
+
+- id: c-l5-q06
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    int sum(int numbers[], int count) {
+        int total = 0;
+        for (int i = 0; i < count; i++) {
+            total += numbers[i];
+        }
+        return total;
+    }
+
+    int main(void) {
+        int xp[] = {10, 20, 30};
+        printf("%d\n", sum(xp, 3));
+        return 0;
+    }
+  answer: "60"
+  explanation: >-
+    sum menjumlahkan semua elemen yang dikirim: 10 + 20 + 30 = 60.
+  xp: 10
+
+- id: c-l5-q07
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    int scores[] = {55, 80, 90, 40, 75};
+    int passed = 0;
+    for (int i = 0; i < 5; i++) {
+        if (scores[i] >= 75) {
+            passed++;
+        }
+    }
+    printf("%d\n", passed);
+  answer: "3"
+  explanation: >-
+    Skor yang minimal 75 adalah 80, 90, dan 75. passed bertambah 1 untuk setiap skor itu,
+    jadi hasilnya 3.
+  xp: 10
+
+- id: c-l5-q08
+  type: multiple_choice
+  prompt: Mengapa fungsi sum(int numbers[], int count) membutuhkan parameter count?
+  options:
+    - "Karena di dalam fungsi, C tidak bisa menghitung jumlah elemen array"
+    - "Agar isi array bisa diubah"
+    - "Karena setiap fungsi harus punya dua parameter"
+    - "Agar hasilnya berupa bilangan bulat"
+  answer: "Karena di dalam fungsi, C tidak bisa menghitung jumlah elemen array"
+  explanation: >-
+    sizeof hanya bisa menghitung jumlah elemen di tempat array itu dibuat. Di dalam fungsi,
+    C tidak tahu berapa banyak elemennya, jadi jumlahnya harus dikirim lewat parameter.
+  xp: 5
+
+- id: c-l5-q09
+  type: fill_in
+  prompt: Lengkapi kode agar highest berisi skor tertinggi.
+  code: |
+    int scores[] = {80, 95, 70};
+    int highest = scores[0];
+    for (int i = 1; i < 3; i++) {
+        if (scores[i] > highest) {
+            highest = ____;
+        }
+    }
+    printf("%d\n", highest);
+  answer: "scores[i]"
+  explanation: >-
+    Jika elemen di indeks i lebih besar dari highest, highest diganti dengan elemen itu.
+    Setelah perulangan selesai, highest berisi 95.
+  xp: 10
+
+- id: c-l5-q10
+  type: case_study
+  scenario: |-
+    Andi menjumlahkan lima skor kuis. Totalnya seharusnya 400, tetapi programnya
+    menampilkan angka yang aneh.
+  code: |
+    int scores[5] = {80, 90, 70, 85, 75};
+    int total = 0;
+    for (int i = 0; i <= 5; i++) {
+        total += scores[i];
+    }
+    printf("%d\n", total);
+  prompt: Bagaimana cara memperbaikinya?
+  options:
+    - "Ganti i <= 5 menjadi i < 5"
+    - "Ganti int i = 0 menjadi int i = 1"
+    - "Ganti int total = 0; menjadi int total;"
+    - "Ganti total += scores[i]; menjadi total = scores[i];"
+  answer: "Ganti i <= 5 menjadi i < 5"
+  explanation: >-
+    Indeksnya 0 sampai 4. Dengan i <= 5, perulangan juga membaca scores[5], yang berada di
+    luar array, dan C menambahkan nilai acak itu ke total. Dengan i < 5, hasilnya 400.
+    Mulai dari i = 1 melewatkan skor pertama dan tetap membaca scores[5], tanpa nilai awal
+    total berisi nilai acak, dan total = scores[i] hanya menyimpan satu skor.
+  xp: 15

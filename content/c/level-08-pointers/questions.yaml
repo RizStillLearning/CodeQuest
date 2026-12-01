@@ -1,0 +1,179 @@
+- id: c-l8-q01
+  type: multiple_choice
+  prompt: Jika int xp = 50; dan int *p = &xp;, apa arti *p?
+  options:
+    - "Nilai di alamat yang ditunjuk p, yaitu 50"
+    - "Alamat variabel xp"
+    - "Pointer yang kosong"
+    - "xp dikali p"
+  answer: "Nilai di alamat yang ditunjuk p, yaitu 50"
+  explanation: >-
+    p menyimpan alamat xp. Saat memakai pointer, *p berarti nilai di alamat itu, yaitu isi xp.
+    Alamatnya sendiri adalah p, atau &xp.
+  xp: 5
+
+- id: c-l8-q02
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    int xp = 50;
+    int *p = &xp;
+    *p = 80;
+    printf("%d\n", xp);
+  answer: "80"
+  explanation: >-
+    p menunjuk ke xp, jadi *p = 80 mengubah nilai di alamat milik xp. Hasilnya xp menjadi 80.
+  xp: 10
+
+- id: c-l8-q03
+  type: fill_in
+  prompt: Lengkapi pemanggilan fungsi agar my_xp benar-benar bertambah.
+  code: |
+    void add_bonus(int *xp) {
+        *xp += 10;
+    }
+
+    int main(void) {
+        int my_xp = 50;
+        add_bonus(____my_xp);
+        printf("%d\n", my_xp);
+        return 0;
+    }
+  answer: "&"
+  explanation: >-
+    Parameter-nya pointer, jadi yang dikirim harus alamat, yaitu &my_xp. Kode ini menampilkan 60.
+  xp: 10
+
+- id: c-l8-q04
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    void swap(int *a, int *b) {
+        int temp = *a;
+        *a = *b;
+        *b = temp;
+    }
+
+    int main(void) {
+        int x = 1;
+        int y = 2;
+        swap(&x, &y);
+        printf("%d %d\n", x, y);
+        return 0;
+    }
+  answer: "2 1"
+  explanation: >-
+    swap menerima alamat x dan y, jadi perubahan lewat *a dan *b mengubah x dan y yang asli.
+    Nilainya tertukar.
+  xp: 10
+
+- id: c-l8-q05
+  type: multiple_choice
+  prompt: Jika p adalah pointer ke struct Player, bagaimana cara mengambil anggota xp-nya?
+  options:
+    - "p->xp"
+    - "p.xp"
+    - "*p.xp"
+    - "&p.xp"
+  answer: "p->xp"
+  explanation: >-
+    Untuk pointer ke struct, anggotanya diambil dengan ->. p->xp sama artinya dengan (*p).xp.
+    Titik hanya untuk variabel struct biasa.
+  xp: 5
+
+- id: c-l8-q06
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    void add_bonus(struct Player *p) {
+        p->xp += 50;
+    }
+
+    int main(void) {
+        struct Player budi = {"Budi", 120};
+        add_bonus(&budi);
+        printf("%d\n", budi.xp);
+        return 0;
+    }
+  answer: "170"
+  explanation: >-
+    add_bonus menerima alamat budi, jadi p->xp += 50 mengubah budi yang asli. 120 + 50 = 170.
+  xp: 10
+
+- id: c-l8-q07
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    int scores[] = {80, 95, 70};
+    int *p = scores;
+    printf("%d\n", *p);
+    printf("%d\n", *(p + 2));
+  answer: |-
+    80
+    70
+  explanation: >-
+    p menunjuk ke elemen pertama, jadi *p adalah 80. p + 2 adalah alamat elemen ketiga,
+    jadi *(p + 2) adalah 70.
+  xp: 10
+
+- id: c-l8-q08
+  type: multiple_choice
+  prompt: Mengapa fungsi yang menerima array bisa mengubah isi array aslinya?
+  options:
+    - "Karena yang dikirim adalah alamat elemen pertamanya, bukan salinan array"
+    - "Karena array selalu bisa diakses dari mana saja"
+    - "Karena C menyalin array itu dua kali"
+    - "Sebenarnya fungsi tidak bisa mengubah isi array"
+  answer: "Karena yang dikirim adalah alamat elemen pertamanya, bukan salinan array"
+  explanation: >-
+    Saat array dikirim ke fungsi, C mengirim alamat elemen pertamanya. Fungsi bekerja langsung
+    pada array yang asli, jadi perubahannya tetap ada setelah fungsi selesai.
+  xp: 5
+
+- id: c-l8-q09
+  type: fill_in
+  prompt: Lengkapi kode agar pointer dibuat dalam keadaan sengaja kosong.
+  code: |
+    int *p = ____;
+    if (p == NULL) {
+        printf("Pointer kosong\n");
+    }
+  answer: "NULL"
+  explanation: >-
+    NULL berarti pointer tidak menunjuk ke mana-mana. Pemeriksaan p == NULL bernilai benar,
+    jadi kode ini menampilkan Pointer kosong.
+  xp: 10
+
+- id: c-l8-q10
+  type: case_study
+  scenario: |-
+    Andi memakai pointer agar bonus XP benar-benar tersimpan, seperti yang dipelajari
+    di level ini. Tetapi setelah fungsinya dipanggil, XP-nya tetap 50.
+  code: |
+    void add_bonus(int *xp) {
+        xp += 10;
+    }
+
+    int main(void) {
+        int my_xp = 50;
+        add_bonus(&my_xp);
+        printf("%d\n", my_xp);
+        return 0;
+    }
+  prompt: Bagaimana cara memperbaikinya?
+  options:
+    - "Ganti xp += 10; menjadi *xp += 10;"
+    - "Ganti add_bonus(&my_xp); menjadi add_bonus(my_xp);"
+    - "Ganti int *xp menjadi int xp di parameter"
+    - "Ganti xp += 10; menjadi &xp += 10;"
+  answer: "Ganti xp += 10; menjadi *xp += 10;"
+  explanation: >-
+    xp adalah pointer. xp += 10 menggeser alamat yang disimpan pointer itu, bukan menambah
+    nilai my_xp. *xp += 10 menambah 10 pada nilai di alamat itu. Tanpa &, yang dikirim
+    bukan alamat. Tanpa pointer, fungsi kembali menerima salinan, dan &xp += 10 menyebabkan error.
+  xp: 15
