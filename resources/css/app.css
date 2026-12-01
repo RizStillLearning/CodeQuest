@@ -18,7 +18,8 @@
     --cq-mint: #a8e6cf;
     --cq-coral: #ffb8a1;
     --cq-ink: #4a3b52;
-    /* Text selection and focused text fields only: no surface uses it, so both show up everywhere. */
+    /* Where the learner is pointing: text selection, focused text fields, and hovered answer
+       options. No surface uses it, so it never looks like a state (selected, correct, wrong). */
     --cq-cyan: #7fe3f5;
 
     --cq-font-pixel: 'Press Start 2P', monospace;
@@ -1126,7 +1127,7 @@ small {
 }
 
 .cq-option:hover:not(:disabled) {
-    background: var(--cq-peach);
+    background: var(--cq-cyan);
 }
 
 .cq-option:active:not(:disabled) {
@@ -1922,11 +1923,6 @@ a.cq-path-link:hover .cq-path-title {
     list-style: square;
 }
 
-.cq-lesson-body :not(pre) > code {
-    padding: 0 .25rem;
-    background: var(--cq-peach);
-}
-
 .cq-lesson-body pre {
     margin: 0 0 1.5rem;
     padding: 1rem 1.25rem;
@@ -2010,7 +2006,7 @@ label.cq-choice {
 }
 
 label.cq-choice:hover {
-    background: var(--cq-peach);
+    background: var(--cq-cyan);
 }
 
 .cq-choice:has(input:checked) {
