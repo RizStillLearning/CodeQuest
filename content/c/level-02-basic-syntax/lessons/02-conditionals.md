@@ -39,8 +39,8 @@ Jika salah, C menjalankan kode di dalam `else`.
 | `{ ... }` setelah `if` | Dijalankan jika kondisinya benar. |
 | `else { ... }` | Pilihan lain jika kondisinya salah. `else` boleh tidak ditulis. |
 
-C tidak mewajibkan indentasi, tetapi tetap beri indentasi pada kode di dalam `{ }`
-agar mudah dibaca.
+C tidak mewajibkan spasi di awal baris, tetapi tetap tulis isi `{ }` agak masuk ke kanan
+(diawali beberapa spasi) agar kodenya mudah dibaca. Spasi ini disebut **indentasi**.
 
 ## Lebih dari dua pilihan: `else if`
 

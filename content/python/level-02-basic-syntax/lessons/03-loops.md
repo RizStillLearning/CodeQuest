@@ -25,7 +25,7 @@ Soal 3
 **Perulangan** menjalankan kode yang sama berkali-kali. `for` mengulang kode untuk
 setiap angka dari `range()`. Di setiap putaran, `i` berisi angka berikutnya.
 
-Seperti `if`, kode yang diulang harus menjorok (indentasi).
+Seperti `if`, baris yang ingin diulang ditulis dengan 4 spasi di awal barisnya.
 
 ## `range()`
 

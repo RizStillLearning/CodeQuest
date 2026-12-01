@@ -82,7 +82,8 @@ mengenalnya saat `main` memanggilnya, dan memberi peringatan atau error (tergant
 compiler-nya). Ada dua cara mengatasinya:
 
 1. Tulis fungsinya **di atas** `main`, seperti contoh di atas.
-2. Tulis **deklarasi** (prototype) di atas `main`, lalu isi fungsinya di bawah:
+2. Tulis **deklarasi** di atas `main`: satu baris yang memperkenalkan fungsinya, seperti
+   berkata "nanti ada fungsi bernama `greet`". Isi fungsinya boleh ditulis di bawah:
 
 ```c
 void greet(void); // deklarasi: "fungsi ini ada"
@@ -102,6 +103,6 @@ seperti `show_score` atau `add_xp`.
 
 ## Ingat
 
-- `void nama(void) { ... }` membuat fungsi tanpa nilai kembali dan tanpa parameter.
+- `void nama(void) { ... }` membuat fungsi tanpa hasil dan tanpa parameter.
 - `nama();` memanggil fungsi, dan isinya dijalankan setiap kali dipanggil.
 - Tulis fungsi di atas `main`, atau tulis deklarasinya di atas `main`.

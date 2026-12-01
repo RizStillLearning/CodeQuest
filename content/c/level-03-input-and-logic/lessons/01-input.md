@@ -44,7 +44,7 @@ scanf("%d", age);  // salah: tanpa &, program bisa crash
 ```
 
 Tanpa `&`, `scanf` mencoba menyimpan angka di tempat yang salah. Programnya bisa
-crash atau menghasilkan nilai yang aneh.
+berhenti tiba-tiba (crash) atau menghasilkan nilai yang aneh.
 
 ## Placeholder untuk `scanf`
 

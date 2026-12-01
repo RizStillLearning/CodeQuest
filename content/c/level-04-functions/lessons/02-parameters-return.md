@@ -42,7 +42,7 @@ Argumen dimasukkan ke parameter **sesuai urutannya**, dan jumlahnya harus sama:
 
 Kata sebelum nama fungsi adalah **tipe hasilnya** (return type):
 
-| Return type | Artinya |
+| Tipe hasil | Artinya |
 |---|---|
 | `void` | tidak mengembalikan nilai |
 | `int` | mengembalikan bilangan bulat |
@@ -83,7 +83,7 @@ bahwa program selesai dengan sukses.
 ## Hati-hati: lupa `return`
 
 Jika fungsi bukan `void` tetapi ada jalur yang tidak berakhir dengan `return`, C tetap
-mau meng-compile kodenya (paling-paling dengan peringatan). Tetapi hasil fungsinya menjadi
+mau menjalankan kodenya (paling-paling dengan peringatan). Tetapi hasil fungsinya menjadi
 **nilai acak** yang tidak bisa ditebak. Pastikan setiap jalur berakhir dengan `return`.
 
 ## Hati-hati: `printf` bukan `return`
@@ -105,6 +105,6 @@ menjadi `int` dan pakai `return number * 2;`.
 ## Ingat
 
 - Setiap parameter ditulis dengan tipenya, dan argumen dimasukkan sesuai urutan.
-- Return type menentukan jenis nilai yang dikembalikan. `void` berarti tidak ada.
+- Tipe hasil menentukan jenis nilai yang dikembalikan. `void` berarti tidak ada hasil.
 - `return` mengembalikan hasil dan langsung menghentikan fungsi.
 - Jika bukan `void`, setiap jalur kode harus berakhir dengan `return`.

@@ -33,7 +33,7 @@ Saya sedang belajar Java.
 | `public class Main { ... }` | Wadah untuk programmu. Nama file-nya harus `Main.java`. |
 | `public static void main(String[] args) { ... }` | Titik awal program. Kodemu ditulis di dalam `{ }` ini. |
 | `System.out.println("...");` | Menampilkan teks, lalu pindah ke baris baru. |
-| `;` | Mengakhiri setiap perintah (statement). |
+| `;` | Tanda akhir setiap perintah, seperti titik di akhir kalimat. |
 
 Untuk sekarang, anggap dua baris pertama sebagai kerangka yang dibutuhkan setiap
 program Java. Arti setiap katanya akan kamu pelajari di level berikutnya.

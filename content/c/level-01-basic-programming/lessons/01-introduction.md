@@ -36,7 +36,7 @@ Saya sedang belajar C.
 | `printf("...");` | Menampilkan teks. |
 | `\n` | Pindah ke baris baru. |
 | `return 0;` | Memberi tahu komputer bahwa program selesai dengan sukses. |
-| `;` | Mengakhiri setiap perintah (statement). |
+| `;` | Tanda akhir setiap perintah, seperti titik di akhir kalimat. |
 
 ## `printf` tidak otomatis pindah baris
 

@@ -1,7 +1,6 @@
 # CodeQuest Content
 
 Lessons and practice questions for CodeQuest, stored as text files.
-[TODO: import them into the database with `php artisan content:import` once that command exists.]
 
 ## Folder structure
 
@@ -70,6 +69,13 @@ Every question has `id`, `type`, `prompt`, `answer`, `explanation`, and `xp`.
 - **Language:** everything learners read is in Indonesian, addressing the reader as
   "kamu": lesson text, prompts, options, explanations, and text printed by example code.
   Code identifiers (variable names) stay in English, and so do IDs, file names, and field names.
+- **Write for a complete beginner.** Use everyday words and short sentences, as if
+  explaining to a friend. Describe what the learner can see instead of naming it with
+  jargon: "baris yang diawali 4 spasi", not "kode yang menjorok". Keep the terms learners
+  will meet everywhere (variabel, fungsi, parameter), but explain each one in plain words
+  the first time it appears in a language's path, e.g. "**tipe hasil** (return type)", and
+  use that same wording afterwards. An English term with no everyday Indonesian word
+  (crash, compile) gets a short explanation at its first use, then plain wording after that.
 - **Write `explanation` as a `>-` block** (see the existing files). In plain YAML text,
   ` #` starts a comment and `: ` breaks parsing, so a sentence like
   "Baris yang diawali # adalah komentar" would be silently cut off.

@@ -50,7 +50,7 @@ class LearnPageTest extends TestCase
         $this->answerQuestions('python', 1);
 
         $this->get('/belajar')
-            ->assertSeeInOrder(['Python', 'Level 2', 'Sintaks Dasar', 'Java', 'Level 1', 'Dasar Pemrograman', 'C', 'Level 1', 'Dasar Pemrograman']);
+            ->assertSeeInOrder(['Python', 'Level 2', 'Hitung, Pilih, dan Ulangi', 'Java', 'Level 1', 'Dasar Pemrograman', 'C', 'Level 1', 'Dasar Pemrograman']);
     }
 
     public function test_cards_invite_to_continue_once_the_learner_has_started(): void

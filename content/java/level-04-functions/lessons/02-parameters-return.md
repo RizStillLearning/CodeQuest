@@ -41,7 +41,7 @@ Argumen dimasukkan ke parameter **sesuai urutannya**. Jumlah dan tipenya juga ha
 
 Kata sebelum nama method adalah **tipe hasilnya** (return type):
 
-| Return type | Artinya |
+| Tipe hasil | Artinya |
 |---|---|
 | `void` | tidak mengembalikan nilai |
 | `int` | mengembalikan bilangan bulat |
@@ -78,8 +78,8 @@ C
 
 ## Hati-hati: setiap jalur harus punya `return`
 
-Jika return type bukan `void`, setiap kemungkinan jalur kode harus berakhir dengan `return`.
-Jika tidak, Java menolak meng-compile dengan error `missing return statement`.
+Jika tipe hasilnya bukan `void`, setiap kemungkinan jalur kode harus berakhir dengan `return`.
+Jika tidak, Java menolak kodenya sebelum dijalankan, dengan error `missing return statement`.
 
 Java tidak memeriksa apakah kondisi-kondisimu sudah mencakup semua angka. Jadi akhiri
 dengan `else` atau dengan `return` di bagian akhir, seperti `return "C";` pada contoh di atas.
@@ -102,6 +102,6 @@ menjadi `int` dan pakai `return number * 2;`.
 ## Ingat
 
 - Setiap parameter ditulis dengan tipenya, dan argumen dimasukkan sesuai urutan.
-- Return type menentukan jenis nilai yang dikembalikan. `void` berarti tidak ada.
+- Tipe hasil menentukan jenis nilai yang dikembalikan. `void` berarti tidak ada hasil.
 - `return` mengembalikan hasil dan langsung menghentikan method.
 - Jika bukan `void`, setiap jalur kode harus berakhir dengan `return`.

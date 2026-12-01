@@ -8,7 +8,7 @@
     - "Fungsi ini hanya bisa dipanggil sekali"
   answer: "Fungsi ini tidak mengembalikan nilai dan tidak punya parameter"
   explanation: >-
-    void yang pertama adalah return type: tidak ada nilai yang dikembalikan. (void) di dalam
+    void yang pertama adalah tipe hasilnya: tidak ada nilai yang dikembalikan. (void) di dalam
     tanda kurung berarti fungsi ini tidak menerima parameter.
   xp: 5
 
@@ -93,8 +93,8 @@
     - "Baris itu tidak berguna dan bisa dihapus tanpa masalah"
   answer: "Agar compiler sudah mengenal greet saat main memanggilnya"
   explanation: >-
-    Baris itu adalah deklarasi (prototype). C membaca dari atas ke bawah, jadi tanpa deklarasi,
-    compiler belum mengenal greet saat main memanggilnya. Program tetap dimulai dari main.
+    Baris itu adalah deklarasi, yaitu perkenalan fungsi greet. C membaca dari atas ke bawah,
+    jadi tanpa perkenalan itu, compiler belum mengenal greet saat main memanggilnya. Program tetap dimulai dari main.
   xp: 5
 
 - id: c-l4-q06
@@ -154,7 +154,7 @@
     - "int add(int a, int b) { a + b; }"
   answer: "int add(int a, int b) { return a + b; }"
   explanation: >-
-    Fungsi yang mengembalikan int harus punya return type int, setiap parameter harus ditulis
+    Fungsi yang mengembalikan int harus punya tipe hasil int, setiap parameter harus ditulis
     dengan tipenya, dan hasilnya harus dikembalikan dengan return. Tanpa return, hasil
     fungsinya menjadi nilai acak.
   xp: 5
@@ -175,8 +175,8 @@
     }
   answer: "void"
   explanation: >-
-    Deklarasi harus sama persis dengan fungsinya: return type, nama, dan parameternya.
-    show_score tidak mengembalikan nilai, jadi return type-nya void.
+    Baris pertama memperkenalkan fungsinya, jadi harus sama persis dengan fungsinya: tipe hasil,
+    nama, dan parameternya. show_score tidak mengembalikan nilai, jadi tipe hasilnya void.
   xp: 10
 
 - id: c-l4-q10

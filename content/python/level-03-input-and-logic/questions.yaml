@@ -138,8 +138,7 @@
 - id: python-l3-q10
   type: case_study
   scenario: |-
-    Dewi membuat kuis penjumlahan. Saat pengguna mengetik 10, program seharusnya
-    menampilkan Benar!, tetapi malah menampilkan Salah.
+    Dewi membuat kuis penjumlahan. Saat pengguna mengetik 10, program seharusnya menampilkan Benar!, tetapi malah menampilkan Salah.
   code: |
     answer = input("Berapa 5 + 5? ")
     if answer == 10:

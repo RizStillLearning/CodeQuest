@@ -35,8 +35,9 @@ Lulus dengan nilai A
 
 ## `if` di dalam `if`
 
-`if` bisa ditulis di dalam `if` lain. Ini disebut **kondisi bersarang** (nested).
-`if` bagian dalam hanya diperiksa jika `if` bagian luar bernilai benar.
+`if` bisa ditulis di dalam `if` lain, seperti kotak di dalam kotak. Ini disebut
+**kondisi bersarang** (nested). `if` yang di dalam hanya diperiksa jika `if` yang di luar
+bernilai benar.
 
 `if (finished)` artinya "jika `finished` bukan 0". Di sini `finished` bernilai 1, jadi benar.
 
@@ -46,8 +47,8 @@ Lulus dengan nilai A
 | `1` | `70` | Lulus |
 | `0` | berapa pun | Kuis belum selesai |
 
-Pastikan setiap `{` punya pasangan `}`. Indentasi yang rapi membantu kamu melihat
-`}` mana yang menutup `if` mana.
+Pastikan setiap `{` punya pasangan `}`. Tulis isi setiap `{ }` agak masuk ke kanan, supaya
+mudah terlihat `}` mana yang menutup `if` mana.
 
 Kadang `if` bersarang bisa diganti dengan `&&`:
 
@@ -92,5 +93,6 @@ Perulangan luar berjalan 2 kali dan perulangan dalam 3 kali, jadi `printf` dijal
 
 - `if` di dalam `if` hanya diperiksa jika `if` luarnya benar.
 - Setiap `{` harus punya pasangan `}`.
-- Pada perulangan bersarang, perulangan dalam berjalan sampai selesai untuk setiap putaran luar.
+- Jika ada perulangan di dalam perulangan, perulangan dalam berjalan sampai selesai di setiap
+  putaran perulangan luar.
 - Jumlah putaran total = putaran luar × putaran dalam.

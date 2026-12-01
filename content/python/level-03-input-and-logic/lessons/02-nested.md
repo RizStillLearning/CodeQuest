@@ -28,10 +28,11 @@ Lulus dengan nilai A
 
 ## `if` di dalam `if`
 
-`if` bisa ditulis di dalam `if` lain. Ini disebut **kondisi bersarang** (nested).
-`if` bagian dalam hanya diperiksa jika `if` bagian luar bernilai `True`.
+`if` bisa ditulis di dalam `if` lain, seperti kotak di dalam kotak. Ini disebut
+**kondisi bersarang** (nested). `if` yang di dalam hanya diperiksa jika `if` yang di luar
+bernilai `True`.
 
-Setiap tingkat bersarang menjorok 4 spasi lebih dalam.
+Setiap kali masuk satu tingkat lebih dalam, tambahkan 4 spasi lagi di awal barisnya.
 
 | `finished` | `score` | Output |
 |---|---|---|
@@ -78,6 +79,7 @@ Perulangan luar berjalan 2 kali dan perulangan dalam 3 kali, jadi `print` dijala
 ## Ingat
 
 - `if` di dalam `if` hanya diperiksa jika `if` luarnya `True`.
-- Setiap tingkat bersarang menambah 4 spasi indentasi.
-- Pada perulangan bersarang, perulangan dalam berjalan sampai selesai untuk setiap putaran luar.
+- Setiap tingkat lebih dalam ditulis dengan 4 spasi tambahan di awal baris.
+- Jika ada perulangan di dalam perulangan, perulangan dalam berjalan sampai selesai di setiap
+  putaran perulangan luar.
 - Jumlah putaran total = putaran luar × putaran dalam.
