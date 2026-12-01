@@ -30,6 +30,10 @@
                             Latihan selesai! Baca lagi penjelasan di soal yang salah supaya makin paham.
                         @endif
                     </p>
+                    <p class="cq-results-xp">
+                        <i class="pixelart-icons-font-zap" aria-hidden="true"></i>
+                        {{ $xp }} dari {{ $maxXp }} XP soal di level ini sudah terkumpul
+                    </p>
 
                     <ol class="cq-review">
                         @foreach ($review as $item)

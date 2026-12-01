@@ -11,6 +11,14 @@
             </a>
         @endauth
 
+        {{-- Outside the collapsing menu, so phones show the XP without opening it. --}}
+        @auth
+            <a class="cq-xp-badge ms-auto me-2 ms-lg-3 me-lg-0 order-lg-last" href="{{ route('progress') }}" title="Total XP-mu. Lihat progres.">
+                <i class="pixelart-icons-font-zap" aria-hidden="true"></i>
+                {{ number_format(auth()->user()->xp(), 0, ',', '.') }} XP
+            </a>
+        @endauth
+
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#cq-main-nav"
                 aria-controls="cq-main-nav" aria-expanded="false" aria-label="Buka menu">
             <i class="pixelart-icons-font-menu" aria-hidden="true"></i>

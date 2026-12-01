@@ -45,6 +45,34 @@ final readonly class Language
     }
 
     /**
+     * Every lesson and question id in the language, e.g. to pick its XP out of a learner's total.
+     *
+     * @return list<string>
+     */
+    public function contentIds(): array
+    {
+        $ids = [];
+
+        foreach ($this->levels as $level) {
+            foreach ($level->lessons as $lesson) {
+                $ids[] = $lesson->id;
+            }
+
+            array_push($ids, ...$level->questionIds());
+        }
+
+        return $ids;
+    }
+
+    /**
+     * All the XP the language's lessons and questions can give.
+     */
+    public function totalXp(): int
+    {
+        return array_sum(array_map(fn (Level $level) => $level->totalXp(), $this->levels));
+    }
+
+    /**
      * File extension used as the language badge, e.g. "py".
      */
     public function extension(): string

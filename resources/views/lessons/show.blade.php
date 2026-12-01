@@ -1,4 +1,4 @@
-{{-- Data comes from LessonController. --}}
+{{-- Data comes from LessonController. $xpEarned is the lesson's XP when this visit completed it, otherwise null. --}}
 @extends('layouts.app')
 
 @section('title', $lesson->title.' · CodeQuest')
@@ -10,6 +10,11 @@
 
             <article class="cq-study-card" aria-labelledby="cq-lesson-title">
                 <h1 class="cq-study-title" id="cq-lesson-title">{{ $lesson->title }}</h1>
+                @if ($xpEarned)
+                    <p class="cq-xp-earned" role="status">
+                        <i class="pixelart-icons-font-zap" aria-hidden="true"></i> Pelajaran selesai! +{{ $xpEarned }} XP
+                    </p>
+                @endif
                 <div class="cq-lesson-body">
                     {!! $body !!}
                 </div>

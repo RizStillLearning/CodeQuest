@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Content\Language;
 use App\Content\Level;
 use App\Models\Completion;
+use App\Models\XpAward;
 use App\Progress\LearnerProgress;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -15,11 +16,13 @@ class LessonController extends Controller
     public function __invoke(Request $request, Language $language, Level $level, int $lesson): View
     {
         $current = $level->lesson($lesson) ?? abort(404);
+        $user = $request->user();
 
-        $this->ensureUnlocked(LearnerProgress::of($request->user(), $language)->isLessonOpen($current), $language);
+        $this->ensureUnlocked(LearnerProgress::of($user, $language)->isLessonOpen($current), $language);
 
-        // Opening a lesson completes it.
-        $request->user()->completions()->firstOrCreate(['type' => Completion::LESSON, 'content_id' => $current->id]);
+        // Opening a lesson completes it, and the first time also earns its XP.
+        $user->completions()->firstOrCreate(['type' => Completion::LESSON, 'content_id' => $current->id]);
+        $xpEarned = $user->awardXp(XpAward::LESSON, $current->id, $current->xp);
 
         $index = array_search($current, $level->lessons, true);
         $previous = $level->lessons[$index - 1] ?? null;
@@ -47,6 +50,7 @@ class LessonController extends Controller
             'previousUrl' => $previous ? route('lessons.show', [$language->key, $level->order, $previous->order]) : null,
             'nextUrl' => $nextUrl,
             'nextLabel' => $nextLabel,
+            'xpEarned' => $xpEarned ? $current->xp : null,
         ]);
     }
 }

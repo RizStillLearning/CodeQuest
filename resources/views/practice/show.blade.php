@@ -1,4 +1,4 @@
-{{-- Data comes from PracticeController@show. $attempt is the saved App\Models\Answer, or null until the question is answered. --}}
+{{-- Data comes from PracticeController@show. $attempt is the saved App\Models\Answer, or null until the question is answered; $xpEarned is set right after an answer earned new XP. --}}
 @extends('layouts.app')
 
 @section('title', 'Latihan soal · CodeQuest')
@@ -92,6 +92,13 @@
                             @endif
                         </p>
                         <p class="mb-0">{{ $question->explanation }}</p>
+                        @if ($xpEarned)
+                            <p class="cq-xp-earned mt-3 mb-0">
+                                <i class="pixelart-icons-font-zap" aria-hidden="true"></i> +{{ $xpEarned }} XP
+                            </p>
+                        @elseif ($attempt->correct)
+                            <p class="cq-xp-note">XP soal ini sudah pernah kamu dapatkan.</p>
+                        @endif
                     </div>
 
                     <div class="cq-study-nav">
