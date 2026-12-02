@@ -1,6 +1,6 @@
 ---
 id: python-l6-formatting
-title: Menyusun Teks dengan f-string
+title: Menyusun String dengan f-string
 order: 3
 xp: 20
 ---
@@ -23,7 +23,7 @@ Siti ada di Level 3 dengan 120 XP
 
 ## Apa itu f-string?
 
-**f-string** adalah teks yang diawali huruf `f` sebelum tanda kutip. Di dalamnya,
+**f-string** adalah string yang diawali huruf `f` sebelum tanda kutip. Di dalamnya,
 apa pun yang ditulis di dalam kurung kurawal `{ }` diganti dengan nilainya.
 
 Bandingkan dengan cara lama:
@@ -82,7 +82,7 @@ Angkanya dibulatkan, jadi 81.666... menjadi 81.7.
 
 ## Menggabungkan isi list: `join()`
 
-`join()` adalah kebalikan dari `split()`. Method ini menggabungkan isi list menjadi satu teks:
+`join()` adalah kebalikan dari `split()`. Method ini menggabungkan isi list menjadi satu string:
 
 ```python
 badges = ["Pemula", "Rajin", "Juara"]
@@ -95,11 +95,11 @@ Output:
 Pemula, Rajin, Juara
 ```
 
-Teks sebelum `.join` (di sini `", "`) dipakai sebagai pemisah di antara setiap elemen.
+String sebelum `.join` (di sini `", "`) dipakai sebagai pemisah di antara setiap elemen.
 
 ## Ingat
 
-- Awali teks dengan `f` agar `{nama_variabel}` diganti dengan nilainya.
+- Awali string dengan `f` agar `{nama_variabel}` diganti dengan nilainya.
 - Di dalam `{ }` boleh ada perhitungan, seperti `{xp + 50}`.
 - `{nilai:.1f}` menampilkan 1 angka desimal.
-- `pemisah.join(list)` menggabungkan isi list menjadi satu teks.
+- `pemisah.join(list)` menggabungkan isi list menjadi satu string.

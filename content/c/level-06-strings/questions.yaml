@@ -128,7 +128,7 @@
 
 - id: c-l6-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Andi membuat kuis. Saat pengguna mengetik java, programnya tetap menampilkan Salah.
   input: "java"
   code: |

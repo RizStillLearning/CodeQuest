@@ -151,7 +151,7 @@
 
 - id: c-l8-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Andi memakai pointer agar bonus XP benar-benar tersimpan, seperti yang dipelajari
     di level ini. Tetapi setelah fungsinya dipanggil, XP-nya tetap 50.
   code: |

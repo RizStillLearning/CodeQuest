@@ -213,7 +213,7 @@
 
 - id: java-l8-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Siti membuat class Player dengan constructor. Tetapi saat data pemainnya ditampilkan,
     yang muncul justru null punya 0 XP.
   code: |

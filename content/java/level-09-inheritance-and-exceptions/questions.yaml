@@ -209,7 +209,7 @@
 
 - id: java-l9-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Dimas membuat class Mentor yang mewarisi Player. Tetapi programnya tidak bisa
     dijalankan, dan muncul error constructor Player in class Player cannot be applied to given types.
   code: |

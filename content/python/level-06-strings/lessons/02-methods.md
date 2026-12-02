@@ -22,7 +22,7 @@ python
 True
 ```
 
-## Method untuk mengolah teks
+## Method untuk mengolah string
 
 **Method** adalah fungsi yang dipanggil dari sebuah nilai dengan tanda titik, seperti
 `answer.lower()`. Kamu sudah memakai satu di Level 5: `scores.append()`.
@@ -34,15 +34,17 @@ True
 | `strip()` | membuang spasi di awal dan akhir | `"  hai  ".strip()` | `hai` |
 | `replace(a, b)` | mengganti `a` dengan `b` | `"saya suka C".replace("C", "Java")` | `saya suka Java` |
 | `count(x)` | menghitung berapa kali `x` muncul | `"banana".count("a")` | `3` |
-| `startswith(x)` | apakah teks diawali `x` | `"CodeQuest".startswith("Code")` | `True` |
+| `startswith(x)` | apakah string diawali `x` | `"CodeQuest".startswith("Code")` | `True` |
 
 `answer.strip().lower()` menjalankan dua method berurutan: buang spasi dulu, lalu
 ubah menjadi huruf kecil. Ini cara yang bagus untuk memeriksa jawaban kuis, karena
 pengguna sering mengetik spasi atau huruf kapital tanpa sengaja.
 
-## Mencari teks di dalam teks
+## Mencari substring di dalam string
 
-Operator `in` juga bisa dipakai untuk teks:
+**Substring** adalah potongan dari sebuah string, misalnya `"Python"` di dalam
+`"Belajar Python Dasar"`. Operator `in` juga bisa memeriksa apakah sebuah substring ada
+di dalam string lain:
 
 ```python
 title = "Belajar Python Dasar"
@@ -50,7 +52,7 @@ print("Python" in title)  # True
 print("Java" in title)    # False
 ```
 
-## Memecah teks: `split()`
+## Memecah string: `split()`
 
 ```python
 languages = "Python,Java,C"
@@ -66,10 +68,10 @@ Output:
 3
 ```
 
-`split(",")` memecah teks di setiap koma dan menghasilkan **list**. Tanpa argumen,
+`split(",")` memecah string di setiap koma dan menghasilkan **list**. Tanpa argumen,
 `split()` memecah di setiap spasi.
 
-## Hati-hati: method tidak mengubah teks aslinya
+## Hati-hati: method tidak mengubah string aslinya
 
 ```python
 word = "kuis"
@@ -85,7 +87,7 @@ Simpan hasilnya ke variabel jika ingin memakainya.
 
 ## Ingat
 
-- `upper()`, `lower()`, dan `strip()` membantu menyamakan teks sebelum dibandingkan.
-- `teks_kecil in teks` memeriksa apakah sebuah teks ada di dalam teks lain.
-- `split()` memecah teks menjadi list.
+- `upper()`, `lower()`, dan `strip()` membantu menyamakan string sebelum dibandingkan.
+- `substring in string` memeriksa apakah sebuah substring ada di dalam string lain.
+- `split()` memecah string menjadi list.
 - Method string menghasilkan string baru. Simpan hasilnya: `word = word.upper()`.

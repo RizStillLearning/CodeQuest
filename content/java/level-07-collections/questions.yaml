@@ -142,7 +142,7 @@
 
 - id: java-l7-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Siti menulis program untuk menampilkan XP seorang pemain. Saat mencari pemain yang
     belum pernah bermain, programnya berhenti dengan NullPointerException.
   code: |

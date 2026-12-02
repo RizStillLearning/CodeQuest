@@ -113,18 +113,18 @@
 
 - id: python-l6-q09
   type: fill_in
-  prompt: Lengkapi kode agar teks dipecah menjadi list di setiap koma.
+  prompt: Lengkapi kode agar string dipecah menjadi list di setiap koma.
   code: |
     languages = "Python,Java,C"
     print(languages.____(","))
   answer: "split"
   explanation: >-
-    split(",") memecah teks di setiap koma, dan hasilnya list ['Python', 'Java', 'C'].
+    split(",") memecah string di setiap koma, dan hasilnya list ['Python', 'Java', 'C'].
   xp: 10
 
 - id: python-l6-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Rina ingin menampilkan sapaan dengan nama pengguna. Tetapi yang muncul justru tulisan
     Halo, {name}! apa adanya, bukan nama penggunanya.
   code: |
@@ -138,7 +138,7 @@
     - 'Tulis print("Halo, " {name} "!")'
   answer: 'Tambahkan huruf f sebelum tanda kutip: print(f"Halo, {name}!")'
   explanation: >-
-    Tanpa huruf f, Python menganggap {name} sebagai teks biasa. Dengan f di depan tanda
-    kutip, {name} diganti dengan Rina. Menghapus kurung kurawal menampilkan kata name,
-    tanda kutip satu tidak mengubah apa-apa, dan opsi terakhir menyebabkan SyntaxError.
+    Tanpa huruf f, Python menganggap {name} sebagai bagian biasa dari string. Dengan f di
+    depan tanda kutip, {name} diganti dengan Rina. Menghapus kurung kurawal menampilkan kata
+    name, tanda kutip satu tidak mengubah apa-apa, dan opsi terakhir menyebabkan SyntaxError.
   xp: 15

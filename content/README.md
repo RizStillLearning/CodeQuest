@@ -76,9 +76,11 @@ Every question has `id`, `type`, `prompt`, `answer`, `explanation`, and `xp`.
   the first time it appears in a language's path, e.g. "**tipe hasil** (return type)", and
   use that same wording afterwards. An English term with no everyday Indonesian word
   (crash, compile) gets a short explanation at its first use, then plain wording after that.
-- **Write `explanation` as a `>-` block** (see the existing files). In plain YAML text,
+- **Write `explanation` and `scenario` as `>-` blocks** (see the existing files). In plain YAML text,
   ` #` starts a comment and `: ` breaks parsing, so a sentence like
-  "Baris yang diawali # adalah komentar" would be silently cut off.
+  "Baris yang diawali # adalah komentar" would be silently cut off. A `>-` block also joins
+  wrapped lines into one paragraph, while `|-` keeps every line break and the page shows it.
+  Leave an empty line where a break should show.
 - **IDs are permanent.** Never change, reuse, or renumber an `id`: user progress is
   saved against it. To replace a question, delete it and add a new one with a new `id`.
 - **Every question needs an `explanation`.** It's the instant feedback users get.

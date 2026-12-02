@@ -158,7 +158,7 @@
 
 - id: python-l10-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Rina menjalankan kuisnya untuk pertama kali, dan semuanya berjalan normal. Tetapi saat
     dijalankan untuk kedua kalinya, programnya berhenti dengan TypeError: can only concatenate str (not "int") to str.
   code: |

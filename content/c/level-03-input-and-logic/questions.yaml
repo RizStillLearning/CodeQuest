@@ -151,7 +151,7 @@
 
 - id: c-l3-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Rina menulis program yang membaca skor kuis, lalu menampilkannya. Saat ia mengetik 85
     dan menekan Enter, programnya langsung berhenti tiba-tiba.
   code: |

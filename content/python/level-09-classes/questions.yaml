@@ -156,7 +156,7 @@
 
 - id: python-l9-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Budi membuat class Player dengan method add_xp. Tetapi saat ia memanggil p.add_xp(50),
     programnya berhenti dengan TypeError: Player.add_xp() takes 1 positional argument but 2 were given.
   code: |

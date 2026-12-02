@@ -110,7 +110,7 @@
 
 - id: python-l1-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Rina sedang membuat aplikasi kuis. Skor pengguna disimpan sebagai teks: score = "80".
     Ia ingin menambahkan 10 poin bonus dan menampilkan 90.
   prompt: Baris mana yang menampilkan 90?

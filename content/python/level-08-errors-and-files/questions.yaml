@@ -142,7 +142,7 @@
 
 - id: python-l8-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Rina menyimpan skor ke file setiap kali kuis selesai. Setelah tiga kuis, ia membuka
     scores.txt, tetapi isinya hanya skor yang terakhir.
   code: |

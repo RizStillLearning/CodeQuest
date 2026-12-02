@@ -118,7 +118,7 @@
 
 - id: java-l6-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Dimas membuat kuis. Pengguna mengetik jawaban "  JAVA  ", tetapi programnya menampilkan
     Salah, padahal Dimas sudah memanggil trim() dan toLowerCase().
   code: |

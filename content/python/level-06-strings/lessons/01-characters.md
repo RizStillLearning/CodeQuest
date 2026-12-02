@@ -39,7 +39,7 @@ Seperti list, setiap karakter punya indeks yang dimulai dari 0.
 - `word[0]` adalah karakter pertama, dan `word[-1]` karakter terakhir.
 - `len(word)` adalah jumlah karakternya. Spasi juga dihitung.
 
-## Mengambil potongan teks (slicing)
+## Mengambil potongan string (slicing)
 
 `word[awal:akhir]` mengambil karakter dari indeks `awal` sampai **sebelum** `akhir`:
 
@@ -82,6 +82,6 @@ mengubahnya, buat string baru, misalnya `word = "M" + word[1:]`, yang menghasilk
 ## Ingat
 
 - String adalah deretan karakter, dengan indeks yang dimulai dari 0.
-- `len(teks)` menghitung jumlah karakter, termasuk spasi.
-- `teks[awal:akhir]` mengambil potongan teks. Indeks `akhir` tidak ikut.
+- `len(string)` menghitung jumlah karakter, termasuk spasi.
+- `string[awal:akhir]` mengambil potongan string. Indeks `akhir` tidak ikut.
 - Isi string tidak bisa diubah. Buat string baru jika perlu.

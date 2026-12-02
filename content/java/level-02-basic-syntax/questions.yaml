@@ -134,7 +134,7 @@
 
 - id: java-l2-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Siti membuat hitung mundur sebelum kuis dimulai. Programnya seharusnya menampilkan
     3, 2, 1, tetapi malah terus menampilkan 3 dan tidak pernah berhenti.
   code: |

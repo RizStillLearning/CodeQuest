@@ -165,7 +165,7 @@
 
 - id: java-l4-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Siti menulis method untuk menentukan nilai huruf. Menurutnya, ketiga kondisi sudah
     mencakup semua skor. Tetapi programnya tidak bisa dijalankan, dan muncul error
     missing return statement.

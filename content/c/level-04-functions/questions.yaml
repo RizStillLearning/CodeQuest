@@ -181,7 +181,7 @@
 
 - id: c-l4-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Andi membuat fungsi untuk menambah 10 XP bonus. Ia memanggil fungsinya, tetapi XP yang
     ditampilkan tetap 50, bukan 60.
   code: |
