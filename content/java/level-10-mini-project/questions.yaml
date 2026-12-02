@@ -217,7 +217,7 @@
 
 - id: java-l10-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Siti mengetik println sebagai jawaban, dan jawabannya memang benar. Tetapi programnya
     tetap menampilkan Salah.
   input: "println"

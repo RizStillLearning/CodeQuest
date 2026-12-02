@@ -135,7 +135,7 @@
 
 - id: java-l5-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Siti ingin menampilkan semua skor kuisnya. Tetapi yang muncul bukan angka-angkanya,
     melainkan teks aneh seperti [I@6d06d69c.
   code: |

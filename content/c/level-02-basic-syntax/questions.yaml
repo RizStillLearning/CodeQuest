@@ -136,7 +136,7 @@
 
 - id: c-l2-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Rina ingin menampilkan Sempurna! hanya jika skor kuisnya tepat 100.
     Skornya hanya 50, tetapi programnya tetap menampilkan Sempurna!
   code: |

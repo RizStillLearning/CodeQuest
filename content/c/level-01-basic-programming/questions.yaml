@@ -118,7 +118,7 @@
 
 - id: c-l1-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Andi menghitung rata-rata dari tiga nilai kuisnya. Totalnya 250,
     jadi rata-rata sebenarnya 83.33, tetapi kodenya menampilkan 83.00.
   code: |

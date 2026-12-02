@@ -124,7 +124,7 @@
 
 - id: python-l6-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Rina ingin menampilkan sapaan dengan nama pengguna. Tetapi yang muncul justru tulisan
     Halo, {name}! apa adanya, bukan nama penggunanya.
   code: |

@@ -169,7 +169,7 @@
 
 - id: c-l9-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Andi membaca skor kuis dari file scores.txt, yang berisi 80, 95, dan 70 di baris yang
     berbeda. Totalnya seharusnya 245, tetapi programnya menampilkan 315.
   code: |

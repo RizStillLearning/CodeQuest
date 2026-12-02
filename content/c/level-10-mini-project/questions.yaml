@@ -206,7 +206,7 @@
 
 - id: c-l10-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Andi menyelesaikan kuis dan mendapat 50 XP, dan layar menampilkan Total XP: 50.
     Tetapi setiap kali programnya dijalankan lagi, XP yang dimuat dari file tetap 0.
   code: |

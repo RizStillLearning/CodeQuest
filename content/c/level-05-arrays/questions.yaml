@@ -140,7 +140,7 @@
 
 - id: c-l5-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Andi menjumlahkan lima skor kuis. Totalnya seharusnya 400, tetapi programnya
     menampilkan angka yang aneh.
   code: |

@@ -140,7 +140,7 @@
 
 - id: java-l3-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Andi membuat form pendaftaran kuis yang menanyakan umur, lalu nama. Tetapi setelah
     Andi mengetik umur dan menekan Enter, program langsung selesai tanpa menunggu nama diketik.
   code: |

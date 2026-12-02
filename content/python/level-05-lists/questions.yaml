@@ -127,7 +127,7 @@
 
 - id: python-l5-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Rina ingin menampilkan skor kuis terakhir dari sebuah list. Tetapi programnya
     berhenti dengan IndexError: list index out of range.
   code: |

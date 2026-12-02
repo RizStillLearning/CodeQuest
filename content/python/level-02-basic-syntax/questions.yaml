@@ -125,7 +125,7 @@
 
 - id: python-l2-q10
   type: case_study
-  scenario: |-
+  scenario: >-
     Budi membuat fitur lencana. Pengguna dengan XP 250 seharusnya mendapat lencana Emas,
     tetapi kode ini malah menampilkan Perak.
   code: |
