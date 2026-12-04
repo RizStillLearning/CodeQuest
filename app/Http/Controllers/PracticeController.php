@@ -4,11 +4,16 @@ namespace App\Http\Controllers;
 
 use App\Content\Language;
 use App\Content\Level;
+use App\Content\Question;
+use App\Content\QuestionType;
 use App\Models\Completion;
 use App\Models\XpAward;
+use App\Piston\Piston;
+use App\Piston\PistonUnavailable;
 use App\Progress\LearnerProgress;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -17,9 +22,19 @@ use Illuminate\View\View;
  * the browser, and each one is saved as soon as it's given. The practice is done,
  * and the next level unlocks, once every question is answered with at least the
  * level's minimum score. Each question gives its XP for its first correct answer.
+ * A write_code answer is a program: Piston runs it, and it's correct when it prints
+ * the question's `answer`. A question with a `check` then runs it again with other
+ * starting values, so a program that prints the answer directly instead of computing
+ * it fails. Before answering, learners can run their code to see what it prints;
+ * only the answer is graded.
  */
 class PracticeController extends Controller
 {
+    // Each run takes a moment of the Piston server, so one learner can't keep it busy.
+    private const RUNS_PER_MINUTE = 20;
+
+    private const PISTON_DOWN = 'Kodemu belum bisa dijalankan karena ada gangguan di server. Kodemu masih ada di editor, coba lagi sebentar lagi.';
+
     public function show(Request $request, Language $language, Level $level, int $number): View
     {
         $question = $level->questions[$number - 1] ?? abort(404);
@@ -42,10 +57,43 @@ class PracticeController extends Controller
             'nextLabel' => $isLast ? 'Lihat hasil' : 'Soal berikutnya',
             // Set by answer() only when this answer earned new XP.
             'xpEarned' => $request->session()->get('xpEarned'),
+            // Set by run(): what the learner's code printed, before they answer.
+            'run' => $request->session()->get('run'),
         ]);
     }
 
-    public function answer(Request $request, Language $language, Level $level, int $number): RedirectResponse
+    /**
+     * Runs a write_code answer without grading it, so the learner can check it first.
+     */
+    public function run(Request $request, Piston $piston, Language $language, Level $level, int $number): RedirectResponse
+    {
+        $question = $level->questions[$number - 1] ?? abort(404);
+        $this->ensureUnlocked(LearnerProgress::of($request->user(), $language)->isPracticeOpen($level), $language);
+        abort_unless($question->type->expectsProgram(), 404);
+
+        $code = $request->validate(['answer' => $this->answerRules($question)])['answer'];
+        // Back to the editor, with the output right under it.
+        $back = redirect()->to(route('practice.show', [$language->key, $level->order, $number]).'#cq-editor')->withInput();
+        $limit = "code-runs:{$request->user()->id}";
+
+        if (RateLimiter::tooManyAttempts($limit, self::RUNS_PER_MINUTE)) {
+            return $back->withErrors(['answer' => 'Kamu menjalankan kode terlalu sering. Tunggu '.RateLimiter::availableIn($limit).' detik, lalu coba lagi.']);
+        }
+
+        RateLimiter::hit($limit);
+
+        try {
+            $result = $piston->run($language->key, $code);
+        } catch (PistonUnavailable $e) {
+            report($e);
+
+            return $back->withErrors(['answer' => self::PISTON_DOWN]);
+        }
+
+        return $back->with('run', ['output' => $result->output, 'error' => $result->error]);
+    }
+
+    public function answer(Request $request, Piston $piston, Language $language, Level $level, int $number): RedirectResponse
     {
         $question = $level->questions[$number - 1] ?? abort(404);
         $user = $request->user();
@@ -58,16 +106,43 @@ class PracticeController extends Controller
             return $redirect;
         }
 
-        $answer = $request->validate([
-            'answer' => $question->type->hasOptions()
-                ? ['required', 'string', Rule::in($question->options)]
-                : ['required', 'string', 'max:1000'],
-        ])['answer'];
-        $correct = $question->isCorrect($answer);
+        $answer = $request->validate(['answer' => $this->answerRules($question)])['answer'];
+        $result = $check = null;
+
+        if ($question->type->expectsProgram()) {
+            $changed = $question->check?->missing($answer) ?? [];
+
+            // Not graded, like a form error: the check needs the given code to replace its values.
+            if ($changed !== []) {
+                return $redirect->withInput()->withErrors(['answer' => 'Kode yang sudah diberikan jangan diubah atau dihapus: '.implode(', ', $changed).'. Kembalikan seperti semula, lalu kirim lagi.']);
+            }
+
+            try {
+                $result = $piston->run($language->key, $answer);
+                $correct = $result->error === null && $question->isCorrect($result->output);
+
+                // A wrong output is wrong already; the check only catches a right one printed directly.
+                if ($correct && $question->check !== null) {
+                    $check = $piston->run($language->key, $question->check->program($answer));
+                    $correct = $check->error === null && $question->passesCheck($check->output);
+                }
+            } catch (PistonUnavailable $e) {
+                report($e);
+
+                // Nothing is saved: the code wasn't checked, so it isn't wrong either.
+                return $redirect->withInput()->withErrors(['answer' => self::PISTON_DOWN]);
+            }
+        } else {
+            $correct = $question->isCorrect($answer);
+        }
 
         $user->answers()->create([
             'question_id' => $question->id,
             'answer' => $answer,
+            'output' => $result?->output,
+            'error' => $result?->error,
+            'check_output' => $check?->output,
+            'check_error' => $check?->error,
             'correct' => $correct,
         ]);
 
@@ -127,6 +202,15 @@ class PracticeController extends Controller
             'nextLevel' => $nextLevel && $progress->isLevelOpen($nextLevel) ? $nextLevel : null,
             'nextLevelUrl' => $nextLevel ? route('levels.show', [$language->key, $nextLevel->order]) : null,
         ]);
+    }
+
+    private function answerRules(Question $question): array
+    {
+        return match ($question->type) {
+            QuestionType::MultipleChoice, QuestionType::CaseStudy => ['required', 'string', Rule::in($question->options)],
+            QuestionType::WriteCode => ['required', 'string', 'max:5000'],
+            default => ['required', 'string', 'max:1000'],
+        };
     }
 
     /**

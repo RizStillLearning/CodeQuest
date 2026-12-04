@@ -9,6 +9,8 @@ final readonly class Question
      * @param  list<string>  $options  choices for multiple_choice and case_study
      * @param  list<string>  $alsoAccept  other correct answers for fill_in
      * @param  ?string  $input  what the user types when predict_output code reads keyboard input
+     * @param  ?string  $solution  a correct program for write_code, whose output is `answer`
+     * @param  ?Check  $check  for write_code that starts with given values: a second run with other values
      */
     public function __construct(
         public string $id,
@@ -23,6 +25,8 @@ final readonly class Question
         public array $options = [],
         public array $alsoAccept = [],
         public ?string $input = null,
+        public ?string $solution = null,
+        public ?Check $check = null,
     ) {}
 
     /**
@@ -37,20 +41,34 @@ final readonly class Question
     }
 
     /**
-     * Server-side check for practice answers. Same rule as content/README.md:
-     * compare after trimming the start and end; line endings don't matter.
+     * Server-side check for practice answers, and for what a write_code program
+     * printed. Same rule as content/README.md: compare after trimming the start and
+     * end, and the end of every line; line endings don't matter.
      */
     public function isCorrect(string $answer): bool
     {
-        $normalize = fn (string $text) => trim(str_replace("\r\n", "\n", $text));
-
         foreach ($this->acceptedAnswers() as $accepted) {
-            if ($normalize($accepted) === $normalize($answer)) {
+            if (self::normalize($accepted) === self::normalize($answer)) {
                 return true;
             }
         }
 
         return false;
+    }
+
+    /**
+     * Whether what the program printed in the check run is the check's answer,
+     * compared like isCorrect().
+     */
+    public function passesCheck(string $output): bool
+    {
+        return self::normalize($this->check->answer) === self::normalize($output);
+    }
+
+    // Spaces at the end of a line can't be seen, so they never make an answer wrong.
+    private static function normalize(string $text): string
+    {
+        return trim(preg_replace('/[ \t]+$/m', '', str_replace("\r\n", "\n", $text)));
     }
 
     public function expectsMultilineAnswer(): bool

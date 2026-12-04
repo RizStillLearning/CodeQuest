@@ -13,9 +13,14 @@ theoretical, losing motivation, and not knowing what to learn next.
 - **Learning path:** one node per level. Each level opens a page with its lessons and
   practice, also drawn as a path.
 - **Lessons:** start with a code example and its output, then explain.
-- **Practice:** four question types (predict the output, fill in the code, multiple
-  choice, and case studies). Answers are checked on the server, and every answer gets
-  an explanation, right or wrong.
+- **Practice:** five question types (predict the output, fill in the code, multiple
+  choice, case studies, and writing code). Answers are checked on the server, and every
+  answer gets an explanation, right or wrong. In "Tulis Kode" questions the learner
+  writes a whole program in an editor, runs it as often as they like, and sends it; it's
+  correct when it prints the expected output. When the question gives starting values
+  or code to change, the program is run again with other values, so printing the
+  expected output directly doesn't pass. The code runs on a Piston server
+  ([see below](#running-learners-code-piston)).
 - **Unlocking in order:** each lesson, then the level's practice, then the next level.
   The practice passes with at least the level's minimum score (70% for now), and
   finished steps stay open for review.
@@ -38,6 +43,7 @@ Not built yet: the forum. Its page shows "segera hadir".
 - Blade views with Bootstrap 5.3, built with Vite
 - MySQL (via XAMPP) for development
 - PHPUnit for tests, on an in-memory SQLite database
+- [Piston](https://github.com/engineer-man/piston) in Docker, to run the code learners write
 
 ## Getting started
 
@@ -80,6 +86,44 @@ You need PHP 8.3, Composer, Node.js, and MySQL (XAMPP works).
    `pcntl` extension; the rest keeps running. You can also run `php artisan serve` and
    `npm run dev` in two terminals instead.
 
+## Running learners' code (Piston)
+
+"Tulis Kode" questions run the learner's program on Piston, an open-source code runner.
+The public Piston API only serves approved projects, so CodeQuest uses its own Piston
+server in Docker. Without it the rest of the site works, but running or sending a
+"Tulis Kode" answer shows an error and saves nothing.
+
+1. Install Docker (on Windows, Docker Desktop with the WSL 2 backend) and start Piston:
+
+   ```bash
+   docker run --privileged -dit -p 2000:2000 -v piston-data:/piston --name piston_api ghcr.io/engineer-man/piston
+   ```
+
+   Piston needs `--privileged` to sandbox the programs it runs, and the `piston-data`
+   volume keeps the installed languages when the container is recreated. After a
+   restart, `docker start piston_api` brings it back.
+
+2. Install the three languages (the `gcc` package provides C):
+
+   ```bash
+   for language in python java gcc; do
+     curl -X POST http://localhost:2000/api/v2/packages \
+       -H "Content-Type: application/json" \
+       -d "{\"language\":\"$language\",\"version\":\"*\"}"
+   done
+   ```
+
+   `curl http://localhost:2000/api/v2/runtimes` lists what is installed.
+
+3. `.env` already points at this server (`PISTON_URL=http://localhost:2000/api/v2`).
+   Set `PISTON_TOKEN` only for a Piston server behind a proxy that asks for a bearer token.
+
+4. Check that every "Tulis Kode" solution prints its expected output on this server:
+
+   ```bash
+   php artisan content:check-solutions
+   ```
+
 ## Commands
 
 | Command | What it does |
@@ -89,6 +133,7 @@ You need PHP 8.3, Composer, Node.js, and MySQL (XAMPP works).
 | `composer test` | Run all tests |
 | `php artisan test --filter=ProgressTest` | Run one test class |
 | `php artisan migrate` | Apply new migrations |
+| `php artisan content:check-solutions` | Run every "Tulis Kode" solution on Piston and check what it prints |
 | `npm run build` | Build the frontend assets |
 | `./vendor/bin/pint --dirty` | Format the PHP files you changed |
 
@@ -110,7 +155,8 @@ The file formats and writing rules are in [`content/README.md`](content/README.m
 The site reads the files on every request, so a saved change shows up on the next page
 refresh. Run `composer test` after editing: the tests check every file against those
 rules, open every lesson and question page, and confirm that each question's own
-answer is accepted.
+answer is accepted. The tests never reach a real Piston server, so after changing a
+"Tulis Kode" question also run `php artisan content:check-solutions`.
 
 ## Project structure
 
@@ -118,6 +164,7 @@ answer is accepted.
 |---|---|
 | `app/Content/` | Reads `content/` into languages, levels, lessons, and questions |
 | `app/Progress/` | The unlock rule: what a learner has done and what they may open |
+| `app/Piston/` | Runs learners' code on the Piston server |
 | `app/Http/Controllers/` | One controller per page |
 | `app/ViewModels/` | Display logic for the learning paths |
 | `app/Models/` | Users, completed steps, and saved answers |

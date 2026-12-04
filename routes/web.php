@@ -27,6 +27,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/latihan/ulangi', [PracticeController::class, 'restart'])->name('practice.restart');
         Route::get('/latihan/{number}', [PracticeController::class, 'show'])->whereNumber('number')->name('practice.show');
         Route::post('/latihan/{number}', [PracticeController::class, 'answer'])->whereNumber('number')->name('practice.answer');
+        Route::post('/latihan/{number}/jalankan', [PracticeController::class, 'run'])->whereNumber('number')->name('practice.run');
     });
 
     Route::get('/progres', ProgressController::class)->name('progress');

@@ -1,4 +1,4 @@
-{{-- Data comes from PracticeController@show. $attempt is the saved App\Models\Answer, or null until the question is answered; $xpEarned is set right after an answer earned new XP. --}}
+{{-- Data comes from PracticeController@show. $attempt is the saved App\Models\Answer, or null until the question is answered; $xpEarned is set right after an answer earned new XP; $run (output, error) is set right after a write_code program was run. --}}
 @extends('layouts.app')
 
 @section('title', 'Latihan soal · CodeQuest')
@@ -19,7 +19,10 @@
 
                 <h1 class="cq-study-title" id="cq-question-prompt">{{ $question->prompt }}</h1>
 
-                @if ($question->code)
+                @if ($question->type->expectsProgram())
+                    <p class="cq-answer-label">Output yang diharapkan</p>
+                    <pre class="cq-answer cq-expected-output">{{ $question->answer }}</pre>
+                @elseif ($question->code)
                     @include('partials.code-block', ['code' => $question->code, 'fileName' => $language->fileName, 'input' => $question->input])
                 @endif
 
@@ -27,7 +30,30 @@
                     <form method="POST" action="{{ route('practice.answer', [$language->key, $level->order, $number]) }}" data-submit-once novalidate>
                         @csrf
 
-                        @if ($question->type->hasOptions())
+                        @if ($question->type->expectsProgram())
+                            @if ($question->check)
+                                <p class="cq-editor-hint">Saat dikirim, programmu juga dijalankan dengan nilai yang berbeda dari soal. Jadi jangan langsung menulis outputnya, tetapi buat kodemu yang menghasilkannya.</p>
+                            @endif
+                            {{-- No autocomplete="off": it would stop browsers from bringing the code back after a reload. --}}
+                            <figure class="cq-code cq-editor" id="cq-editor">
+                                <figcaption class="cq-code-bar">
+                                    <span class="cq-code-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                                    <label class="cq-code-file" for="answer">{{ $language->fileName }}</label>
+                                    @if ($question->code)
+                                        {{-- Shown by code-editor.js, which puts data-code back in the editor. --}}
+                                        <button type="button" class="cq-code-reset" data-code-reset="answer" data-code="{{ $question->code }}"
+                                                data-confirm="Kembalikan editor ke kode awal soal? Kode yang sudah kamu tulis akan hilang." hidden>
+                                            <i class="pixelart-icons-font-undo" aria-hidden="true"></i> Reset kode
+                                        </button>
+                                    @endif
+                                </figcaption>
+                                <textarea id="answer" name="answer" rows="{{ max(8, substr_count(trim(old('answer', $question->code ?? '')), "\n") + 4) }}"
+                                          @class(['cq-editor-input', 'is-invalid' => $errors->has('answer')])
+                                          autocapitalize="off" spellcheck="false" wrap="off" data-code-editor
+                                          aria-describedby="cq-editor-hint @error('answer') answer-error @enderror">{{ old('answer', $question->code) }}</textarea>
+                            </figure>
+                            <p class="cq-editor-hint" id="cq-editor-hint">Tab menambah 4 spasi. Untuk keluar dari editor dengan keyboard, tekan Esc lalu Tab.</p>
+                        @elseif ($question->type->hasOptions())
                             <fieldset class="cq-choices" @error('answer') aria-describedby="answer-error" @enderror>
                                 <legend class="visually-hidden">Pilih jawaban</legend>
                                 @foreach ($question->options as $option)
@@ -56,10 +82,41 @@
                             <p class="invalid-feedback d-block" id="answer-error">{{ $message }}</p>
                         @enderror
 
-                        <button type="submit" class="btn btn-primary btn-lg mt-3" data-loading-text="Memeriksa…">Cek jawaban</button>
+                        @if ($question->type->expectsProgram())
+                            @if ($run)
+                                <div class="cq-run" role="status">
+                                    <p class="cq-answer-label">Output kodemu</p>
+                                    @include('partials.program-output', ['output' => $run['output'], 'error' => $run['error'], 'correct' => null])
+                                </div>
+                            @endif
+
+                            <div class="cq-editor-actions">
+                                <button type="submit" class="btn btn-ghost btn-lg" formaction="{{ route('practice.run', [$language->key, $level->order, $number]) }}" data-loading-text="Menjalankan…">
+                                    <i class="pixelart-icons-font-play" aria-hidden="true"></i> Jalankan
+                                </button>
+                                <button type="submit" class="btn btn-primary btn-lg" data-loading-text="Memeriksa…">Kirim jawaban</button>
+                            </div>
+                            <p class="cq-editor-hint">Tekan Jalankan untuk melihat output kodemu. Jawabanmu baru dinilai saat kamu menekan Kirim jawaban.</p>
+                        @else
+                            <button type="submit" class="btn btn-primary btn-lg mt-3" data-loading-text="Memeriksa…">Cek jawaban</button>
+                        @endif
                     </form>
                 @else
-                    @if ($question->type->hasOptions())
+                    @if ($question->type->expectsProgram())
+                        <p class="cq-answer-label">Kodemu</p>
+                        @include('partials.code-block', ['code' => $attempt->answer, 'fileName' => $language->fileName])
+                        <p class="cq-answer-label">Output kodemu</p>
+                        @include('partials.program-output', ['output' => $attempt->output, 'error' => $attempt->error, 'correct' => $attempt->correct || $attempt->failedCheck()])
+                        @if ($attempt->failedCheck())
+                            <p class="cq-answer-label">Output kodemu dengan nilai lain</p>
+                            @include('partials.program-output', ['output' => $attempt->check_output, 'error' => $attempt->check_error, 'correct' => false])
+                            <p class="cq-answer-label">Output yang diharapkan dengan nilai lain</p>
+                            <pre class="cq-answer is-correct">{{ $question->check->answer }}</pre>
+                        @elseif (! $attempt->correct)
+                            <p class="cq-answer-label">Output yang diharapkan</p>
+                            <pre class="cq-answer is-correct">{{ $question->answer }}</pre>
+                        @endif
+                    @elseif ($question->type->hasOptions())
                         <ul class="cq-choices">
                             @foreach ($question->options as $option)
                                 <li @class([
@@ -91,6 +148,9 @@
                                 <i class="pixelart-icons-font-close" aria-hidden="true"></i> Belum tepat.
                             @endif
                         </p>
+                        @if ($attempt->failedCheck())
+                            <p>Outputmu sudah benar untuk nilai di soal, tetapi belum benar saat programmu dijalankan lagi dengan <code>{{ implode(', ', $question->check->replace) }}</code>. Jangan langsung menulis outputnya, tetapi buat kodemu yang menghasilkannya.</p>
+                        @endif
                         <p class="mb-0">{{ $question->explanation }}</p>
                         @if ($xpEarned)
                             <p class="cq-xp-earned mt-3 mb-0">
@@ -100,6 +160,11 @@
                             <p class="cq-xp-note">XP soal ini sudah pernah kamu dapatkan.</p>
                         @endif
                     </div>
+
+                    @if ($question->type->expectsProgram())
+                        <p class="cq-answer-label mt-4">Contoh jawaban</p>
+                        @include('partials.code-block', ['code' => $question->solution, 'fileName' => $language->fileName])
+                    @endif
 
                     <div class="cq-study-nav">
                         <a href="{{ $nextUrl }}" class="btn btn-primary btn-lg ms-auto">

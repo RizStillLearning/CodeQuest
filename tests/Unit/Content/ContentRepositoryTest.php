@@ -184,6 +184,135 @@ class ContentRepositoryTest extends TestCase
         $this->assertSame('7', $this->repository('python')->findQuestion('python-l1-q01')?->input);
     }
 
+    public function test_write_code_question_has_starter_code_and_a_solution(): void
+    {
+        $this->writeLevel('python', 'level-01-basics', order: 1);
+        $this->write('python/level-01-basics/questions.yaml', <<<'YAML'
+            - id: python-l1-q01
+              type: write_code
+              prompt: Tampilkan Halo.
+              code: |
+                # Tulis kodemu di bawah ini
+              answer: "Halo"
+              solution: |
+                print("Halo")
+              explanation: >-
+                print() menampilkan teks.
+              xp: 15
+            YAML);
+
+        $question = $this->repository('python')->findQuestion('python-l1-q01');
+
+        $this->assertTrue($question->type->expectsProgram());
+        $this->assertSame("# Tulis kodemu di bawah ini\n", $question->code);
+        $this->assertSame("print(\"Halo\")\n", $question->solution);
+    }
+
+    public function test_write_code_question_can_have_a_check_with_other_values(): void
+    {
+        $this->writeLevel('python', 'level-01-basics', order: 1);
+        $this->write('python/level-01-basics/questions.yaml', <<<'YAML'
+            - id: python-l1-q01
+              type: write_code
+              prompt: Tambahkan bonus ke xp.
+              code: |
+                xp = 80
+                bonus = 15
+              answer: "95"
+              solution: |
+                xp = 80
+                bonus = 15
+                print(xp + bonus)
+              check:
+                replace:
+                  "xp = 80": "xp = 50"
+                  "bonus = 15": "bonus = 20"
+                answer: "70"
+              explanation: >-
+                xp + bonus menjumlahkan keduanya.
+              xp: 15
+            YAML);
+
+        $check = $this->repository('python')->findQuestion('python-l1-q01')->check;
+
+        $this->assertSame(['xp = 80' => 'xp = 50', 'bonus = 15' => 'bonus = 20'], $check->replace);
+        $this->assertSame('70', $check->answer);
+    }
+
+    public function test_check_that_is_not_pairs_of_text_is_rejected(): void
+    {
+        $this->writeLevel('python', 'level-01-basics', order: 1);
+        $this->write('python/level-01-basics/questions.yaml', <<<'YAML'
+            - id: python-l1-q01
+              type: write_code
+              prompt: Tambahkan 25 ke coins.
+              code: |
+                coins = 100
+              answer: "125"
+              solution: |
+                coins = 100
+                print(coins + 25)
+              check:
+                replace:
+                  - "coins = 37"
+                answer: "62"
+              explanation: >-
+                coins + 25 memakai nilai coins.
+              xp: 15
+            YAML);
+
+        $this->expectException(ContentException::class);
+        $this->expectExceptionMessage('field `check.replace`');
+
+        $this->repository('python')->languages();
+    }
+
+    public function test_check_without_an_answer_is_rejected(): void
+    {
+        $this->writeLevel('python', 'level-01-basics', order: 1);
+        $this->write('python/level-01-basics/questions.yaml', <<<'YAML'
+            - id: python-l1-q01
+              type: write_code
+              prompt: Tambahkan 25 ke coins.
+              code: |
+                coins = 100
+              answer: "125"
+              solution: |
+                coins = 100
+                print(coins + 25)
+              check:
+                replace:
+                  "coins = 100": "coins = 37"
+              explanation: >-
+                coins + 25 memakai nilai coins.
+              xp: 15
+            YAML);
+
+        $this->expectException(ContentException::class);
+        $this->expectExceptionMessage('field `check.answer`');
+
+        $this->repository('python')->languages();
+    }
+
+    public function test_write_code_question_without_a_solution_is_rejected(): void
+    {
+        $this->writeLevel('python', 'level-01-basics', order: 1);
+        $this->write('python/level-01-basics/questions.yaml', <<<'YAML'
+            - id: python-l1-q01
+              type: write_code
+              prompt: Tampilkan Halo.
+              answer: "Halo"
+              explanation: >-
+                print() menampilkan teks.
+              xp: 15
+            YAML);
+
+        $this->expectException(ContentException::class);
+        $this->expectExceptionMessage('field `solution`');
+
+        $this->repository('python')->languages();
+    }
+
     public function test_invalid_yaml_throws_a_content_exception_naming_the_file(): void
     {
         $this->write('python/level-01-basics/level.yaml', "id: [not closed\n");

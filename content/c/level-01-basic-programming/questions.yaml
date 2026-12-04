@@ -12,6 +12,31 @@
     di tempat kamu ingin baris berakhir.
   xp: 5
 
+- id: c-l1-q11
+  type: write_code
+  prompt: Tulis kode yang menampilkan Halo, CodeQuest! di layar.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        // Tulis kodemu di sini
+
+        return 0;
+    }
+  answer: "Halo, CodeQuest!"
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        printf("Halo, CodeQuest!\n");
+
+        return 0;
+    }
+  explanation: >-
+    printf() menampilkan teks di dalam tanda kurung, dan \n di akhir teks memindahkan output ke
+    baris baru. Teksnya diapit tanda kutip dua, dan perintahnya diakhiri ;.
+  xp: 10
+
 - id: c-l1-q02
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -25,6 +50,45 @@
   explanation: >-
     printf pertama tidak punya \n, jadi "Quest" berlanjut di baris yang sama.
     \n setelah "Quest" pindah ke baris baru sebelum "!".
+  xp: 10
+
+- id: c-l1-q12
+  type: write_code
+  prompt: Tambahkan \n di tempat yang tepat agar outputnya seperti di bawah.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        printf("Code");
+        printf("Quest");
+        printf("Selesai");
+
+        return 0;
+    }
+  answer: |-
+    CodeQuest
+    Selesai
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        printf("Code");
+        printf("Quest\n");
+        printf("Selesai\n");
+
+        return 0;
+    }
+  check:
+    replace:
+      '"Code"': '"Kode"'
+      "Quest": "Misi"
+      "Selesai": "Tamat"
+    answer: |-
+      KodeMisi
+      Tamat
+  explanation: >-
+    printf tidak pindah baris sendiri. Code dan Quest harus tetap di baris yang sama, jadi \n
+    baru ditulis setelah Quest. Selesai juga diberi \n agar baris terakhirnya ditutup dengan rapi.
   xp: 10
 
 - id: c-l1-q03
@@ -43,6 +107,36 @@
     compiler tidak tahu apa itu printf.
   xp: 10
 
+- id: c-l1-q13
+  type: write_code
+  prompt: Tulis kode yang menampilkan tiga baris ini, persis seperti contohnya.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        // Tulis kodemu di sini
+
+        return 0;
+    }
+  answer: |-
+    Nama: Siti
+    Bahasa: C
+    Level: 1
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        printf("Nama: Siti\n");
+        printf("Bahasa: C\n");
+        printf("Level: 1\n");
+
+        return 0;
+    }
+  explanation: >-
+    Setiap baris butuh \n di akhir teksnya. Tanpa \n, ketiga teks akan menyambung menjadi satu
+    baris panjang.
+  xp: 10
+
 - id: c-l1-q04
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -55,6 +149,32 @@
   explanation: >-
     xp dimulai dari 50, menjadi 60, lalu 65. Setiap baris memakai nilai saat ini untuk menghitung nilai barunya.
   xp: 10
+
+- id: c-l1-q14
+  type: write_code
+  prompt: Buat variabel int age berisi 19, lalu tampilkan Umur 19 tahun dengan placeholder %d.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        // Tulis kodemu di sini
+
+        return 0;
+    }
+  answer: "Umur 19 tahun"
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int age = 19;
+        printf("Umur %d tahun\n", age);
+
+        return 0;
+    }
+  explanation: >-
+    %d memesan tempat untuk sebuah int di dalam teks. Variabelnya ditulis setelah teks,
+    dipisahkan koma, dan nilainya muncul tepat di posisi %d.
+  xp: 15
 
 - id: c-l1-q05
   type: multiple_choice
@@ -69,6 +189,37 @@
     %d menampilkan int. %f untuk double, %c untuk satu char, dan %s untuk teks.
   xp: 5
 
+- id: c-l1-q15
+  type: write_code
+  prompt: Tambahkan 25 ke coins, lalu tampilkan nilai coins yang baru.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int coins = 100;
+
+        return 0;
+    }
+  answer: "125"
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int coins = 100;
+        coins = coins + 25;
+        printf("%d\n", coins);
+
+        return 0;
+    }
+  check:
+    replace:
+      "coins = 100": "coins = 37"
+    answer: "62"
+  explanation: >-
+    coins = coins + 25; memakai nilai coins saat ini, yaitu 100, lalu menyimpan hasilnya kembali
+    ke coins. Tipe int tidak ditulis lagi, karena variabelnya sudah dibuat sebelumnya.
+  xp: 15
+
 - id: c-l1-q06
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -78,6 +229,40 @@
   explanation: >-
     7 dan 2 sama-sama int, jadi C melakukan pembagian bilangan bulat dan membuang bagian desimalnya. 3.5 menjadi 3.
   xp: 10
+
+- id: c-l1-q16
+  type: write_code
+  prompt: "Tampilkan Total XP: 100 dari jumlah quiz_xp dan lesson_xp."
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int quiz_xp = 40;
+        int lesson_xp = 60;
+
+        return 0;
+    }
+  answer: "Total XP: 100"
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int quiz_xp = 40;
+        int lesson_xp = 60;
+        int total = quiz_xp + lesson_xp;
+        printf("Total XP: %d\n", total);
+
+        return 0;
+    }
+  check:
+    replace:
+      "quiz_xp = 40": "quiz_xp = 25"
+      "lesson_xp = 60": "lesson_xp = 30"
+    answer: "Total XP: 55"
+  explanation: >-
+    Jumlahkan kedua angka itu ke variabel total, lalu tampilkan total di posisi %d. Dengan nama
+    variabel, hasilnya tetap benar walaupun nilai XP-nya diganti.
+  xp: 15
 
 - id: c-l1-q07
   type: predict_output
@@ -91,6 +276,36 @@
     jumlah desimalnya: %.1f menampilkan 2.5.
   xp: 10
 
+- id: c-l1-q17
+  type: write_code
+  prompt: Tampilkan harga dari price dengan tepat 2 angka di belakang titik, seperti contohnya.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        double price = 12.5;
+
+        return 0;
+    }
+  answer: "Harga: 12.50"
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        double price = 12.5;
+        printf("Harga: %.2f\n", price);
+
+        return 0;
+    }
+  check:
+    replace:
+      "price = 12.5": "price = 8.4"
+    answer: "Harga: 8.40"
+  explanation: >-
+    %f menampilkan 6 angka desimal, jadi hasilnya 12.500000. %.2f membatasinya menjadi 2 angka,
+    sehingga yang tampil 12.50.
+  xp: 15
+
 - id: c-l1-q08
   type: fill_in
   prompt: Lengkapi placeholder agar kode menampilkan huruf A.
@@ -101,6 +316,40 @@
   explanation: >-
     %c adalah placeholder untuk satu char.
   xp: 10
+
+- id: c-l1-q18
+  type: write_code
+  prompt: Tampilkan Siti mendapat nilai A memakai name dan grade.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        char name[] = "Siti";
+        char grade = 'A';
+
+        return 0;
+    }
+  answer: "Siti mendapat nilai A"
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        char name[] = "Siti";
+        char grade = 'A';
+        printf("%s", name);
+        printf(" mendapat nilai %c\n", grade);
+
+        return 0;
+    }
+  check:
+    replace:
+      'name[] = "Siti"': 'name[] = "Budi"'
+      "grade = 'A'": "grade = 'B'"
+    answer: "Budi mendapat nilai B"
+  explanation: >-
+    Teks ditampilkan dengan %s dan satu karakter dengan %c. printf pertama tidak memakai \n,
+    jadi printf kedua melanjutkan di baris yang sama, diawali spasi.
+  xp: 15
 
 - id: c-l1-q09
   type: multiple_choice
@@ -115,6 +364,39 @@
     Satu karakter ditulis di dalam tanda kutip satu. Tanda kutip dua membuat teks (string),
     dan tanpa tanda kutip, C mengira B adalah nama variabel.
   xp: 5
+
+- id: c-l1-q19
+  type: write_code
+  prompt: Tampilkan rata-rata dari total dibagi count dengan 2 angka di belakang titik.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int total = 9;
+        int count = 4;
+
+        return 0;
+    }
+  answer: "2.25"
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int total = 9;
+        int count = 4;
+        printf("%.2f\n", (double) total / count);
+
+        return 0;
+    }
+  check:
+    replace:
+      "total = 9": "total = 7"
+      "count = 4": "count = 2"
+    answer: "3.50"
+  explanation: >-
+    total dan count sama-sama int, jadi total / count menghasilkan 2, bukan 2.25. Ubah salah
+    satunya menjadi double dulu dengan (double) total, baru dibagi, lalu tampilkan dengan %.2f.
+  xp: 15
 
 - id: c-l1-q10
   type: case_study
@@ -137,4 +419,49 @@
     total / count dengan dua int menghasilkan 83, karena desimalnya dibuang. Mengubah total
     menjadi double terlebih dulu membuat pembagiannya memakai desimal, sehingga hasilnya 83.33.
     Opsi lainnya membagi lebih dulu, jadi desimalnya sudah hilang.
+  xp: 15
+
+- id: c-l1-q20
+  type: write_code
+  scenario: >-
+    Andi ingin aplikasi kuisnya menampilkan ringkasan pemain. Ia sudah menyimpan nama, XP,
+    dan bonus di variabel.
+  prompt: Tambahkan bonus ke xp, lalu tampilkan dua baris ini.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        char name[] = "Andi";
+        int xp = 80;
+        int bonus = 15;
+
+        return 0;
+    }
+  answer: |-
+    Pemain: Andi
+    Total XP: 95
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        char name[] = "Andi";
+        int xp = 80;
+        int bonus = 15;
+        xp = xp + bonus;
+        printf("Pemain: %s\n", name);
+        printf("Total XP: %d\n", xp);
+
+        return 0;
+    }
+  check:
+    replace:
+      'name[] = "Andi"': 'name[] = "Joko"'
+      "xp = 80": "xp = 50"
+      "bonus = 15": "bonus = 20"
+    answer: |-
+      Pemain: Joko
+      Total XP: 70
+  explanation: >-
+    xp = xp + bonus; mengubah xp menjadi 95. Nama ditampilkan dengan %s karena berupa teks, dan
+    XP dengan %d karena berupa int.
   xp: 15

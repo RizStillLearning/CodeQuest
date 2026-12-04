@@ -93,7 +93,7 @@ class ProgressTest extends TestCase
             'content_id' => 'python-l1',
         ]);
         $this->get('/belajar/python/1')
-            ->assertSeeInOrder(['is-practice is-open is-done', '(selesai)', '10 soal latihan'], false);
+            ->assertSeeInOrder(['is-practice is-open is-done', '(selesai)', '20 soal latihan'], false);
         $this->get('/belajar/python/2')->assertOk();
         $this->get('/belajar/python/2/pelajaran/1')->assertOk();
     }
@@ -102,18 +102,18 @@ class ProgressTest extends TestCase
     {
         $this->readLessons('python', 1);
 
-        // Python level 1 needs 70%: 7 of its 10 questions.
-        $this->answerQuestions('python', 1, correct: 6);
+        // Python level 1 needs 70%: 14 of its 20 questions.
+        $this->answerQuestions('python', 1, correct: 13);
 
         $this->assertDatabaseMissing('completions', ['type' => Completion::PRACTICE]);
         $this->get('/belajar/python/1')
-            ->assertSeeInOrder(['is-practice is-open is-current', '10 soal latihan'], false);
+            ->assertSeeInOrder(['is-practice is-open is-current', '20 soal latihan'], false);
         $this->get('/belajar/python')->assertSee('Level 2 terkunci');
         $this->get('/belajar/python/2')->assertRedirect(url('/belajar/python'));
         $this->get('/belajar/python/2/pelajaran/1')->assertRedirect(url('/belajar/python'));
 
         $this->post('/belajar/python/1/latihan/ulangi');
-        $this->answerQuestions('python', 1, correct: 7);
+        $this->answerQuestions('python', 1, correct: 14);
 
         $this->assertDatabaseHas('completions', ['type' => Completion::PRACTICE, 'content_id' => 'python-l1']);
         $this->get('/belajar/python/2/pelajaran/1')->assertOk();
@@ -123,7 +123,7 @@ class ProgressTest extends TestCase
     {
         $this->readLessons('python', 1);
 
-        $this->post('/belajar/python/1/latihan/4', ['answer' => '65']);
+        $this->post('/belajar/python/1/latihan/7', ['answer' => '65']);
 
         $this->assertDatabaseMissing('completions', ['type' => Completion::PRACTICE]);
     }
@@ -159,13 +159,13 @@ class ProgressTest extends TestCase
     public function test_progress_belongs_to_each_learner(): void
     {
         $this->readLessons('python', 1);
-        $this->post('/belajar/python/1/latihan/4', ['answer' => '65']);
+        $this->post('/belajar/python/1/latihan/7', ['answer' => '65']);
 
         $this->actingAs(User::factory()->create());
 
         $this->get('/belajar/python/1')
             ->assertDontSee('cq-path-step is-lesson is-open is-done', false)
             ->assertSee('Mulai di sini');
-        $this->get('/belajar/python/1/latihan/4')->assertRedirect(url('/belajar/python'));
+        $this->get('/belajar/python/1/latihan/7')->assertRedirect(url('/belajar/python'));
     }
 }

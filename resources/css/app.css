@@ -168,7 +168,8 @@ small {
 
 /* Scanlines make code hard to read, so code blocks sit just above them. */
 .cq-code,
-.cq-lesson-body pre {
+.cq-lesson-body pre,
+.cq-program-error {
     position: relative;
     z-index: 51;
 }
@@ -1311,6 +1312,34 @@ small {
 .cq-code-dots span:nth-child(2) { background: var(--cq-lavender); }
 .cq-code-dots span:nth-child(3) { background: var(--cq-mint); }
 
+/* Flat, unlike .btn: a raised button's shadow would cover the editor right under the bar. */
+.cq-code-reset {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    margin-left: auto;
+    padding: 0 .5rem;
+    border: 2px solid var(--cq-ink);
+    background: var(--cq-lavender);
+    color: var(--cq-ink);
+    font: inherit;
+    line-height: 1.4;
+}
+
+.cq-code-reset:hover {
+    background: var(--cq-mint);
+}
+
+.cq-code-reset:focus-visible {
+    outline: 3px dashed var(--cq-ink);
+    outline-offset: 2px;
+}
+
+.cq-code-reset [class*="pixelart-icons-font-"] {
+    font-size: 16px;
+    vertical-align: 0;
+}
+
 .cq-code pre {
     margin: 0;
     padding: 1rem 1.25rem 1rem .5rem;
@@ -1371,6 +1400,77 @@ small {
     color: inherit;
     font-size: 1.5rem;
     white-space: pre-wrap;
+}
+
+/* The editor of "Tulis Kode" questions: a code block the learner types into. */
+.cq-editor {
+    margin-bottom: .5rem;
+}
+
+.cq-editor-input {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 1rem 1.25rem;
+    border: 0;
+    border-radius: 0;
+    background: var(--cq-ink);
+    color: var(--cq-lavender);
+    font-family: inherit;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    tab-size: 4;
+    white-space: pre;
+    overflow-x: auto;
+    resize: vertical;
+    caret-color: var(--cq-mint);
+}
+
+.cq-editor-input:focus {
+    outline: 3px dashed var(--cq-cyan);
+    outline-offset: -6px;
+}
+
+.cq-editor-input::selection {
+    background: var(--cq-cyan);
+    color: var(--cq-ink);
+}
+
+.cq-editor:has(.is-invalid) {
+    border-color: var(--cq-coral);
+}
+
+.cq-editor-hint {
+    margin: 0 0 1rem;
+    font-size: 1.125rem;
+}
+
+.cq-editor-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1rem 0 .75rem;
+}
+
+.cq-run {
+    margin-top: 1rem;
+}
+
+/* Compiler and runtime messages: dark like code, since they're the computer talking. */
+.cq-program-error {
+    margin: 0 0 1rem;
+    padding: .75rem 1rem;
+    border: 2px solid var(--cq-ink);
+    background: var(--cq-ink);
+    color: var(--cq-coral);
+    font-size: 1.25rem;
+    white-space: pre-wrap;
+}
+
+.cq-expected-output {
+    margin-bottom: 1.5rem;
+    border-style: dashed;
+    background: var(--cq-mint);
 }
 
 .cq-blank {

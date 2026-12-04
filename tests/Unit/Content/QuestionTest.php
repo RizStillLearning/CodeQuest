@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Content;
 
+use App\Content\Check;
 use App\Content\Question;
 use App\Content\QuestionType;
 use PHPUnit\Framework\TestCase;
@@ -27,6 +28,14 @@ class QuestionTest extends TestCase
         $this->assertFalse($question->isCorrect('Halo CodeQuest'));
     }
 
+    public function test_spaces_at_the_end_of_a_line_are_ignored(): void
+    {
+        $question = $this->question("Nama: Siti\nLevel: 1");
+
+        $this->assertTrue($question->isCorrect("Nama: Siti   \nLevel: 1\t"));
+        $this->assertFalse($question->isCorrect("Nama:  Siti\nLevel: 1"));
+    }
+
     public function test_output_is_case_sensitive(): void
     {
         $this->assertFalse($this->question('print')->isCorrect('Print'));
@@ -37,6 +46,15 @@ class QuestionTest extends TestCase
         $question = new Question('q', 'python', QuestionType::FillIn, 'Lengkapi.', 'print', 'Karena.', 10, alsoAccept: ['print ']);
 
         $this->assertTrue($question->isCorrect('print '));
+    }
+
+    public function test_check_output_is_compared_like_an_answer(): void
+    {
+        $question = new Question('q', 'python', QuestionType::WriteCode, 'Tambahkan 25.', '125', 'Karena.', 15,
+            solution: "coins = 100\nprint(coins + 25)", check: new Check(['coins = 100' => 'coins = 37'], '62'));
+
+        $this->assertTrue($question->passesCheck("62  \r\n"));
+        $this->assertFalse($question->passesCheck('125'));
     }
 
     private function question(string $answer): Question

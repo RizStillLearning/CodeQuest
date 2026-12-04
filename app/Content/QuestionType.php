@@ -11,6 +11,7 @@ enum QuestionType: string
     case FillIn = 'fill_in';
     case MultipleChoice = 'multiple_choice';
     case CaseStudy = 'case_study';
+    case WriteCode = 'write_code';
 
     /**
      * Name shown to learners.
@@ -22,6 +23,7 @@ enum QuestionType: string
             self::FillIn => 'Lengkapi Kode',
             self::MultipleChoice => 'Pilihan Ganda',
             self::CaseStudy => 'Studi Kasus',
+            self::WriteCode => 'Tulis Kode',
         };
     }
 
@@ -35,6 +37,7 @@ enum QuestionType: string
             self::FillIn => 'text-cursor-input',
             self::MultipleChoice => 'bulletlist',
             self::CaseStudy => 'briefcase',
+            self::WriteCode => 'code',
         };
     }
 
@@ -44,5 +47,14 @@ enum QuestionType: string
     public function hasOptions(): bool
     {
         return $this === self::MultipleChoice || $this === self::CaseStudy;
+    }
+
+    /**
+     * Whether learners write a whole program, which Piston runs, instead of an answer.
+     * Its `code` is the program the editor starts with.
+     */
+    public function expectsProgram(): bool
+    {
+        return $this === self::WriteCode;
     }
 }

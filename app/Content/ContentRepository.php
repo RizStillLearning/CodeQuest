@@ -183,7 +183,27 @@ class ContentRepository
             options: $type->hasOptions() ? $this->textList($data, 'options', $file, $id) : [],
             alsoAccept: array_key_exists('also_accept', $data) ? $this->textList($data, 'also_accept', $file, $id) : [],
             input: $this->optionalText($data, 'input', $file, $id),
+            solution: $type === QuestionType::WriteCode ? $this->text($data, 'solution', $file, $id) : null,
+            check: $type === QuestionType::WriteCode && array_key_exists('check', $data) ? $this->check($data['check'], $file, $id) : null,
         );
+    }
+
+    private function check(mixed $value, string $file, string $id): Check
+    {
+        $replace = is_array($value) ? ($value['replace'] ?? null) : null;
+        $answer = is_array($value) ? ($value['answer'] ?? null) : null;
+
+        $isPair = fn (mixed $changed, mixed $given) => is_string($given) && is_string($changed) && trim($given) !== '' && trim($changed) !== '';
+
+        if (! is_array($replace) || $replace === [] || count(array_filter($replace, $isPair, ARRAY_FILTER_USE_BOTH)) !== count($replace)) {
+            throw ContentException::invalidField($this->relative($file), 'check.replace', 'pairs of "starter code text": "what it becomes"', $id);
+        }
+
+        if (! is_string($answer) || trim($answer) === '') {
+            throw ContentException::invalidField($this->relative($file), 'check.answer', 'non-empty text (quote it in YAML)', $id);
+        }
+
+        return new Check($replace, $answer);
     }
 
     private function read(string $file): string

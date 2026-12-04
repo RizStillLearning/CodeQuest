@@ -11,6 +11,19 @@
     Python mulai dari baris pertama dan menjalankan setiap baris secara berurutan sampai selesai.
   xp: 5
 
+- id: python-l1-q11
+  type: write_code
+  prompt: Tulis kode yang menampilkan Halo, CodeQuest! di layar.
+  code: |
+    # Tulis kodemu di bawah ini
+  answer: "Halo, CodeQuest!"
+  solution: |
+    print("Halo, CodeQuest!")
+  explanation: >-
+    print() menampilkan apa pun yang ada di dalam tanda kurung. Teksnya harus diapit tanda
+    kutip, dan huruf besar, koma, serta tanda serunya harus sama persis dengan yang diminta.
+  xp: 10
+
 - id: python-l1-q02
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -25,6 +38,24 @@
     Baris yang diawali # adalah komentar, jadi Python melewatinya. Hanya dua baris lainnya yang ditampilkan.
   xp: 10
 
+- id: python-l1-q12
+  type: write_code
+  prompt: Tulis kode yang menampilkan tiga baris ini, persis seperti contohnya.
+  code: |
+    # Tulis kodemu di bawah ini
+  answer: |-
+    Nama: Siti
+    Bahasa: Python
+    Level: 1
+  solution: |
+    print("Nama: Siti")
+    print("Bahasa: Python")
+    print("Level: 1")
+  explanation: >-
+    Setiap print() menampilkan satu baris, lalu pindah ke baris baru. Jadi tiga baris butuh
+    tiga print(), ditulis berurutan dari atas ke bawah.
+  xp: 10
+
 - id: python-l1-q03
   type: fill_in
   prompt: Lengkapi kode agar menampilkan Selamat datang! di layar.
@@ -33,6 +64,38 @@
   answer: "print"
   explanation: >-
     print() menampilkan apa pun yang ada di dalam tanda kurung ke layar.
+  xp: 10
+
+- id: python-l1-q13
+  type: write_code
+  prompt: Jadikan baris ketiga sebuah komentar, agar outputnya seperti di bawah.
+  code: |
+    print("Langkah 1: buka CodeQuest")
+    print("Langkah 2: pilih bahasa")
+    print("Langkah 3: main game dulu")
+    print("Langkah 4: mulai belajar")
+  answer: |-
+    Langkah 1: buka CodeQuest
+    Langkah 2: pilih bahasa
+    Langkah 4: mulai belajar
+  solution: |
+    print("Langkah 1: buka CodeQuest")
+    print("Langkah 2: pilih bahasa")
+    # print("Langkah 3: main game dulu")
+    print("Langkah 4: mulai belajar")
+  check:
+    replace:
+      '"Langkah 1: buka CodeQuest"': '"Langkah 1: buka laptop"'
+      '"Langkah 2: pilih bahasa"': '"Langkah 2: pilih level"'
+      '"Langkah 3: main game dulu"': '"Langkah 3: nonton video dulu"'
+      '"Langkah 4: mulai belajar"': '"Langkah 4: kerjakan latihan"'
+    answer: |-
+      Langkah 1: buka laptop
+      Langkah 2: pilih level
+      Langkah 4: kerjakan latihan
+  explanation: >-
+    Tambahkan # di awal baris ketiga. Python melewati baris yang diawali #, jadi baris itu
+    tidak dijalankan, tetapi tetap ada di kode kalau nanti kamu ingin memakainya lagi.
   xp: 10
 
 - id: python-l1-q04
@@ -48,6 +111,24 @@
     xp dimulai dari 50, menjadi 60, lalu 65. Setiap baris memakai nilai saat ini untuk menghitung nilai barunya.
   xp: 10
 
+- id: python-l1-q14
+  type: write_code
+  prompt: Simpan teks Dewi di variabel name dan angka 19 di variabel age, lalu tampilkan keduanya.
+  code: |
+    # Tulis kodemu di bawah ini
+  answer: |-
+    Dewi
+    19
+  solution: |
+    name = "Dewi"
+    age = 19
+    print(name)
+    print(age)
+  explanation: >-
+    Teks diapit tanda kutip, sedangkan angka ditulis tanpa tanda kutip. print(name) menampilkan
+    isi variabelnya, yaitu Dewi. Kalau kamu menulis print("name"), yang muncul adalah kata name.
+  xp: 15
+
 - id: python-l1-q05
   type: multiple_choice
   prompt: Manakah nama variabel yang valid?
@@ -61,6 +142,25 @@
     Nama variabel tidak boleh mengandung spasi atau tanda hubung, dan tidak boleh diawali angka. Gunakan _ untuk menyambung kata.
   xp: 5
 
+- id: python-l1-q15
+  type: write_code
+  prompt: Tambahkan 25 ke coins, lalu tampilkan nilai coins yang baru.
+  code: |
+    coins = 100
+  answer: "125"
+  solution: |
+    coins = 100
+    coins = coins + 25
+    print(coins)
+  check:
+    replace:
+      "coins = 100": "coins = 37"
+    answer: "62"
+  explanation: >-
+    coins = coins + 25 memakai nilai coins saat ini, yaitu 100, menambahkan 25, lalu menyimpan
+    hasilnya kembali ke coins. Setelah itu, print(coins) menampilkan 125.
+  xp: 15
+
 - id: python-l1-q06
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -72,6 +172,27 @@
   explanation: >-
     a dan b sama-sama teks karena memakai tanda kutip. Operator + pada teks akan menyambungnya, jadi "5" + "3" menjadi "53".
   xp: 10
+
+- id: python-l1-q16
+  type: write_code
+  prompt: Tampilkan jumlah quiz_xp dan lesson_xp dengan memakai nama variabelnya.
+  code: |
+    quiz_xp = 40
+    lesson_xp = 60
+  answer: "100"
+  solution: |
+    quiz_xp = 40
+    lesson_xp = 60
+    print(quiz_xp + lesson_xp)
+  check:
+    replace:
+      "quiz_xp = 40": "quiz_xp = 25"
+      "lesson_xp = 60": "lesson_xp = 30"
+    answer: "55"
+  explanation: >-
+    Keduanya berisi angka, jadi + menjumlahkannya: 40 + 60 = 100. Karena kodenya memakai nama
+    variabel, hasilnya tetap benar walaupun nilai di dalam variabelnya diganti.
+  xp: 15
 
 - id: python-l1-q07
   type: multiple_choice
@@ -86,6 +207,37 @@
     Angka yang ditulis dengan titik desimal adalah float, walaupun angka di belakang titiknya 0.
   xp: 5
 
+- id: python-l1-q17
+  type: write_code
+  prompt: Tampilkan tipe data dari score, height, dan name dengan type(), berurutan.
+  code: |
+    score = 85
+    height = 1.68
+    name = "Siti"
+  answer: |-
+    <class 'int'>
+    <class 'float'>
+    <class 'str'>
+  solution: |
+    score = 85
+    height = 1.68
+    name = "Siti"
+    print(type(score))
+    print(type(height))
+    print(type(name))
+  check:
+    replace:
+      "score = 85": "score = 8.5"
+      "height = 1.68": "height = 168"
+    answer: |-
+      <class 'float'>
+      <class 'int'>
+      <class 'str'>
+  explanation: >-
+    85 adalah bilangan bulat (int), 1.68 punya titik desimal (float), dan "Siti" diapit tanda
+    kutip (str). type() memberi tahu tipenya, dan print() menampilkannya.
+  xp: 15
+
 - id: python-l1-q08
   type: fill_in
   prompt: Lengkapi kode agar menampilkan Level 3.
@@ -97,6 +249,27 @@
     Teks dan angka tidak bisa disambung dengan +. str() mengubah angka 3 menjadi teks "3", sehingga keduanya bisa disambung.
   xp: 10
 
+- id: python-l1-q18
+  type: write_code
+  prompt: Tampilkan Budi ada di Level 4 dengan menyambung teks dan kedua variabel ini memakai +.
+  code: |
+    name = "Budi"
+    level = 4
+  answer: "Budi ada di Level 4"
+  solution: |
+    name = "Budi"
+    level = 4
+    print(name + " ada di Level " + str(level))
+  check:
+    replace:
+      'name = "Budi"': 'name = "Ani"'
+      "level = 4": "level = 7"
+    answer: "Ani ada di Level 7"
+  explanation: >-
+    level berisi angka, jadi ubah dulu menjadi teks dengan str() agar bisa disambung. Perhatikan
+    spasi di dalam tanda kutip: tanpa spasi itu, hasilnya menjadi Budiada di Level4.
+  xp: 15
+
 - id: python-l1-q09
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -107,6 +280,28 @@
   explanation: >-
     True dan False adalah nilai bool. type() menampilkan tipenya sebagai <class 'bool'>.
   xp: 10
+
+- id: python-l1-q19
+  type: write_code
+  prompt: weight tersimpan sebagai teks. Tampilkan hasil penjumlahan weight dan extra.
+  code: |
+    weight = "2.5"
+    extra = 1.5
+  answer: "4.0"
+  solution: |
+    weight = "2.5"
+    extra = 1.5
+    print(float(weight) + extra)
+  check:
+    replace:
+      'weight = "2.5"': 'weight = "3.5"'
+      "extra = 1.5": "extra = 2.5"
+    answer: "6.0"
+  explanation: >-
+    float(weight) mengubah teks "2.5" menjadi angka desimal 2.5, lalu 2.5 + 1.5 = 4.0. Hasil
+    penjumlahan float tetap float, jadi yang tampil 4.0, bukan 4. Tanpa float(), Python
+    menampilkan TypeError karena teks dan angka tidak bisa dijumlahkan.
+  xp: 15
 
 - id: python-l1-q10
   type: case_study
@@ -124,4 +319,37 @@
     score berisi teks "80". int(score) mengubahnya menjadi angka 80, jadi 80 + 10 = 90.
     Menambahkan angka ke teks menyebabkan TypeError, sedangkan menambahkan "10" hanya
     menyambung teksnya menjadi "8010".
+  xp: 15
+
+- id: python-l1-q20
+  type: write_code
+  scenario: >-
+    Rina ingin aplikasi kuisnya menampilkan ringkasan pemain. Ia sudah menyimpan nama, XP,
+    dan bonus di variabel.
+  prompt: Tambahkan bonus ke xp, lalu tampilkan dua baris ini.
+  code: |
+    name = "Rina"
+    xp = 80
+    bonus = 15
+  answer: |-
+    Pemain: Rina
+    Total XP: 95
+  solution: |
+    name = "Rina"
+    xp = 80
+    bonus = 15
+    xp = xp + bonus
+    print("Pemain: " + name)
+    print("Total XP: " + str(xp))
+  check:
+    replace:
+      'name = "Rina"': 'name = "Joko"'
+      "xp = 80": "xp = 50"
+      "bonus = 15": "bonus = 20"
+    answer: |-
+      Pemain: Joko
+      Total XP: 70
+  explanation: >-
+    xp = xp + bonus mengubah xp menjadi 95. name sudah berisi teks, jadi bisa langsung
+    disambung. xp berisi angka, jadi ubah dulu dengan str() sebelum disambung dengan teks.
   xp: 15

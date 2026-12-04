@@ -53,6 +53,7 @@ class HomeController extends Controller
         'fill_in' => 'Isi bagian kode yang kosong agar programnya berjalan benar.',
         'multiple_choice' => 'Pilih jawaban yang tepat dari beberapa pilihan.',
         'case_study' => 'Pecahkan masalah kecil dari situasi sehari-hari.',
+        'write_code' => 'Tulis programmu sendiri, jalankan, dan cocokkan outputnya.',
     ];
 
     public function __invoke(ContentRepository $content): View

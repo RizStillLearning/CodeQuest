@@ -33,8 +33,11 @@ export function initSubmitOnce() {
 
             form.dataset.submitting = 'true';
             form.querySelectorAll('button[type="submit"]').forEach((button) => {
-                button.dataset.originalLabel = button.textContent;
+                button.dataset.originalLabel = button.innerHTML;
                 button.disabled = true;
+
+                // With two buttons (Jalankan, Kirim jawaban), only the pressed one says what's happening.
+                if (event.submitter && button !== event.submitter) return;
 
                 const spinner = document.createElement('span');
                 spinner.className = 'spinner-border spinner-border-sm';
@@ -52,7 +55,7 @@ export function initSubmitOnce() {
             delete form.dataset.submitting;
             form.querySelectorAll('button[type="submit"]').forEach((button) => {
                 button.disabled = false;
-                if (button.dataset.originalLabel) button.textContent = button.dataset.originalLabel;
+                if (button.dataset.originalLabel) button.innerHTML = button.dataset.originalLabel;
             });
         });
     });
