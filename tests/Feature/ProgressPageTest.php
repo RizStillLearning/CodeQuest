@@ -79,10 +79,10 @@ class ProgressPageTest extends TestCase
     {
         $this->actingAs(User::factory()->create());
         $this->readLessons('python', 1);
-        $this->answerQuestions('python', 1, correct: 6);
+        $this->answerQuestions('python', 1, correct: 13);
 
         $this->get('/progres')
-            ->assertSeeInOrder(['Perlu diulang', 'Python · Level 1', 'Dasar Pemrograman', '4 salah', 'latihan belum lulus'])
+            ->assertSeeInOrder(['Perlu diulang', 'Python · Level 1', 'Dasar Pemrograman', '7 salah', 'latihan belum lulus'])
             ->assertSee('href="'.url('/belajar/python/1/latihan/hasil').'"', false);
 
         $this->post('/belajar/python/1/latihan/ulangi');

@@ -83,6 +83,51 @@ class ContentFilesTest extends TestCase
         }
     }
 
+    public function test_write_code_questions_start_from_a_whole_program_and_leave_something_to_write(): void
+    {
+        foreach ($this->allQuestions() as $question) {
+            if (! $question->type->expectsProgram()) {
+                continue;
+            }
+
+            // Piston runs exactly what is in the editor, so Java and C need their main() around it.
+            $whole = match ($question->language) {
+                'java' => 'public static void main(String[] args)',
+                'c' => 'int main(void)',
+                default => '',
+            };
+
+            $this->assertStringContainsString($whole, (string) $question->code, "{$question->id}: starter code is not a whole program");
+            $this->assertStringContainsString($whole, $question->solution, "{$question->id}: solution is not a whole program");
+            $this->assertNotSame(trim((string) $question->code), trim($question->solution), "{$question->id}: solution is the same as the starter code");
+        }
+    }
+
+    public function test_write_code_questions_that_give_code_check_it_with_other_values(): void
+    {
+        foreach ($this->allQuestions() as $question) {
+            if (! $question->type->expectsProgram()) {
+                continue;
+            }
+
+            // An assignment or print in the starter code is given code the answer could skip
+            // or replace with the expected output; a starter that is only a comment gives none.
+            $givesCode = (bool) preg_match('/ = |print/', (string) $question->code);
+            $this->assertSame($givesCode, $question->check !== null, "{$question->id}: needs a check exactly when its code gives values or code to change");
+
+            if ($question->check === null) {
+                continue;
+            }
+
+            foreach (array_keys($question->check->replace) as $given) {
+                $this->assertSame(1, substr_count($question->code, $given), "{$question->id}: check replaces \"{$given}\", which must appear exactly once in code");
+                $this->assertStringContainsString($given, $question->solution, "{$question->id}: solution changed \"{$given}\" from the starter code");
+            }
+
+            $this->assertFalse($question->isCorrect($question->check->answer), "{$question->id}: check answer is the same as answer, so it can't catch a printed answer");
+        }
+    }
+
     public function test_homepage_demo_question_exists(): void
     {
         $id = config('codequest.home.demo_question');

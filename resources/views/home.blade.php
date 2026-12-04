@@ -113,11 +113,11 @@
         <div class="container">
             <div class="cq-section-head">
                 <span class="cq-kicker">Latihan</span>
-                <h2 id="cq-types-title">Empat jenis soal, biar tidak monoton</h2>
+                <h2 id="cq-types-title">Lima jenis soal, biar tidak monoton</h2>
                 <p>Setiap level mencampur jenis soal. Benar atau salah, kamu langsung dapat penjelasannya.</p>
             </div>
 
-            <div class="row g-4 row-cols-1 row-cols-sm-2 row-cols-xl-4">
+            <div class="row g-4 row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-5">
                 @foreach ($questionTypes as $questionType)
                     <div class="col">
                         <div class="cq-card cq-type-card">

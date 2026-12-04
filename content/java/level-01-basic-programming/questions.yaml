@@ -11,6 +11,27 @@
     Setiap perintah Java diakhiri titik koma (;). Lupa menulisnya adalah salah satu error yang paling sering dialami pemula.
   xp: 5
 
+- id: java-l1-q11
+  type: write_code
+  prompt: Tulis kode yang menampilkan Halo, CodeQuest! di layar.
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            // Tulis kodemu di sini
+        }
+    }
+  answer: "Halo, CodeQuest!"
+  solution: |
+    public class Main {
+        public static void main(String[] args) {
+            System.out.println("Halo, CodeQuest!");
+        }
+    }
+  explanation: >-
+    System.out.println() menampilkan teks di dalam tanda kurung. Teksnya diapit tanda kutip
+    dua, dan perintahnya diakhiri ;. Huruf besar, koma, dan tanda serunya harus sama persis.
+  xp: 10
+
 - id: java-l1-q02
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -26,6 +47,34 @@
     println lalu pindah ke baris baru sebelum "!".
   xp: 10
 
+- id: java-l1-q12
+  type: write_code
+  prompt: Ubah satu kata di kode ini agar Code dan Quest tampil di baris yang sama.
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            System.out.println("Code");
+            System.out.println("Quest");
+        }
+    }
+  answer: "CodeQuest"
+  solution: |
+    public class Main {
+        public static void main(String[] args) {
+            System.out.print("Code");
+            System.out.println("Quest");
+        }
+    }
+  check:
+    replace:
+      '"Code"': '"Kode"'
+      '"Quest"': '"Misi"'
+    answer: "KodeMisi"
+  explanation: >-
+    println pindah ke baris baru setelah menampilkan teks, sedangkan print tetap di baris yang
+    sama. Dengan print untuk Code, Quest langsung menyambung di belakangnya.
+  xp: 10
+
 - id: java-l1-q03
   type: fill_in
   prompt: Lengkapi kode agar menampilkan Selamat datang! lalu pindah ke baris baru.
@@ -34,6 +83,32 @@
   answer: "println"
   explanation: >-
     System.out.println() menampilkan teks, lalu pindah ke baris baru.
+  xp: 10
+
+- id: java-l1-q13
+  type: write_code
+  prompt: Tulis kode yang menampilkan tiga baris ini, persis seperti contohnya.
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            // Tulis kodemu di sini
+        }
+    }
+  answer: |-
+    Nama: Siti
+    Bahasa: Java
+    Level: 1
+  solution: |
+    public class Main {
+        public static void main(String[] args) {
+            System.out.println("Nama: Siti");
+            System.out.println("Bahasa: Java");
+            System.out.println("Level: 1");
+        }
+    }
+  explanation: >-
+    Setiap println menampilkan satu baris, lalu pindah ke baris baru. Jadi tiga baris butuh
+    tiga println, ditulis berurutan dari atas ke bawah, masing-masing diakhiri ;.
   xp: 10
 
 - id: java-l1-q04
@@ -49,6 +124,32 @@
     xp dimulai dari 50, menjadi 60, lalu 65. Setiap baris memakai nilai saat ini untuk menghitung nilai barunya.
   xp: 10
 
+- id: java-l1-q14
+  type: write_code
+  prompt: Buat variabel String name berisi Dewi dan int age berisi 19, lalu tampilkan keduanya.
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            // Tulis kodemu di sini
+        }
+    }
+  answer: |-
+    Dewi
+    19
+  solution: |
+    public class Main {
+        public static void main(String[] args) {
+            String name = "Dewi";
+            int age = 19;
+            System.out.println(name);
+            System.out.println(age);
+        }
+    }
+  explanation: >-
+    Setiap variabel ditulis dengan tipe, nama, lalu nilainya. Teks disimpan di String dan diapit
+    tanda kutip, sedangkan bilangan bulat disimpan di int tanpa tanda kutip.
+  xp: 15
+
 - id: java-l1-q05
   type: multiple_choice
   prompt: Baris mana yang menyebabkan error?
@@ -62,6 +163,33 @@
     Variabel int hanya bisa menyimpan bilangan bulat. "90" diapit tanda kutip, jadi nilainya teks (String), bukan int.
   xp: 5
 
+- id: java-l1-q15
+  type: write_code
+  prompt: Tambahkan 25 ke coins, lalu tampilkan nilai coins yang baru.
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            int coins = 100;
+        }
+    }
+  answer: "125"
+  solution: |
+    public class Main {
+        public static void main(String[] args) {
+            int coins = 100;
+            coins = coins + 25;
+            System.out.println(coins);
+        }
+    }
+  check:
+    replace:
+      "coins = 100": "coins = 37"
+    answer: "62"
+  explanation: >-
+    coins = coins + 25; memakai nilai coins saat ini, yaitu 100, lalu menyimpan hasilnya kembali
+    ke coins. Tipe int tidak ditulis lagi, karena variabelnya sudah dibuat di baris sebelumnya.
+  xp: 15
+
 - id: java-l1-q06
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -71,6 +199,37 @@
   explanation: >-
     7 dan 2 sama-sama int, jadi Java melakukan pembagian bilangan bulat dan membuang bagian desimalnya. 3.5 menjadi 3.
   xp: 10
+
+- id: java-l1-q16
+  type: write_code
+  prompt: "Tampilkan Total XP: 100 dari jumlah quizXp dan lessonXp."
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            int quizXp = 40;
+            int lessonXp = 60;
+        }
+    }
+  answer: "Total XP: 100"
+  solution: |
+    public class Main {
+        public static void main(String[] args) {
+            int quizXp = 40;
+            int lessonXp = 60;
+            int total = quizXp + lessonXp;
+            System.out.println("Total XP: " + total);
+        }
+    }
+  check:
+    replace:
+      "quizXp = 40": "quizXp = 25"
+      "lessonXp = 60": "lessonXp = 30"
+    answer: "Total XP: 55"
+  explanation: >-
+    Jumlahkan dulu kedua angka itu ke variabel total. Kalau kamu langsung menulis
+    "Total XP: " + quizXp + lessonXp, Java menyambung teks dari kiri ke kanan, jadi hasilnya
+    Total XP: 4060.
+  xp: 15
 
 - id: java-l1-q07
   type: multiple_choice
@@ -85,6 +244,35 @@
     1.75 punya titik desimal, jadi butuh double. int hanya bisa menyimpan bilangan bulat.
   xp: 5
 
+- id: java-l1-q17
+  type: write_code
+  prompt: Buat variabel double height berisi 1.75, boolean isStudent berisi true, dan char grade berisi A, lalu tampilkan ketiganya.
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            // Tulis kodemu di sini
+        }
+    }
+  answer: |-
+    1.75
+    true
+    A
+  solution: |
+    public class Main {
+        public static void main(String[] args) {
+            double height = 1.75;
+            boolean isStudent = true;
+            char grade = 'A';
+            System.out.println(height);
+            System.out.println(isStudent);
+            System.out.println(grade);
+        }
+    }
+  explanation: >-
+    Angka desimal disimpan di double, benar atau salah di boolean, dan satu karakter di char.
+    Karakter diapit tanda kutip satu, 'A', bukan tanda kutip dua.
+  xp: 15
+
 - id: java-l1-q08
   type: fill_in
   prompt: Lengkapi kode agar variabel menyimpan teks Siti.
@@ -94,6 +282,32 @@
   explanation: >-
     Teks disimpan dalam String. Perhatikan huruf S kapital.
   xp: 10
+
+- id: java-l1-q18
+  type: write_code
+  prompt: Tampilkan price tanpa bagian desimalnya.
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            double price = 12.75;
+        }
+    }
+  answer: "12"
+  solution: |
+    public class Main {
+        public static void main(String[] args) {
+            double price = 12.75;
+            System.out.println((int) price);
+        }
+    }
+  check:
+    replace:
+      "price = 12.75": "price = 9.99"
+    answer: "9"
+  explanation: >-
+    (int) mengubah double menjadi int dengan membuang bagian desimalnya. Angkanya tidak
+    dibulatkan, jadi 12.75 menjadi 12, bukan 13.
+  xp: 15
 
 - id: java-l1-q09
   type: predict_output
@@ -106,6 +320,35 @@
   explanation: >-
     a adalah String, jadi + menyambung kedua nilai sebagai teks, bukan menjumlahkannya. "5" dan 5 menjadi "55".
   xp: 10
+
+- id: java-l1-q19
+  type: write_code
+  prompt: weight tersimpan sebagai teks. Tampilkan hasil penjumlahan weight dan extra.
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            String weight = "2.5";
+            double extra = 1.5;
+        }
+    }
+  answer: "4.0"
+  solution: |
+    public class Main {
+        public static void main(String[] args) {
+            String weight = "2.5";
+            double extra = 1.5;
+            System.out.println(Double.parseDouble(weight) + extra);
+        }
+    }
+  check:
+    replace:
+      'weight = "2.5"': 'weight = "3.5"'
+      "extra = 1.5": "extra = 2.5"
+    answer: "6.0"
+  explanation: >-
+    Double.parseDouble(weight) mengubah teks "2.5" menjadi angka 2.5, lalu 2.5 + 1.5 = 4.0. Tanpa
+    itu, + menyambung teksnya, jadi hasilnya 2.51.5.
+  xp: 15
 
 - id: java-l1-q10
   type: case_study
@@ -127,4 +370,45 @@
     score + 10 menyambung teksnya menjadi "8010". (int) tidak bisa mengubah String, jadi
     menyebabkan error. Opsi terakhir menyambung teksnya dulu, jadi yang diubah adalah
     "8010" dan hasilnya 8010.
+  xp: 15
+
+- id: java-l1-q20
+  type: write_code
+  scenario: >-
+    Dimas ingin aplikasi kuisnya menampilkan ringkasan pemain. Ia sudah menyimpan nama, XP,
+    dan bonus di variabel.
+  prompt: Tambahkan bonus ke xp, lalu tampilkan dua baris ini.
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            String name = "Dimas";
+            int xp = 80;
+            int bonus = 15;
+        }
+    }
+  answer: |-
+    Pemain: Dimas
+    Total XP: 95
+  solution: |
+    public class Main {
+        public static void main(String[] args) {
+            String name = "Dimas";
+            int xp = 80;
+            int bonus = 15;
+            xp = xp + bonus;
+            System.out.println("Pemain: " + name);
+            System.out.println("Total XP: " + xp);
+        }
+    }
+  check:
+    replace:
+      'name = "Dimas"': 'name = "Joko"'
+      "xp = 80": "xp = 50"
+      "bonus = 15": "bonus = 20"
+    answer: |-
+      Pemain: Joko
+      Total XP: 70
+  explanation: >-
+    xp = xp + bonus; mengubah xp menjadi 95. Setelah itu, + dengan teks menyambung nama dan
+    angkanya ke dalam kalimat, tanpa perlu mengubah tipenya dulu.
   xp: 15

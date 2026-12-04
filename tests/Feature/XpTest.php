@@ -52,16 +52,16 @@ class XpTest extends TestCase
         $this->readLessons('python', 1);
         $lessonXp = $this->user->xp();
 
-        // Question 4 expects "65" (see PracticeTest).
-        $this->post('/belajar/python/1/latihan/4', ['answer' => '65']);
-        $this->get('/belajar/python/1/latihan/4')->assertSee('+'.$level->questions[3]->xp.' XP');
+        // Question 7 expects "65" (see PracticeTest).
+        $this->post('/belajar/python/1/latihan/7', ['answer' => '65']);
+        $this->get('/belajar/python/1/latihan/7')->assertSee('+'.$level->questions[6]->xp.' XP');
 
-        $this->post('/belajar/python/1/latihan/2', ['answer' => 'jawaban salah'])->assertSessionHasNoErrors();
-        $this->get('/belajar/python/1/latihan/2')
+        $this->post('/belajar/python/1/latihan/3', ['answer' => 'jawaban salah'])->assertSessionHasNoErrors();
+        $this->get('/belajar/python/1/latihan/3')
             ->assertSee('Belum tepat.')
             ->assertDontSee('cq-xp-earned', false);
 
-        $this->assertSame($lessonXp + $level->questions[3]->xp, $this->user->xp());
+        $this->assertSame($lessonXp + $level->questions[6]->xp, $this->user->xp());
     }
 
     public function test_retrying_a_practice_does_not_earn_its_xp_again(): void
@@ -85,9 +85,9 @@ class XpTest extends TestCase
     {
         $level = $this->python(1);
         $this->readLessons('python', 1);
-        $this->answerQuestions('python', 1, correct: 7);
+        $this->answerQuestions('python', 1, correct: 14);
 
-        $earned = array_sum(array_map(fn (Question $question) => $question->xp, array_slice($level->questions, 0, 7)));
+        $earned = array_sum(array_map(fn (Question $question) => $question->xp, array_slice($level->questions, 0, 14)));
 
         $this->get('/belajar/python/1/latihan/hasil')
             ->assertSee("{$earned} dari {$level->questionXp()} XP soal di level ini sudah terkumpul");

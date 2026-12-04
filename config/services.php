@@ -28,6 +28,13 @@ return [
         'key' => env('RESEND_KEY'),
     ],
 
+    // Runs the code learners write in "Tulis Kode" questions. Self-hosted (see README.md);
+    // the token is only needed for a Piston server that asks for one.
+    'piston' => [
+        'url' => env('PISTON_URL', 'http://localhost:2000/api/v2'),
+        'token' => env('PISTON_TOKEN'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

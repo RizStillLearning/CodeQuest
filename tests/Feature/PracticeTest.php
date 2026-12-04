@@ -37,7 +37,7 @@ class PracticeTest extends TestCase
     {
         $this->get('/belajar/python/1/latihan/1')
             ->assertOk()
-            ->assertSee('Soal 1 dari 10')
+            ->assertSee('Soal 1 dari 20')
             ->assertSee('Dalam urutan apa Python menjalankan baris-baris program?')
             ->assertSee('type="radio"', false)
             ->assertSee('Cek jawaban');
@@ -57,9 +57,9 @@ class PracticeTest extends TestCase
 
     public function test_wrong_text_answer_shows_the_correct_answer(): void
     {
-        $this->post('/belajar/python/1/latihan/4', ['answer' => '50']);
+        $this->post('/belajar/python/1/latihan/7', ['answer' => '50']);
 
-        $this->get('/belajar/python/1/latihan/4')
+        $this->get('/belajar/python/1/latihan/7')
             ->assertSee('Belum tepat.')
             ->assertSee('Jawaban yang benar')
             ->assertSee('65');
@@ -67,14 +67,14 @@ class PracticeTest extends TestCase
 
     public function test_multiline_output_is_accepted_with_windows_line_endings(): void
     {
-        $this->post('/belajar/python/1/latihan/2', ['answer' => "Halo\r\nCodeQuest"]);
+        $this->post('/belajar/python/1/latihan/3', ['answer' => "Halo\r\nCodeQuest"]);
 
-        $this->get('/belajar/python/1/latihan/2')->assertSee('Tepat sekali!');
+        $this->get('/belajar/python/1/latihan/3')->assertSee('Tepat sekali!');
     }
 
     public function test_answer_is_saved_as_soon_as_it_is_given(): void
     {
-        $this->post('/belajar/python/1/latihan/4', ['answer' => '65']);
+        $this->post('/belajar/python/1/latihan/7', ['answer' => '65']);
 
         $this->assertDatabaseHas('answers', [
             'user_id' => auth()->id(),
@@ -86,8 +86,8 @@ class PracticeTest extends TestCase
 
     public function test_empty_answer_is_rejected_with_an_indonesian_message(): void
     {
-        $this->from('/belajar/python/1/latihan/4')->post('/belajar/python/1/latihan/4', ['answer' => '   '])
-            ->assertRedirect('/belajar/python/1/latihan/4')
+        $this->from('/belajar/python/1/latihan/7')->post('/belajar/python/1/latihan/7', ['answer' => '   '])
+            ->assertRedirect('/belajar/python/1/latihan/7')
             ->assertSessionHasErrors(['answer' => 'Jawaban wajib diisi.']);
 
         $this->assertDatabaseMissing('answers', ['question_id' => 'python-l1-q04']);
@@ -101,8 +101,8 @@ class PracticeTest extends TestCase
 
     public function test_first_answer_counts(): void
     {
-        $this->post('/belajar/python/1/latihan/4', ['answer' => '50']);
-        $this->post('/belajar/python/1/latihan/4', ['answer' => '65']);
+        $this->post('/belajar/python/1/latihan/7', ['answer' => '50']);
+        $this->post('/belajar/python/1/latihan/7', ['answer' => '65']);
 
         $this->assertDatabaseCount('answers', 1);
         $this->assertDatabaseHas('answers', ['question_id' => 'python-l1-q04', 'answer' => '50', 'correct' => false]);
@@ -110,9 +110,10 @@ class PracticeTest extends TestCase
 
     public function test_last_question_leads_to_the_results(): void
     {
-        $this->post('/belajar/python/1/latihan/10', ['answer' => 'print(int(score) + 10)']);
+        $this->fakePiston();
+        $this->post('/belajar/python/1/latihan/20', ['answer' => "name = \"Rina\"\nxp = 80\nbonus = 15\nprint(\"Pemain: \" + name)"]);
 
-        $this->get('/belajar/python/1/latihan/10')
+        $this->get('/belajar/python/1/latihan/20')
             ->assertSee('Lihat hasil')
             ->assertSee(url('/belajar/python/1/latihan/hasil'));
     }
@@ -120,13 +121,13 @@ class PracticeTest extends TestCase
     public function test_results_count_correct_wrong_and_unanswered_questions(): void
     {
         $this->post('/belajar/python/1/latihan/1', ['answer' => self::MULTIPLE_CHOICE_ANSWER]);
-        $this->post('/belajar/python/1/latihan/4', ['answer' => '50']);
+        $this->post('/belajar/python/1/latihan/7', ['answer' => '50']);
 
         $this->get('/belajar/python/1/latihan/hasil')
             ->assertOk()
-            ->assertSee('1 dari 10 soal benar')
-            ->assertSee('Masih ada 8 soal yang belum kamu jawab.')
-            ->assertSeeInOrder(['Soal 1', 'Benar', 'Soal 2', 'Belum dijawab', 'Soal 4', 'Salah']);
+            ->assertSee('1 dari 20 soal benar')
+            ->assertSee('Masih ada 18 soal yang belum kamu jawab.')
+            ->assertSeeInOrder(['Soal 1', 'Benar', 'Soal 2', 'Belum dijawab', 'Soal 7', 'Salah']);
     }
 
     public function test_passed_results_lead_to_the_next_level_or_back_to_the_path_after_the_last_one(): void
@@ -166,21 +167,21 @@ class PracticeTest extends TestCase
 
     public function test_results_at_the_minimum_score_pass(): void
     {
-        $this->answerQuestions('python', 1, correct: 7);
+        $this->answerQuestions('python', 1, correct: 14);
 
         $this->get('/belajar/python/1/latihan/hasil')
-            ->assertSee('7 dari 10 soal benar')
+            ->assertSee('14 dari 20 soal benar')
             ->assertSee('Latihan selesai!')
             ->assertSee('Lanjut ke Level 2');
     }
 
     public function test_results_below_the_minimum_score_ask_for_a_retry(): void
     {
-        $this->answerQuestions('python', 1, correct: 6);
+        $this->answerQuestions('python', 1, correct: 13);
 
         $this->get('/belajar/python/1/latihan/hasil')
-            ->assertSee('6 dari 10 soal benar')
-            ->assertSee('Kamu butuh minimal 7 jawaban benar (70%) untuk menyelesaikan latihan ini.')
+            ->assertSee('13 dari 20 soal benar')
+            ->assertSee('Kamu butuh minimal 14 jawaban benar (70%) untuk menyelesaikan latihan ini.')
             ->assertSeeInOrder(['class="btn btn-primary"', 'Ulangi latihan'], false)
             ->assertDontSee('Lanjut ke Level');
     }
@@ -206,15 +207,15 @@ class PracticeTest extends TestCase
     public function test_question_number_outside_the_level_is_not_found(): void
     {
         $this->get('/belajar/python/1/latihan/0')->assertNotFound();
-        $this->get('/belajar/python/1/latihan/11')->assertNotFound();
-        $this->post('/belajar/python/1/latihan/11', ['answer' => 'x'])->assertNotFound();
+        $this->get('/belajar/python/1/latihan/21')->assertNotFound();
+        $this->post('/belajar/python/1/latihan/21', ['answer' => 'x'])->assertNotFound();
     }
 
     public function test_every_language_has_playable_practice(): void
     {
         foreach (['python', 'java', 'c'] as $language) {
             $this->readLessons($language, 1);
-            $this->get("/belajar/{$language}/1/latihan/1")->assertOk()->assertSee('Soal 1 dari 10');
+            $this->get("/belajar/{$language}/1/latihan/1")->assertOk()->assertSee('Soal 1 dari 20');
         }
     }
 }
