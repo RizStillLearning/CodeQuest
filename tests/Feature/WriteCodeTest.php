@@ -50,6 +50,9 @@ class WriteCodeTest extends TestCase
             ->assertOk()
             ->assertSee('Tulis Kode')
             ->assertSeeInOrder(['Output yang diharapkan', 'Halo, CodeQuest!', 'main.py', "# Tulis kodemu di bawah ini\n</textarea>"], false)
+            // The language the editor colors and suggests words for, and the kinds it labels them with.
+            ->assertSee('data-code-editor="python"', false)
+            ->assertSee('&quot;function&quot;:&quot;fungsi&quot;', false)
             ->assertSee('formaction="'.url(self::URL.'/jalankan').'"', false)
             ->assertSee('Jalankan')
             ->assertSee('Kirim jawaban');

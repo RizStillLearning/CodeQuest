@@ -55,10 +55,11 @@
                                 </figcaption>
                                 <textarea id="answer" name="answer" rows="{{ max(8, substr_count(trim(old('answer', $question->code ?? '')), "\n") + 4) }}"
                                           @class(['cq-editor-input', 'is-invalid' => $errors->has('answer')])
-                                          autocapitalize="off" spellcheck="false" wrap="off" data-code-editor
+                                          autocapitalize="off" spellcheck="false" wrap="off" data-code-editor="{{ $language->key }}"
+                                          data-code-labels="{{ json_encode(['keyword' => 'kata kunci', 'value' => 'nilai', 'function' => 'fungsi', 'method' => 'method', 'type' => 'tipe', 'special' => 'nama khusus', 'error' => 'error', 'library' => 'pustaka', 'yours' => 'dari kodemu']) }}"
                                           aria-describedby="cq-editor-hint @error('answer') answer-error @enderror">{{ old('answer', $question->code) }}</textarea>
                             </figure>
-                            <p class="cq-editor-hint" id="cq-editor-hint">Tab menambah 4 spasi. Untuk keluar dari editor dengan keyboard, tekan Esc lalu Tab.</p>
+                            <p class="cq-editor-hint" id="cq-editor-hint">Saat kamu mengetik, editor menyarankan kata yang cocok: pilih dengan panah, pakai dengan Enter atau Tab, atau tutup dengan Esc. Tab menambah 4 spasi, Shift+Tab menghapusnya lagi. Untuk keluar dari editor dengan keyboard, tekan Esc lalu Tab.</p>
                         @elseif ($question->type->hasOptions())
                             <fieldset class="cq-choices" @error('answer') aria-describedby="answer-error" @enderror>
                                 <legend class="visually-hidden">Pilih jawaban</legend>
