@@ -26,8 +26,8 @@ use Illuminate\View\View;
  * it's correct when it prints the question's `answer`. A question with a `check` then
  * runs it again with other input or other starting values, so a program that prints
  * the answer directly instead of computing it fails. Before answering, learners can
- * run their code, with input they type, to see what it prints; only the answer is
- * graded.
+ * run their code, with input they type, to see what it prints and, when it read the
+ * sample input, whether that matches the expected output; only the answer is graded.
  */
 class PracticeController extends Controller
 {
@@ -58,7 +58,8 @@ class PracticeController extends Controller
             'nextLabel' => $isLast ? 'Lihat hasil' : 'Soal berikutnya',
             // Set by answer() only when this answer earned new XP.
             'xpEarned' => $request->session()->get('xpEarned'),
-            // Set by run(): what the learner's code printed, before they answer.
+            // Set by run(): what the learner's code printed, before they answer, and whether it
+            // matches the expected output (null when it read other input than the sample).
             'run' => $request->session()->get('run'),
         ]);
     }
@@ -94,7 +95,12 @@ class PracticeController extends Controller
             return $back->withErrors(['answer' => self::PISTON_DOWN]);
         }
 
-        return $back->with('run', ['output' => $result->output, 'error' => $result->error]);
+        // Output for other input can't be compared: only the sample's expected output is known.
+        $matches = $question->isSampleInput($data['input'] ?? null)
+            ? $result->error === null && $question->isCorrect($result->output)
+            : null;
+
+        return $back->with('run', ['output' => $result->output, 'error' => $result->error, 'matches' => $matches]);
     }
 
     public function answer(Request $request, Piston $piston, Language $language, Level $level, int $number): RedirectResponse

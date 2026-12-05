@@ -1,4 +1,4 @@
-{{-- Data comes from PracticeController@show. $attempt is the saved App\Models\Answer, or null until the question is answered; $xpEarned is set right after an answer earned new XP; $run (output, error) is set right after a write_code program was run. --}}
+{{-- Data comes from PracticeController@show. $attempt is the saved App\Models\Answer, or null until the question is answered; $xpEarned is set right after an answer earned new XP; $run (output, error, matches: true, false, or null when it read other input than the sample) is set right after a write_code program was run. --}}
 @extends('layouts.app')
 
 @section('title', 'Latihan soal · CodeQuest')
@@ -110,7 +110,18 @@
                             @if ($run)
                                 <div class="cq-run" role="status">
                                     <p class="cq-answer-label">Output kodemu</p>
-                                    @include('partials.program-output', ['output' => $run['output'], 'error' => $run['error'], 'correct' => null])
+                                    @include('partials.program-output', ['output' => $run['output'], 'error' => $run['error'], 'correct' => $run['matches']])
+                                    @if ($run['matches'] === true)
+                                        <p class="cq-run-verdict is-correct">
+                                            <i class="pixelart-icons-font-check" aria-hidden="true"></i> Output kodemu sudah sesuai dengan output yang diharapkan. Tekan Kirim jawaban untuk menilainya.
+                                        </p>
+                                    @elseif ($run['matches'] === false)
+                                        <p class="cq-run-verdict is-wrong">
+                                            <i class="pixelart-icons-font-close" aria-hidden="true"></i> Output kodemu belum sesuai dengan output yang diharapkan. Bandingkan keduanya, lalu perbaiki kodemu.
+                                        </p>
+                                    @else
+                                        <p class="cq-editor-hint">Input di konsol berbeda dari contoh input, jadi output kodemu tidak dibandingkan dengan output yang diharapkan. Pakai contoh input untuk memeriksanya.</p>
+                                    @endif
                                 </div>
                             @endif
 

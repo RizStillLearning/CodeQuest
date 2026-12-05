@@ -69,6 +69,38 @@ class WriteCodeTest extends TestCase
         $this->assertSame(0, $this->user->xpAwards()->where('type', XpAward::QUESTION)->count());
     }
 
+    public function test_running_says_when_the_output_matches_the_expected_output(): void
+    {
+        Http::fake(['*' => Http::response(['run' => $this->pistonStage("Halo, CodeQuest!\n")])]);
+
+        $this->post(self::URL.'/jalankan', ['answer' => self::SOLUTION]);
+
+        $this->get(self::URL)
+            ->assertSeeInOrder(['Output kodemu', 'cq-answer is-correct', 'Halo, CodeQuest!', 'Output kodemu sudah sesuai dengan output yang diharapkan.'], false)
+            ->assertDontSee('belum sesuai');
+        $this->assertDatabaseCount('answers', 0);
+    }
+
+    public function test_running_says_when_the_output_does_not_match_yet(): void
+    {
+        Http::fake(['*' => Http::response(['run' => $this->pistonStage("Halo, codequest!\n")])]);
+
+        $this->post(self::URL.'/jalankan', ['answer' => 'print("Halo, codequest!")']);
+
+        $this->get(self::URL)
+            ->assertSeeInOrder(['Output kodemu', 'cq-answer is-wrong', 'Halo, codequest!', 'Output kodemu belum sesuai dengan output yang diharapkan.'], false)
+            ->assertDontSee('sudah sesuai');
+    }
+
+    public function test_running_with_the_sample_input_compares_the_output(): void
+    {
+        Http::fake(['*' => Http::response(['run' => $this->pistonStage("125\n")])]);
+
+        $this->post(self::INPUT_URL.'/jalankan', ['answer' => "coins = int(input())\nprint(coins + 25)", 'input' => '100']);
+
+        $this->get(self::INPUT_URL)->assertSee('Output kodemu sudah sesuai dengan output yang diharapkan.');
+    }
+
     public function test_reset_button_keeps_the_starter_code_while_the_editor_shows_the_learners(): void
     {
         Http::fake(['*' => Http::response(['run' => $this->pistonStage("125\n")])]);
@@ -102,7 +134,9 @@ class WriteCodeTest extends TestCase
         Http::assertSent(fn (Request $request) => $request['stdin'] === '7');
         $this->get(self::INPUT_URL)
             ->assertSee('>7</textarea>', false)
-            ->assertSeeInOrder(['Output kodemu', '32']);
+            ->assertSeeInOrder(['Output kodemu', '32', 'Input di konsol berbeda dari contoh input, jadi output kodemu tidak dibandingkan'])
+            ->assertDontSee('sudah sesuai')
+            ->assertDontSee('belum sesuai');
         $this->assertDatabaseCount('answers', 0);
     }
 
@@ -169,7 +203,7 @@ class WriteCodeTest extends TestCase
         $this->post(self::URL.'/jalankan', ['answer' => 'prin("Halo")']);
 
         $this->get(self::URL)
-            ->assertSeeInOrder(['Tidak ada output.', 'Pesan error', 'NameError: name &#039;prin&#039; is not defined'], false);
+            ->assertSeeInOrder(['Tidak ada output.', 'Pesan error', 'NameError: name &#039;prin&#039; is not defined', 'Output kodemu belum sesuai'], false);
     }
 
     public function test_the_questions_own_solution_is_correct_and_earns_its_xp(): void

@@ -65,6 +65,15 @@ final readonly class Question
         return self::normalize($this->check->answer) === self::normalize($output);
     }
 
+    /**
+     * Whether a write_code run read the question's own input, so what it printed can be
+     * compared with `answer`. A question without input reads nothing, so every run can be.
+     */
+    public function isSampleInput(?string $input): bool
+    {
+        return $this->input === null || self::normalize($this->input) === self::normalize($input ?? '');
+    }
+
     // Spaces at the end of a line can't be seen, so they never make an answer wrong.
     private static function normalize(string $text): string
     {
