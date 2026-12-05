@@ -94,10 +94,7 @@ Skor: 3/3, XP didapat: 50 (Level 1)
 | bonus jika semua jawaban benar | 20 |
 | naik level | setiap 100 XP |
 
-`#define XP_PER_CORRECT 10` membuat **konstanta**: sebelum di-compile, setiap
-`XP_PER_CORRECT` di dalam kode diganti dengan `10`. Namanya ditulis dengan huruf kapital
-agar mudah dikenali, dan baris `#define` **tidak** diakhiri titik koma. Jika aturannya
-berubah, kamu cukup mengubah satu baris.
+`#define XP_PER_CORRECT 10` membuat **konstanta**: sebelum di-compile, setiap `XP_PER_CORRECT` di dalam kode diganti dengan `10`. Namanya ditulis dengan huruf kapital agar mudah dikenali, dan baris `#define` **tidak** diakhiri titik koma. Jika aturannya berubah, kamu cukup mengubah satu baris.
 
 ## Satu fungsi, satu tugas
 
@@ -111,8 +108,7 @@ berubah, kamu cukup mengubah satu baris.
 
 `get_level` memakai pembagian `int` dari Level 1: `150 / 100` hasilnya `1`, jadi levelnya 2.
 
-Dengan fungsi-fungsi kecil, setiap bagian bisa **diuji sendiri-sendiri** tanpa menjalankan
-seluruh kuis:
+Dengan fungsi-fungsi kecil, setiap bagian bisa **diuji sendiri-sendiri** tanpa menjalankan seluruh kuis:
 
 ```c
 #define XP_PER_CORRECT 10
@@ -148,8 +144,7 @@ Output:
 3
 ```
 
-Biasakan menguji fungsi dengan beberapa contoh seperti ini, termasuk angka di batas
-seperti `99` dan `100`.
+Biasakan menguji fungsi dengan beberapa contoh seperti ini, termasuk angka di batas seperti `99` dan `100`.
 
 ## Ingat
 

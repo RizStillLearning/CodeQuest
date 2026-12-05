@@ -21,14 +21,11 @@ Saya sedang belajar Python.
 
 ## Apa yang terjadi?
 
-**Program** adalah daftar perintah untuk komputer. Python menjalankannya
-**satu per satu, dari atas ke bawah**.
+**Program** adalah daftar perintah untuk komputer. Python menjalankannya **satu per satu, dari atas ke bawah**.
 
-`print()` menampilkan sesuatu di layar. Apa pun yang kamu tulis di dalam tanda kurung
-akan ditampilkan, dan setiap `print()` dimulai di baris baru.
+`print()` menampilkan sesuatu di layar. Apa pun yang kamu tulis di dalam tanda kurung akan ditampilkan, dan setiap `print()` dimulai di baris baru.
 
-Teks harus diapit tanda kutip: `"Halo"`. Tanpa tanda kutip, Python mengira kamu
-menyebut nama sesuatu, bukan teks.
+Teks harus diapit tanda kutip: `"Halo"`. Tanpa tanda kutip, Python mengira kamu menyebut nama sesuatu, bukan teks.
 
 ## Komentar
 

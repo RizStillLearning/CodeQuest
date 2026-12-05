@@ -31,8 +31,7 @@ KUIS
 
 ## Fungsi-fungsi dari `ctype.h`
 
-`ctype.h` berisi fungsi untuk memeriksa dan mengubah **satu karakter**.
-Tambahkan `#include <ctype.h>` di paling atas.
+`ctype.h` berisi fungsi untuk memeriksa dan mengubah **satu karakter**. Tambahkan `#include <ctype.h>` di paling atas.
 
 | Fungsi | Fungsinya | Contoh | Hasil |
 |---|---|---|---|
@@ -42,8 +41,7 @@ Tambahkan `#include <ctype.h>` di paling atas.
 | `isalpha(c)` | apakah `c` huruf | `isalpha('7')` | salah (0) |
 | `isspace(c)` | apakah `c` spasi | `isspace(' ')` | benar (bukan 0) |
 
-Fungsi ini hanya bekerja pada **satu karakter**. Untuk mengubah seluruh teks, pakai
-perulangan seperti pada contoh di atas.
+Fungsi ini hanya bekerja pada **satu karakter**. Untuk mengubah seluruh teks, pakai perulangan seperti pada contoh di atas.
 
 ## Menghitung jenis karakter
 
@@ -73,8 +71,7 @@ Spasi bukan huruf dan bukan angka, jadi tidak dihitung.
 
 ## Menyamakan jawaban sebelum dibandingkan
 
-Pengguna sering mengetik huruf kapital tanpa sengaja. Ubah dulu jawabannya menjadi
-huruf kecil semua, baru bandingkan dengan `strcmp`:
+Pengguna sering mengetik huruf kapital tanpa sengaja. Ubah dulu jawabannya menjadi huruf kecil semua, baru bandingkan dengan `strcmp`:
 
 ```c
 char answer[] = "JaVa";

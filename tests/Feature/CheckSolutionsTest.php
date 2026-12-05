@@ -15,9 +15,12 @@ class CheckSolutionsTest extends TestCase
         $this->artisan('content:check-solutions', ['language' => 'python'])
             ->expectsOutput('ok   python-l1-q11')
             ->expectsOutput('ok   python-l1-q15')
-            ->expectsOutput('ok   python-l1-q15 with coins = 37')
+            ->expectsOutput('ok   python-l1-q15 with input 37')
+            ->expectsOutput('ok   python-l1-q16 with input 25 | 30')
+            ->expectsOutput('ok   python-l1-q17 with score = 8.5, height = 168')
             ->assertSuccessful();
         Http::assertSent(fn (Request $request) => $request['language'] === 'python');
+        Http::assertSent(fn (Request $request) => $request['stdin'] === "25\n30");
         Http::assertNotSent(fn (Request $request) => $request['language'] !== 'python');
     }
 
@@ -36,19 +39,33 @@ class CheckSolutionsTest extends TestCase
             ->assertFailed();
     }
 
-    public function test_fails_when_a_solution_prints_something_else_with_the_checks_values(): void
+    public function test_fails_when_a_solution_prints_something_else_with_the_checks_input(): void
     {
-        // python-l1-q15's solution ignores coins = 37 in the check run; every other run is right.
-        Http::fake(fn (Request $request) => str_starts_with($request['files'][0]['content'], 'coins = 37')
+        // python-l1-q15's solution ignores input 37 in the check run; every other run is right.
+        Http::fake(fn (Request $request) => str_starts_with($request['files'][0]['content'], 'coins = int(input())') && $request['stdin'] === '37'
             ? Http::response(['run' => $this->pistonStage("125\n")])
             : null);
         $this->fakePiston();
 
         $this->artisan('content:check-solutions', ['language' => 'python'])
             ->expectsOutput('ok   python-l1-q15')
-            ->expectsOutput('FAIL python-l1-q15 with coins = 37')
+            ->expectsOutput('FAIL python-l1-q15 with input 37')
             ->expectsOutput('  printed:  "125\n"')
             ->expectsOutput('  expected: "62"')
+            ->assertFailed();
+    }
+
+    public function test_fails_when_a_solution_prints_something_else_with_the_checks_values(): void
+    {
+        // python-l1-q17's solution ignores score = 8.5 in the check run; every other run is right.
+        Http::fake(fn (Request $request) => str_starts_with($request['files'][0]['content'], 'score = 8.5')
+            ? Http::response(['run' => $this->pistonStage("<class 'int'>\n")])
+            : null);
+        $this->fakePiston();
+
+        $this->artisan('content:check-solutions', ['language' => 'python'])
+            ->expectsOutput('ok   python-l1-q17')
+            ->expectsOutput('FAIL python-l1-q17 with score = 8.5, height = 168')
             ->assertFailed();
     }
 }

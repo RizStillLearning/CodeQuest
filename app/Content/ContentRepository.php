@@ -170,6 +170,8 @@ class ContentRepository
             throw ContentException::invalidField($this->relative($file), 'type', "one of: {$allowed}", $id);
         }
 
+        $input = $this->optionalText($data, 'input', $file, $id);
+
         return new Question(
             id: $id,
             language: $language,
@@ -182,25 +184,46 @@ class ContentRepository
             scenario: $this->optionalText($data, 'scenario', $file, $id),
             options: $type->hasOptions() ? $this->textList($data, 'options', $file, $id) : [],
             alsoAccept: array_key_exists('also_accept', $data) ? $this->textList($data, 'also_accept', $file, $id) : [],
-            input: $this->optionalText($data, 'input', $file, $id),
+            input: $input,
             solution: $type === QuestionType::WriteCode ? $this->text($data, 'solution', $file, $id) : null,
-            check: $type === QuestionType::WriteCode && array_key_exists('check', $data) ? $this->check($data['check'], $file, $id) : null,
+            check: $type === QuestionType::WriteCode && array_key_exists('check', $data) ? $this->check($data['check'], $input, $file, $id) : null,
         );
     }
 
-    private function check(mixed $value, string $file, string $id): Check
+    /**
+     * A question with input is checked with other input; one without, by replacing
+     * values in its starter code.
+     */
+    private function check(mixed $value, ?string $input, string $file, string $id): Check
     {
         $replace = is_array($value) ? ($value['replace'] ?? null) : null;
+        $checkInput = is_array($value) ? ($value['input'] ?? null) : null;
         $answer = is_array($value) ? ($value['answer'] ?? null) : null;
+
+        if (! is_string($answer) || trim($answer) === '') {
+            throw ContentException::invalidField($this->relative($file), 'check.answer', 'non-empty text (quote it in YAML)', $id);
+        }
+
+        if ($input !== null) {
+            if ($replace !== null) {
+                throw ContentException::invalidField($this->relative($file), 'check.replace', 'left out: a question with input is checked with other input', $id);
+            }
+
+            if (! is_string($checkInput) || trim($checkInput) === '') {
+                throw ContentException::invalidField($this->relative($file), 'check.input', 'non-empty text: what the program reads in the check run', $id);
+            }
+
+            return new Check([], $answer, $checkInput);
+        }
+
+        if ($checkInput !== null) {
+            throw ContentException::invalidField($this->relative($file), 'check.input', 'left out, or the question needs an input too', $id);
+        }
 
         $isPair = fn (mixed $changed, mixed $given) => is_string($given) && is_string($changed) && trim($given) !== '' && trim($changed) !== '';
 
         if (! is_array($replace) || $replace === [] || count(array_filter($replace, $isPair, ARRAY_FILTER_USE_BOTH)) !== count($replace)) {
             throw ContentException::invalidField($this->relative($file), 'check.replace', 'pairs of "starter code text": "what it becomes"', $id);
-        }
-
-        if (! is_string($answer) || trim($answer) === '') {
-            throw ContentException::invalidField($this->relative($file), 'check.answer', 'non-empty text (quote it in YAML)', $id);
         }
 
         return new Check($replace, $answer);

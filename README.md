@@ -2,38 +2,20 @@
 
 CodeQuest is a gamified web platform for learning basic programming. Learners pick a language, then work through a path of levels: short, practical lessons followed by practice questions with immediate feedback. The interface is in Indonesian and styled like a retro terminal.
 
-It is built for university and school students, from complete beginners to fairly
-confident learners, and aims at the problems they reported most: material that is too
-theoretical, losing motivation, and not knowing what to learn next.
+It is built for university and school students, from complete beginners to fairly confident learners, and aims at the problems they reported most: material that is too theoretical, losing motivation, and not knowing what to learn next.
 
 ## Features
 
 - **Accounts:** register, sign in, and sign out; reset a forgotten password by email; a profile page (behind a password check) to change name or email or delete the account; a separate page to change the password. Auth was scaffolded with Laravel Breeze and restyled to the site's theme.
 - **Languages:** Python, Java, and C, each with its own learning path.
-- **Learning path:** one node per level. Each level opens a page with its lessons and
-  practice, also drawn as a path.
+- **Learning path:** one node per level. Each level opens a page with its lessons and practice, also drawn as a path.
 - **Lessons:** start with a code example and its output, then explain.
-- **Practice:** five question types (predict the output, fill in the code, multiple
-  choice, case studies, and writing code). Answers are checked on the server, and every
-  answer gets an explanation, right or wrong. In "Tulis Kode" questions the learner
-  writes a whole program in an editor, runs it as often as they like, and sends it; it's
-  correct when it prints the expected output. When the question gives starting values
-  or code to change, the program is run again with other values, so printing the
-  expected output directly doesn't pass. The code runs on a Piston server
-  ([see below](#running-learners-code-piston)).
-- **Unlocking in order:** each lesson, then the level's practice, then the next level.
-  The practice passes with at least the level's minimum score (70% for now), and
-  finished steps stay open for review.
+- **Practice:** five question types (predict the output, fill in the code, multiple choice, case studies, and writing code). Answers are checked on the server, and every answer gets an explanation, right or wrong. In "Tulis Kode" questions the learner writes a whole program in a code editor (CodeMirror, with syntax colors and suggestions for keywords, functions, and their own names), runs it as often as they like with input they type in an Input console (a run with the sample input says whether the output already matches the expected output), and sends it; it's correct when it prints the expected output for the sample input. The program is then run again with other input, or with other values when the question gives starting values or code to change, so printing the expected output directly doesn't pass. The code runs on a Piston server ([see below](#running-learners-code-piston)).
+- **Unlocking in order:** each lesson, then the level's practice, then the next level. The practice passes with at least the level's minimum score (70% for now), and finished steps stay open for review.
 - **Saved progress:** every completed lesson and every answer is saved straight away.
-- **XP:** a lesson gives its XP the first time it's finished, and a practice question
-  the first time it's answered correctly. Each is earned once, so retries can't farm
-  XP. The total is always in the navbar.
-- **Progress page:** total XP and finished lessons, practice, and levels; each
-  language's progress and XP; XP earned on each of the last 7 days; and practice
-  with wrong answers to review.
-- **Leaderboard:** learners ranked by XP this week (a fresh start every Monday) or of
-  all time. It shows the top 10, the learner's own position, and first names with a
-  last-name initial.
+- **XP:** a lesson gives its XP the first time it's finished, and a practice question the first time it's answered correctly. Each is earned once, so retries can't farm XP. The total is always in the navbar.
+- **Progress page:** total XP and finished lessons, practice, and levels; each language's progress and XP; XP earned on each of the last 7 days; and practice with wrong answers to review.
+- **Leaderboard:** learners ranked by XP this week (a fresh start every Monday) or of all time. It shows the top 10, the learner's own position, and first names with a last-name initial.
 
 Not built yet: the forum. Its page shows "segera hadir".
 
@@ -57,8 +39,7 @@ You need PHP 8.3, Composer, Node.js, and MySQL (XAMPP works).
    cp .env.example .env
    ```
 
-2. Create a MySQL database named `codequest` (for example in phpMyAdmin), then point
-   `.env` at it:
+2. Create a MySQL database named `codequest` (for example in phpMyAdmin), then point `.env` at it:
 
    ```ini
    DB_CONNECTION=mysql
@@ -81,17 +62,11 @@ You need PHP 8.3, Composer, Node.js, and MySQL (XAMPP works).
    composer dev
    ```
 
-   This runs the web server, queue worker, log viewer, and Vite together. On Windows
-   the log viewer (Laravel Pail) stops straight away because PHP on Windows has no
-   `pcntl` extension; the rest keeps running. You can also run `php artisan serve` and
-   `npm run dev` in two terminals instead.
+   This runs the web server, queue worker, log viewer, and Vite together. On Windows the log viewer (Laravel Pail) stops straight away because PHP on Windows has no `pcntl` extension; the rest keeps running. You can also run `php artisan serve` and `npm run dev` in two terminals instead.
 
 ## Running learners' code (Piston)
 
-"Tulis Kode" questions run the learner's program on Piston, an open-source code runner.
-The public Piston API only serves approved projects, so CodeQuest uses its own Piston
-server in Docker. Without it the rest of the site works, but running or sending a
-"Tulis Kode" answer shows an error and saves nothing.
+"Tulis Kode" questions run the learner's program on Piston, an open-source code runner. The public Piston API only serves approved projects, so CodeQuest uses its own Piston server in Docker. Without it the rest of the site works, but running or sending a "Tulis Kode" answer shows an error and saves nothing.
 
 1. Install Docker (on Windows, Docker Desktop with the WSL 2 backend) and start Piston:
 
@@ -99,9 +74,7 @@ server in Docker. Without it the rest of the site works, but running or sending 
    docker run --privileged -dit -p 2000:2000 -v piston-data:/piston --name piston_api ghcr.io/engineer-man/piston
    ```
 
-   Piston needs `--privileged` to sandbox the programs it runs, and the `piston-data`
-   volume keeps the installed languages when the container is recreated. After a
-   restart, `docker start piston_api` brings it back.
+   Piston needs `--privileged` to sandbox the programs it runs, and the `piston-data` volume keeps the installed languages when the container is recreated. After a restart, `docker start piston_api` brings it back.
 
 2. Install the three languages (the `gcc` package provides C):
 
@@ -115,8 +88,7 @@ server in Docker. Without it the rest of the site works, but running or sending 
 
    `curl http://localhost:2000/api/v2/runtimes` lists what is installed.
 
-3. `.env` already points at this server (`PISTON_URL=http://localhost:2000/api/v2`).
-   Set `PISTON_TOKEN` only for a Piston server behind a proxy that asks for a bearer token.
+3. `.env` already points at this server (`PISTON_URL=http://localhost:2000/api/v2`). Set `PISTON_TOKEN` only for a Piston server behind a proxy that asks for a bearer token.
 
 4. Check that every "Tulis Kode" solution prints its expected output on this server:
 
@@ -139,8 +111,7 @@ server in Docker. Without it the rest of the site works, but running or sending 
 
 ## Writing lessons and questions
 
-All learning content lives in [`content/`](content/) as plain files, so it can be
-changed without touching code:
+All learning content lives in [`content/`](content/) as plain files, so it can be changed without touching code:
 
 ```text
 content/
@@ -151,12 +122,7 @@ content/
       questions.yaml    the level's practice questions
 ```
 
-The file formats and writing rules are in [`content/README.md`](content/README.md).
-The site reads the files on every request, so a saved change shows up on the next page
-refresh. Run `composer test` after editing: the tests check every file against those
-rules, open every lesson and question page, and confirm that each question's own
-answer is accepted. The tests never reach a real Piston server, so after changing a
-"Tulis Kode" question also run `php artisan content:check-solutions`.
+The file formats and writing rules are in [`content/README.md`](content/README.md). The site reads the files on every request, so a saved change shows up on the next page refresh. Run `composer test` after editing: the tests check every file against those rules, open every lesson and question page, and confirm that each question's own answer is accepted. The tests never reach a real Piston server, so after changing a "Tulis Kode" question also run `php artisan content:check-solutions`.
 
 ## Project structure
 

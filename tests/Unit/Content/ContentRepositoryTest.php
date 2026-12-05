@@ -267,6 +267,98 @@ class ContentRepositoryTest extends TestCase
         $this->repository('python')->languages();
     }
 
+    public function test_write_code_question_that_reads_input_is_checked_with_other_input(): void
+    {
+        $this->writeLevel('python', 'level-01-basics', order: 1);
+        $this->write('python/level-01-basics/questions.yaml', <<<'YAML'
+            - id: python-l1-q01
+              type: write_code
+              prompt: Tambahkan bonus ke xp.
+              code: |
+                xp = int(input())
+                bonus = int(input())
+              input: |-
+                80
+                15
+              answer: "95"
+              solution: |
+                xp = int(input())
+                bonus = int(input())
+                print(xp + bonus)
+              check:
+                input: |-
+                  50
+                  20
+                answer: "70"
+              explanation: >-
+                xp + bonus menjumlahkan keduanya.
+              xp: 15
+            YAML);
+
+        $question = $this->repository('python')->findQuestion('python-l1-q01');
+
+        $this->assertSame("80\n15", $question->input);
+        $this->assertSame("50\n20", $question->check->input);
+        $this->assertSame([], $question->check->replace);
+        $this->assertSame('70', $question->check->answer);
+    }
+
+    public function test_question_that_reads_input_cannot_be_checked_by_replacing_values(): void
+    {
+        $this->writeLevel('python', 'level-01-basics', order: 1);
+        $this->write('python/level-01-basics/questions.yaml', <<<'YAML'
+            - id: python-l1-q01
+              type: write_code
+              prompt: Tambahkan 25 ke coins.
+              code: |
+                coins = int(input())
+              input: "100"
+              answer: "125"
+              solution: |
+                coins = int(input())
+                print(coins + 25)
+              check:
+                replace:
+                  "coins = int(input())": "coins = 37"
+                answer: "62"
+              explanation: >-
+                coins + 25 memakai nilai coins.
+              xp: 15
+            YAML);
+
+        $this->expectException(ContentException::class);
+        $this->expectExceptionMessage('field `check.replace`');
+
+        $this->repository('python')->languages();
+    }
+
+    public function test_check_input_needs_a_question_input(): void
+    {
+        $this->writeLevel('python', 'level-01-basics', order: 1);
+        $this->write('python/level-01-basics/questions.yaml', <<<'YAML'
+            - id: python-l1-q01
+              type: write_code
+              prompt: Tambahkan 25 ke coins.
+              code: |
+                coins = int(input())
+              answer: "125"
+              solution: |
+                coins = int(input())
+                print(coins + 25)
+              check:
+                input: "37"
+                answer: "62"
+              explanation: >-
+                coins + 25 memakai nilai coins.
+              xp: 15
+            YAML);
+
+        $this->expectException(ContentException::class);
+        $this->expectExceptionMessage('field `check.input`');
+
+        $this->repository('python')->languages();
+    }
+
     public function test_check_without_an_answer_is_rejected(): void
     {
         $this->writeLevel('python', 'level-01-basics', order: 1);

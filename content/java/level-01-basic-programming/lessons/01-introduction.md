@@ -25,8 +25,7 @@ Saya sedang belajar Java.
 
 ## Apa yang terjadi?
 
-**Program** adalah daftar perintah untuk komputer. Java menjalankan perintah di dalam
-`main` **satu per satu, dari atas ke bawah**.
+**Program** adalah daftar perintah untuk komputer. Java menjalankan perintah di dalam `main` **satu per satu, dari atas ke bawah**.
 
 | Bagian | Fungsinya |
 |---|---|
@@ -35,8 +34,7 @@ Saya sedang belajar Java.
 | `System.out.println("...");` | Menampilkan teks, lalu pindah ke baris baru. |
 | `;` | Tanda akhir setiap perintah, seperti titik di akhir kalimat. |
 
-Untuk sekarang, anggap dua baris pertama sebagai kerangka yang dibutuhkan setiap
-program Java. Arti setiap katanya akan kamu pelajari di level berikutnya.
+Untuk sekarang, anggap dua baris pertama sebagai kerangka yang dibutuhkan setiap program Java. Arti setiap katanya akan kamu pelajari di level berikutnya.
 
 ## `println` vs `print`
 

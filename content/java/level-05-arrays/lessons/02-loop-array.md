@@ -29,11 +29,9 @@ Soal 3: 70
 
 ## `for` dengan indeks
 
-`i` dimulai dari 0 dan berhenti **sebelum** `scores.length`, jadi `i` bernilai 0, 1, dan 2:
-semua indeks array ini. `i + 1` dipakai agar nomor soalnya dimulai dari 1.
+`i` dimulai dari 0 dan berhenti **sebelum** `scores.length`, jadi `i` bernilai 0, 1, dan 2: semua indeks array ini. `i + 1` dipakai agar nomor soalnya dimulai dari 1.
 
-Pakai `i < scores.length`, bukan `i <= scores.length`. Dengan `<=`, perulangannya
-mencoba membaca `scores[3]`, yang tidak ada.
+Pakai `i < scores.length`, bukan `i <= scores.length`. Dengan `<=`, perulangannya mencoba membaca `scores[3]`, yang tidak ada.
 
 ## for-each: tanpa indeks
 
@@ -82,8 +80,7 @@ Total: 240
 Rata-rata: 80.0
 ```
 
-`(double)` dipakai agar pembagiannya tidak membuang desimal, karena `total` dan
-`scores.length` sama-sama `int`.
+`(double)` dipakai agar pembagiannya tidak membuang desimal, karena `total` dan `scores.length` sama-sama `int`.
 
 ## Ingat
 

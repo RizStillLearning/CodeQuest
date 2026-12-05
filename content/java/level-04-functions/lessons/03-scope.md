@@ -29,11 +29,9 @@ Di luar method: 1
 
 ## Variabel lokal
 
-Variabel yang dibuat di dalam method disebut **variabel lokal**. Variabel ini hanya ada
-di dalam method tersebut.
+Variabel yang dibuat di dalam method disebut **variabel lokal**. Variabel ini hanya ada di dalam method tersebut.
 
-Pada contoh di atas, `level` di dalam `levelUp` adalah kotak yang **berbeda** dari `level`
-di dalam `main`, walaupun namanya sama. Mengubah yang satu tidak mengubah yang lain.
+Pada contoh di atas, `level` di dalam `levelUp` adalah kotak yang **berbeda** dari `level` di dalam `main`, walaupun namanya sama. Mengubah yang satu tidak mengubah yang lain.
 
 ## Variabel hanya ada di dalam `{ }` tempat ia dibuat
 
@@ -47,8 +45,7 @@ System.out.println(i);     // Error: i tidak dikenal di sini
 System.out.println(bonus); // Error: bonus juga tidak dikenal
 ```
 
-`i` dan `bonus` dibuat di dalam perulangan, jadi hilang setelah perulangannya selesai.
-Jika kamu butuh nilainya setelah perulangan, buat variabelnya **sebelum** perulangan.
+`i` dan `bonus` dibuat di dalam perulangan, jadi hilang setelah perulangannya selesai. Jika kamu butuh nilainya setelah perulangan, buat variabelnya **sebelum** perulangan.
 
 ## Hati-hati: mengubah parameter tidak mengubah variabel aslinya
 
@@ -64,8 +61,7 @@ public static void main(String[] args) {
 }
 ```
 
-Parameter `xp` hanya menerima **salinan nilai** 50. Mengubah `xp` di dalam method tidak
-mengubah `myXp`.
+Parameter `xp` hanya menerima **salinan nilai** 50. Mengubah `xp` di dalam method tidak mengubah `myXp`.
 
 ## Cara yang benar: kembalikan nilainya
 

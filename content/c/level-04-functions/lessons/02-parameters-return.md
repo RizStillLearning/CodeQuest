@@ -27,16 +27,14 @@ Output:
 
 ## Parameter: mengirim data ke fungsi
 
-**Parameter** adalah variabel yang menerima nilai saat fungsi dipanggil. Nilai yang
-dikirim disebut **argumen**. Di C, setiap parameter ditulis dengan tipenya: `int xp, int bonus`.
+**Parameter** adalah variabel yang menerima nilai saat fungsi dipanggil. Nilai yang dikirim disebut **argumen**. Di C, setiap parameter ditulis dengan tipenya: `int xp, int bonus`.
 
 | Pemanggilan | `xp` | `bonus` |
 |---|---|---|
 | `add_xp(50, 10)` | 50 | 10 |
 | `add_xp(10, 50)` | 10 | 50 |
 
-Argumen dimasukkan ke parameter **sesuai urutannya**, dan jumlahnya harus sama:
-`add_xp(50)` menyebabkan error saat compile.
+Argumen dimasukkan ke parameter **sesuai urutannya**, dan jumlahnya harus sama: `add_xp(50)` menyebabkan error saat compile.
 
 ## `return`: mengembalikan hasil
 
@@ -77,14 +75,11 @@ B
 C
 ```
 
-Itulah arti `return 0;` di akhir `main`: `main` mengembalikan `int` 0 untuk memberi tahu
-bahwa program selesai dengan sukses.
+Itulah arti `return 0;` di akhir `main`: `main` mengembalikan `int` 0 untuk memberi tahu bahwa program selesai dengan sukses.
 
 ## Hati-hati: lupa `return`
 
-Jika fungsi bukan `void` tetapi ada jalur yang tidak berakhir dengan `return`, C tetap
-mau menjalankan kodenya (paling-paling dengan peringatan). Tetapi hasil fungsinya menjadi
-**nilai acak** yang tidak bisa ditebak. Pastikan setiap jalur berakhir dengan `return`.
+Jika fungsi bukan `void` tetapi ada jalur yang tidak berakhir dengan `return`, C tetap mau menjalankan kodenya (paling-paling dengan peringatan). Tetapi hasil fungsinya menjadi **nilai acak** yang tidak bisa ditebak. Pastikan setiap jalur berakhir dengan `return`.
 
 ## Hati-hati: `printf` bukan `return`
 
@@ -99,8 +94,7 @@ int main(void) {
 }
 ```
 
-`printf` hanya **menampilkan** nilai di layar. Jika hasilnya akan dipakai, ganti `void`
-menjadi `int` dan pakai `return number * 2;`.
+`printf` hanya **menampilkan** nilai di layar. Jika hasilnya akan dipakai, ganti `void` menjadi `int` dan pakai `return number * 2;`.
 
 ## Ingat
 

@@ -67,9 +67,7 @@ Skor: 3/3, XP didapat: 50
 
 Jadi 3 jawaban benar dari 3 soal memberi 3 × 10 + 20 = 50 XP.
 
-`XP_PER_CORRECT` dan `BONUS_ALL_CORRECT` disebut **konstanta**: nilai yang tidak berubah
-selama program berjalan. Namanya ditulis dengan huruf kapital agar mudah dikenali. Jika
-aturannya berubah, kamu cukup mengubah satu baris di atas.
+`XP_PER_CORRECT` dan `BONUS_ALL_CORRECT` disebut **konstanta**: nilai yang tidak berubah selama program berjalan. Namanya ditulis dengan huruf kapital agar mudah dikenali. Jika aturannya berubah, kamu cukup mengubah satu baris di atas.
 
 ## Satu fungsi, satu tugas
 
@@ -79,8 +77,7 @@ aturannya berubah, kamu cukup mengubah satu baris di atas.
 | `calculate_xp` | menghitung XP dari skor |
 | `run_quiz` | menjalankan kuis, lalu mengembalikan skornya |
 
-Dengan fungsi-fungsi kecil, setiap bagian bisa **diuji sendiri-sendiri** tanpa menjalankan
-seluruh kuis:
+Dengan fungsi-fungsi kecil, setiap bagian bisa **diuji sendiri-sendiri** tanpa menjalankan seluruh kuis:
 
 ```python
 XP_PER_CORRECT = 10
@@ -113,8 +110,7 @@ False
 20
 ```
 
-Biasakan menguji fungsi dengan beberapa contoh seperti ini, termasuk contoh yang
-**seharusnya salah**, seperti `"prin"`.
+Biasakan menguji fungsi dengan beberapa contoh seperti ini, termasuk contoh yang **seharusnya salah**, seperti `"prin"`.
 
 ## Ingat
 

@@ -32,11 +32,9 @@ Selesai
 
 ## `break`: hentikan perulangan
 
-`break` langsung menghentikan perulangan, walaupun masih ada putaran yang tersisa.
-Program lalu lanjut ke kode setelah perulangan.
+`break` langsung menghentikan perulangan, walaupun masih ada putaran yang tersisa. Program lalu lanjut ke kode setelah perulangan.
 
-Pada contoh di atas, saat `i` menjadi 4, `break` dijalankan. Angka 4 dan 5 tidak
-pernah ditampilkan, tetapi `"Selesai"` tetap ditampilkan.
+Pada contoh di atas, saat `i` menjadi 4, `break` dijalankan. Angka 4 dan 5 tidak pernah ditampilkan, tetapi `"Selesai"` tetap ditampilkan.
 
 ## `continue`: lewati putaran ini
 
@@ -89,8 +87,7 @@ Berapa 2 + 2? 4
 Benar!
 ```
 
-Kondisi `while (true)` selalu `true`, jadi perulangan ini hanya bisa berhenti dengan `break`.
-Pola ini cocok untuk mengulang pertanyaan sampai jawabannya benar.
+Kondisi `while (true)` selalu `true`, jadi perulangan ini hanya bisa berhenti dengan `break`. Pola ini cocok untuk mengulang pertanyaan sampai jawabannya benar.
 
 ## Ingat
 

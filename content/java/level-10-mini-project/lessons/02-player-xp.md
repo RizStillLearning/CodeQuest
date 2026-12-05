@@ -11,48 +11,6 @@ xp: 20
 import java.util.ArrayList;
 import java.util.Scanner;
 
-class Question {
-    String text;
-    String answer;
-
-    Question(String text, String answer) {
-        this.text = text;
-        this.answer = answer;
-    }
-
-    boolean check(String userAnswer) {
-        return userAnswer.trim().equalsIgnoreCase(answer);
-    }
-}
-
-class Player {
-    private String name;
-    private int xp;
-
-    Player(String name, int xp) {
-        this.name = name;
-        this.xp = xp;
-    }
-
-    void addXp(int amount) {
-        if (amount > 0) {
-            xp += amount;
-        }
-    }
-
-    String getName() {
-        return name;
-    }
-
-    int getXp() {
-        return xp;
-    }
-
-    int getLevel() {
-        return xp / 100 + 1;
-    }
-}
-
 public class Main {
     static final int XP_PER_CORRECT = 10;
     static final int BONUS_ALL_CORRECT = 20;
@@ -97,6 +55,48 @@ public class Main {
         System.out.println("Level " + player.getLevel() + ", total " + player.getXp() + " XP");
     }
 }
+
+class Question {
+    String text;
+    String answer;
+
+    Question(String text, String answer) {
+        this.text = text;
+        this.answer = answer;
+    }
+
+    boolean check(String userAnswer) {
+        return userAnswer.trim().equalsIgnoreCase(answer);
+    }
+}
+
+class Player {
+    private String name;
+    private int xp;
+
+    Player(String name, int xp) {
+        this.name = name;
+        this.xp = xp;
+    }
+
+    void addXp(int amount) {
+        if (amount > 0) {
+            xp += amount;
+        }
+    }
+
+    String getName() {
+        return name;
+    }
+
+    int getXp() {
+        return xp;
+    }
+
+    int getLevel() {
+        return xp / 100 + 1;
+    }
+}
 ```
 
 Output, jika kamu mengetik `Budi`, lalu menjawab semua soal dengan benar:
@@ -121,9 +121,7 @@ Level 1, total 50 XP
 | bonus jika semua jawaban benar | 20 |
 | naik level | setiap 100 XP |
 
-`static final int XP_PER_CORRECT = 10;` adalah **konstanta**: `final` berarti nilainya
-tidak bisa diubah lagi. Namanya ditulis dengan huruf kapital agar mudah dikenali. Jika
-aturannya berubah, kamu cukup mengubah satu baris.
+`static final int XP_PER_CORRECT = 10;` adalah **konstanta**: `final` berarti nilainya tidak bisa diubah lagi. Namanya ditulis dengan huruf kapital agar mudah dikenali. Jika aturannya berubah, kamu cukup mengubah satu baris.
 
 ## Pembagian tugas
 
@@ -134,12 +132,9 @@ aturannya berubah, kamu cukup mengubah satu baris.
 | `calculateXp` | menghitung XP dari skor |
 | `runQuiz` | menjalankan kuis, lalu mengembalikan skornya |
 
-`xp` di `Player` dibuat `private`, seperti di Level 8, jadi XP pemain hanya bisa berubah
-lewat `addXp`, yang menolak jumlah negatif. `getLevel()` memakai pembagian `int` dari
-Level 1: `150 / 100` hasilnya `1`, jadi levelnya 2.
+`xp` di `Player` dibuat `private`, seperti di Level 8, jadi XP pemain hanya bisa berubah lewat `addXp`, yang menolak jumlah negatif. `getLevel()` memakai pembagian `int` dari Level 1: `150 / 100` hasilnya `1`, jadi levelnya 2.
 
-`runQuiz` menerima `Scanner` sebagai parameter, agar seluruh program memakai **satu**
-`Scanner` yang sama.
+`runQuiz` menerima `Scanner` sebagai parameter, agar seluruh program memakai **satu** `Scanner` yang sama.
 
 ## Ingat
 

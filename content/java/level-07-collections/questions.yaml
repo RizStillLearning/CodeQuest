@@ -8,9 +8,70 @@
     - "int[] scores = new ArrayList<>();"
   answer: "ArrayList<Integer> scores = new ArrayList<>();"
   explanation: >-
-    ArrayList tidak bisa berisi tipe dasar int, jadi ditulis Integer. ArrayList juga tidak bisa
-    diisi dengan { } seperti array, dan array tidak bisa diisi dengan ArrayList.
+    ArrayList tidak bisa berisi tipe dasar int, jadi ditulis Integer. ArrayList juga tidak bisa diisi dengan { } seperti array, dan array tidak bisa diisi dengan ArrayList.
   xp: 5
+
+- id: java-l7-q11
+  type: write_code
+  prompt: Program ini menyimpan XP setiap pemain ke HashMap xp, lalu membaca nama yang dicari. Tampilkan XP milik nama itu, atau 0 jika nama itu tidak ada di xp.
+  code: |
+    import java.util.HashMap;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            HashMap<String, Integer> xp = new HashMap<>();
+            for (int i = 0; i < count; i++) {
+                String name = input.nextLine();
+                xp.put(name, Integer.parseInt(input.nextLine()));
+            }
+            String target = input.nextLine();
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    3
+    Budi
+    120
+    Siti
+    95
+    Rina
+    50
+    Siti
+  answer: "95"
+  solution: |
+    import java.util.HashMap;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            HashMap<String, Integer> xp = new HashMap<>();
+            for (int i = 0; i < count; i++) {
+                String name = input.nextLine();
+                xp.put(name, Integer.parseInt(input.nextLine()));
+            }
+            String target = input.nextLine();
+
+            System.out.println(xp.getOrDefault(target, 0));
+        }
+    }
+  check:
+    input: |-
+      2
+      Budi
+      120
+      Siti
+      95
+      Dewi
+    answer: "0"
+  explanation: >-
+    xp.get(target) menghasilkan null jika nama itu tidak ada, seperti Dewi, jadi yang tampil null, bukan 0. getOrDefault(target, 0) mengembalikan XP milik nama itu, atau 0 jika namanya tidak ada.
+  xp: 15
 
 - id: java-l7-q02
   type: predict_output
@@ -27,9 +88,79 @@
     Siti
     2
   explanation: >-
-    remove(0) menghapus Budi, lalu elemen lainnya bergeser maju. Siti sekarang ada di
-    indeks 0, dan isinya tinggal 2 elemen.
+    remove(0) menghapus Budi, lalu elemen lainnya bergeser maju. Siti sekarang ada di indeks 0, dan isinya tinggal 2 elemen.
   xp: 10
+
+- id: java-l7-q12
+  type: write_code
+  prompt: Program ini membaca jawaban-jawaban sebuah soal kuis, masing-masing A, B, atau C. Hitung berapa kali setiap pilihan dipilih, lalu tampilkan hasilnya untuk A, B, dan C secara berurutan seperti di bawah, termasuk pilihan yang tidak dipilih siapa pun.
+  code: |
+    import java.util.ArrayList;
+    import java.util.HashMap;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            ArrayList<String> answers = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                answers.add(input.nextLine());
+            }
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    6
+    A
+    B
+    A
+    C
+    A
+    B
+  answer: |-
+    A: 3
+    B: 2
+    C: 1
+  solution: |
+    import java.util.ArrayList;
+    import java.util.HashMap;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            ArrayList<String> answers = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                answers.add(input.nextLine());
+            }
+
+            HashMap<String, Integer> votes = new HashMap<>();
+            for (String a : answers) {
+                votes.put(a, votes.getOrDefault(a, 0) + 1);
+            }
+
+            System.out.println("A: " + votes.getOrDefault("A", 0));
+            System.out.println("B: " + votes.getOrDefault("B", 0));
+            System.out.println("C: " + votes.getOrDefault("C", 0));
+        }
+    }
+  check:
+    input: |-
+      4
+      B
+      B
+      A
+      B
+    answer: |-
+      A: 1
+      B: 3
+      C: 0
+  explanation: >-
+    votes.getOrDefault(a, 0) + 1 menambah 1 pada hitungan pilihan a, mulai dari 0 jika pilihan itu belum pernah muncul. Saat menampilkan, pakai getOrDefault juga, karena pilihan yang tidak dipilih siapa pun, seperti C pada input kedua, tidak ada di votes, dan get("C") menghasilkan null. Urutan isi HashMap tidak dijamin, jadi tampilkan A, B, dan C satu per satu.
+  xp: 15
 
 - id: java-l7-q03
   type: fill_in
@@ -41,9 +172,78 @@
     System.out.println(badges.____());
   answer: "size"
   explanation: >-
-    size() menghitung jumlah elemen ArrayList, jadi kode ini menampilkan 2. Array memakai
-    length, tetapi ArrayList memakai size().
+    size() menghitung jumlah elemen ArrayList, jadi kode ini menampilkan 2. Array memakai length, tetapi ArrayList memakai size().
   xp: 10
+
+- id: java-l7-q13
+  type: write_code
+  prompt: Program ini membaca bahasa pemrograman favorit beberapa siswa. Tampilkan bahasa yang paling banyak dipilih dan jumlah pemilihnya seperti di bawah. Jika ada yang sama banyak, pilih bahasa yang lebih dulu muncul.
+  code: |
+    import java.util.ArrayList;
+    import java.util.HashMap;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            ArrayList<String> choices = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                choices.add(input.nextLine());
+            }
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    6
+    Python
+    Java
+    Python
+    C
+    Python
+    Java
+  answer: "Python dipilih 3 siswa"
+  solution: |
+    import java.util.ArrayList;
+    import java.util.HashMap;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            ArrayList<String> choices = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                choices.add(input.nextLine());
+            }
+
+            HashMap<String, Integer> votes = new HashMap<>();
+            for (String choice : choices) {
+                votes.put(choice, votes.getOrDefault(choice, 0) + 1);
+            }
+
+            String best = choices.get(0);
+            for (String choice : choices) {
+                if (votes.get(choice) > votes.get(best)) {
+                    best = choice;
+                }
+            }
+            System.out.println(best + " dipilih " + votes.get(best) + " siswa");
+        }
+    }
+  check:
+    input: |-
+      5
+      C
+      Java
+      Python
+      Java
+      Python
+    answer: "Java dipilih 2 siswa"
+  explanation: >-
+    Hitung dulu pilihannya dengan HashMap, lalu cari yang hitungannya terbesar, seperti mencari juara. Telusuri ArrayList choices, bukan keySet(), karena urutan HashMap tidak dijamin, sedangkan choices menyimpan urutan pilihannya. best hanya berpindah jika hitungannya lebih besar (>), jadi bahasa yang sama banyak tetap memilih yang lebih dulu muncul.
+  xp: 15
 
 - id: java-l7-q04
   type: predict_output
@@ -59,9 +259,82 @@
     150
     2
   explanation: >-
-    Key Budi sudah ada, jadi put("Budi", 150) mengganti nilainya, bukan menambah Budi kedua.
-    HashMap-nya tetap berisi 2 pasangan.
+    Key Budi sudah ada, jadi put("Budi", 150) mengganti nilainya, bukan menambah Budi kedua. HashMap-nya tetap berisi 2 pasangan.
   xp: 10
+
+- id: java-l7-q14
+  type: write_code
+  prompt: Program ini membaca catatan XP, yaitu nama pemain lalu XP yang ia dapat. Satu pemain bisa muncul beberapa kali. Jumlahkan XP setiap pemain di HashMap xp, lalu tampilkan totalnya sesuai urutan pemain pertama kali muncul, seperti di bawah. Urutan HashMap tidak dijamin, jadi catat urutan namanya di ArrayList names.
+  code: |
+    import java.util.ArrayList;
+    import java.util.HashMap;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            HashMap<String, Integer> xp = new HashMap<>();
+            ArrayList<String> names = new ArrayList<>();
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    4
+    Budi
+    20
+    Siti
+    15
+    Budi
+    30
+    Rina
+    10
+  answer: |-
+    Budi: 50
+    Siti: 15
+    Rina: 10
+  solution: |
+    import java.util.ArrayList;
+    import java.util.HashMap;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            HashMap<String, Integer> xp = new HashMap<>();
+            ArrayList<String> names = new ArrayList<>();
+
+            for (int i = 0; i < count; i++) {
+                String name = input.nextLine();
+                int gained = Integer.parseInt(input.nextLine());
+                if (!xp.containsKey(name)) {
+                    names.add(name);
+                }
+                xp.put(name, xp.getOrDefault(name, 0) + gained);
+            }
+
+            for (String name : names) {
+                System.out.println(name + ": " + xp.get(name));
+            }
+        }
+    }
+  check:
+    input: |-
+      3
+      Siti
+      5
+      Siti
+      5
+      Budi
+      7
+    answer: |-
+      Siti: 10
+      Budi: 7
+  explanation: >-
+    Baca XP-nya dengan Integer.parseInt(input.nextLine()), agar nextLine() berikutnya membaca nama, bukan sisa baris angka. Jika nama itu belum ada di xp, berarti pemain baru, jadi tambahkan ke names. Tanpa containsKey, Budi masuk ke names dua kali. getOrDefault(name, 0) + gained menambahkan XP ke total sebelumnya, atau mulai dari 0 untuk pemain baru.
+  xp: 15
 
 - id: java-l7-q05
   type: multiple_choice
@@ -73,9 +346,80 @@
     - "-1"
   answer: "0"
   explanation: >-
-    getOrDefault mengembalikan nilai kedua, di sini 0, jika key-nya tidak ada.
-    xp.get("Dewi") yang menghasilkan null.
+    getOrDefault mengembalikan nilai kedua, di sini 0, jika key-nya tidak ada. xp.get("Dewi") yang menghasilkan null.
   xp: 5
+
+- id: java-l7-q15
+  type: write_code
+  prompt: Program ini menyimpan XP setiap pemain ke HashMap xp, lalu membaca nama pemain yang keluar. Hapus pemain itu dari xp dan tampilkan pesan seperti di bawah, atau nama itu diikuti tidak ditemukan jika namanya tidak ada. Setelah itu, tampilkan banyaknya pemain yang tersisa.
+  code: |
+    import java.util.HashMap;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            HashMap<String, Integer> xp = new HashMap<>();
+            for (int i = 0; i < count; i++) {
+                String name = input.nextLine();
+                xp.put(name, Integer.parseInt(input.nextLine()));
+            }
+            String leaving = input.nextLine();
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    3
+    Budi
+    120
+    Siti
+    95
+    Rina
+    50
+    Siti
+  answer: |-
+    Siti dihapus
+    2
+  solution: |
+    import java.util.HashMap;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            HashMap<String, Integer> xp = new HashMap<>();
+            for (int i = 0; i < count; i++) {
+                String name = input.nextLine();
+                xp.put(name, Integer.parseInt(input.nextLine()));
+            }
+            String leaving = input.nextLine();
+
+            if (xp.containsKey(leaving)) {
+                xp.remove(leaving);
+                System.out.println(leaving + " dihapus");
+            } else {
+                System.out.println(leaving + " tidak ditemukan");
+            }
+            System.out.println(xp.size());
+        }
+    }
+  check:
+    input: |-
+      2
+      Budi
+      120
+      Siti
+      95
+      Dewi
+    answer: |-
+      Dewi tidak ditemukan
+      2
+  explanation: >-
+    containsKey(leaving) memeriksa apakah nama itu ada. remove(leaving) menghapus key itu beserta value-nya, jadi setelah Siti dihapus, size() menjadi 2. Tanpa remove, pesannya benar, tetapi jumlahnya tetap 3.
+  xp: 15
 
 - id: java-l7-q06
   type: predict_output
@@ -95,6 +439,59 @@
     Setiap jawaban menambah 1 pada hitungannya. A muncul 3 kali dan B muncul 1 kali.
   xp: 10
 
+- id: java-l7-q16
+  type: write_code
+  prompt: Program ini menyimpan skor-skor ke ArrayList scores. Hapus semua skor di bawah 60 dari scores, lalu tampilkan scores dengan println.
+  code: |
+    import java.util.ArrayList;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            ArrayList<Integer> scores = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                scores.add(input.nextInt());
+            }
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    6
+    80 55 95 40 30 70
+  answer: "[80, 95, 70]"
+  solution: |
+    import java.util.ArrayList;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            ArrayList<Integer> scores = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                scores.add(input.nextInt());
+            }
+
+            for (int i = scores.size() - 1; i >= 0; i--) {
+                if (scores.get(i) < 60) {
+                    scores.remove(i);
+                }
+            }
+            System.out.println(scores);
+        }
+    }
+  check:
+    input: |-
+      4
+      50 90 59 60
+    answer: "[90, 60]"
+  explanation: >-
+    Setelah remove(i), elemen berikutnya bergeser maju ke indeks i. Jika perulangannya berjalan maju, elemen yang bergeser itu terlewat, jadi 30 setelah 40 tidak terhapus. Telusuri dari indeks terakhir ke indeks 0, karena elemen yang bergeser sudah diperiksa. Skor 60 tidak di bawah 60, jadi tidak dihapus.
+  xp: 15
+
 - id: java-l7-q07
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -110,9 +507,67 @@
     System.out.println(total);
   answer: "265"
   explanation: >-
-    values() mengambil semua nilai: 120, 95, dan 50. Urutannya tidak dijamin, tetapi
-    jumlahnya tetap 265.
+    values() mengambil semua nilai: 120, 95, dan 50. Urutannya tidak dijamin, tetapi jumlahnya tetap 265.
   xp: 10
+
+- id: java-l7-q17
+  type: write_code
+  prompt: Program ini membaca nama pengguna yang mendaftar, dan ada yang mendaftar lebih dari sekali. Simpan setiap nama ke ArrayList users hanya sekali, sesuai urutan pertama kali mendaftar. Lalu tampilkan users dengan println, dan banyaknya pengguna.
+  code: |
+    import java.util.ArrayList;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            ArrayList<String> users = new ArrayList<>();
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    5
+    budi
+    siti
+    budi
+    rina
+    siti
+  answer: |-
+    [budi, siti, rina]
+    3
+  solution: |
+    import java.util.ArrayList;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            ArrayList<String> users = new ArrayList<>();
+
+            for (int i = 0; i < count; i++) {
+                String name = input.nextLine();
+                if (!users.contains(name)) {
+                    users.add(name);
+                }
+            }
+            System.out.println(users);
+            System.out.println(users.size());
+        }
+    }
+  check:
+    input: |-
+      3
+      andi
+      andi
+      andi
+    answer: |-
+      [andi]
+      1
+  explanation: >-
+    contains(name) memeriksa apakah nama itu sudah ada di users. Tambahkan hanya jika belum ada, dengan ! di depannya. Tanpa pemeriksaan ini, users berisi 5 nama, termasuk budi dan siti dua kali.
+  xp: 15
 
 - id: java-l7-q08
   type: multiple_choice
@@ -124,9 +579,72 @@
     - "Urutannya pasti sama dengan urutan put"
   answer: "HashMap tidak menyimpan urutan saat data dimasukkan"
   explanation: >-
-    HashMap mengatur isinya dengan caranya sendiri agar pencarian dengan key cepat, jadi
-    urutannya tidak dijamin. Jangan menulis program yang bergantung pada urutan isi HashMap.
+    HashMap mengatur isinya dengan caranya sendiri agar pencarian dengan key cepat, jadi urutannya tidak dijamin. Jangan menulis program yang bergantung pada urutan isi HashMap.
   xp: 5
+
+- id: java-l7-q18
+  type: write_code
+  prompt: Tulis method above(ArrayList<Integer> scores, int limit) yang mengembalikan ArrayList baru berisi skor-skor yang lebih besar dari limit, sesuai urutannya.
+  code: |
+    import java.util.ArrayList;
+    import java.util.Scanner;
+
+    public class Main {
+        // Tulis method above di sini
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            ArrayList<Integer> scores = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                scores.add(input.nextInt());
+            }
+            int limit = input.nextInt();
+
+            System.out.println(above(scores, limit));
+        }
+    }
+  input: |-
+    5
+    70 85 60 90 75
+    72
+  answer: "[85, 90, 75]"
+  solution: |
+    import java.util.ArrayList;
+    import java.util.Scanner;
+
+    public class Main {
+        static ArrayList<Integer> above(ArrayList<Integer> scores, int limit) {
+            ArrayList<Integer> result = new ArrayList<>();
+            for (int score : scores) {
+                if (score > limit) {
+                    result.add(score);
+                }
+            }
+            return result;
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            ArrayList<Integer> scores = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                scores.add(input.nextInt());
+            }
+            int limit = input.nextInt();
+
+            System.out.println(above(scores, limit));
+        }
+    }
+  check:
+    input: |-
+      3
+      10 20 30
+      30
+    answer: "[]"
+  explanation: >-
+    Tipe hasilnya ArrayList<Integer>, jadi method ini mengembalikan sebuah ArrayList. Buat ArrayList baru yang kosong, tambahkan setiap skor yang lebih besar dari limit, lalu kembalikan. Skor 30 tidak lebih besar dari 30, jadi hasil input kedua adalah ArrayList kosong, yang ditampilkan sebagai [].
+  xp: 15
 
 - id: java-l7-q09
   type: fill_in
@@ -140,11 +658,80 @@
     containsKey memeriksa apakah sebuah key ada di dalam HashMap, dan hasilnya true atau false.
   xp: 10
 
+- id: java-l7-q19
+  type: write_code
+  prompt: Program ini menyimpan XP setiap pemain ke HashMap xp, dan XP setiap pemain berbeda. Tampilkan pemain dengan XP tertinggi seperti di bawah.
+  code: |
+    import java.util.HashMap;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            HashMap<String, Integer> xp = new HashMap<>();
+            for (int i = 0; i < count; i++) {
+                String name = input.nextLine();
+                xp.put(name, Integer.parseInt(input.nextLine()));
+            }
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    3
+    Budi
+    120
+    Siti
+    150
+    Rina
+    90
+  answer: "Juara: Siti dengan 150 XP"
+  solution: |
+    import java.util.HashMap;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            HashMap<String, Integer> xp = new HashMap<>();
+            for (int i = 0; i < count; i++) {
+                String name = input.nextLine();
+                xp.put(name, Integer.parseInt(input.nextLine()));
+            }
+
+            String best = "";
+            int bestXp = -1;
+            for (String name : xp.keySet()) {
+                if (xp.get(name) > bestXp) {
+                    best = name;
+                    bestXp = xp.get(name);
+                }
+            }
+            System.out.println("Juara: " + best + " dengan " + bestXp + " XP");
+        }
+    }
+  check:
+    input: |-
+      4
+      Andi
+      80
+      Dewi
+      45
+      Eko
+      60
+      Fajar
+      100
+    answer: "Juara: Fajar dengan 100 XP"
+  explanation: >-
+    keySet() menelusuri setiap nama, dan xp.get(name) mengambil XP-nya. Simpan nama dan XP juara sementara. bestXp dimulai dari -1, lebih kecil dari XP mana pun, jadi pemain pertama yang ditelusuri langsung menjadi juara sementara. Urutan keySet() tidak dijamin, tetapi XP setiap pemain berbeda, jadi juaranya selalu sama.
+  xp: 15
+
 - id: java-l7-q10
   type: case_study
   scenario: >-
-    Siti menulis program untuk menampilkan XP seorang pemain. Saat mencari pemain yang
-    belum pernah bermain, programnya berhenti dengan NullPointerException.
+    Siti menulis program untuk menampilkan XP seorang pemain. Saat mencari pemain yang belum pernah bermain, programnya berhenti dengan NullPointerException.
   code: |
     HashMap<String, Integer> xp = new HashMap<>();
     xp.put("Budi", 120);
@@ -158,7 +745,68 @@
     - 'int dewiXp = xp.contains("Dewi");'
   answer: 'int dewiXp = xp.getOrDefault("Dewi", 0);'
   explanation: >-
-    Key Dewi tidak ada, jadi xp.get("Dewi") menghasilkan null, dan null tidak bisa disimpan
-    ke int. getOrDefault mengembalikan 0 jika key-nya tidak ada. (int) tetap mencoba mengubah
-    null, xp.get(0) juga menghasilkan null, dan HashMap tidak punya method contains.
+    Key Dewi tidak ada, jadi xp.get("Dewi") menghasilkan null, dan null tidak bisa disimpan ke int. getOrDefault mengembalikan 0 jika key-nya tidak ada. (int) tetap mencoba mengubah null, xp.get(0) juga menghasilkan null, dan HashMap tidak punya method contains.
+  xp: 15
+
+- id: java-l7-q20
+  type: write_code
+  prompt: HashMap points berisi bobot setiap nilai huruf. Program ini membaca banyaknya mata kuliah, lalu nilai huruf setiap mata kuliah. Tampilkan IPK-nya, yaitu rata-rata bobotnya, dengan 2 angka desimal.
+  code: |
+    import java.util.HashMap;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            HashMap<String, Integer> points = new HashMap<>();
+            points.put("A", 4);
+            points.put("B", 3);
+            points.put("C", 2);
+            points.put("D", 1);
+            points.put("E", 0);
+            int count = Integer.parseInt(input.nextLine());
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    4
+    A
+    B
+    A
+    C
+  answer: "3.25"
+  solution: |
+    import java.util.HashMap;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            HashMap<String, Integer> points = new HashMap<>();
+            points.put("A", 4);
+            points.put("B", 3);
+            points.put("C", 2);
+            points.put("D", 1);
+            points.put("E", 0);
+            int count = Integer.parseInt(input.nextLine());
+
+            int total = 0;
+            for (int i = 0; i < count; i++) {
+                String grade = input.nextLine();
+                total += points.get(grade);
+            }
+            double ipk = (double) total / count;
+            System.out.println(String.format("%.2f", ipk));
+        }
+    }
+  check:
+    input: |-
+      3
+      B
+      C
+      C
+    answer: "2.33"
+  explanation: >-
+    Ambil bobot setiap nilai dengan points.get(grade), lalu jumlahkan semuanya. total dan count sama-sama int, jadi ubah dulu dengan (double), agar 13 / 4 menjadi 3.25, bukan 3. String.format("%.2f", ipk) menampilkannya dengan 2 angka desimal, jadi 7 / 3 = 2.333... menjadi 2.33.
   xp: 15

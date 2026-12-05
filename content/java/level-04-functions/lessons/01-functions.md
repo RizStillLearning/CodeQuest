@@ -32,8 +32,7 @@ Selamat belajar di CodeQuest.
 
 ## Apa itu method?
 
-**Fungsi** adalah sekumpulan kode yang diberi nama. Setelah dibuat, fungsi bisa
-**dipanggil** berkali-kali tanpa perlu menulis ulang kodenya. Di Java, fungsi disebut **method**.
+**Fungsi** adalah sekumpulan kode yang diberi nama. Setelah dibuat, fungsi bisa **dipanggil** berkali-kali tanpa perlu menulis ulang kodenya. Di Java, fungsi disebut **method**.
 
 | Bagian | Fungsinya |
 |---|---|
@@ -45,11 +44,9 @@ Selamat belajar di CodeQuest.
 
 Method ditulis **di dalam** `public class Main { }`, tetapi **di luar** `main`.
 
-Kamu sebenarnya sudah memakai method sejak Level 1: `System.out.println()`,
-`Integer.parseInt()`, dan `input.nextInt()` adalah method bawaan Java.
+Kamu sebenarnya sudah memakai method sejak Level 1: `System.out.println()`, `Integer.parseInt()`, dan `input.nextInt()` adalah method bawaan Java.
 
-Mulai dari sini, contoh menampilkan method dan `main` tanpa `public class Main { }`
-di sekelilingnya.
+Mulai dari sini, contoh menampilkan method dan `main` tanpa `public class Main { }` di sekelilingnya.
 
 ## Alur program saat method dipanggil
 
@@ -73,13 +70,11 @@ Halo!
 Selesai
 ```
 
-Program selalu dimulai dari `main`. Saat `greet()` dipanggil, Java menjalankan isi
-`greet`, lalu kembali ke baris setelah pemanggilan.
+Program selalu dimulai dari `main`. Saat `greet()` dipanggil, Java menjalankan isi `greet`, lalu kembali ke baris setelah pemanggilan.
 
 Di Java, urutan penulisan method tidak penting: method boleh ditulis di atas atau di bawah `main`.
 
-Nama method mengikuti aturan yang sama seperti nama variabel (camelCase). Biasakan memakai
-kata kerja, seperti `showScore` atau `addXp`.
+Nama method mengikuti aturan yang sama seperti nama variabel (camelCase). Biasakan memakai kata kerja, seperti `showScore` atau `addXp`.
 
 ## Ingat
 

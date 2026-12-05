@@ -8,9 +8,52 @@
     - "Method ini tidak bisa dipanggil"
   answer: "Method ini tidak mengembalikan nilai"
   explanation: >-
-    void adalah tipe hasil yang berarti "tidak ada nilai yang dikembalikan". Tanda kurung
-    kosong () yang menunjukkan bahwa method ini tidak punya parameter.
+    void adalah tipe hasil yang berarti "tidak ada nilai yang dikembalikan". Tanda kurung kosong () yang menunjukkan bahwa method ini tidak punya parameter.
   xp: 5
+
+- id: java-l4-q11
+  type: write_code
+  prompt: Tulis method showLevel(int level) yang menampilkan kalimat seperti di bawah. main memanggil method itu dua kali.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        // Tulis method showLevel di sini
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int level = input.nextInt();
+            showLevel(level);
+            showLevel(level + 1);
+        }
+    }
+  input: "3"
+  answer: |-
+    Level 3 terbuka!
+    Level 4 terbuka!
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        static void showLevel(int level) {
+            System.out.println("Level " + level + " terbuka!");
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int level = input.nextInt();
+            showLevel(level);
+            showLevel(level + 1);
+        }
+    }
+  check:
+    input: "9"
+    answer: |-
+      Level 9 terbuka!
+      Level 10 terbuka!
+  explanation: >-
+    showLevel menerima satu parameter, int level, lalu menampilkan kalimatnya. Method ini hanya menampilkan, jadi tipe hasilnya void. Panggilan pertama mengirim 3, dan panggilan kedua mengirim level + 1, yaitu 4. Tulis method-nya di dalam class, di luar main.
+  xp: 15
 
 - id: java-l4-q02
   type: predict_output
@@ -32,9 +75,52 @@
     Halo
     B
   explanation: >-
-    Program dimulai dari main. Java menampilkan A, lalu menjalankan isi greet() dua kali,
-    lalu menampilkan B.
+    Program dimulai dari main. Java menampilkan A, lalu menjalankan isi greet() dua kali, lalu menampilkan B.
   xp: 10
+
+- id: java-l4-q12
+  type: write_code
+  prompt: Setiap jawaban benar bernilai 10 poin, dan setiap jawaban salah mengurangi 5 poin. Tulis method totalScore(int correct, int wrong) yang mengembalikan skornya.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        // Tulis method totalScore di sini
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int correct = input.nextInt();
+            int wrong = input.nextInt();
+            System.out.println(totalScore(correct, wrong));
+        }
+    }
+  input: |-
+    8
+    2
+  answer: "70"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        static int totalScore(int correct, int wrong) {
+            return correct * 10 - wrong * 5;
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int correct = input.nextInt();
+            int wrong = input.nextInt();
+            System.out.println(totalScore(correct, wrong));
+        }
+    }
+  check:
+    input: |-
+      5
+      4
+    answer: "30"
+  explanation: >-
+    8 jawaban benar bernilai 80 poin, dan 2 jawaban salah mengurangi 10 poin, jadi skornya 70. Tipe hasilnya int, karena skornya bilangan bulat. Urutan parameternya harus sama dengan urutan argumennya, correct lalu wrong. Jika tertukar, 2 dianggap jawaban benar.
+  xp: 15
 
 - id: java-l4-q03
   type: fill_in
@@ -49,9 +135,54 @@
     }
   answer: "int"
   explanation: >-
-    a * b dengan dua int menghasilkan int, jadi tipe hasilnya int. Dengan void, method
-    tidak boleh mengembalikan nilai.
+    a * b dengan dua int menghasilkan int, jadi tipe hasilnya int. Dengan void, method tidak boleh mengembalikan nilai.
   xp: 10
+
+- id: java-l4-q13
+  type: write_code
+  prompt: Tulis method isPassed(int score) yang mengembalikan true jika score 70 ke atas, atau false jika tidak.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        // Tulis method isPassed di sini
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int score = input.nextInt();
+            if (isPassed(score)) {
+                System.out.println("Lulus");
+            } else {
+                System.out.println("Belum lulus");
+            }
+        }
+    }
+  input: "70"
+  answer: "Lulus"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        static boolean isPassed(int score) {
+            return score >= 70;
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int score = input.nextInt();
+            if (isPassed(score)) {
+                System.out.println("Lulus");
+            } else {
+                System.out.println("Belum lulus");
+            }
+        }
+    }
+  check:
+    input: "69"
+    answer: "Belum lulus"
+  explanation: >-
+    Tipe hasilnya boolean. score >= 70 sudah bernilai true atau false, jadi hasilnya bisa langsung dikembalikan dengan return score >= 70;. Pakai >=, bukan >, karena skor 70 sudah lulus. Hasil method-nya lalu dipakai sebagai kondisi if.
+  xp: 15
 
 - id: java-l4-q04
   type: predict_output
@@ -66,9 +197,75 @@
     }
   answer: "50"
   explanation: >-
-    addXp(30, 5) mengembalikan 35 dan addXp(10, 5) mengembalikan 15. Hasil dari method bisa
-    langsung dipakai untuk menghitung, jadi 35 + 15 = 50.
+    addXp(30, 5) mengembalikan 35 dan addXp(10, 5) mengembalikan 15. Hasil dari method bisa langsung dipakai untuk menghitung, jadi 35 + 15 = 50.
   xp: 10
+
+- id: java-l4-q14
+  type: write_code
+  prompt: Tulis method getGrade(int score) yang mengembalikan A untuk skor 85 ke atas, B untuk 70 ke atas, C untuk 55 ke atas, dan D untuk skor di bawahnya.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        // Tulis method getGrade di sini
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            for (int i = 0; i < count; i++) {
+                int score = input.nextInt();
+                System.out.println(getGrade(score));
+            }
+        }
+    }
+  input: |-
+    4
+    90
+    70
+    54
+    55
+  answer: |-
+    A
+    B
+    D
+    C
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        static String getGrade(int score) {
+            if (score >= 85) {
+                return "A";
+            } else if (score >= 70) {
+                return "B";
+            } else if (score >= 55) {
+                return "C";
+            }
+            return "D";
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            for (int i = 0; i < count; i++) {
+                int score = input.nextInt();
+                System.out.println(getGrade(score));
+            }
+        }
+    }
+  check:
+    input: |-
+      3
+      85
+      69
+      100
+    answer: |-
+      A
+      C
+      A
+  explanation: >-
+    Periksa dari batas tertinggi dulu. return langsung menghentikan method, jadi skor 90 berhenti di return "A"; dan tidak sampai ke pemeriksaan berikutnya. return "D"; di akhir menangkap semua skor di bawah 55, dan juga membuat setiap jalur berakhir dengan return.
+  xp: 15
 
 - id: java-l4-q05
   type: multiple_choice
@@ -85,9 +282,50 @@
     - "Menampilkan 0, 1, 2, lalu 0"
   answer: "Error, karena i hanya ada di dalam perulangan for"
   explanation: >-
-    i dibuat di dalam for, jadi hanya ada di dalam perulangan itu. Baris terakhir memakai i
-    di luar perulangan, sehingga Java menolak menjalankan kode ini.
+    i dibuat di dalam for, jadi hanya ada di dalam perulangan itu. Baris terakhir memakai i di luar perulangan, sehingga Java menolak menjalankan kode ini.
   xp: 5
+
+- id: java-l4-q15
+  type: write_code
+  prompt: Program ini seharusnya menampilkan XP setelah mendapat bonus 50, tetapi XP-nya tidak berubah. Perbaiki method addBonus agar mengembalikan XP barunya, lalu simpan hasilnya ke myXp.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        static void addBonus(int xp) {
+            xp = xp + 50;
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int myXp = input.nextInt();
+            addBonus(myXp);
+            System.out.println(myXp);
+        }
+    }
+  input: "120"
+  answer: "170"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        static int addBonus(int xp) {
+            return xp + 50;
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int myXp = input.nextInt();
+            myXp = addBonus(myXp);
+            System.out.println(myXp);
+        }
+    }
+  check:
+    input: "35"
+    answer: "85"
+  explanation: >-
+    Parameter xp hanya menerima salinan nilai myXp, jadi mengubah xp tidak mengubah myXp. Ganti tipe hasilnya dari void menjadi int, kembalikan nilai barunya dengan return xp + 50;, lalu simpan hasilnya dengan myXp = addBonus(myXp);.
+  xp: 15
 
 - id: java-l4-q06
   type: predict_output
@@ -108,9 +346,59 @@
     A
     B
   explanation: >-
-    return langsung menghentikan method. Untuk 90, method berhenti di return "A". Untuk 50,
-    kondisi if salah, jadi method lanjut ke return "B".
+    return langsung menghentikan method. Untuk 90, method berhenti di return "A". Untuk 50, kondisi if salah, jadi method lanjut ke return "B".
   xp: 10
+
+- id: java-l4-q16
+  type: write_code
+  prompt: Tulis method countdown(int start) yang menampilkan hitung mundur dari start sampai 1, lalu menampilkan Mulai!
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        // Tulis method countdown di sini
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int start = input.nextInt();
+            countdown(start);
+        }
+    }
+  input: "3"
+  answer: |-
+    3
+    2
+    1
+    Mulai!
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        static void countdown(int start) {
+            for (int i = start; i >= 1; i--) {
+                System.out.println(i);
+            }
+            System.out.println("Mulai!");
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int start = input.nextInt();
+            countdown(start);
+        }
+    }
+  check:
+    input: "5"
+    answer: |-
+      5
+      4
+      3
+      2
+      1
+      Mulai!
+  explanation: >-
+    Perulangan di dalam method dimulai dari start, lalu berkurang 1 di setiap putaran selama angkanya masih 1 ke atas. Mulai! ditampilkan sekali setelah perulangan selesai, jadi tulis di luar perulangan. Method ini hanya menampilkan, jadi tipe hasilnya void.
+  xp: 15
 
 - id: java-l4-q07
   type: predict_output
@@ -127,9 +415,59 @@
     }
   answer: "50"
   explanation: >-
-    Parameter xp hanya menerima salinan nilai 50. Mengubah xp di dalam addBonus tidak
-    mengubah myXp, jadi yang ditampilkan tetap 50.
+    Parameter xp hanya menerima salinan nilai 50. Mengubah xp di dalam addBonus tidak mengubah myXp, jadi yang ditampilkan tetap 50.
   xp: 10
+
+- id: java-l4-q17
+  type: write_code
+  prompt: Tulis method bigger(int a, int b) yang mengembalikan angka yang lebih besar. main memakai method itu untuk mencari angka terbesar dari tiga angka.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        // Tulis method bigger di sini
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int a = input.nextInt();
+            int b = input.nextInt();
+            int c = input.nextInt();
+            System.out.println(bigger(bigger(a, b), c));
+        }
+    }
+  input: |-
+    40
+    95
+    70
+  answer: "95"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        static int bigger(int a, int b) {
+            if (a > b) {
+                return a;
+            }
+            return b;
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int a = input.nextInt();
+            int b = input.nextInt();
+            int c = input.nextInt();
+            System.out.println(bigger(bigger(a, b), c));
+        }
+    }
+  check:
+    input: |-
+      80
+      20
+      85
+    answer: "85"
+  explanation: >-
+    bigger(a, b) dijalankan lebih dulu dan menghasilkan 95. Hasil itu lalu dikirim ke bigger(95, c), yang membandingkannya dengan 70. Karena hasil method bisa langsung dipakai sebagai argumen, satu method untuk dua angka cukup untuk mencari yang terbesar dari tiga angka.
+  xp: 15
 
 - id: java-l4-q08
   type: multiple_choice
@@ -141,10 +479,56 @@
     - "static int add(int a, int b) { a + b; }"
   answer: "static int add(int a, int b) { return a + b; }"
   explanation: >-
-    Method yang mengembalikan int harus punya tipe hasil int, setiap parameter harus ditulis
-    dengan tipenya, dan hasilnya harus dikembalikan dengan return. Ketiga opsi lainnya
-    menyebabkan error saat compile.
+    Method yang mengembalikan int harus punya tipe hasil int, setiap parameter harus ditulis dengan tipenya, dan hasilnya harus dikembalikan dengan return. Ketiga opsi lainnya menyebabkan error saat compile.
   xp: 5
+
+- id: java-l4-q18
+  type: write_code
+  prompt: Pemain mulai di Level 1 dan naik satu level setiap 100 XP. Tulis method levelFromXp(int xp) yang mengembalikan level pemain, dan xpToNext(int xp) yang mengembalikan XP yang masih kurang untuk naik ke level berikutnya.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        // Tulis method levelFromXp dan xpToNext di sini
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int xp = input.nextInt();
+            System.out.println(levelFromXp(xp));
+            System.out.println(xpToNext(xp));
+        }
+    }
+  input: "250"
+  answer: |-
+    3
+    50
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        static int levelFromXp(int xp) {
+            return xp / 100 + 1;
+        }
+
+        static int xpToNext(int xp) {
+            return 100 - xp % 100;
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int xp = input.nextInt();
+            System.out.println(levelFromXp(xp));
+            System.out.println(xpToNext(xp));
+        }
+    }
+  check:
+    input: "430"
+    answer: |-
+      5
+      70
+  explanation: >-
+    xp dan 100 sama-sama int, jadi 250 / 100 membuang desimalnya dan menghasilkan 2 level yang sudah lewat, ditambah 1 karena pemain mulai di Level 1, jadi levelnya 3. 250 % 100 memberi sisa 50 XP di level ini, jadi masih kurang 100 - 50 = 50 XP untuk naik level.
+  xp: 15
 
 - id: java-l4-q09
   type: fill_in
@@ -159,16 +543,56 @@
     }
   answer: "showScore"
   explanation: >-
-    Method dipanggil dengan menulis namanya, lalu argumen di dalam tanda kurung. Kode ini
-    menampilkan Skor: 90.
+    Method dipanggil dengan menulis namanya, lalu argumen di dalam tanda kurung. Kode ini menampilkan Skor: 90.
   xp: 10
+
+- id: java-l4-q19
+  type: write_code
+  prompt: Tulis method countDigits(int number) yang mengembalikan banyaknya digit pada number, misalnya 315 punya 3 digit. Bagi number dengan 10 berulang kali sampai habis.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        // Tulis method countDigits di sini
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int number = input.nextInt();
+            System.out.println(countDigits(number));
+        }
+    }
+  input: "2026"
+  answer: "4"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        static int countDigits(int number) {
+            int count = 0;
+            while (number > 0) {
+                number = number / 10;
+                count++;
+            }
+            return count;
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int number = input.nextInt();
+            System.out.println(countDigits(number));
+        }
+    }
+  check:
+    input: "120500"
+    answer: "6"
+  explanation: >-
+    Setiap number / 10 membuang satu digit terakhir, karena pembagian int membuang desimalnya: 2026, 202, 20, 2, lalu 0. Perulangannya berjalan 4 kali, jadi count menjadi 4. Tulis return count; setelah perulangan selesai, bukan di dalamnya.
+  xp: 15
 
 - id: java-l4-q10
   type: case_study
   scenario: >-
-    Siti menulis method untuk menentukan nilai huruf. Menurutnya, ketiga kondisi sudah
-    mencakup semua skor. Tetapi programnya tidak bisa dijalankan, dan muncul error
-    missing return statement.
+    Siti menulis method untuk menentukan nilai huruf. Menurutnya, ketiga kondisi sudah mencakup semua skor. Tetapi programnya tidak bisa dijalankan, dan muncul error missing return statement.
   code: |
     static String getGrade(int score) {
         if (score >= 80) {
@@ -187,9 +611,55 @@
     - "Hapus semua kata return"
   answer: "Ganti else if (score < 60) menjadi else"
   explanation: >-
-    Java tidak memeriksa apakah ketiga kondisi sudah mencakup semua angka. Java hanya melihat
-    bahwa jika ketiganya salah, tidak ada nilai yang dikembalikan. Dengan else, setiap jalur
-    pasti berakhir dengan return. Menambah else if lagi tetap menyisakan jalur tanpa return.
-    Dengan void, return "A" menjadi error karena method void tidak boleh mengembalikan nilai,
-    dan tanpa kata return, baris seperti "A"; bukan perintah yang valid.
+    Java tidak memeriksa apakah ketiga kondisi sudah mencakup semua angka. Java hanya melihat bahwa jika ketiganya salah, tidak ada nilai yang dikembalikan. Dengan else, setiap jalur pasti berakhir dengan return. Menambah else if lagi tetap menyisakan jalur tanpa return. Dengan void, return "A" menjadi error karena method void tidak boleh mengembalikan nilai, dan tanpa kata return, baris seperti "A"; bukan perintah yang valid.
+  xp: 15
+
+- id: java-l4-q20
+  type: write_code
+  prompt: Method xpForLevel(int level) mengembalikan XP yang dibutuhkan untuk menyelesaikan satu level. Tulis method totalXp(int level) yang menjumlahkan XP dari Level 1 sampai level itu dengan memanggil xpForLevel.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        static int xpForLevel(int level) {
+            return level * 100;
+        }
+
+        // Tulis method totalXp di sini
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int level = input.nextInt();
+            System.out.println(totalXp(level));
+        }
+    }
+  input: "3"
+  answer: "600"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        static int xpForLevel(int level) {
+            return level * 100;
+        }
+
+        static int totalXp(int level) {
+            int total = 0;
+            for (int i = 1; i <= level; i++) {
+                total += xpForLevel(i);
+            }
+            return total;
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int level = input.nextInt();
+            System.out.println(totalXp(level));
+        }
+    }
+  check:
+    input: "5"
+    answer: "1500"
+  explanation: >-
+    Method boleh memanggil method lain. Perulangan di totalXp berjalan dari 1 sampai level, dan setiap putaran menambahkan xpForLevel(i) ke total, jadi 100 + 200 + 300 = 600. Pakai i <= level agar level terakhirnya ikut dijumlahkan.
   xp: 15

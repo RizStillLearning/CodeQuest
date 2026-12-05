@@ -8,9 +8,61 @@
     - "xp dikali p"
   answer: "Nilai di alamat yang ditunjuk p, yaitu 50"
   explanation: >-
-    p menyimpan alamat xp. Saat memakai pointer, *p berarti nilai di alamat itu, yaitu isi xp.
-    Alamatnya sendiri adalah p, atau &xp.
+    p menyimpan alamat xp. Saat memakai pointer, *p berarti nilai di alamat itu, yaitu isi xp. Alamatnya sendiri adalah p, atau &xp.
   xp: 5
+
+- id: c-l8-q11
+  type: write_code
+  prompt: Tulis fungsi add_bonus(int *score, int bonus) yang menambahkan bonus ke skor yang alamatnya dikirim. Skornya tidak boleh lebih dari 100.
+  code: |
+    #include <stdio.h>
+
+    // Tulis fungsi add_bonus di sini
+
+    int main(void) {
+        int score = 0;
+        int bonus = 0;
+        scanf("%d", &score);
+        scanf("%d", &bonus);
+
+        add_bonus(&score, bonus);
+        printf("Skor akhir: %d\n", score);
+
+        return 0;
+    }
+  input: |-
+    80
+    15
+  answer: "Skor akhir: 95"
+  solution: |
+    #include <stdio.h>
+
+    void add_bonus(int *score, int bonus) {
+        *score += bonus;
+        if (*score > 100) {
+            *score = 100;
+        }
+    }
+
+    int main(void) {
+        int score = 0;
+        int bonus = 0;
+        scanf("%d", &score);
+        scanf("%d", &bonus);
+
+        add_bonus(&score, bonus);
+        printf("Skor akhir: %d\n", score);
+
+        return 0;
+    }
+  check:
+    input: |-
+      97
+      5
+    answer: "Skor akhir: 100"
+  explanation: >-
+    Parameter int *score menerima alamat, jadi *score adalah variabel score milik main. *score += bonus; menambah nilainya. Tanpa *, score += bonus; menggeser alamatnya, dan skor di main tidak berubah. Setelah ditambah, skor di atas 100 diganti menjadi 100.
+  xp: 15
 
 - id: c-l8-q02
   type: predict_output
@@ -24,6 +76,64 @@
   explanation: >-
     p menunjuk ke xp, jadi *p = 80 mengubah nilai di alamat milik xp. Hasilnya xp menjadi 80.
   xp: 10
+
+- id: c-l8-q12
+  type: write_code
+  prompt: Tulis fungsi order(int *a, int *b) yang menukar kedua nilai jika *a lebih besar dari *b, agar nilai yang lebih kecil ada di a. Kode di main memakainya untuk mengurutkan tiga angka.
+  code: |
+    #include <stdio.h>
+
+    // Tulis fungsi order di sini
+
+    int main(void) {
+        int x = 0;
+        int y = 0;
+        int z = 0;
+        scanf("%d", &x);
+        scanf("%d", &y);
+        scanf("%d", &z);
+
+        order(&x, &y);
+        order(&y, &z);
+        order(&x, &y);
+        printf("%d %d %d\n", x, y, z);
+
+        return 0;
+    }
+  input: "30 10 20"
+  answer: "10 20 30"
+  solution: |
+    #include <stdio.h>
+
+    void order(int *a, int *b) {
+        if (*a > *b) {
+            int temp = *a;
+            *a = *b;
+            *b = temp;
+        }
+    }
+
+    int main(void) {
+        int x = 0;
+        int y = 0;
+        int z = 0;
+        scanf("%d", &x);
+        scanf("%d", &y);
+        scanf("%d", &z);
+
+        order(&x, &y);
+        order(&y, &z);
+        order(&x, &y);
+        printf("%d %d %d\n", x, y, z);
+
+        return 0;
+    }
+  check:
+    input: "9 5 1"
+    answer: "1 5 9"
+  explanation: >-
+    Tukar nilainya hanya jika *a > *b, dengan temp seperti swap di pelajaran. order(&x, &y) dan order(&y, &z) membawa angka terbesar ke z, lalu order(&x, &y) sekali lagi mengurutkan sisanya. Tanpa pointer, order hanya menukar salinannya.
+  xp: 15
 
 - id: c-l8-q03
   type: fill_in
@@ -44,6 +154,79 @@
     Parameter-nya pointer, jadi yang dikirim harus alamat, yaitu &my_xp. Kode ini menampilkan 60.
   xp: 10
 
+- id: c-l8-q13
+  type: write_code
+  prompt: Tulis fungsi min_max(int numbers[], int count, int *min, int *max) yang mengisi *min dengan angka terkecil dan *max dengan angka terbesar di array.
+  code: |
+    #include <stdio.h>
+
+    // Tulis fungsi min_max di sini
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        int scores[100] = {0};
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        int lowest = 0;
+        int highest = 0;
+        min_max(scores, count, &lowest, &highest);
+        printf("Terendah: %d\n", lowest);
+        printf("Tertinggi: %d\n", highest);
+
+        return 0;
+    }
+  input: |-
+    5
+    80 95 60 70 88
+  answer: |-
+    Terendah: 60
+    Tertinggi: 95
+  solution: |
+    #include <stdio.h>
+
+    void min_max(int numbers[], int count, int *min, int *max) {
+        *min = numbers[0];
+        *max = numbers[0];
+        for (int i = 1; i < count; i++) {
+            if (numbers[i] < *min) {
+                *min = numbers[i];
+            }
+            if (numbers[i] > *max) {
+                *max = numbers[i];
+            }
+        }
+    }
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        int scores[100] = {0};
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        int lowest = 0;
+        int highest = 0;
+        min_max(scores, count, &lowest, &highest);
+        printf("Terendah: %d\n", lowest);
+        printf("Tertinggi: %d\n", highest);
+
+        return 0;
+    }
+  check:
+    input: |-
+      4
+      40 30 20 10
+    answer: |-
+      Terendah: 10
+      Tertinggi: 40
+  explanation: >-
+    Fungsi hanya bisa mengembalikan satu nilai dengan return, tetapi lewat pointer ia bisa mengisi beberapa variabel milik main. Mulai *min dan *max dari angka pertama. Jika *min dimulai dari 0, hasilnya tetap 0, karena tidak ada skor yang lebih kecil dari 0.
+  xp: 15
+
 - id: c-l8-q04
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -63,9 +246,63 @@
     }
   answer: "2 1"
   explanation: >-
-    swap menerima alamat x dan y, jadi perubahan lewat *a dan *b mengubah x dan y yang asli.
-    Nilainya tertukar.
+    swap menerima alamat x dan y, jadi perubahan lewat *a dan *b mengubah x dan y yang asli. Nilainya tertukar.
   xp: 10
+
+- id: c-l8-q14
+  type: write_code
+  prompt: Tulis fungsi split_coins(int coins, int players, int *each, int *left) yang membagi koin sama rata. Isi *each dengan koin yang didapat setiap pemain, dan *left dengan sisa koinnya.
+  code: |
+    #include <stdio.h>
+
+    // Tulis fungsi split_coins di sini
+
+    int main(void) {
+        int coins = 0;
+        int players = 0;
+        scanf("%d", &coins);
+        scanf("%d", &players);
+
+        int each = 0;
+        int left = 0;
+        split_coins(coins, players, &each, &left);
+        printf("Setiap pemain mendapat %d koin, sisa %d\n", each, left);
+
+        return 0;
+    }
+  input: |-
+    100
+    3
+  answer: "Setiap pemain mendapat 33 koin, sisa 1"
+  solution: |
+    #include <stdio.h>
+
+    void split_coins(int coins, int players, int *each, int *left) {
+        *each = coins / players;
+        *left = coins % players;
+    }
+
+    int main(void) {
+        int coins = 0;
+        int players = 0;
+        scanf("%d", &coins);
+        scanf("%d", &players);
+
+        int each = 0;
+        int left = 0;
+        split_coins(coins, players, &each, &left);
+        printf("Setiap pemain mendapat %d koin, sisa %d\n", each, left);
+
+        return 0;
+    }
+  check:
+    input: |-
+      50
+      5
+    answer: "Setiap pemain mendapat 10 koin, sisa 0"
+  explanation: >-
+    coins / players adalah pembagian int, jadi 100 / 3 = 33, dan coins % players adalah sisanya, yaitu 1. Simpan keduanya dengan *each = dan *left =. Tanpa *, yang diubah adalah alamatnya, bukan variabel each dan left milik main.
+  xp: 15
 
 - id: c-l8-q05
   type: multiple_choice
@@ -77,9 +314,77 @@
     - "&p.xp"
   answer: "p->xp"
   explanation: >-
-    Untuk pointer ke struct, anggotanya diambil dengan ->. p->xp sama artinya dengan (*p).xp.
-    Titik hanya untuk variabel struct biasa.
+    Untuk pointer ke struct, anggotanya diambil dengan ->. p->xp sama artinya dengan (*p).xp. Titik hanya untuk variabel struct biasa.
   xp: 5
+
+- id: c-l8-q15
+  type: write_code
+  prompt: Tulis fungsi add_xp(struct Player *p, int gained) yang menambahkan gained ke XP pemain dan memperbarui levelnya, langsung pada struct aslinya. Levelnya adalah level 1 ditambah 1 level untuk setiap 100 XP.
+  code: |
+    #include <stdio.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+        int level;
+    };
+
+    // Tulis fungsi add_xp di sini
+
+    int main(void) {
+        struct Player player = {"", 0, 1};
+        int gained = 0;
+        scanf("%19s", player.name);
+        scanf("%d", &player.xp);
+        scanf("%d", &gained);
+        player.level = player.xp / 100 + 1;
+
+        add_xp(&player, gained);
+        printf("%s ada di level %d dengan %d XP\n", player.name, player.level, player.xp);
+
+        return 0;
+    }
+  input: |-
+    Rina
+    90
+    20
+  answer: "Rina ada di level 2 dengan 110 XP"
+  solution: |
+    #include <stdio.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+        int level;
+    };
+
+    void add_xp(struct Player *p, int gained) {
+        p->xp += gained;
+        p->level = p->xp / 100 + 1;
+    }
+
+    int main(void) {
+        struct Player player = {"", 0, 1};
+        int gained = 0;
+        scanf("%19s", player.name);
+        scanf("%d", &player.xp);
+        scanf("%d", &gained);
+        player.level = player.xp / 100 + 1;
+
+        add_xp(&player, gained);
+        printf("%s ada di level %d dengan %d XP\n", player.name, player.level, player.xp);
+
+        return 0;
+    }
+  check:
+    input: |-
+      Eko
+      10
+      15
+    answer: "Eko ada di level 1 dengan 25 XP"
+  explanation: >-
+    Parameter struct Player *p menerima alamat struct, jadi perubahan lewat p langsung mengubah player di main, tanpa perlu return. Untuk pointer ke struct, anggotanya diambil dengan ->, bukan titik: p->xp. Perbarui juga p->level, karena 110 XP sudah masuk level 2.
+  xp: 15
 
 - id: c-l8-q06
   type: predict_output
@@ -105,6 +410,70 @@
     add_bonus menerima alamat budi, jadi p->xp += 50 mengubah budi yang asli. 120 + 50 = 170.
   xp: 10
 
+- id: c-l8-q16
+  type: write_code
+  prompt: Tulis fungsi reverse(int numbers[], int count) yang membalik urutan isi array aslinya.
+  code: |
+    #include <stdio.h>
+
+    // Tulis fungsi reverse di sini
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        int scores[100] = {0};
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        reverse(scores, count);
+        for (int i = 0; i < count; i++) {
+            printf("%d ", scores[i]);
+        }
+        printf("\n");
+
+        return 0;
+    }
+  input: |-
+    5
+    10 20 30 40 50
+  answer: "50 40 30 20 10"
+  solution: |
+    #include <stdio.h>
+
+    void reverse(int numbers[], int count) {
+        for (int i = 0; i < count / 2; i++) {
+            int temp = numbers[i];
+            numbers[i] = numbers[count - 1 - i];
+            numbers[count - 1 - i] = temp;
+        }
+    }
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        int scores[100] = {0};
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        reverse(scores, count);
+        for (int i = 0; i < count; i++) {
+            printf("%d ", scores[i]);
+        }
+        printf("\n");
+
+        return 0;
+    }
+  check:
+    input: |-
+      4
+      1 2 3 4
+    answer: "4 3 2 1"
+  explanation: >-
+    Fungsi menerima alamat array, jadi menukar elemennya langsung mengubah array milik main. Tukar elemen pertama dengan terakhir, kedua dengan kedua dari akhir, dan seterusnya, sampai tengah array. Jika perulangannya sampai count, setiap pasangan ditukar dua kali, dan urutannya kembali seperti semula.
+  xp: 15
+
 - id: c-l8-q07
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -117,9 +486,87 @@
     80
     70
   explanation: >-
-    p menunjuk ke elemen pertama, jadi *p adalah 80. p + 2 adalah alamat elemen ketiga,
-    jadi *(p + 2) adalah 70.
+    p menunjuk ke elemen pertama, jadi *p adalah 80. p + 2 adalah alamat elemen ketiga, jadi *(p + 2) adalah 70.
   xp: 10
+
+- id: c-l8-q17
+  type: write_code
+  prompt: Arahkan pointer found ke skor pertama yang di bawah 60. Jika tidak ada, biarkan found tetap NULL. Kode di bawahnya menaikkan skor itu menjadi 60 lewat found, lalu menampilkan semua skor.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        int scores[100] = {0};
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+        int *found = NULL;
+
+        // Tulis kodemu di sini
+
+        if (found == NULL) {
+            printf("Semua lulus\n");
+        } else {
+            printf("Remedial: %d\n", *found);
+            *found = 60;
+        }
+        for (int i = 0; i < count; i++) {
+            printf("%d ", scores[i]);
+        }
+        printf("\n");
+
+        return 0;
+    }
+  input: |-
+    5
+    80 55 95 40 70
+  answer: |-
+    Remedial: 55
+    80 60 95 40 70
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        int scores[100] = {0};
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+        int *found = NULL;
+
+        for (int i = 0; i < count; i++) {
+            if (scores[i] < 60) {
+                found = &scores[i];
+                break;
+            }
+        }
+
+        if (found == NULL) {
+            printf("Semua lulus\n");
+        } else {
+            printf("Remedial: %d\n", *found);
+            *found = 60;
+        }
+        for (int i = 0; i < count; i++) {
+            printf("%d ", scores[i]);
+        }
+        printf("\n");
+
+        return 0;
+    }
+  check:
+    input: |-
+      3
+      70 90 60
+    answer: |-
+      Semua lulus
+      70 90 60
+  explanation: >-
+    found = &scores[i]; membuat found menunjuk ke elemen itu, jadi *found = 60 mengubah isi array-nya. break menghentikan pencarian di skor pertama. Tanpa break, found berpindah ke 40. Jika tidak ada skor di bawah 60, found tetap NULL, dan kode di bawahnya tidak memakai *found.
+  xp: 15
 
 - id: c-l8-q08
   type: multiple_choice
@@ -131,9 +578,86 @@
     - "Sebenarnya fungsi tidak bisa mengubah isi array"
   answer: "Karena yang dikirim adalah alamat elemen pertamanya, bukan salinan array"
   explanation: >-
-    Saat array dikirim ke fungsi, C mengirim alamat elemen pertamanya. Fungsi bekerja langsung
-    pada array yang asli, jadi perubahannya tetap ada setelah fungsi selesai.
+    Saat array dikirim ke fungsi, C mengirim alamat elemen pertamanya. Fungsi bekerja langsung pada array yang asli, jadi perubahannya tetap ada setelah fungsi selesai.
   xp: 5
+
+- id: c-l8-q18
+  type: write_code
+  prompt: Tulis fungsi count_pass(int scores[], int count, int limit, int *passed, int *failed) yang mengisi *passed dengan banyaknya skor yang lulus (minimal limit), dan *failed dengan banyaknya yang tidak lulus.
+  code: |
+    #include <stdio.h>
+
+    // Tulis fungsi count_pass di sini
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        int scores[100] = {0};
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+        int limit = 0;
+        scanf("%d", &limit);
+
+        int passed = 0;
+        int failed = 0;
+        count_pass(scores, count, limit, &passed, &failed);
+        printf("Lulus: %d\n", passed);
+        printf("Tidak lulus: %d\n", failed);
+
+        return 0;
+    }
+  input: |-
+    5
+    80 65 70 90 50
+    70
+  answer: |-
+    Lulus: 3
+    Tidak lulus: 2
+  solution: |
+    #include <stdio.h>
+
+    void count_pass(int scores[], int count, int limit, int *passed, int *failed) {
+        *passed = 0;
+        *failed = 0;
+        for (int i = 0; i < count; i++) {
+            if (scores[i] >= limit) {
+                *passed += 1;
+            } else {
+                *failed += 1;
+            }
+        }
+    }
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        int scores[100] = {0};
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+        int limit = 0;
+        scanf("%d", &limit);
+
+        int passed = 0;
+        int failed = 0;
+        count_pass(scores, count, limit, &passed, &failed);
+        printf("Lulus: %d\n", passed);
+        printf("Tidak lulus: %d\n", failed);
+
+        return 0;
+    }
+  check:
+    input: |-
+      3
+      40 55 100
+      60
+    answer: |-
+      Lulus: 1
+      Tidak lulus: 2
+  explanation: >-
+    Tambah nilainya dengan *passed += 1;. Hati-hati, *passed++ tidak menambah nilainya, tetapi menggeser pointer-nya, sehingga passed di main tetap 0. Skor 70 sama dengan batasnya, jadi ikut lulus.
+  xp: 15
 
 - id: c-l8-q09
   type: fill_in
@@ -145,15 +669,95 @@
     }
   answer: "NULL"
   explanation: >-
-    NULL berarti pointer tidak menunjuk ke mana-mana. Pemeriksaan p == NULL bernilai benar,
-    jadi kode ini menampilkan Pointer kosong.
+    NULL berarti pointer tidak menunjuk ke mana-mana. Pemeriksaan p == NULL bernilai benar, jadi kode ini menampilkan Pointer kosong.
   xp: 10
+
+- id: c-l8-q19
+  type: write_code
+  prompt: Tulis fungsi transfer(int *from, int *to, int amount) yang memindahkan amount koin dari from ke to jika koin from cukup, lalu mengembalikan 1. Jika tidak cukup, jangan ubah apa pun dan kembalikan 0.
+  code: |
+    #include <stdio.h>
+
+    // Tulis fungsi transfer di sini
+
+    int main(void) {
+        int budi = 0;
+        int siti = 0;
+        int count = 0;
+        scanf("%d", &budi);
+        scanf("%d", &siti);
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            int amount = 0;
+            scanf("%d", &amount);
+            if (transfer(&budi, &siti, amount)) {
+                printf("Kirim %d: berhasil\n", amount);
+            } else {
+                printf("Kirim %d: koin tidak cukup\n", amount);
+            }
+        }
+        printf("Budi: %d, Siti: %d\n", budi, siti);
+
+        return 0;
+    }
+  input: |-
+    100 20
+    3
+    30 80 70
+  answer: |-
+    Kirim 30: berhasil
+    Kirim 80: koin tidak cukup
+    Kirim 70: berhasil
+    Budi: 0, Siti: 120
+  solution: |
+    #include <stdio.h>
+
+    int transfer(int *from, int *to, int amount) {
+        if (*from < amount) {
+            return 0;
+        }
+        *from -= amount;
+        *to += amount;
+        return 1;
+    }
+
+    int main(void) {
+        int budi = 0;
+        int siti = 0;
+        int count = 0;
+        scanf("%d", &budi);
+        scanf("%d", &siti);
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            int amount = 0;
+            scanf("%d", &amount);
+            if (transfer(&budi, &siti, amount)) {
+                printf("Kirim %d: berhasil\n", amount);
+            } else {
+                printf("Kirim %d: koin tidak cukup\n", amount);
+            }
+        }
+        printf("Budi: %d, Siti: %d\n", budi, siti);
+
+        return 0;
+    }
+  check:
+    input: |-
+      10 0
+      2
+      20 10
+    answer: |-
+      Kirim 20: koin tidak cukup
+      Kirim 10: berhasil
+      Budi: 0, Siti: 10
+  explanation: >-
+    Lewat dua pointer, fungsi bisa mengubah dua variabel milik main sekaligus. Periksa dulu apakah *from < amount. Jika ya, return 0; langsung menghentikan fungsi sebelum ada yang diubah. Koin yang sama dengan amount sudah cukup, jadi 70 koin bisa mengirim 70.
+  xp: 15
 
 - id: c-l8-q10
   type: case_study
   scenario: >-
-    Andi memakai pointer agar bonus XP benar-benar tersimpan, seperti yang dipelajari
-    di level ini. Tetapi setelah fungsinya dipanggil, XP-nya tetap 50.
+    Andi memakai pointer agar bonus XP benar-benar tersimpan, seperti yang dipelajari di level ini. Tetapi setelah fungsinya dipanggil, XP-nya tetap 50.
   code: |
     void add_bonus(int *xp) {
         xp += 10;
@@ -173,7 +777,95 @@
     - "Ganti xp += 10; menjadi &xp += 10;"
   answer: "Ganti xp += 10; menjadi *xp += 10;"
   explanation: >-
-    xp adalah pointer. xp += 10 menggeser alamat yang disimpan pointer itu, bukan menambah
-    nilai my_xp. *xp += 10 menambah 10 pada nilai di alamat itu. Tanpa &, yang dikirim
-    bukan alamat. Tanpa pointer, fungsi kembali menerima salinan, dan &xp += 10 menyebabkan error.
+    xp adalah pointer. xp += 10 menggeser alamat yang disimpan pointer itu, bukan menambah nilai my_xp. *xp += 10 menambah 10 pada nilai di alamat itu. Tanpa &, yang dikirim bukan alamat. Tanpa pointer, fungsi kembali menerima salinan, dan &xp += 10 menyebabkan error.
+  xp: 15
+
+- id: c-l8-q20
+  type: write_code
+  prompt: Arahkan pointer best ke pemain dengan XP tertinggi. Jika ada XP tertinggi yang sama, pilih pemain yang lebih dulu. Kode di bawahnya memberi bonus 50 XP kepada pemain itu lewat best, lalu menampilkan semua pemain.
+  code: |
+    #include <stdio.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        struct Player players[20];
+        for (int i = 0; i < count; i++) {
+            scanf("%19s", players[i].name);
+            scanf("%d", &players[i].xp);
+        }
+        struct Player *best = &players[0];
+
+        // Tulis kodemu di sini
+
+        best->xp += 50;
+        for (int i = 0; i < count; i++) {
+            printf("%s: %d XP\n", players[i].name, players[i].xp);
+        }
+
+        return 0;
+    }
+  input: |-
+    3
+    Budi
+    120
+    Siti
+    150
+    Rina
+    90
+  answer: |-
+    Budi: 120 XP
+    Siti: 200 XP
+    Rina: 90 XP
+  solution: |
+    #include <stdio.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        struct Player players[20];
+        for (int i = 0; i < count; i++) {
+            scanf("%19s", players[i].name);
+            scanf("%d", &players[i].xp);
+        }
+        struct Player *best = &players[0];
+
+        for (int i = 1; i < count; i++) {
+            if (players[i].xp > best->xp) {
+                best = &players[i];
+            }
+        }
+
+        best->xp += 50;
+        for (int i = 0; i < count; i++) {
+            printf("%s: %d XP\n", players[i].name, players[i].xp);
+        }
+
+        return 0;
+    }
+  check:
+    input: |-
+      3
+      Andi
+      80
+      Eko
+      95
+      Fajar
+      95
+    answer: |-
+      Andi: 80 XP
+      Eko: 145 XP
+      Fajar: 95 XP
+  explanation: >-
+    best = &players[i]; membuat best menunjuk ke pemain di dalam array, bukan salinannya, jadi best->xp += 50 mengubah XP pemain itu di array. Ambil anggotanya dengan best->xp. best hanya berpindah jika XP-nya lebih tinggi (>), jadi Fajar tidak menggantikan Eko.
   xp: 15

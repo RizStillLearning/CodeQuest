@@ -41,8 +41,7 @@ Output:
 | `save_xp` | menulis XP ke file. |
 
 - `int(f.read())`: isi file selalu teks, jadi ubah dulu menjadi angka.
-- `save_xp` memakai mode `"w"`, bukan `"a"`. File ini hanya menyimpan **satu angka total**,
-  jadi isi lamanya memang harus diganti dengan total yang baru.
+- `save_xp` memakai mode `"w"`, bukan `"a"`. File ini hanya menyimpan **satu angka total**, jadi isi lamanya memang harus diganti dengan total yang baru.
 
 ## Program lengkap
 

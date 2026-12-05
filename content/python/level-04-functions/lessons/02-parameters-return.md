@@ -23,22 +23,18 @@ Output:
 
 ## Parameter: mengirim data ke fungsi
 
-**Parameter** adalah variabel yang menerima nilai saat fungsi dipanggil. Nilai yang
-dikirim disebut **argumen**.
+**Parameter** adalah variabel yang menerima nilai saat fungsi dipanggil. Nilai yang dikirim disebut **argumen**.
 
 | Pemanggilan | `xp` | `bonus` |
 |---|---|---|
 | `add_xp(50, 10)` | 50 | 10 |
 | `add_xp(10, 50)` | 10 | 50 |
 
-Argumen dimasukkan ke parameter **sesuai urutannya**: argumen pertama ke parameter
-pertama, dan seterusnya. Jumlahnya juga harus sama: `add_xp(50)` menyebabkan `TypeError`
-karena `bonus` tidak diberi nilai.
+Argumen dimasukkan ke parameter **sesuai urutannya**: argumen pertama ke parameter pertama, dan seterusnya. Jumlahnya juga harus sama: `add_xp(50)` menyebabkan `TypeError` karena `bonus` tidak diberi nilai.
 
 ## `return`: mengembalikan hasil
 
-`return` mengirim nilai kembali ke tempat fungsi dipanggil. Nilai itu bisa disimpan
-ke variabel, ditampilkan, atau dipakai untuk menghitung.
+`return` mengirim nilai kembali ke tempat fungsi dipanggil. Nilai itu bisa disimpan ke variabel, ditampilkan, atau dipakai untuk menghitung.
 
 `return` juga **langsung menghentikan fungsi**. Kode setelah `return` tidak dijalankan:
 
@@ -80,9 +76,7 @@ Output:
 None
 ```
 
-`print()` hanya **menampilkan** nilai di layar. Fungsi ini tidak punya `return`, jadi
-hasilnya adalah `None` (artinya "tidak ada nilai"). Jika kamu ingin memakai hasilnya,
-misalnya untuk dijumlahkan, pakai `return number * 2`.
+`print()` hanya **menampilkan** nilai di layar. Fungsi ini tidak punya `return`, jadi hasilnya adalah `None` (artinya "tidak ada nilai"). Jika kamu ingin memakai hasilnya, misalnya untuk dijumlahkan, pakai `return number * 2`.
 
 ## Ingat
 

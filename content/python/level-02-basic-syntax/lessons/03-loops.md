@@ -22,8 +22,7 @@ Soal 3
 
 ## Perulangan `for`
 
-**Perulangan** menjalankan kode yang sama berkali-kali. `for` mengulang kode untuk
-setiap angka dari `range()`. Di setiap putaran, `i` berisi angka berikutnya.
+**Perulangan** menjalankan kode yang sama berkali-kali. `for` mengulang kode untuk setiap angka dari `range()`. Di setiap putaran, `i` berisi angka berikutnya.
 
 Seperti `if`, baris yang ingin diulang ditulis dengan 4 spasi di awal barisnya.
 
@@ -35,8 +34,7 @@ Seperti `if`, baris yang ingin diulang ditulis dengan 4 spasi di awal barisnya.
 | `range(1, 6)` | 1, 2, 3, 4, 5 |
 | `range(0, 10, 2)` | 0, 2, 4, 6, 8 |
 
-Angka terakhir **tidak ikut**: `range(1, 6)` berhenti di 5, bukan 6.
-`range(5)` dimulai dari 0 dan menghasilkan 5 angka.
+Angka terakhir **tidak ikut**: `range(1, 6)` berhenti di 5, bukan 6. `range(5)` dimulai dari 0 dan menghasilkan 5 angka.
 
 ## Menjumlahkan dengan perulangan
 
@@ -70,8 +68,7 @@ Output:
 
 Setelah `xp` menjadi 30, kondisi `xp < 30` bernilai `False`, jadi perulangan berhenti.
 
-Pakai `for` jika kamu tahu berapa kali harus mengulang. Pakai `while` jika kamu
-mengulang sampai sesuatu terjadi.
+Pakai `for` jika kamu tahu berapa kali harus mengulang. Pakai `while` jika kamu mengulang sampai sesuatu terjadi.
 
 ## Hati-hati: perulangan tanpa akhir
 

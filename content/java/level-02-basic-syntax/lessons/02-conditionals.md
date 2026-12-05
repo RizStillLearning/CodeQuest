@@ -29,8 +29,7 @@ Lulus!
 
 ## Cara kerja `if`
 
-`if` memeriksa sebuah kondisi. Jika kondisinya `true`, kode di dalam `{ }` dijalankan.
-Jika `false`, Java menjalankan kode di dalam `else`.
+`if` memeriksa sebuah kondisi. Jika kondisinya `true`, kode di dalam `{ }` dijalankan. Jika `false`, Java menjalankan kode di dalam `else`.
 
 | Bagian | Fungsinya |
 |---|---|
@@ -38,8 +37,7 @@ Jika `false`, Java menjalankan kode di dalam `else`.
 | `{ ... }` setelah `if` | Dijalankan jika kondisinya `true`. |
 | `else { ... }` | Pilihan lain jika kondisinya `false`. `else` boleh tidak ditulis. |
 
-Java tidak mewajibkan spasi di awal baris, tetapi tetap tulis isi `{ }` agak masuk ke kanan
-(diawali beberapa spasi) agar kodenya mudah dibaca. Spasi ini disebut **indentasi**.
+Java tidak mewajibkan spasi di awal baris, tetapi tetap tulis isi `{ }` agak masuk ke kanan (diawali beberapa spasi) agar kodenya mudah dibaca. Spasi ini disebut **indentasi**.
 
 ## Lebih dari dua pilihan: `else if`
 
@@ -61,14 +59,11 @@ Output:
 Level 2
 ```
 
-Java memeriksa kondisi dari atas ke bawah dan **hanya menjalankan bagian pertama
-yang kondisinya `true`**. Sisanya dilewati.
+Java memeriksa kondisi dari atas ke bawah dan **hanya menjalankan bagian pertama yang kondisinya `true`**. Sisanya dilewati.
 
 ## Hati-hati: urutan kondisi
 
-Karena Java berhenti di kondisi pertama yang `true`, periksa kondisi yang paling
-ketat lebih dulu. Pada contoh di atas, `xp >= 200` harus diperiksa sebelum `xp >= 100`.
-Jika urutannya dibalik, XP 250 akan masuk ke `Level 2`.
+Karena Java berhenti di kondisi pertama yang `true`, periksa kondisi yang paling ketat lebih dulu. Pada contoh di atas, `xp >= 200` harus diperiksa sebelum `xp >= 100`. Jika urutannya dibalik, XP 250 akan masuk ke `Level 2`.
 
 ## Hati-hati: `=` di dalam `if`
 
@@ -76,9 +71,7 @@ Jika urutannya dibalik, XP 250 akan masuk ke `Level 2`.
 if (score = 70) { // Error: = menyimpan nilai, bukan membandingkan
 ```
 
-Untuk membandingkan, pakai `==`: `if (score == 70)`. Java menolak `=` di dalam `if`
-untuk `int`, jadi kesalahan ini langsung ketahuan saat **compile**, yaitu saat Java memeriksa
-dan menerjemahkan kodemu sebelum programnya dijalankan.
+Untuk membandingkan, pakai `==`: `if (score == 70)`. Java menolak `=` di dalam `if` untuk `int`, jadi kesalahan ini langsung ketahuan saat **compile**, yaitu saat Java memeriksa dan menerjemahkan kodemu sebelum programnya dijalankan.
 
 ## Ingat
 

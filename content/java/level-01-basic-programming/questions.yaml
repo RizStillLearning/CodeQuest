@@ -28,8 +28,7 @@
         }
     }
   explanation: >-
-    System.out.println() menampilkan teks di dalam tanda kurung. Teksnya diapit tanda kutip
-    dua, dan perintahnya diakhiri ;. Huruf besar, koma, dan tanda serunya harus sama persis.
+    System.out.println() menampilkan teks di dalam tanda kurung. Teksnya diapit tanda kutip dua, dan perintahnya diakhiri ;. Huruf besar, koma, dan tanda serunya harus sama persis.
   xp: 10
 
 - id: java-l1-q02
@@ -43,8 +42,7 @@
     CodeQuest
     !
   explanation: >-
-    print tetap di baris yang sama, jadi "Quest" langsung ditampilkan setelah "Code".
-    println lalu pindah ke baris baru sebelum "!".
+    print tetap di baris yang sama, jadi "Quest" langsung ditampilkan setelah "Code". println lalu pindah ke baris baru sebelum "!".
   xp: 10
 
 - id: java-l1-q12
@@ -71,8 +69,7 @@
       '"Quest"': '"Misi"'
     answer: "KodeMisi"
   explanation: >-
-    println pindah ke baris baru setelah menampilkan teks, sedangkan print tetap di baris yang
-    sama. Dengan print untuk Code, Quest langsung menyambung di belakangnya.
+    println pindah ke baris baru setelah menampilkan teks, sedangkan print tetap di baris yang sama. Dengan print untuk Code, Quest langsung menyambung di belakangnya.
   xp: 10
 
 - id: java-l1-q03
@@ -107,8 +104,7 @@
         }
     }
   explanation: >-
-    Setiap println menampilkan satu baris, lalu pindah ke baris baru. Jadi tiga baris butuh
-    tiga println, ditulis berurutan dari atas ke bawah, masing-masing diakhiri ;.
+    Setiap println menampilkan satu baris, lalu pindah ke baris baru. Jadi tiga baris butuh tiga println, ditulis berurutan dari atas ke bawah, masing-masing diakhiri ;.
   xp: 10
 
 - id: java-l1-q04
@@ -146,8 +142,7 @@
         }
     }
   explanation: >-
-    Setiap variabel ditulis dengan tipe, nama, lalu nilainya. Teks disimpan di String dan diapit
-    tanda kutip, sedangkan bilangan bulat disimpan di int tanpa tanda kutip.
+    Setiap variabel ditulis dengan tipe, nama, lalu nilainya. Teks disimpan di String dan diapit tanda kutip, sedangkan bilangan bulat disimpan di int tanpa tanda kutip.
   xp: 15
 
 - id: java-l1-q05
@@ -165,29 +160,34 @@
 
 - id: java-l1-q15
   type: write_code
-  prompt: Tambahkan 25 ke coins, lalu tampilkan nilai coins yang baru.
+  prompt: Program ini membaca jumlah koin dari input. Tambahkan 25 ke coins, lalu tampilkan nilai coins yang baru.
   code: |
+    import java.util.Scanner;
+
     public class Main {
         public static void main(String[] args) {
-            int coins = 100;
+            Scanner input = new Scanner(System.in);
+            int coins = input.nextInt();
         }
     }
+  input: "100"
   answer: "125"
   solution: |
+    import java.util.Scanner;
+
     public class Main {
         public static void main(String[] args) {
-            int coins = 100;
+            Scanner input = new Scanner(System.in);
+            int coins = input.nextInt();
             coins = coins + 25;
             System.out.println(coins);
         }
     }
   check:
-    replace:
-      "coins = 100": "coins = 37"
+    input: "37"
     answer: "62"
   explanation: >-
-    coins = coins + 25; memakai nilai coins saat ini, yaitu 100, lalu menyimpan hasilnya kembali
-    ke coins. Tipe int tidak ditulis lagi, karena variabelnya sudah dibuat di baris sebelumnya.
+    coins = coins + 25; memakai nilai coins saat ini, yaitu 100 dari input, lalu menyimpan hasilnya kembali ke coins. Tipe int tidak ditulis lagi, karena variabelnya sudah dibuat di baris sebelumnya.
   xp: 15
 
 - id: java-l1-q06
@@ -202,33 +202,40 @@
 
 - id: java-l1-q16
   type: write_code
-  prompt: "Tampilkan Total XP: 100 dari jumlah quizXp dan lessonXp."
+  prompt: Tampilkan jumlah quizXp dan lessonXp dalam kalimat seperti di bawah.
   code: |
+    import java.util.Scanner;
+
     public class Main {
         public static void main(String[] args) {
-            int quizXp = 40;
-            int lessonXp = 60;
+            Scanner input = new Scanner(System.in);
+            int quizXp = input.nextInt();
+            int lessonXp = input.nextInt();
         }
     }
+  input: |-
+    40
+    60
   answer: "Total XP: 100"
   solution: |
+    import java.util.Scanner;
+
     public class Main {
         public static void main(String[] args) {
-            int quizXp = 40;
-            int lessonXp = 60;
+            Scanner input = new Scanner(System.in);
+            int quizXp = input.nextInt();
+            int lessonXp = input.nextInt();
             int total = quizXp + lessonXp;
             System.out.println("Total XP: " + total);
         }
     }
   check:
-    replace:
-      "quizXp = 40": "quizXp = 25"
-      "lessonXp = 60": "lessonXp = 30"
+    input: |-
+      25
+      30
     answer: "Total XP: 55"
   explanation: >-
-    Jumlahkan dulu kedua angka itu ke variabel total. Kalau kamu langsung menulis
-    "Total XP: " + quizXp + lessonXp, Java menyambung teks dari kiri ke kanan, jadi hasilnya
-    Total XP: 4060.
+    Jumlahkan dulu kedua angka itu ke variabel total. Kalau kamu langsung menulis "Total XP: " + quizXp + lessonXp, Java menyambung teks dari kiri ke kanan, jadi hasilnya Total XP: 4060.
   xp: 15
 
 - id: java-l1-q07
@@ -269,8 +276,7 @@
         }
     }
   explanation: >-
-    Angka desimal disimpan di double, benar atau salah di boolean, dan satu karakter di char.
-    Karakter diapit tanda kutip satu, 'A', bukan tanda kutip dua.
+    Angka desimal disimpan di double, benar atau salah di boolean, dan satu karakter di char. Karakter diapit tanda kutip satu, 'A', bukan tanda kutip dua.
   xp: 15
 
 - id: java-l1-q08
@@ -285,28 +291,33 @@
 
 - id: java-l1-q18
   type: write_code
-  prompt: Tampilkan price tanpa bagian desimalnya.
+  prompt: Program ini membaca harga dari input. Tampilkan price tanpa bagian desimalnya.
   code: |
+    import java.util.Scanner;
+
     public class Main {
         public static void main(String[] args) {
-            double price = 12.75;
+            Scanner input = new Scanner(System.in);
+            double price = input.nextDouble();
         }
     }
+  input: "12.75"
   answer: "12"
   solution: |
+    import java.util.Scanner;
+
     public class Main {
         public static void main(String[] args) {
-            double price = 12.75;
+            Scanner input = new Scanner(System.in);
+            double price = input.nextDouble();
             System.out.println((int) price);
         }
     }
   check:
-    replace:
-      "price = 12.75": "price = 9.99"
+    input: "9.99"
     answer: "9"
   explanation: >-
-    (int) mengubah double menjadi int dengan membuang bagian desimalnya. Angkanya tidak
-    dibulatkan, jadi 12.75 menjadi 12, bukan 13.
+    (int) mengubah double menjadi int dengan membuang bagian desimalnya. Angkanya tidak dibulatkan, jadi 12.75 menjadi 12, bukan 13.
   xp: 15
 
 - id: java-l1-q09
@@ -323,31 +334,35 @@
 
 - id: java-l1-q19
   type: write_code
-  prompt: weight tersimpan sebagai teks. Tampilkan hasil penjumlahan weight dan extra.
+  prompt: Program ini membaca weight dari input sebagai teks (String). Tampilkan hasil penjumlahan weight dan extra.
   code: |
+    import java.util.Scanner;
+
     public class Main {
         public static void main(String[] args) {
-            String weight = "2.5";
+            Scanner input = new Scanner(System.in);
+            String weight = input.nextLine();
             double extra = 1.5;
         }
     }
+  input: "2.5"
   answer: "4.0"
   solution: |
+    import java.util.Scanner;
+
     public class Main {
         public static void main(String[] args) {
-            String weight = "2.5";
+            Scanner input = new Scanner(System.in);
+            String weight = input.nextLine();
             double extra = 1.5;
             System.out.println(Double.parseDouble(weight) + extra);
         }
     }
   check:
-    replace:
-      'weight = "2.5"': 'weight = "3.5"'
-      "extra = 1.5": "extra = 2.5"
-    answer: "6.0"
+    input: "3.5"
+    answer: "5.0"
   explanation: >-
-    Double.parseDouble(weight) mengubah teks "2.5" menjadi angka 2.5, lalu 2.5 + 1.5 = 4.0. Tanpa
-    itu, + menyambung teksnya, jadi hasilnya 2.51.5.
+    nextLine() membaca teks, jadi weight berisi "2.5", bukan angka. Double.parseDouble(weight) mengubahnya menjadi angka 2.5, lalu 2.5 + 1.5 = 4.0. Tanpa itu, + menyambung teksnya, jadi hasilnya 2.51.5.
   xp: 15
 
 - id: java-l1-q10
@@ -366,49 +381,54 @@
     - 'System.out.println(Integer.parseInt(score + 10));'
   answer: 'System.out.println(Integer.parseInt(score) + 10);'
   explanation: >-
-    Integer.parseInt(score) mengubah teks "80" menjadi angka 80, jadi 80 + 10 = 90.
-    score + 10 menyambung teksnya menjadi "8010". (int) tidak bisa mengubah String, jadi
-    menyebabkan error. Opsi terakhir menyambung teksnya dulu, jadi yang diubah adalah
-    "8010" dan hasilnya 8010.
+    Integer.parseInt(score) mengubah teks "80" menjadi angka 80, jadi 80 + 10 = 90. score + 10 menyambung teksnya menjadi "8010". (int) tidak bisa mengubah String, jadi menyebabkan error. Opsi terakhir menyambung teksnya dulu, jadi yang diubah adalah "8010" dan hasilnya 8010.
   xp: 15
 
 - id: java-l1-q20
   type: write_code
   scenario: >-
-    Dimas ingin aplikasi kuisnya menampilkan ringkasan pemain. Ia sudah menyimpan nama, XP,
-    dan bonus di variabel.
+    Dimas ingin aplikasi kuisnya menampilkan ringkasan pemain. Programnya membaca nama, XP, dan bonus pemain dari input.
   prompt: Tambahkan bonus ke xp, lalu tampilkan dua baris ini.
   code: |
+    import java.util.Scanner;
+
     public class Main {
         public static void main(String[] args) {
-            String name = "Dimas";
-            int xp = 80;
-            int bonus = 15;
+            Scanner input = new Scanner(System.in);
+            String name = input.nextLine();
+            int xp = input.nextInt();
+            int bonus = input.nextInt();
         }
     }
+  input: |-
+    Dimas
+    80
+    15
   answer: |-
     Pemain: Dimas
     Total XP: 95
   solution: |
+    import java.util.Scanner;
+
     public class Main {
         public static void main(String[] args) {
-            String name = "Dimas";
-            int xp = 80;
-            int bonus = 15;
+            Scanner input = new Scanner(System.in);
+            String name = input.nextLine();
+            int xp = input.nextInt();
+            int bonus = input.nextInt();
             xp = xp + bonus;
             System.out.println("Pemain: " + name);
             System.out.println("Total XP: " + xp);
         }
     }
   check:
-    replace:
-      'name = "Dimas"': 'name = "Joko"'
-      "xp = 80": "xp = 50"
-      "bonus = 15": "bonus = 20"
+    input: |-
+      Joko
+      50
+      20
     answer: |-
       Pemain: Joko
       Total XP: 70
   explanation: >-
-    xp = xp + bonus; mengubah xp menjadi 95. Setelah itu, + dengan teks menyambung nama dan
-    angkanya ke dalam kalimat, tanpa perlu mengubah tipenya dulu.
+    xp = xp + bonus; mengubah xp menjadi 95. Setelah itu, + dengan teks menyambung nama dan angkanya ke dalam kalimat, tanpa perlu mengubah tipenya dulu.
   xp: 15

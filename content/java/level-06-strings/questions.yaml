@@ -11,6 +11,45 @@
     String memakai length() dengan tanda kurung. length tanpa tanda kurung hanya untuk array.
   xp: 5
 
+- id: java-l6-q11
+  type: write_code
+  prompt: Program ini membaca sebuah kata. Tampilkan huruf pertamanya, huruf terakhirnya, lalu jumlah hurufnya.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String word = input.nextLine();
+        }
+    }
+  input: "CodeQuest"
+  answer: |-
+    C
+    t
+    9
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String word = input.nextLine();
+            System.out.println(word.charAt(0));
+            System.out.println(word.charAt(word.length() - 1));
+            System.out.println(word.length());
+        }
+    }
+  check:
+    input: "Java"
+    answer: |-
+      J
+      a
+      4
+  explanation: >-
+    Seperti array, huruf pertama ada di indeks 0, dan huruf terakhir di indeks word.length() - 1. Ingat, String memakai length() dengan tanda kurung. word.charAt(word.length()) menyebabkan error, karena kata berisi 9 huruf hanya punya indeks 0 sampai 8.
+  xp: 15
+
 - id: java-l6-q02
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -25,6 +64,37 @@
     charAt(0) mengambil karakter pertama, yaitu J. Java terdiri dari 4 karakter.
   xp: 10
 
+- id: java-l6-q12
+  type: write_code
+  prompt: Program ini membaca sebuah nama yang huruf besar dan kecilnya acak. Tampilkan nama itu dengan huruf pertama kapital dan huruf lainnya kecil.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String name = input.nextLine();
+        }
+    }
+  input: "bUDi"
+  answer: "Budi"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String name = input.nextLine();
+            System.out.println(name.substring(0, 1).toUpperCase() + name.substring(1).toLowerCase());
+        }
+    }
+  check:
+    input: "aNDINI"
+    answer: "Andini"
+  explanation: >-
+    name.substring(0, 1) adalah huruf pertama, dan name.substring(1) adalah sisanya, dari indeks 1 sampai akhir. Ubah huruf pertama dengan toUpperCase() dan sisanya dengan toLowerCase(), lalu sambung keduanya dengan +.
+  xp: 15
+
 - id: java-l6-q03
   type: fill_in
   prompt: Lengkapi kode agar menampilkan Quest.
@@ -36,6 +106,45 @@
     substring(4) mengambil karakter dari indeks 4 sampai akhir. Indeks 4 adalah huruf Q.
   xp: 10
 
+- id: java-l6-q13
+  type: write_code
+  prompt: Program ini membaca sebuah kata. Tampilkan berapa huruf vokal (a, i, u, e, o) di dalamnya, baik huruf kecil maupun kapital.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String word = input.nextLine();
+        }
+    }
+  input: "Pemrograman"
+  answer: "4"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String word = input.nextLine();
+            String lower = word.toLowerCase();
+            int vowels = 0;
+            for (int i = 0; i < lower.length(); i++) {
+                char ch = lower.charAt(i);
+                if (ch == 'a' || ch == 'i' || ch == 'u' || ch == 'e' || ch == 'o') {
+                    vowels++;
+                }
+            }
+            System.out.println(vowels);
+        }
+    }
+  check:
+    input: "AyoBelajar"
+    answer: "5"
+  explanation: >-
+    Ubah katanya menjadi huruf kecil dulu dengan toLowerCase(), agar A kapital juga terhitung. charAt(i) menghasilkan char, jadi bandingkan dengan tanda kutip satu dan ==, misalnya ch == 'a'.
+  xp: 15
+
 - id: java-l6-q04
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -44,9 +153,46 @@
     System.out.println(answer.trim().equalsIgnoreCase("JAVA"));
   answer: "true"
   explanation: >-
-    trim() membuang spasi menjadi "Java". equalsIgnoreCase tidak peduli huruf besar atau
-    kecil, jadi "Java" dianggap sama dengan "JAVA".
+    trim() membuang spasi menjadi "Java". equalsIgnoreCase tidak peduli huruf besar atau kecil, jadi "Java" dianggap sama dengan "JAVA".
   xp: 10
+
+- id: java-l6-q14
+  type: write_code
+  prompt: Program ini membaca sebuah kata. Tampilkan huruf-hurufnya dengan tanda - di antara setiap huruf.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String word = input.nextLine();
+        }
+    }
+  input: "kuis"
+  answer: "k-u-i-s"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String word = input.nextLine();
+            String result = "";
+            for (int i = 0; i < word.length(); i++) {
+                result += word.charAt(i);
+                if (i < word.length() - 1) {
+                    result += "-";
+                }
+            }
+            System.out.println(result);
+        }
+    }
+  check:
+    input: "CodeQuest"
+    answer: "C-o-d-e-Q-u-e-s-t"
+  explanation: >-
+    Susun hasilnya huruf demi huruf dengan +=, mulai dari teks kosong. Tanda - hanya ditambahkan jika hurufnya bukan yang terakhir, jadi tidak ada tanda - di akhir.
+  xp: 15
 
 - id: java-l6-q05
   type: multiple_choice
@@ -58,9 +204,51 @@
     - "Quest"
   answer: "Code"
   explanation: >-
-    substring(0, 4) mengambil indeks 0 sampai sebelum 4, yaitu indeks 0, 1, 2, dan 3.
-    Indeks akhir tidak ikut.
+    substring(0, 4) mengambil indeks 0 sampai sebelum 4, yaitu indeks 0, 1, 2, dan 3. Indeks akhir tidak ikut.
   xp: 5
+
+- id: java-l6-q15
+  type: write_code
+  prompt: Program ini membaca nama depan, lalu nama belakang. Tampilkan nama lengkapnya dengan satu spasi di antaranya, lalu jumlah karakternya.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String first = input.nextLine();
+            String last = input.nextLine();
+        }
+    }
+  input: |-
+    Budi
+    Santoso
+  answer: |-
+    Budi Santoso
+    12
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String first = input.nextLine();
+            String last = input.nextLine();
+            String full = first + " " + last;
+            System.out.println(full);
+            System.out.println(full.length());
+        }
+    }
+  check:
+    input: |-
+      Siti
+      Aisyah
+    answer: |-
+      Siti Aisyah
+      11
+  explanation: >-
+    Sambung ketiga bagiannya dengan +, yaitu nama depan, satu spasi, dan nama belakang. length() juga menghitung spasinya, jadi Budi Santoso punya 4 + 1 + 7 = 12 karakter.
+  xp: 15
 
 - id: java-l6-q06
   type: predict_output
@@ -73,6 +261,48 @@
   explanation: >-
     %s diganti dengan name (Budi), dan %d diganti dengan xp + 30, yaitu 150.
   xp: 10
+
+- id: java-l6-q16
+  type: write_code
+  prompt: Program ini membaca nama pemain, jumlah jawaban benar, dan jumlah soal. Tampilkan kalimat seperti di bawah, dengan akurasi dalam persen dan 1 angka desimal.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String name = input.nextLine();
+            int correct = input.nextInt();
+            int total = input.nextInt();
+        }
+    }
+  input: |-
+    Siti
+    8
+    10
+  answer: "Siti menjawab benar 8 dari 10 soal (akurasi 80.0 persen)"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String name = input.nextLine();
+            int correct = input.nextInt();
+            int total = input.nextInt();
+            double accuracy = (double) correct / total * 100;
+            System.out.println(String.format("%s menjawab benar %d dari %d soal (akurasi %.1f persen)", name, correct, total, accuracy));
+        }
+    }
+  check:
+    input: |-
+      Budi
+      2
+      3
+    answer: "Budi menjawab benar 2 dari 3 soal (akurasi 66.7 persen)"
+  explanation: >-
+    Akurasi dalam persen adalah correct / total * 100. correct dan total sama-sama int, jadi ubah dulu dengan (double), agar 2 / 3 tidak menjadi 0. String.format mengganti %s, %d, %d, dan %.1f dengan nilai-nilainya sesuai urutan, dan %.1f menampilkan 1 angka desimal.
+  xp: 15
 
 - id: java-l6-q07
   type: predict_output
@@ -91,6 +321,42 @@
     Perulangan memeriksa setiap karakter di banana. Huruf a muncul 3 kali, jadi count menjadi 3.
   xp: 10
 
+- id: java-l6-q17
+  type: write_code
+  prompt: Program ini membaca sebuah nama pengguna. Tampilkan huruf pertama dan terakhirnya, dan ganti setiap huruf di antaranya dengan *.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String username = input.nextLine();
+        }
+    }
+  input: "budiman"
+  answer: "b*****n"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String username = input.nextLine();
+            String hidden = username.substring(0, 1);
+            for (int i = 1; i < username.length() - 1; i++) {
+                hidden += "*";
+            }
+            hidden += username.charAt(username.length() - 1);
+            System.out.println(hidden);
+        }
+    }
+  check:
+    input: "siti"
+    answer: "s**i"
+  explanation: >-
+    Huruf di antara yang pertama dan terakhir ada di indeks 1 sampai username.length() - 2, jadi perulangannya dimulai dari 1 dan berhenti sebelum username.length() - 1. Isi String tidak bisa diubah, jadi susun teks baru dari huruf pertama, tanda * sebanyak itu, dan huruf terakhir.
+  xp: 15
+
 - id: java-l6-q08
   type: multiple_choice
   prompt: Apa output dari System.out.println("CodeQuest".indexOf("Q"));?
@@ -101,9 +367,39 @@
     - "-1"
   answer: "4"
   explanation: >-
-    indexOf mengembalikan indeks pertama tempat Q ditemukan. Indeks dimulai dari 0,
-    jadi Q ada di indeks 4. -1 hanya muncul jika teksnya tidak ditemukan.
+    indexOf mengembalikan indeks pertama tempat Q ditemukan. Indeks dimulai dari 0, jadi Q ada di indeks 4. -1 hanya muncul jika teksnya tidak ditemukan.
   xp: 5
+
+- id: java-l6-q18
+  type: write_code
+  prompt: Ubah kata yang dibaca menjadi gaya hacker dengan mengganti setiap a menjadi 4, e menjadi 3, dan o menjadi 0.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String word = input.nextLine();
+        }
+    }
+  input: "codequest"
+  answer: "c0d3qu3st"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String word = input.nextLine();
+            System.out.println(word.replace("a", "4").replace("e", "3").replace("o", "0"));
+        }
+    }
+  check:
+    input: "pemrograman"
+    answer: "p3mr0gr4m4n"
+  explanation: >-
+    replace() menghasilkan String baru, jadi hasilnya bisa langsung di-replace lagi. Tiga replace() berurutan mengganti a, lalu e, lalu o. word.replace("a", "4"); saja tidak mengubah word, jadi tampilkan atau simpan hasilnya.
+  xp: 15
 
 - id: java-l6-q09
   type: fill_in
@@ -116,11 +412,45 @@
     contains() memeriksa apakah sebuah teks ada di dalam teks lain, dan hasilnya true atau false.
   xp: 10
 
+- id: java-l6-q19
+  type: write_code
+  prompt: Program ini membaca jawaban kuis untuk pertanyaan method apa yang menampilkan teks lalu pindah baris di Java. Jawabannya bisa berisi spasi di awal dan akhir, dan huruf kapital. Tampilkan Benar! jika jawabannya println, atau Salah jika bukan.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String answer = input.nextLine();
+        }
+    }
+  input: "  PrintLn  "
+  answer: "Benar!"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String answer = input.nextLine();
+            if (answer.trim().equalsIgnoreCase("println")) {
+                System.out.println("Benar!");
+            } else {
+                System.out.println("Salah");
+            }
+        }
+    }
+  check:
+    input: "print"
+    answer: "Salah"
+  explanation: >-
+    Buang spasinya dulu dengan trim(), lalu bandingkan dengan equalsIgnoreCase("println"), yang tidak peduli huruf besar atau kecil. Bisa juga dengan trim().toLowerCase().equals("println"). Jangan pakai ==, karena String dibandingkan dengan equals.
+  xp: 15
+
 - id: java-l6-q10
   type: case_study
   scenario: >-
-    Dimas membuat kuis. Pengguna mengetik jawaban "  JAVA  ", tetapi programnya menampilkan
-    Salah, padahal Dimas sudah memanggil trim() dan toLowerCase().
+    Dimas membuat kuis. Pengguna mengetik jawaban "  JAVA  ", tetapi programnya menampilkan Salah, padahal Dimas sudah memanggil trim() dan toLowerCase().
   code: |
     String answer = "  JAVA  ";
     answer.trim();
@@ -138,7 +468,45 @@
     - "Ganti \"java\" menjadi \"JAVA\" di dalam equals"
   answer: "Simpan hasilnya: answer = answer.trim().toLowerCase();"
   explanation: >-
-    trim() dan toLowerCase() menghasilkan String baru, tetapi hasilnya tidak disimpan,
-    jadi answer tetap "  JAVA  ". Dengan answer = answer.trim().toLowerCase();, answer
-    menjadi "java". Opsi lainnya tidak menyimpan hasilnya, dan == tidak membandingkan isi String.
+    trim() dan toLowerCase() menghasilkan String baru, tetapi hasilnya tidak disimpan, jadi answer tetap "  JAVA  ". Dengan answer = answer.trim().toLowerCase();, answer menjadi "java". Opsi lainnya tidak menyimpan hasilnya, dan == tidak membandingkan isi String.
+  xp: 15
+
+- id: java-l6-q20
+  type: write_code
+  prompt: Program ini membaca sebuah kata. Tampilkan Palindrom jika kata itu sama saat dibaca dari depan maupun dari belakang, tanpa peduli huruf kapital. Jika tidak, tampilkan Bukan palindrom.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String word = input.nextLine();
+        }
+    }
+  input: "Katak"
+  answer: "Palindrom"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String word = input.nextLine();
+            String lower = word.toLowerCase();
+            String reversed = "";
+            for (int i = 0; i < lower.length(); i++) {
+                reversed = lower.charAt(i) + reversed;
+            }
+            if (lower.equals(reversed)) {
+                System.out.println("Palindrom");
+            } else {
+                System.out.println("Bukan palindrom");
+            }
+        }
+    }
+  check:
+    input: "Kotak"
+    answer: "Bukan palindrom"
+  explanation: >-
+    Ubah katanya menjadi huruf kecil dulu, karena K dan k dianggap berbeda. lower.charAt(i) + reversed menaruh setiap huruf di depan hasil sebelumnya, jadi katanya terbalik. Bandingkan seluruh kata dengan equals, bukan hanya huruf pertama dan terakhir. Kotak diawali dan diakhiri k, tetapi dibalik menjadi katok.
   xp: 15

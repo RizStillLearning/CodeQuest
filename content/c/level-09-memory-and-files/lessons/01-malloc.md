@@ -42,9 +42,7 @@ Total: 245
 
 ## Kenapa butuh memori dinamis?
 
-Ukuran array biasa ditentukan saat kamu menulis kode, misalnya `int scores[3]`. Tetapi
-kadang ukurannya baru diketahui saat program berjalan, misalnya jumlah kuis yang diketik
-pengguna. Untuk itu, minta memori saat program berjalan dengan `malloc`.
+Ukuran array biasa ditentukan saat kamu menulis kode, misalnya `int scores[3]`. Tetapi kadang ukurannya baru diketahui saat program berjalan, misalnya jumlah kuis yang diketik pengguna. Untuk itu, minta memori saat program berjalan dengan `malloc`.
 
 | Kode | Artinya |
 |---|---|
@@ -86,8 +84,7 @@ Skor terakhir: 40
 
 ## Selalu periksa `NULL`
 
-Jika memorinya tidak cukup, `malloc` mengembalikan `NULL`. Periksa dulu sebelum memakainya,
-seperti pada contoh di atas.
+Jika memorinya tidak cukup, `malloc` mengembalikan `NULL`. Periksa dulu sebelum memakainya, seperti pada contoh di atas.
 
 ## Hati-hati: lupa `free`, atau memakai setelah `free`
 
@@ -96,8 +93,7 @@ seperti pada contoh di atas.
 | Tidak pernah memanggil `free` | Memorinya tetap terpakai sampai program selesai. Ini disebut **memory leak**. |
 | Memakai pointer setelah `free` | Memorinya sudah bukan milikmu lagi. Hasilnya tidak bisa ditebak, atau programnya berhenti tiba-tiba. |
 
-Setiap `malloc` harus punya pasangan `free`. Setelah `free(scores);`, kamu bisa menulis
-`scores = NULL;` agar pointer itu tidak terpakai lagi tanpa sengaja.
+Setiap `malloc` harus punya pasangan `free`. Setelah `free(scores);`, kamu bisa menulis `scores = NULL;` agar pointer itu tidak terpakai lagi tanpa sengaja.
 
 ## Ingat
 

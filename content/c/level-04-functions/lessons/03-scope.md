@@ -30,11 +30,9 @@ Di luar fungsi: 1
 
 ## Variabel lokal
 
-Variabel yang dibuat di dalam fungsi disebut **variabel lokal**. Variabel ini hanya ada
-di dalam fungsi tersebut.
+Variabel yang dibuat di dalam fungsi disebut **variabel lokal**. Variabel ini hanya ada di dalam fungsi tersebut.
 
-Pada contoh di atas, `level` di dalam `level_up` adalah kotak yang **berbeda** dari `level`
-di dalam `main`, walaupun namanya sama. Mengubah yang satu tidak mengubah yang lain.
+Pada contoh di atas, `level` di dalam `level_up` adalah kotak yang **berbeda** dari `level` di dalam `main`, walaupun namanya sama. Mengubah yang satu tidak mengubah yang lain.
 
 ## Variabel hanya ada di dalam `{ }` tempat ia dibuat
 
@@ -48,8 +46,7 @@ printf("%d\n", i);     // Error: i tidak dikenal di sini
 printf("%d\n", bonus); // Error: bonus juga tidak dikenal
 ```
 
-`i` dan `bonus` dibuat di dalam perulangan, jadi hilang setelah perulangannya selesai.
-Jika kamu butuh nilainya setelah perulangan, buat variabelnya **sebelum** perulangan.
+`i` dan `bonus` dibuat di dalam perulangan, jadi hilang setelah perulangannya selesai. Jika kamu butuh nilainya setelah perulangan, buat variabelnya **sebelum** perulangan.
 
 ## Hati-hati: mengubah parameter tidak mengubah variabel aslinya
 
@@ -66,8 +63,7 @@ int main(void) {
 }
 ```
 
-Parameter `xp` hanya menerima **salinan nilai** 50. Mengubah `xp` di dalam fungsi tidak
-mengubah `my_xp`.
+Parameter `xp` hanya menerima **salinan nilai** 50. Mengubah `xp` di dalam fungsi tidak mengubah `my_xp`.
 
 ## Cara yang benar: kembalikan nilainya
 
@@ -84,8 +80,7 @@ int main(void) {
 }
 ```
 
-Ada cara lain untuk mengubah variabel dari dalam fungsi, yaitu memakai pointer. Kamu akan
-mempelajarinya di level selanjutnya.
+Ada cara lain untuk mengubah variabel dari dalam fungsi, yaitu memakai pointer. Kamu akan mempelajarinya di level selanjutnya.
 
 ## Ingat
 

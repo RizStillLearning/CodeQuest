@@ -29,8 +29,7 @@ Output:
 
 ## Apa itu array?
 
-**Array** menyimpan banyak nilai dalam satu variabel. Setiap nilai di dalam array disebut
-**elemen**, dan semua elemennya harus bertipe sama.
+**Array** menyimpan banyak nilai dalam satu variabel. Setiap nilai di dalam array disebut **elemen**, dan semua elemennya harus bertipe sama.
 
 | Kode | Artinya |
 |---|---|
@@ -40,15 +39,13 @@ Output:
 
 ## Indeks dimulai dari 0
 
-Setiap elemen punya nomor posisi yang disebut **indeks**. Ambil elemen dengan
-menulis indeksnya di dalam kurung siku: `scores[0]`.
+Setiap elemen punya nomor posisi yang disebut **indeks**. Ambil elemen dengan menulis indeksnya di dalam kurung siku: `scores[0]`.
 
 | Indeks | 0 | 1 | 2 |
 |---|---|---|---|
 | Elemen | 80 | 95 | 70 |
 
-Elemen pertama ada di indeks **0**, bukan 1. Elemen terakhir ada di indeks
-`scores.length - 1`, yaitu 2.
+Elemen pertama ada di indeks **0**, bukan 1. Elemen terakhir ada di indeks `scores.length - 1`, yaitu 2.
 
 ## Mengubah elemen dan membuat array kosong
 
@@ -69,8 +66,7 @@ Output:
 
 `new int[3]` membuat array berisi 3 elemen. Elemen yang belum diisi bernilai `0`.
 
-Ukuran array **tetap**: array berisi 3 elemen tidak bisa ditambah menjadi 4. Untuk daftar
-yang ukurannya bisa berubah, Java punya `ArrayList`, yang akan kamu pelajari di level selanjutnya.
+Ukuran array **tetap**: array berisi 3 elemen tidak bisa ditambah menjadi 4. Untuk daftar yang ukurannya bisa berubah, Java punya `ArrayList`, yang akan kamu pelajari di level selanjutnya.
 
 ## Hati-hati: indeks di luar array
 
@@ -89,8 +85,7 @@ System.out.println(scores);                  // teks aneh, misalnya [I@6d06d69c
 System.out.println(Arrays.toString(scores)); // [80, 95, 70]
 ```
 
-`println` tidak menampilkan isi array. Pakai `Arrays.toString()`, dan tambahkan
-`import java.util.Arrays;` di paling atas.
+`println` tidak menampilkan isi array. Pakai `Arrays.toString()`, dan tambahkan `import java.util.Arrays;` di paling atas.
 
 ## Ingat
 

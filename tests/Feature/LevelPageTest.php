@@ -57,7 +57,7 @@ class LevelPageTest extends TestCase
         $this->get('/belajar/python/1/pelajaran/1');
 
         $this->get('/belajar/python/1')
-            ->assertSee('1 dari 4 langkah selesai')
+            ->assertSee('1 dari 6 langkah selesai')
             ->assertSeeInOrder(['href="'.url('/belajar/python/1/pelajaran/2').'" class="btn w-100 btn-primary"', 'Lanjutkan Level 1'], false)
             ->assertSee('Jawab benar minimal 14 dari 20 soal latihan untuk menyelesaikan level ini.');
     }

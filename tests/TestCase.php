@@ -53,30 +53,31 @@ abstract class TestCase extends BaseTestCase
 
     /**
      * Stands in for the Piston server: each write_code solution in the real content/
-     * prints its question's answer, or its check's answer once the check replaced the
-     * starting values, and any other program prints nothing. Both sides are trimmed,
-     * as TrimStrings does to the submitted code.
+     * prints its question's answer when it reads the question's input, or its check's
+     * answer with the check's input or replaced starting values, and any other program
+     * or input prints nothing. Programs are trimmed, as TrimStrings does to the submitted code.
      */
     protected function fakePiston(): void
     {
+        $run = fn (string $program, ?string $input) => trim($program)."\0".$input;
         $outputs = [];
 
         foreach (app(ContentRepository::class)->languages() as $language) {
             foreach ($language->levels as $level) {
                 foreach ($level->questions as $question) {
                     if ($question->solution !== null) {
-                        $outputs[trim($question->solution)] = $question->answer;
+                        $outputs[$run($question->solution, $question->input)] = $question->answer;
                     }
 
                     if ($question->check !== null) {
-                        $outputs[trim($question->check->program($question->solution))] = $question->check->answer;
+                        $outputs[$run($question->check->program($question->solution), $question->check->input)] = $question->check->answer;
                     }
                 }
             }
         }
 
         Http::fake(fn (Request $request) => Http::response([
-            'run' => $this->pistonStage($outputs[trim($request['files'][0]['content'])] ?? ''),
+            'run' => $this->pistonStage($outputs[$run($request['files'][0]['content'], $request['stdin'])] ?? ''),
         ]));
     }
 

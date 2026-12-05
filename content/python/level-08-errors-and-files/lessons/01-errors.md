@@ -24,18 +24,14 @@ Umur harus berupa angka.
 
 ## Cara kerja `try` dan `except`
 
-Di Level 3, `int(input())` membuat program berhenti dengan `ValueError` jika pengguna
-mengetik sesuatu yang bukan angka. Dengan `try` dan `except`, kamu bisa **menangkap**
-error itu dan menangani dengan cara yang lebih ramah.
+Di Level 3, `int(input())` membuat program berhenti dengan `ValueError` jika pengguna mengetik sesuatu yang bukan angka. Dengan `try` dan `except`, kamu bisa **menangkap** error itu dan menangani dengan cara yang lebih ramah.
 
 | Bagian | Fungsinya |
 |---|---|
 | `try:` | Kode yang mungkin menyebabkan error. |
 | `except ValueError:` | Dijalankan jika terjadi `ValueError` di dalam `try`. |
 
-Jika terjadi error di dalam `try`, Python **langsung melompat** ke `except`. Baris di
-dalam `try` setelah baris yang error tidak dijalankan. Jika tidak ada error, bagian
-`except` dilewati.
+Jika terjadi error di dalam `try`, Python **langsung melompat** ke `except`. Baris di dalam `try` setelah baris yang error tidak dijalankan. Jika tidak ada error, bagian `except` dilewati.
 
 ## Jenis-jenis error
 
@@ -48,8 +44,7 @@ dalam `try` setelah baris yang error tidak dijalankan. Jika tidak ada error, bag
 | `KeyError` | key tidak ada di dictionary |
 | `FileNotFoundError` | membuka file yang tidak ada |
 
-Tulis jenis error yang kamu harapkan setelah `except`. Hindari `except:` tanpa jenis
-error, karena itu juga menyembunyikan kesalahan lain yang seharusnya kamu perbaiki.
+Tulis jenis error yang kamu harapkan setelah `except`. Hindari `except:` tanpa jenis error, karena itu juga menyembunyikan kesalahan lain yang seharusnya kamu perbaiki.
 
 ## Ulangi sampai inputnya benar
 
@@ -75,8 +70,7 @@ Berapa umurmu? 20
 Umurmu 20
 ```
 
-Jika `int()` berhasil, `break` menghentikan perulangan. Jika gagal, `break` dilewati,
-pesannya ditampilkan, dan pertanyaannya diulang.
+Jika `int()` berhasil, `break` menghentikan perulangan. Jika gagal, `break` dilewati, pesannya ditampilkan, dan pertanyaannya diulang.
 
 ## Ingat
 

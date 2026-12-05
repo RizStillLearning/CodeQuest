@@ -52,8 +52,7 @@ Cara singkatnya: `sum(xp.values())`.
 
 ## Menghitung kemunculan
 
-Dictionary sangat cocok untuk menghitung berapa kali sesuatu muncul. Misalnya,
-berapa banyak pengguna yang memilih setiap jawaban:
+Dictionary sangat cocok untuk menghitung berapa kali sesuatu muncul. Misalnya, berapa banyak pengguna yang memilih setiap jawaban:
 
 ```python
 answers = ["A", "B", "A", "C", "A", "B"]
@@ -70,8 +69,7 @@ Output:
 {'A': 3, 'B': 2, 'C': 1}
 ```
 
-`count.get(a, 0)` mengambil jumlah sementara untuk jawaban `a`, atau 0 jika jawaban itu
-belum pernah muncul. Lalu jumlahnya ditambah 1.
+`count.get(a, 0)` mengambil jumlah sementara untuk jawaban `a`, atau 0 jika jawaban itu belum pernah muncul. Lalu jumlahnya ditambah 1.
 
 ## Ingat
 

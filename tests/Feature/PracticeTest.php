@@ -108,6 +108,32 @@ class PracticeTest extends TestCase
         $this->assertDatabaseHas('answers', ['question_id' => 'python-l1-q04', 'answer' => '50', 'correct' => false]);
     }
 
+    public function test_question_numbers_show_which_questions_are_answered(): void
+    {
+        $this->post('/belajar/python/1/latihan/1', ['answer' => self::MULTIPLE_CHOICE_ANSWER]);
+        $this->post('/belajar/python/1/latihan/7', ['answer' => '50']);
+
+        $response = $this->get('/belajar/python/1/latihan/2')
+            ->assertSee('Nomor soal')
+            ->assertSee('2 dari 20 soal dijawab')
+            ->assertSeeInOrder([
+                url('/belajar/python/1/latihan/1'), 'is-correct', '(benar)',
+                url('/belajar/python/1/latihan/2'), 'is-unanswered', 'aria-current="page"', '(belum dijawab)',
+                url('/belajar/python/1/latihan/7'), 'is-wrong', '(salah)',
+                url('/belajar/python/1/latihan/20'), 'is-unanswered',
+            ], false);
+
+        // Only the question on screen is marked as the current one.
+        $this->assertSame(1, substr_count($response->getContent(), 'aria-current="page"'));
+    }
+
+    public function test_question_numbers_start_with_nothing_answered(): void
+    {
+        $response = $this->get('/belajar/python/1/latihan/1')->assertSee('0 dari 20 soal dijawab');
+
+        $this->assertSame(20, substr_count($response->getContent(), 'class="cq-question-number is-unanswered"'));
+    }
+
     public function test_last_question_leads_to_the_results(): void
     {
         $this->fakePiston();
@@ -160,7 +186,7 @@ class PracticeTest extends TestCase
         $this->answerQuestions('python', 2);
         $this->readLessons('python', 3);
 
-        $this->get('/belajar/python/3/latihan/2')
+        $this->get('/belajar/python/3/latihan/3')
             ->assertOk()
             ->assertSeeInOrder(['number = int(input())', 'Input pengguna', '<kbd class="cq-code-input-value">7</kbd>'], false);
     }

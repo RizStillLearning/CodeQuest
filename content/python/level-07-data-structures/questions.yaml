@@ -8,9 +8,52 @@
     - 'xp("Budi")'
   answer: 'xp["Budi"]'
   explanation: >-
-    Nilai di dictionary diambil dengan key-nya, di dalam kurung siku. xp[0] mencari key
-    bernama 0, bukan elemen pertama.
+    Nilai di dictionary diambil dengan key-nya, di dalam kurung siku. xp[0] mencari key bernama 0, bukan elemen pertama.
   xp: 5
+
+- id: python-l7-q11
+  type: write_code
+  prompt: Program ini menyimpan XP setiap pemain ke dictionary xp, lalu membaca nama yang dicari. Tampilkan XP milik nama itu, atau 0 jika nama itu tidak ada di xp.
+  code: |
+    count = int(input())
+    xp = {}
+    for i in range(count):
+        name = input()
+        xp[name] = int(input())
+    target = input()
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    3
+    Budi
+    120
+    Siti
+    95
+    Rina
+    50
+    Siti
+  answer: "95"
+  solution: |
+    count = int(input())
+    xp = {}
+    for i in range(count):
+        name = input()
+        xp[name] = int(input())
+    target = input()
+
+    print(xp.get(target, 0))
+  check:
+    input: |-
+      2
+      Budi
+      120
+      Siti
+      95
+      Dewi
+    answer: "0"
+  explanation: >-
+    xp[target] menyebabkan KeyError jika nama itu tidak ada, seperti Dewi. get(target, 0) mengembalikan XP milik nama itu, atau 0 jika namanya tidak ada. Tanpa nilai kedua, get(target) menghasilkan None, bukan 0.
+  xp: 15
 
 - id: python-l7-q02
   type: predict_output
@@ -25,9 +68,57 @@
     105
     3
   explanation: >-
-    Nilai Siti bertambah 10 menjadi 105. Key Rina belum ada, jadi pasangan baru ditambahkan,
-    dan dictionary-nya sekarang berisi 3 pasangan.
+    Nilai Siti bertambah 10 menjadi 105. Key Rina belum ada, jadi pasangan baru ditambahkan, dan dictionary-nya sekarang berisi 3 pasangan.
   xp: 10
+
+- id: python-l7-q12
+  type: write_code
+  prompt: Program ini membaca jawaban-jawaban sebuah soal kuis, masing-masing A, B, atau C. Hitung berapa kali setiap pilihan dipilih, lalu tampilkan hasilnya untuk A, B, dan C secara berurutan seperti di bawah, termasuk pilihan yang tidak dipilih siapa pun.
+  code: |
+    count = int(input())
+    answers = []
+    for i in range(count):
+        answers.append(input())
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    6
+    A
+    B
+    A
+    C
+    A
+    B
+  answer: |-
+    A: 3
+    B: 2
+    C: 1
+  solution: |
+    count = int(input())
+    answers = []
+    for i in range(count):
+        answers.append(input())
+
+    votes = {}
+    for a in answers:
+        votes[a] = votes.get(a, 0) + 1
+
+    for option in ["A", "B", "C"]:
+        print(f"{option}: {votes.get(option, 0)}")
+  check:
+    input: |-
+      4
+      B
+      B
+      A
+      B
+    answer: |-
+      A: 1
+      B: 3
+      C: 0
+  explanation: >-
+    votes.get(a, 0) + 1 menambah 1 pada hitungan pilihan a, mulai dari 0 jika pilihan itu belum pernah muncul. Saat menampilkan, pakai get juga, karena pilihan yang tidak dipilih siapa pun, seperti C pada input kedua, tidak ada di votes, dan votes["C"] menyebabkan KeyError.
+  xp: 15
 
 - id: python-l7-q03
   type: fill_in
@@ -39,6 +130,53 @@
   explanation: >-
     get(key, default) mengembalikan nilai default, di sini 0, jika key-nya tidak ada.
   xp: 10
+
+- id: python-l7-q13
+  type: write_code
+  prompt: Program ini membaca bahasa pemrograman favorit beberapa siswa. Tampilkan bahasa yang paling banyak dipilih dan jumlah pemilihnya seperti di bawah. Jika ada yang sama banyak, pilih bahasa yang lebih dulu muncul.
+  code: |
+    count = int(input())
+    choices = []
+    for i in range(count):
+        choices.append(input())
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    6
+    Python
+    Java
+    Python
+    C
+    Python
+    Java
+  answer: "Python dipilih 3 siswa"
+  solution: |
+    count = int(input())
+    choices = []
+    for i in range(count):
+        choices.append(input())
+
+    votes = {}
+    for choice in choices:
+        votes[choice] = votes.get(choice, 0) + 1
+
+    best = choices[0]
+    for language, total in votes.items():
+        if total > votes[best]:
+            best = language
+    print(best, "dipilih", votes[best], "siswa")
+  check:
+    input: |-
+      5
+      C
+      Java
+      Python
+      Java
+      Python
+    answer: "Java dipilih 2 siswa"
+  explanation: >-
+    Hitung dulu pilihannya dengan dictionary, lalu cari yang hitungannya terbesar, seperti mencari juara. items() menelusuri bahasa sesuai urutan pertama kali muncul, dan best hanya berpindah jika hitungannya lebih besar (>), jadi bahasa yang sama banyak tetap memilih yang lebih dulu muncul.
+  xp: 15
 
 - id: python-l7-q04
   type: predict_output
@@ -54,6 +192,55 @@
     values() mengambil semua nilai: 120, 95, dan 50. Jumlahnya 265.
   xp: 10
 
+- id: python-l7-q14
+  type: write_code
+  prompt: Program ini membaca catatan XP, yaitu nama pemain lalu XP yang ia dapat. Satu pemain bisa muncul beberapa kali. Jumlahkan XP setiap pemain di dictionary xp, lalu tampilkan totalnya sesuai urutan pemain pertama kali muncul, seperti di bawah.
+  code: |
+    count = int(input())
+    xp = {}
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    4
+    Budi
+    20
+    Siti
+    15
+    Budi
+    30
+    Rina
+    10
+  answer: |-
+    Budi: 50
+    Siti: 15
+    Rina: 10
+  solution: |
+    count = int(input())
+    xp = {}
+
+    for i in range(count):
+        name = input()
+        gained = int(input())
+        xp[name] = xp.get(name, 0) + gained
+
+    for name, total in xp.items():
+        print(f"{name}: {total}")
+  check:
+    input: |-
+      3
+      Siti
+      5
+      Siti
+      5
+      Budi
+      7
+    answer: |-
+      Siti: 10
+      Budi: 7
+  explanation: >-
+    Baca nama dan XP-nya di setiap putaran. xp.get(name, 0) + gained menambahkan XP itu ke total sebelumnya, atau mulai dari 0 untuk pemain baru. xp[name] = gained saja mengganti totalnya, jadi Budi hanya punya 30, bukan 50. items() menelusuri pemain sesuai urutan pertama kali dimasukkan.
+  xp: 15
+
 - id: python-l7-q05
   type: multiple_choice
   prompt: Apa yang terjadi saat kode ini dijalankan?
@@ -67,9 +254,61 @@
     - "Menampilkan 120"
   answer: 'KeyError, karena key "Siti" tidak ada'
   explanation: >-
-    Mengambil key yang tidak ada dengan kurung siku menyebabkan KeyError. Pakai
-    xp.get("Siti", 0) jika key-nya mungkin tidak ada.
+    Mengambil key yang tidak ada dengan kurung siku menyebabkan KeyError. Pakai xp.get("Siti", 0) jika key-nya mungkin tidak ada.
   xp: 5
+
+- id: python-l7-q15
+  type: write_code
+  prompt: Program ini menyimpan XP setiap pemain ke dictionary xp, lalu membaca nama pemain yang keluar. Hapus pemain itu dari xp dan tampilkan pesan seperti di bawah, atau nama itu diikuti tidak ditemukan jika namanya tidak ada. Setelah itu, tampilkan banyaknya pemain yang tersisa.
+  code: |
+    count = int(input())
+    xp = {}
+    for i in range(count):
+        name = input()
+        xp[name] = int(input())
+    leaving = input()
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    3
+    Budi
+    120
+    Siti
+    95
+    Rina
+    50
+    Siti
+  answer: |-
+    Siti dihapus
+    2
+  solution: |
+    count = int(input())
+    xp = {}
+    for i in range(count):
+        name = input()
+        xp[name] = int(input())
+    leaving = input()
+
+    if leaving in xp:
+        del xp[leaving]
+        print(leaving, "dihapus")
+    else:
+        print(leaving, "tidak ditemukan")
+    print(len(xp))
+  check:
+    input: |-
+      2
+      Budi
+      120
+      Siti
+      95
+      Dewi
+    answer: |-
+      Dewi tidak ditemukan
+      2
+  explanation: >-
+    del xp[leaving] menghapus key itu beserta nilainya, tetapi menyebabkan KeyError jika key-nya tidak ada, seperti Dewi. Jadi periksa dulu dengan leaving in xp. Setelah Siti dihapus, len(xp) menjadi 2.
+  xp: 15
 
 - id: python-l7-q06
   type: predict_output
@@ -88,6 +327,56 @@
     Setiap jawaban menambah 1 pada hitungannya. A muncul 3 kali dan B muncul 1 kali.
   xp: 10
 
+- id: python-l7-q16
+  type: write_code
+  prompt: Program ini menyimpan data setiap pemain ke list players, masing-masing sebagai dictionary berisi name dan xp. Tampilkan pemain dengan XP terendah seperti di bawah.
+  code: |
+    count = int(input())
+    players = []
+    for i in range(count):
+        name = input()
+        xp = int(input())
+        players.append({"name": name, "xp": xp})
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    3
+    Budi
+    120
+    Siti
+    150
+    Rina
+    90
+  answer: "Terendah: Rina dengan 90 XP"
+  solution: |
+    count = int(input())
+    players = []
+    for i in range(count):
+        name = input()
+        xp = int(input())
+        players.append({"name": name, "xp": xp})
+
+    lowest = players[0]
+    for p in players:
+        if p["xp"] < lowest["xp"]:
+            lowest = p
+    print("Terendah:", lowest["name"], "dengan", lowest["xp"], "XP")
+  check:
+    input: |-
+      4
+      Andi
+      80
+      Dewi
+      45
+      Eko
+      60
+      Fajar
+      100
+    answer: "Terendah: Dewi dengan 45 XP"
+  explanation: >-
+    Sama seperti mencari juara, tetapi dibalik. Mulai dari pemain pertama, lalu ganti lowest setiap kali ada pemain dengan XP lebih kecil. Bandingkan p["xp"], bukan p, karena yang dibandingkan adalah XP-nya. lowest menyimpan seluruh dictionary-nya, jadi nama dan XP-nya bisa diambil sekaligus.
+  xp: 15
+
 - id: python-l7-q07
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -99,9 +388,66 @@
     print(high - low)
   answer: "25"
   explanation: >-
-    Fungsi mengembalikan tuple (70, 95). Isinya dimasukkan ke low dan high, jadi
-    high - low = 95 - 70 = 25.
+    Fungsi mengembalikan tuple (70, 95). Isinya dimasukkan ke low dan high, jadi high - low = 95 - 70 = 25.
   xp: 10
+
+- id: python-l7-q17
+  type: write_code
+  prompt: Program ini juga membaca batas XP untuk naik level. Tampilkan nama pemain yang XP-nya sudah mencapai batas itu, sesuai urutannya. Jika tidak ada, tampilkan Belum ada yang naik level.
+  code: |
+    count = int(input())
+    players = []
+    for i in range(count):
+        name = input()
+        xp = int(input())
+        players.append({"name": name, "xp": xp})
+    limit = int(input())
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    4
+    Budi
+    120
+    Siti
+    150
+    Rina
+    90
+    Dewi
+    100
+    100
+  answer: |-
+    Budi
+    Siti
+    Dewi
+  solution: |
+    count = int(input())
+    players = []
+    for i in range(count):
+        name = input()
+        xp = int(input())
+        players.append({"name": name, "xp": xp})
+    limit = int(input())
+
+    found = 0
+    for p in players:
+        if p["xp"] >= limit:
+            print(p["name"])
+            found += 1
+
+    if found == 0:
+        print("Belum ada yang naik level")
+  check:
+    input: |-
+      2
+      Budi
+      80
+      Siti
+      95
+      100
+    answer: "Belum ada yang naik level"
+  explanation: >-
+    Mencapai batas berarti XP-nya sama dengan atau lebih dari batasnya, jadi pakai >=, dan Dewi dengan 100 XP ikut naik level. Hitung berapa nama yang ditampilkan, lalu tampilkan pesannya setelah perulangan selesai, hanya jika tidak ada satu pun.
+  xp: 15
 
 - id: python-l7-q08
   type: multiple_choice
@@ -113,9 +459,68 @@
     - "Tuple ditulis dengan kurung kurawal { }"
   answer: "Isi tuple tidak bisa diubah setelah dibuat"
   explanation: >-
-    Tuple dan list sama-sama punya indeks dan boleh berisi apa saja. Bedanya, isi tuple
-    tidak bisa diubah, dan tuple ditulis dengan kurung biasa ( ).
+    Tuple dan list sama-sama punya indeks dan boleh berisi apa saja. Bedanya, isi tuple tidak bisa diubah, dan tuple ditulis dengan kurung biasa ( ).
   xp: 5
+
+- id: python-l7-q18
+  type: write_code
+  prompt: Tulis fungsi pass_fail(scores, limit) yang mengembalikan dua nilai, yaitu banyaknya skor yang lulus (minimal limit), lalu banyaknya skor yang tidak lulus.
+  code: |
+    # Tulis fungsi pass_fail di sini
+
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+    limit = int(input())
+
+    passed, failed = pass_fail(scores, limit)
+    print("Lulus:", passed)
+    print("Tidak lulus:", failed)
+  input: |-
+    5
+    80
+    65
+    70
+    90
+    50
+    70
+  answer: |-
+    Lulus: 3
+    Tidak lulus: 2
+  solution: |
+    def pass_fail(scores, limit):
+        passed = 0
+        failed = 0
+        for score in scores:
+            if score >= limit:
+                passed += 1
+            else:
+                failed += 1
+        return passed, failed
+
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+    limit = int(input())
+
+    passed, failed = pass_fail(scores, limit)
+    print("Lulus:", passed)
+    print("Tidak lulus:", failed)
+  check:
+    input: |-
+      3
+      40
+      55
+      100
+      60
+    answer: |-
+      Lulus: 1
+      Tidak lulus: 2
+  explanation: >-
+    return passed, failed mengembalikan satu tuple berisi dua nilai, lalu passed, failed = pass_fail(scores, limit) membongkarnya ke dua variabel. Urutannya harus sama, karena nilai pertama masuk ke passed. Skor 70 sama dengan batasnya, jadi ikut lulus.
+  xp: 15
 
 - id: python-l7-q09
   type: fill_in
@@ -129,11 +534,35 @@
     items() menghasilkan pasangan key dan value, jadi name berisi nama dan value berisi XP-nya.
   xp: 10
 
+- id: python-l7-q19
+  type: write_code
+  prompt: Dictionary words berisi terjemahan beberapa kata ke bahasa Inggris. Terjemahkan kalimat yang dibaca kata demi kata. Kata yang tidak ada di words tetap ditulis apa adanya.
+  code: |
+    words = {"saya": "I", "kamu": "you", "suka": "like", "belajar": "learn", "kode": "code"}
+    sentence = input()
+
+    # Tulis kodemu di bawah ini
+  input: "saya suka kode"
+  answer: "I like code"
+  solution: |
+    words = {"saya": "I", "kamu": "you", "suka": "like", "belajar": "learn", "kode": "code"}
+    sentence = input()
+
+    translated = []
+    for word in sentence.split():
+        translated.append(words.get(word, word))
+    print(" ".join(translated))
+  check:
+    input: "kamu belajar python"
+    answer: "you learn python"
+  explanation: >-
+    split() memecah kalimatnya menjadi list kata. words.get(word, word) mengembalikan terjemahannya, atau kata itu sendiri jika tidak ada di words, seperti python. Setelah semua kata diterjemahkan, " ".join(translated) menggabungkannya lagi dengan spasi.
+  xp: 15
+
 - id: python-l7-q10
   type: case_study
   scenario: >-
-    Rina menulis program untuk menampilkan XP seorang pemain. Saat mencari pemain yang
-    belum pernah bermain, programnya berhenti dengan KeyError: 'Dewi'.
+    Rina menulis program untuk menampilkan XP seorang pemain. Saat mencari pemain yang belum pernah bermain, programnya berhenti dengan KeyError: 'Dewi'.
   code: |
     xp = {"Budi": 120, "Siti": 95}
     name = "Dewi"
@@ -146,7 +575,41 @@
     - 'print(name, xp["dewi"])'
   answer: "print(name, xp.get(name, 0))"
   explanation: >-
-    xp[name] menyebabkan KeyError karena key Dewi tidak ada. get(name, 0) mengembalikan 0
-    jika key-nya tidak ada. xp[0] mencari key 0 yang juga tidak ada, xp(name) menyebabkan
-    TypeError, dan "dewi" dengan huruf kecil juga tidak ada di dictionary.
+    xp[name] menyebabkan KeyError karena key Dewi tidak ada. get(name, 0) mengembalikan 0 jika key-nya tidak ada. xp[0] mencari key 0 yang juga tidak ada, xp(name) menyebabkan TypeError, dan "dewi" dengan huruf kecil juga tidak ada di dictionary.
+  xp: 15
+
+- id: python-l7-q20
+  type: write_code
+  prompt: Dictionary points berisi bobot setiap nilai huruf. Program ini membaca banyaknya mata kuliah, lalu nilai huruf setiap mata kuliah. Tampilkan IPK-nya, yaitu rata-rata bobotnya, dengan 2 angka desimal.
+  code: |
+    points = {"A": 4, "B": 3, "C": 2, "D": 1, "E": 0}
+    count = int(input())
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    4
+    A
+    B
+    A
+    C
+  answer: "3.25"
+  solution: |
+    points = {"A": 4, "B": 3, "C": 2, "D": 1, "E": 0}
+    count = int(input())
+
+    total = 0
+    for i in range(count):
+        grade = input()
+        total += points[grade]
+    ipk = total / count
+    print(f"{ipk:.2f}")
+  check:
+    input: |-
+      3
+      B
+      C
+      C
+    answer: "2.33"
+  explanation: >-
+    Ambil bobot setiap nilai dengan points[grade], lalu jumlahkan semuanya. IPK-nya 13 / 4 = 3.25. {ipk:.2f} menampilkannya dengan 2 angka desimal, jadi 7 / 3 = 2.333... menjadi 2.33.
   xp: 15

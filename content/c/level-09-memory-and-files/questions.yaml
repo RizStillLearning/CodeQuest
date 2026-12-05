@@ -11,6 +11,64 @@
     malloc mengembalikan NULL jika gagal. Karena itu, hasil malloc harus diperiksa sebelum dipakai.
   xp: 5
 
+- id: c-l9-q11
+  type: write_code
+  prompt: Program ini membaca banyaknya skor. Minta memori untuk skor-skor itu dengan malloc, baca semua skornya, lalu tampilkan dari yang terakhir sampai yang pertama, satu per baris. Kembalikan memorinya dengan free.
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+
+        // Tulis kodemu di bawah ini
+
+        return 0;
+    }
+  input: |-
+    4
+    10 20 30 40
+  answer: |-
+    40
+    30
+    20
+    10
+  solution: |
+    #include <stdio.h>
+    #include <stdlib.h>
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+
+        int *scores = malloc(count * sizeof(int));
+        if (scores == NULL) {
+            printf("Memori tidak cukup\n");
+            return 1;
+        }
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+        for (int i = count - 1; i >= 0; i--) {
+            printf("%d\n", scores[i]);
+        }
+        free(scores);
+
+        return 0;
+    }
+  check:
+    input: |-
+      3
+      7 8 9
+    answer: |-
+      9
+      8
+      7
+  explanation: >-
+    Banyaknya skor baru diketahui saat program berjalan, jadi minta memorinya dengan malloc(count * sizeof(int)), lalu pakai pointer-nya seperti array. Periksa dulu apakah hasilnya NULL. Setelah selesai dipakai, kembalikan memorinya dengan free(scores);.
+  xp: 15
+
 - id: c-l9-q02
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -30,6 +88,70 @@
     Perulangan mengisi scores dengan 10, 20, dan 30. scores[0] + scores[2] = 10 + 30 = 40.
   xp: 10
 
+- id: c-l9-q12
+  type: write_code
+  prompt: Program ini membaca banyaknya skor. Minta memori untuk skor-skor itu dengan malloc dan baca semuanya. Tampilkan rata-ratanya dengan 1 angka desimal, lalu skor-skor yang di atas rata-rata sesuai urutannya, seperti di bawah. Kembalikan memorinya dengan free.
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+
+        // Tulis kodemu di bawah ini
+
+        return 0;
+    }
+  input: |-
+    4
+    80 60 95 75
+  answer: |-
+    Rata-rata: 77.5
+    80
+    95
+  solution: |
+    #include <stdio.h>
+    #include <stdlib.h>
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+
+        int *scores = malloc(count * sizeof(int));
+        if (scores == NULL) {
+            printf("Memori tidak cukup\n");
+            return 1;
+        }
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+        int total = 0;
+        for (int i = 0; i < count; i++) {
+            total += scores[i];
+        }
+        double average = (double) total / count;
+        printf("Rata-rata: %.1f\n", average);
+        for (int i = 0; i < count; i++) {
+            if (scores[i] > average) {
+                printf("%d\n", scores[i]);
+            }
+        }
+        free(scores);
+
+        return 0;
+    }
+  check:
+    input: |-
+      4
+      10 20 30 60
+    answer: |-
+      Rata-rata: 30.0
+      60
+  explanation: >-
+    Rata-ratanya baru diketahui setelah semua skor dibaca, jadi skor-skornya perlu disimpan dulu di memori dari malloc, lalu ditelusuri sekali lagi. Ubah total dengan (double) sebelum dibagi, agar 310 / 4 menjadi 77.5, bukan 77. Di atas rata-rata berarti lebih dari (>), jadi skor yang sama dengan rata-ratanya tidak ditampilkan.
+  xp: 15
+
 - id: c-l9-q03
   type: fill_in
   prompt: Lengkapi kode agar memori dari malloc dikembalikan setelah selesai dipakai.
@@ -45,6 +167,76 @@
   explanation: >-
     Setiap malloc harus punya pasangan free, agar memorinya dikembalikan dan tidak terjadi memory leak.
   xp: 10
+
+- id: c-l9-q13
+  type: write_code
+  prompt: Program ini membaca banyaknya pemain. Minta memori untuk struct Player sebanyak itu dengan malloc, baca nama dan XP setiap pemain, lalu tampilkan juaranya seperti di bawah. Jika ada XP tertinggi yang sama, pilih pemain yang lebih dulu. Kembalikan memorinya dengan free.
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+
+        // Tulis kodemu di bawah ini
+
+        return 0;
+    }
+  input: |-
+    3
+    Budi 120
+    Siti 150
+    Rina 90
+  answer: "Juara: Siti dengan 150 XP"
+  solution: |
+    #include <stdio.h>
+    #include <stdlib.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+
+        struct Player *players = malloc(count * sizeof(struct Player));
+        if (players == NULL) {
+            printf("Memori tidak cukup\n");
+            return 1;
+        }
+        for (int i = 0; i < count; i++) {
+            scanf("%19s %d", players[i].name, &players[i].xp);
+        }
+
+        int best = 0;
+        for (int i = 1; i < count; i++) {
+            if (players[i].xp > players[best].xp) {
+                best = i;
+            }
+        }
+        printf("Juara: %s dengan %d XP\n", players[best].name, players[best].xp);
+        free(players);
+
+        return 0;
+    }
+  check:
+    input: |-
+      3
+      Andi 80
+      Eko 95
+      Fajar 95
+    answer: "Juara: Eko dengan 95 XP"
+  explanation: >-
+    sizeof(struct Player) adalah ukuran satu pemain, jadi malloc(count * sizeof(struct Player)) cukup untuk count pemain. Hasilnya disimpan di struct Player *players dan dipakai seperti array of struct: players[i].xp. best hanya berpindah jika XP-nya lebih tinggi (>), jadi Fajar tidak menggantikan Eko.
+  xp: 15
 
 - id: c-l9-q04
   type: predict_output
@@ -65,9 +257,86 @@
     printf("%d\n", total);
   answer: "175"
   explanation: >-
-    80 dan 95 ditulis ke file, lalu dibaca kembali satu per satu selama fscanf berhasil
-    membaca 1 nilai. 80 + 95 = 175.
+    80 dan 95 ditulis ke file, lalu dibaca kembali satu per satu selama fscanf berhasil membaca 1 nilai. 80 + 95 = 175.
   xp: 10
+
+- id: c-l9-q14
+  type: write_code
+  prompt: Program ini membaca banyaknya skor. Baca skor-skornya, lalu simpan ke file scores.txt, satu skor per baris. Kode di bawahnya membuka scores.txt untuk memeriksa isinya.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+
+        // Tulis kodemu di sini
+
+        FILE *saved = fopen("scores.txt", "r");
+        if (saved == NULL) {
+            printf("scores.txt belum dibuat\n");
+        } else {
+            int stored = 0;
+            int lines = 0;
+            int sum = 0;
+            while (fscanf(saved, "%d", &stored) == 1) {
+                lines++;
+                sum += stored;
+            }
+            fclose(saved);
+            printf("%d skor tersimpan, total %d\n", lines, sum);
+        }
+
+        return 0;
+    }
+  input: |-
+    3
+    80 95 70
+  answer: "3 skor tersimpan, total 245"
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+
+        FILE *f = fopen("scores.txt", "w");
+        if (f == NULL) {
+            printf("Gagal membuka file\n");
+            return 1;
+        }
+        for (int i = 0; i < count; i++) {
+            int score = 0;
+            scanf("%d", &score);
+            fprintf(f, "%d\n", score);
+        }
+        fclose(f);
+
+        FILE *saved = fopen("scores.txt", "r");
+        if (saved == NULL) {
+            printf("scores.txt belum dibuat\n");
+        } else {
+            int stored = 0;
+            int lines = 0;
+            int sum = 0;
+            while (fscanf(saved, "%d", &stored) == 1) {
+                lines++;
+                sum += stored;
+            }
+            fclose(saved);
+            printf("%d skor tersimpan, total %d\n", lines, sum);
+        }
+
+        return 0;
+    }
+  check:
+    input: |-
+      2
+      10 5
+    answer: "2 skor tersimpan, total 15"
+  explanation: >-
+    Buka file dengan mode "w", tulis setiap skor dengan fprintf(f, "%d\n", score), lalu tutup dengan fclose(f). Data baru benar-benar tersimpan setelah file ditutup, jadi tanpa fclose, kode di bawahnya bisa membaca file yang masih kosong.
+  xp: 15
 
 - id: c-l9-q05
   type: multiple_choice
@@ -79,9 +348,86 @@
     - "Program langsung berhenti"
   answer: "NULL"
   explanation: >-
-    Mode "r" hanya membaca file yang sudah ada. Jika tidak ada, fopen mengembalikan NULL,
-    jadi selalu periksa if (f == NULL) sebelum memakai f.
+    Mode "r" hanya membaca file yang sudah ada. Jika tidak ada, fopen mengembalikan NULL, jadi selalu periksa if (f == NULL) sebelum memakai f.
   xp: 5
+
+- id: c-l9-q15
+  type: write_code
+  prompt: File log.txt sudah berisi dua catatan. Program ini membaca nomor level yang baru selesai. Tambahkan catatannya ke akhir log.txt dengan format yang sama, tanpa menghapus isinya. Kode di bawahnya menampilkan seluruh isi file itu.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        FILE *start = fopen("log.txt", "w");
+        fprintf(start, "Level 1 selesai\n");
+        fprintf(start, "Level 2 selesai\n");
+        fclose(start);
+
+        int level = 0;
+        scanf("%d", &level);
+
+        // Tulis kodemu di sini
+
+        FILE *saved = fopen("log.txt", "r");
+        if (saved == NULL) {
+            printf("log.txt tidak ditemukan\n");
+        } else {
+            char line[100];
+            while (fgets(line, sizeof(line), saved) != NULL) {
+                printf("%s", line);
+            }
+            fclose(saved);
+        }
+
+        return 0;
+    }
+  input: "3"
+  answer: |-
+    Level 1 selesai
+    Level 2 selesai
+    Level 3 selesai
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        FILE *start = fopen("log.txt", "w");
+        fprintf(start, "Level 1 selesai\n");
+        fprintf(start, "Level 2 selesai\n");
+        fclose(start);
+
+        int level = 0;
+        scanf("%d", &level);
+
+        FILE *f = fopen("log.txt", "a");
+        if (f == NULL) {
+            printf("Gagal membuka file\n");
+            return 1;
+        }
+        fprintf(f, "Level %d selesai\n", level);
+        fclose(f);
+
+        FILE *saved = fopen("log.txt", "r");
+        if (saved == NULL) {
+            printf("log.txt tidak ditemukan\n");
+        } else {
+            char line[100];
+            while (fgets(line, sizeof(line), saved) != NULL) {
+                printf("%s", line);
+            }
+            fclose(saved);
+        }
+
+        return 0;
+    }
+  check:
+    input: "10"
+    answer: |-
+      Level 1 selesai
+      Level 2 selesai
+      Level 10 selesai
+  explanation: >-
+    Mode "a" menambahkan teks di akhir file, jadi dua catatan lama tetap ada. Mode "w" menghapus isi lama, jadi yang tersisa hanya catatan baru. fprintf menulis ke file seperti printf, jadi %d diganti nomor levelnya.
+  xp: 15
 
 - id: c-l9-q06
   type: predict_output
@@ -105,9 +451,91 @@
     }
   answer: "Budi 120"
   explanation: >-
-    malloc meminta memori untuk satu struct Player. Karena p adalah pointer, anggotanya
-    diisi dan diambil dengan ->.
+    malloc meminta memori untuk satu struct Player. Karena p adalah pointer, anggotanya diisi dan diambil dengan ->.
   xp: 10
+
+- id: c-l9-q16
+  type: write_code
+  prompt: Kode awal menyimpan nama dan XP beberapa pemain ke file xp.txt, satu pemain per baris. Baca file itu dengan fscanf, lalu tampilkan juaranya dan total XP semua pemain seperti di bawah. Jika ada XP tertinggi yang sama, pilih pemain yang lebih dulu.
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        FILE *start = fopen("xp.txt", "w");
+        for (int i = 0; i < count; i++) {
+            char name[20] = "";
+            int xp = 0;
+            scanf("%19s %d", name, &xp);
+            fprintf(start, "%s %d\n", name, xp);
+        }
+        fclose(start);
+
+        // Tulis kodemu di bawah ini
+
+        return 0;
+    }
+  input: |-
+    3
+    Budi 120
+    Siti 150
+    Rina 90
+  answer: |-
+    Juara: Siti dengan 150 XP
+    Total: 360 XP
+  solution: |
+    #include <stdio.h>
+    #include <string.h>
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        FILE *start = fopen("xp.txt", "w");
+        for (int i = 0; i < count; i++) {
+            char name[20] = "";
+            int xp = 0;
+            scanf("%19s %d", name, &xp);
+            fprintf(start, "%s %d\n", name, xp);
+        }
+        fclose(start);
+
+        FILE *f = fopen("xp.txt", "r");
+        if (f == NULL) {
+            printf("xp.txt tidak ditemukan\n");
+            return 1;
+        }
+        char name[20];
+        int xp = 0;
+        char best[20] = "";
+        int best_xp = -1;
+        int total = 0;
+        while (fscanf(f, "%19s %d", name, &xp) == 2) {
+            total += xp;
+            if (xp > best_xp) {
+                strcpy(best, name);
+                best_xp = xp;
+            }
+        }
+        fclose(f);
+        printf("Juara: %s dengan %d XP\n", best, best_xp);
+        printf("Total: %d XP\n", total);
+
+        return 0;
+    }
+  check:
+    input: |-
+      3
+      Andi 80
+      Eko 95
+      Fajar 95
+    answer: |-
+      Juara: Eko dengan 95 XP
+      Total: 270 XP
+  explanation: >-
+    fscanf menghasilkan banyaknya nilai yang berhasil dibaca, jadi while (fscanf(f, "%19s %d", name, &xp) == 2) membaca satu pemain di setiap putaran dan berhenti sendiri di akhir file. name dipakai lagi di putaran berikutnya, jadi salin nama juaranya dengan strcpy. best_xp dimulai dari -1, jadi pemain pertama langsung menjadi juara sementara.
+  xp: 15
 
 - id: c-l9-q07
   type: predict_output
@@ -131,9 +559,59 @@
     printf("%d\n", lines);
   answer: "2"
   explanation: >-
-    Mode "a" menambah Kuis 2 di akhir file tanpa menghapus Kuis 1, jadi file-nya berisi
-    2 baris. fgets membaca satu baris setiap kali, sampai menghasilkan NULL.
+    Mode "a" menambah Kuis 2 di akhir file tanpa menghapus Kuis 1, jadi file-nya berisi 2 baris. fgets membaca satu baris setiap kali, sampai menghasilkan NULL.
   xp: 10
+
+- id: c-l9-q17
+  type: write_code
+  prompt: Kode awal menyimpan progres Budi ke file progress.txt, lalu membaca nama file yang mau dibuka. Buka file itu, baca nama dan XP di dalamnya, lalu tampilkan seperti di bawah. Jika fopen menghasilkan NULL, tampilkan File, nama file yang diketik, lalu tidak ditemukan, misalnya File data.txt tidak ditemukan.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        FILE *start = fopen("progress.txt", "w");
+        fprintf(start, "Budi 250\n");
+        fclose(start);
+
+        char filename[50] = "";
+        scanf("%49s", filename);
+
+        // Tulis kodemu di bawah ini
+
+        return 0;
+    }
+  input: "progress.txt"
+  answer: "Budi punya 250 XP"
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        FILE *start = fopen("progress.txt", "w");
+        fprintf(start, "Budi 250\n");
+        fclose(start);
+
+        char filename[50] = "";
+        scanf("%49s", filename);
+
+        FILE *f = fopen(filename, "r");
+        if (f == NULL) {
+            printf("File %s tidak ditemukan\n", filename);
+        } else {
+            char name[20];
+            int xp = 0;
+            fscanf(f, "%19s %d", name, &xp);
+            printf("%s punya %d XP\n", name, xp);
+            fclose(f);
+        }
+
+        return 0;
+    }
+  check:
+    input: "progres.txt"
+    answer: "File progres.txt tidak ditemukan"
+  explanation: >-
+    Membuka file yang tidak ada dengan mode "r" menghasilkan NULL, misalnya karena salah ketik progres.txt. Memakai f yang NULL dengan fscanf membuat program berhenti tiba-tiba, jadi periksa dulu dengan if (f == NULL), dan baca file-nya hanya di bagian else.
+  xp: 15
 
 - id: c-l9-q08
   type: multiple_choice
@@ -145,9 +623,78 @@
     - "Isi memorinya berubah menjadi 0"
   answer: "Memorinya tetap terpakai sampai program selesai (memory leak)"
   explanation: >-
-    C tidak mengembalikan memori dari malloc secara otomatis. Jika terus terjadi, misalnya di
-    dalam perulangan, program bisa memakai memori semakin banyak.
+    C tidak mengembalikan memori dari malloc secara otomatis. Jika terus terjadi, misalnya di dalam perulangan, program bisa memakai memori semakin banyak.
   xp: 5
+
+- id: c-l9-q18
+  type: write_code
+  prompt: Kode awal menyimpan catatan ke file log.txt, satu catatan per baris. Baca file itu baris demi baris dengan fgets, lalu tampilkan setiap baris dengan nomor urutnya seperti di bawah.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        FILE *start = fopen("log.txt", "w");
+        for (int i = 0; i < count; i++) {
+            char name[20] = "";
+            int level = 0;
+            scanf("%19s %d", name, &level);
+            fprintf(start, "%s menyelesaikan Level %d\n", name, level);
+        }
+        fclose(start);
+
+        // Tulis kodemu di bawah ini
+
+        return 0;
+    }
+  input: |-
+    3
+    Budi 1
+    Siti 2
+    Budi 2
+  answer: |-
+    1. Budi menyelesaikan Level 1
+    2. Siti menyelesaikan Level 2
+    3. Budi menyelesaikan Level 2
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        FILE *start = fopen("log.txt", "w");
+        for (int i = 0; i < count; i++) {
+            char name[20] = "";
+            int level = 0;
+            scanf("%19s %d", name, &level);
+            fprintf(start, "%s menyelesaikan Level %d\n", name, level);
+        }
+        fclose(start);
+
+        FILE *f = fopen("log.txt", "r");
+        if (f == NULL) {
+            printf("log.txt tidak ditemukan\n");
+            return 1;
+        }
+        char line[100];
+        int number = 0;
+        while (fgets(line, sizeof(line), f) != NULL) {
+            number++;
+            printf("%d. %s", number, line);
+        }
+        fclose(f);
+
+        return 0;
+    }
+  check:
+    input: |-
+      1
+      Rina 5
+    answer: "1. Rina menyelesaikan Level 5"
+  explanation: >-
+    fgets membaca satu baris utuh, termasuk spasinya, dan menghasilkan NULL saat file sudah habis. Baris yang dibaca masih berisi \n di akhirnya, jadi printf tidak perlu menambahkan \n lagi. Jika ditambahkan, ada baris kosong di antara setiap catatan.
+  xp: 15
 
 - id: c-l9-q09
   type: fill_in
@@ -163,15 +710,83 @@
     printf("Tersimpan\n");
   answer: "fopen"
   explanation: >-
-    fopen membuka file dengan mode tertentu, di sini "w" untuk menulis, dan menghasilkan
-    pointer FILE yang dipakai oleh fprintf dan fclose.
+    fopen membuka file dengan mode tertentu, di sini "w" untuk menulis, dan menghasilkan pointer FILE yang dipakai oleh fprintf dan fclose.
   xp: 10
+
+- id: c-l9-q19
+  type: write_code
+  prompt: Kode awal menyimpan skor-skor ke file scores.txt, satu skor per baris. Baca semua skornya dari file itu, lalu tampilkan banyaknya skor dan rata-ratanya dengan 1 angka desimal seperti di bawah.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        FILE *start = fopen("scores.txt", "w");
+        for (int i = 0; i < count; i++) {
+            int value = 0;
+            scanf("%d", &value);
+            fprintf(start, "%d\n", value);
+        }
+        fclose(start);
+
+        // Tulis kodemu di bawah ini
+
+        return 0;
+    }
+  input: |-
+    4
+    80 95 70 85
+  answer: |-
+    Banyak skor: 4
+    Rata-rata: 82.5
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        FILE *start = fopen("scores.txt", "w");
+        for (int i = 0; i < count; i++) {
+            int value = 0;
+            scanf("%d", &value);
+            fprintf(start, "%d\n", value);
+        }
+        fclose(start);
+
+        FILE *f = fopen("scores.txt", "r");
+        if (f == NULL) {
+            printf("scores.txt tidak ditemukan\n");
+            return 1;
+        }
+        int score = 0;
+        int counted = 0;
+        int total = 0;
+        while (fscanf(f, "%d", &score) == 1) {
+            counted++;
+            total += score;
+        }
+        fclose(f);
+        printf("Banyak skor: %d\n", counted);
+        printf("Rata-rata: %.1f\n", (double) total / counted);
+
+        return 0;
+    }
+  check:
+    input: |-
+      2
+      75 80
+    answer: |-
+      Banyak skor: 2
+      Rata-rata: 77.5
+  explanation: >-
+    Ulangi selama fscanf berhasil membaca satu angka, yaitu selama hasilnya 1. Dengan while (!feof(f)), perulangannya berjalan sekali lagi setelah angka terakhir, fscanf gagal, dan skor terakhir dihitung dua kali. Ubah total dengan (double) sebelum dibagi, agar desimalnya tidak hilang.
+  xp: 15
 
 - id: c-l9-q10
   type: case_study
   scenario: >-
-    Andi membaca skor kuis dari file scores.txt, yang berisi 80, 95, dan 70 di baris yang
-    berbeda. Totalnya seharusnya 245, tetapi programnya menampilkan 315.
+    Andi membaca skor kuis dari file scores.txt, yang berisi 80, 95, dan 70 di baris yang berbeda. Totalnya seharusnya 245, tetapi programnya menampilkan 315.
   code: |
     FILE *f = fopen("scores.txt", "r");
     int score = 0;
@@ -190,9 +805,137 @@
     - "Tambahkan if (score > 0) sebelum total += score;"
   answer: "Ganti perulangannya menjadi while (fscanf(f, \"%d\", &score) == 1) { total += score; }"
   explanation: >-
-    feof baru bernilai benar setelah pembacaan gagal. Setelah 70 dibaca, perulangan berjalan
-    sekali lagi, fscanf gagal, score masih 70, dan 70 ditambahkan lagi: 245 + 70 = 315.
-    Memeriksa hasil fscanf secara langsung membuat perulangan berhenti tepat setelah data
-    terakhir. while (feof(f)) tidak pernah berjalan, total = score hanya menyimpan satu skor,
-    dan score masih 70 saat fscanf gagal, jadi if (score > 0) tidak membantu.
+    feof baru bernilai benar setelah pembacaan gagal. Setelah 70 dibaca, perulangan berjalan sekali lagi, fscanf gagal, score masih 70, dan 70 ditambahkan lagi: 245 + 70 = 315. Memeriksa hasil fscanf secara langsung membuat perulangan berhenti tepat setelah data terakhir. while (feof(f)) tidak pernah berjalan, total = score hanya menyimpan satu skor, dan score masih 70 saat fscanf gagal, jadi if (score > 0) tidak membantu.
+  xp: 15
+
+- id: c-l9-q20
+  type: write_code
+  prompt: Kode awal menyimpan progres ke file xp.txt dengan format nama dan XP, lalu membaca nama pemain dan XP yang baru ia dapat. Muat xp.txt ke array players, tambahkan XP itu ke pemain tersebut (pemain baru ditambahkan di akhir), lalu simpan lagi ke xp.txt dengan format yang sama. Kode di bawahnya menampilkan isi file itu.
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        FILE *start = fopen("xp.txt", "w");
+        for (int i = 0; i < count; i++) {
+            char name[20] = "";
+            int xp = 0;
+            scanf("%19s %d", name, &xp);
+            fprintf(start, "%s %d\n", name, xp);
+        }
+        fclose(start);
+
+        char target[20] = "";
+        int gained = 0;
+        scanf("%19s %d", target, &gained);
+
+        // Tulis kodemu di sini
+
+        FILE *saved = fopen("xp.txt", "r");
+        if (saved == NULL) {
+            printf("xp.txt tidak ditemukan\n");
+        } else {
+            char line[100];
+            while (fgets(line, sizeof(line), saved) != NULL) {
+                printf("%s", line);
+            }
+            fclose(saved);
+        }
+
+        return 0;
+    }
+  input: |-
+    2
+    Budi 120
+    Siti 95
+    Siti 30
+  answer: |-
+    Budi 120
+    Siti 125
+  solution: |
+    #include <stdio.h>
+    #include <string.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        FILE *start = fopen("xp.txt", "w");
+        for (int i = 0; i < count; i++) {
+            char name[20] = "";
+            int xp = 0;
+            scanf("%19s %d", name, &xp);
+            fprintf(start, "%s %d\n", name, xp);
+        }
+        fclose(start);
+
+        char target[20] = "";
+        int gained = 0;
+        scanf("%19s %d", target, &gained);
+
+        struct Player players[20];
+        int loaded = 0;
+        FILE *f = fopen("xp.txt", "r");
+        if (f == NULL) {
+            printf("xp.txt tidak ditemukan\n");
+            return 1;
+        }
+        while (fscanf(f, "%19s %d", players[loaded].name, &players[loaded].xp) == 2) {
+            loaded++;
+        }
+        fclose(f);
+
+        int found = 0;
+        for (int i = 0; i < loaded; i++) {
+            if (strcmp(players[i].name, target) == 0) {
+                players[i].xp += gained;
+                found = 1;
+            }
+        }
+        if (found == 0) {
+            strcpy(players[loaded].name, target);
+            players[loaded].xp = gained;
+            loaded++;
+        }
+
+        f = fopen("xp.txt", "w");
+        for (int i = 0; i < loaded; i++) {
+            fprintf(f, "%s %d\n", players[i].name, players[i].xp);
+        }
+        fclose(f);
+
+        FILE *saved = fopen("xp.txt", "r");
+        if (saved == NULL) {
+            printf("xp.txt tidak ditemukan\n");
+        } else {
+            char line[100];
+            while (fgets(line, sizeof(line), saved) != NULL) {
+                printf("%s", line);
+            }
+            fclose(saved);
+        }
+
+        return 0;
+    }
+  check:
+    input: |-
+      1
+      Budi 120
+      Rina 50
+    answer: |-
+      Budi 120
+      Rina 50
+  explanation: >-
+    Muat dulu semua pemain ke array, ubah XP-nya, lalu tulis ulang seluruh array dengan mode "w". Mode "a" menambahkan semua pemain lagi di akhir, jadi Budi dan Siti tersimpan dua kali. Jika namanya tidak ditemukan, tambahkan pemain baru di indeks loaded, lalu tambah loaded dengan 1.
   xp: 15

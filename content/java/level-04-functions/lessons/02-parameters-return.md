@@ -26,16 +26,14 @@ Output:
 
 ## Parameter: mengirim data ke method
 
-**Parameter** adalah variabel yang menerima nilai saat method dipanggil. Nilai yang
-dikirim disebut **argumen**. Di Java, setiap parameter ditulis dengan tipenya: `int xp, int bonus`.
+**Parameter** adalah variabel yang menerima nilai saat method dipanggil. Nilai yang dikirim disebut **argumen**. Di Java, setiap parameter ditulis dengan tipenya: `int xp, int bonus`.
 
 | Pemanggilan | `xp` | `bonus` |
 |---|---|---|
 | `addXp(50, 10)` | 50 | 10 |
 | `addXp(10, 50)` | 10 | 50 |
 
-Argumen dimasukkan ke parameter **sesuai urutannya**. Jumlah dan tipenya juga harus cocok:
-`addXp(50)` atau `addXp("50", 10)` menyebabkan error saat compile.
+Argumen dimasukkan ke parameter **sesuai urutannya**. Jumlah dan tipenya juga harus cocok: `addXp(50)` atau `addXp("50", 10)` menyebabkan error saat compile.
 
 ## `return`: mengembalikan hasil
 
@@ -78,11 +76,9 @@ C
 
 ## Hati-hati: setiap jalur harus punya `return`
 
-Jika tipe hasilnya bukan `void`, setiap kemungkinan jalur kode harus berakhir dengan `return`.
-Jika tidak, Java menolak kodenya sebelum dijalankan, dengan error `missing return statement`.
+Jika tipe hasilnya bukan `void`, setiap kemungkinan jalur kode harus berakhir dengan `return`. Jika tidak, Java menolak kodenya sebelum dijalankan, dengan error `missing return statement`.
 
-Java tidak memeriksa apakah kondisi-kondisimu sudah mencakup semua angka. Jadi akhiri
-dengan `else` atau dengan `return` di bagian akhir, seperti `return "C";` pada contoh di atas.
+Java tidak memeriksa apakah kondisi-kondisimu sudah mencakup semua angka. Jadi akhiri dengan `else` atau dengan `return` di bagian akhir, seperti `return "C";` pada contoh di atas.
 
 ## Hati-hati: `println` bukan `return`
 
@@ -96,8 +92,7 @@ public static void main(String[] args) {
 }
 ```
 
-`println` hanya **menampilkan** nilai di layar. Jika hasilnya akan dipakai, ganti `void`
-menjadi `int` dan pakai `return number * 2;`.
+`println` hanya **menampilkan** nilai di layar. Jika hasilnya akan dipakai, ganti `void` menjadi `int` dan pakai `return number * 2;`.
 
 ## Ingat
 

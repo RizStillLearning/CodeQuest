@@ -70,11 +70,15 @@ class ContentFilesTest extends TestCase
     public function test_questions_say_what_the_user_types_when_the_code_reads_input(): void
     {
         foreach ($this->allQuestions() as $question) {
-            $readsInput = (bool) preg_match('/\binput\(|\bscanf\(|\.next(Int|Line|Double)?\(/', (string) $question->code);
+            // A write_code program is graded with its input, so its solution is what must read it.
+            $program = $question->type->expectsProgram() ? $question->solution : (string) $question->code;
+            $readsInput = (bool) preg_match('/\binput\(|\bscanf\(|\.next(Int|Line|Double)?\(/', $program);
 
             if ($question->input !== null) {
-                $this->assertContains($question->type->value, ['predict_output', 'case_study'], "{$question->id}: only predict_output and case_study questions have an input");
+                $this->assertContains($question->type->value, ['predict_output', 'case_study', 'write_code'], "{$question->id}: multiple_choice and fill_in questions have no input");
                 $this->assertTrue($readsInput, "{$question->id}: has an input but its code doesn't read one");
+            } elseif ($question->type->expectsProgram()) {
+                $this->assertFalse($readsInput, "{$question->id}: solution reads input but the question has no input to grade it with");
             } elseif ($question->type->value === 'predict_output') {
                 // The output can't be predicted without knowing what was typed; a case study's
                 // scenario may describe the input in words instead.
@@ -113,10 +117,14 @@ class ContentFilesTest extends TestCase
             // An assignment or print in the starter code is given code the answer could skip
             // or replace with the expected output; a starter that is only a comment gives none.
             $givesCode = (bool) preg_match('/ = |print/', (string) $question->code);
-            $this->assertSame($givesCode, $question->check !== null, "{$question->id}: needs a check exactly when its code gives values or code to change");
+            $this->assertSame($givesCode || $question->input !== null, $question->check !== null, "{$question->id}: needs a check exactly when it reads input or its code gives values or code to change");
 
             if ($question->check === null) {
                 continue;
+            }
+
+            if ($question->input !== null) {
+                $this->assertNotSame(trim($question->input), trim($question->check->input), "{$question->id}: check input is the same as input, so it can't catch a printed answer");
             }
 
             foreach (array_keys($question->check->replace) as $given) {

@@ -11,20 +11,6 @@ xp: 20
 import java.util.ArrayList;
 import java.util.Scanner;
 
-class Question {
-    String text;
-    String answer;
-
-    Question(String text, String answer) {
-        this.text = text;
-        this.answer = answer;
-    }
-
-    boolean check(String userAnswer) {
-        return userAnswer.trim().equalsIgnoreCase(answer);
-    }
-}
-
 public class Main {
     public static void main(String[] args) {
         ArrayList<Question> questions = new ArrayList<>();
@@ -45,6 +31,20 @@ public class Main {
             }
         }
         System.out.println("Skor kamu: " + score + "/" + questions.size());
+    }
+}
+
+class Question {
+    String text;
+    String answer;
+
+    Question(String text, String answer) {
+        this.text = text;
+        this.answer = answer;
+    }
+
+    boolean check(String userAnswer) {
+        return userAnswer.trim().equalsIgnoreCase(answer);
     }
 }
 ```
@@ -84,16 +84,11 @@ Di level terakhir ini, kamu akan membuat versi kecil dari CodeQuest sendiri, dal
 
 ## Merancang class `Question`
 
-Setiap soal punya teks dan jawaban, jadi keduanya menjadi field di class `Question`.
-Cara memeriksa jawaban juga ditulis di dalam class, sebagai method `check`. Dengan begitu,
-semua yang berhubungan dengan satu soal ada di satu tempat.
+Setiap soal punya teks dan jawaban, jadi keduanya menjadi field di class `Question`. Cara memeriksa jawaban juga ditulis di dalam class, sebagai method `check`. Dengan begitu, semua yang berhubungan dengan satu soal ada di satu tempat.
 
-`check` memakai `trim().equalsIgnoreCase(answer)`, jadi `PRINTLN`, `Println`, dan
-`println ` (dengan spasi) sama-sama dianggap benar. Ingat, `String` tidak boleh
-dibandingkan dengan `==`.
+`check` memakai `trim().equalsIgnoreCase(answer)`, jadi `PRINTLN`, `Println`, dan `println ` (dengan spasi) sama-sama dianggap benar. Ingat, `String` tidak boleh dibandingkan dengan `==`.
 
-Untuk menambah soal, cukup tambahkan satu baris `questions.add(...)`. Kode perulangannya
-tidak perlu diubah sama sekali.
+Untuk menambah soal, cukup tambahkan satu baris `questions.add(...)`. Kode perulangannya tidak perlu diubah sama sekali.
 
 ## Ingat
 

@@ -8,9 +8,117 @@
     - "Karena scanf selalu membaca huruf kapital"
   answer: "Agar PRINTF, Printf, dan printf sama-sama dianggap benar"
   explanation: >-
-    strcmp membedakan huruf besar dan kecil. Jawaban di data ditulis dengan huruf kecil, jadi
-    jawaban pengguna juga diubah menjadi huruf kecil sebelum dibandingkan.
+    strcmp membedakan huruf besar dan kecil. Jawaban di data ditulis dengan huruf kecil, jadi jawaban pengguna juga diubah menjadi huruf kecil sebelum dibandingkan.
   xp: 5
+
+- id: c-l10-q11
+  type: write_code
+  prompt: Tulis fungsi check_answer(char user_answer[], char correct_answer[]) yang mengubah jawaban pemain menjadi huruf kecil dengan to_lower, lalu membandingkannya dengan jawaban yang benar. Hasilnya 1 jika sama, dan 0 jika tidak.
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <ctype.h>
+
+    struct Question {
+        char text[100];
+        char answer[20];
+    };
+
+    void to_lower(char text[]) {
+        for (int i = 0; text[i] != '\0'; i++) {
+            text[i] = tolower(text[i]);
+        }
+    }
+
+    // Tulis fungsi check_answer di sini
+
+    int main(void) {
+        struct Question questions[3] = {
+            {"Apa output dari printf(\"%d\", 2 + 3)?", "5"},
+            {"Fungsi untuk menampilkan teks di C?", "printf"},
+            {"Tipe data untuk satu karakter?", "char"},
+        };
+        int count = 3;
+        int score = 0;
+        char answer[20] = "";
+
+        for (int i = 0; i < count; i++) {
+            scanf("%19s", answer);
+            if (check_answer(answer, questions[i].answer)) {
+                printf("Soal %d: Benar\n", i + 1);
+                score++;
+            } else {
+                printf("Soal %d: Salah, jawabannya %s\n", i + 1, questions[i].answer);
+            }
+        }
+        printf("Skor: %d/%d\n", score, count);
+        return 0;
+    }
+  input: |-
+    5
+    PRINTF
+    int
+  answer: |-
+    Soal 1: Benar
+    Soal 2: Benar
+    Soal 3: Salah, jawabannya char
+    Skor: 2/3
+  solution: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <ctype.h>
+
+    struct Question {
+        char text[100];
+        char answer[20];
+    };
+
+    void to_lower(char text[]) {
+        for (int i = 0; text[i] != '\0'; i++) {
+            text[i] = tolower(text[i]);
+        }
+    }
+
+    int check_answer(char user_answer[], char correct_answer[]) {
+        to_lower(user_answer);
+        return strcmp(user_answer, correct_answer) == 0;
+    }
+
+    int main(void) {
+        struct Question questions[3] = {
+            {"Apa output dari printf(\"%d\", 2 + 3)?", "5"},
+            {"Fungsi untuk menampilkan teks di C?", "printf"},
+            {"Tipe data untuk satu karakter?", "char"},
+        };
+        int count = 3;
+        int score = 0;
+        char answer[20] = "";
+
+        for (int i = 0; i < count; i++) {
+            scanf("%19s", answer);
+            if (check_answer(answer, questions[i].answer)) {
+                printf("Soal %d: Benar\n", i + 1);
+                score++;
+            } else {
+                printf("Soal %d: Salah, jawabannya %s\n", i + 1, questions[i].answer);
+            }
+        }
+        printf("Skor: %d/%d\n", score, count);
+        return 0;
+    }
+  check:
+    input: |-
+      6
+      Printf
+      CHAR
+    answer: |-
+      Soal 1: Salah, jawabannya 5
+      Soal 2: Benar
+      Soal 3: Benar
+      Skor: 2/3
+  explanation: >-
+    Teks tidak bisa dibandingkan dengan ==, jadi pakai strcmp, yang menghasilkan 0 jika kedua teks sama. Karena itu, return strcmp(user_answer, correct_answer) == 0; menghasilkan 1 untuk jawaban yang benar. to_lower mengubah isi array aslinya, jadi PRINTF sudah menjadi printf sebelum dibandingkan.
+  xp: 15
 
 - id: c-l10-q02
   type: predict_output
@@ -33,9 +141,77 @@
     printf
     1
   explanation: >-
-    to_lower mengubah setiap huruf menjadi huruf kecil, jadi a menjadi "printf". strcmp
-    menghasilkan 0 karena keduanya sama, jadi perbandingan == 0 bernilai 1.
+    to_lower mengubah setiap huruf menjadi huruf kecil, jadi a menjadi "printf". strcmp menghasilkan 0 karena keduanya sama, jadi perbandingan == 0 bernilai 1.
   xp: 10
+
+- id: c-l10-q12
+  type: write_code
+  prompt: "Tulis konstanta XP_PER_CORRECT bernilai 10 dan BONUS_ALL_CORRECT bernilai 20 dengan #define, lalu fungsi calculate_xp(int score, int total). Setiap jawaban benar memberi XP_PER_CORRECT, dan BONUS_ALL_CORRECT ditambahkan jika semua jawaban benar. Program ini membaca banyaknya soal, lalu skor dari beberapa percobaan."
+  code: |
+    #include <stdio.h>
+
+    // Tulis konstanta dan fungsi calculate_xp di sini
+
+    int main(void) {
+        int total = 0;
+        int count = 0;
+        scanf("%d", &total);
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            int score = 0;
+            scanf("%d", &score);
+            printf("Skor %d/%d: %d XP\n", score, total, calculate_xp(score, total));
+        }
+        return 0;
+    }
+  input: |-
+    3
+    3
+    3
+    2
+    0
+  answer: |-
+    Skor 3/3: 50 XP
+    Skor 2/3: 20 XP
+    Skor 0/3: 0 XP
+  solution: |
+    #include <stdio.h>
+
+    #define XP_PER_CORRECT 10
+    #define BONUS_ALL_CORRECT 20
+
+    int calculate_xp(int score, int total) {
+        int xp = score * XP_PER_CORRECT;
+        if (score == total) {
+            xp += BONUS_ALL_CORRECT;
+        }
+        return xp;
+    }
+
+    int main(void) {
+        int total = 0;
+        int count = 0;
+        scanf("%d", &total);
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            int score = 0;
+            scanf("%d", &score);
+            printf("Skor %d/%d: %d XP\n", score, total, calculate_xp(score, total));
+        }
+        return 0;
+    }
+  check:
+    input: |-
+      5
+      2
+      5
+      4
+    answer: |-
+      Skor 5/5: 70 XP
+      Skor 4/5: 40 XP
+  explanation: >-
+    Tulis #define XP_PER_CORRECT 10 tanpa titik koma, karena sebelum di-compile, setiap XP_PER_CORRECT diganti dengan teks 10 apa adanya. Tulis #define di atas fungsi yang memakainya. Semua benar berarti score == total, jadi bonusnya hanya ditambahkan di dalam if itu.
+  xp: 15
 
 - id: c-l10-q03
   type: fill_in
@@ -55,9 +231,78 @@
     }
   answer: "=="
   explanation: >-
-    Semua jawaban benar artinya skor sama dengan jumlah soal, jadi kondisinya score == total.
-    Kode ini menampilkan 50.
+    Semua jawaban benar artinya skor sama dengan jumlah soal, jadi kondisinya score == total. Kode ini menampilkan 50.
   xp: 10
+
+- id: c-l10-q13
+  type: write_code
+  prompt: Tulis fungsi get_level(int xp). Levelnya dimulai dari 1, dan naik satu setiap 100 XP. Lalu baca XP dari setiap kuis, tambahkan ke total_xp, dan tampilkan total dan levelnya. Jika levelnya naik, tampilkan juga Naik ke Level, diikuti level barunya dan tanda seru, seperti di bawah.
+  code: |
+    #include <stdio.h>
+
+    // Tulis fungsi get_level di sini
+
+    int main(void) {
+        int total_xp = 0;
+        int count = 0;
+        scanf("%d", &total_xp);
+        scanf("%d", &count);
+
+        // Tulis kodemu di bawah ini
+
+        return 0;
+    }
+  input: |-
+    80
+    3
+    50
+    30
+    120
+  answer: |-
+    Total 130 XP (Level 2)
+    Naik ke Level 2!
+    Total 160 XP (Level 2)
+    Total 280 XP (Level 3)
+    Naik ke Level 3!
+  solution: |
+    #include <stdio.h>
+
+    int get_level(int xp) {
+        return xp / 100 + 1;
+    }
+
+    int main(void) {
+        int total_xp = 0;
+        int count = 0;
+        scanf("%d", &total_xp);
+        scanf("%d", &count);
+
+        for (int i = 0; i < count; i++) {
+            int earned = 0;
+            scanf("%d", &earned);
+            int old_level = get_level(total_xp);
+            total_xp += earned;
+            printf("Total %d XP (Level %d)\n", total_xp, get_level(total_xp));
+            if (get_level(total_xp) > old_level) {
+                printf("Naik ke Level %d!\n", get_level(total_xp));
+            }
+        }
+
+        return 0;
+    }
+  check:
+    input: |-
+      0
+      2
+      100
+      99
+    answer: |-
+      Total 100 XP (Level 2)
+      Naik ke Level 2!
+      Total 199 XP (Level 2)
+  explanation: >-
+    xp / 100 adalah pembagian int, jadi 0 sampai 99 XP memberi Level 1, dan 100 sampai 199 XP memberi Level 2. Untuk tahu levelnya naik atau tidak, simpan level lama sebelum XP ditambahkan, lalu bandingkan dengan level sesudahnya.
+  xp: 15
 
 - id: c-l10-q04
   type: predict_output
@@ -83,6 +328,79 @@
     3 dari 3 benar: 30 + bonus 20 = 50. 2 dari 3 benar: 20, tanpa bonus.
   xp: 10
 
+- id: c-l10-q14
+  type: write_code
+  prompt: Tulis fungsi load_xp(char filename[]) yang membaca XP dari file. Jika file-nya belum ada, hasilnya 0. Kode di main menyimpan XP Budi ke budi.txt, lalu menambahkan 50 XP dari kuis untuk Budi dan Siti. Siti belum pernah bermain, jadi siti.txt belum ada.
+  code: |
+    #include <stdio.h>
+
+    void save_xp(char filename[], int xp) {
+        FILE *f = fopen(filename, "w");
+        if (f == NULL) {
+            printf("Gagal menyimpan progres\n");
+            return;
+        }
+        fprintf(f, "%d\n", xp);
+        fclose(f);
+    }
+
+    // Tulis fungsi load_xp di sini
+
+    int main(void) {
+        int saved = 0;
+        scanf("%d", &saved);
+        save_xp("budi.txt", saved);
+        printf("Budi: %d XP\n", load_xp("budi.txt") + 50);
+        printf("Siti: %d XP\n", load_xp("siti.txt") + 50);
+        return 0;
+    }
+  input: "70"
+  answer: |-
+    Budi: 120 XP
+    Siti: 50 XP
+  solution: |
+    #include <stdio.h>
+
+    void save_xp(char filename[], int xp) {
+        FILE *f = fopen(filename, "w");
+        if (f == NULL) {
+            printf("Gagal menyimpan progres\n");
+            return;
+        }
+        fprintf(f, "%d\n", xp);
+        fclose(f);
+    }
+
+    int load_xp(char filename[]) {
+        FILE *f = fopen(filename, "r");
+        if (f == NULL) {
+            return 0;
+        }
+        int xp = 0;
+        if (fscanf(f, "%d", &xp) != 1) {
+            xp = 0;
+        }
+        fclose(f);
+        return xp;
+    }
+
+    int main(void) {
+        int saved = 0;
+        scanf("%d", &saved);
+        save_xp("budi.txt", saved);
+        printf("Budi: %d XP\n", load_xp("budi.txt") + 50);
+        printf("Siti: %d XP\n", load_xp("siti.txt") + 50);
+        return 0;
+    }
+  check:
+    input: "35"
+    answer: |-
+      Budi: 85 XP
+      Siti: 50 XP
+  explanation: >-
+    Membuka siti.txt yang belum ada dengan mode "r" menghasilkan NULL, jadi periksa dulu dan kembalikan 0 sebelum memakai f. Memakai f yang NULL dengan fscanf membuat program berhenti tiba-tiba. Jika berhasil dibuka, baca angkanya dengan fscanf(f, "%d", &xp), lalu tutup file-nya dengan fclose sebelum return.
+  xp: 15
+
 - id: c-l10-q05
   type: multiple_choice
   prompt: Mengapa to_lower(answer) bisa mengubah isi array answer milik fungsi yang memanggilnya?
@@ -93,9 +411,97 @@
     - "Karena tolower selalu mengubah semua variabel"
   answer: "Karena array dikirim sebagai alamat elemen pertamanya, bukan salinan"
   explanation: >-
-    Seperti di Level 8, saat array dikirim ke fungsi, yang dikirim adalah alamatnya. to_lower
-    bekerja langsung pada array yang asli.
+    Seperti di Level 8, saat array dikirim ke fungsi, yang dikirim adalah alamatnya. to_lower bekerja langsung pada array yang asli.
   xp: 5
+
+- id: c-l10-q15
+  type: write_code
+  prompt: Tulis fungsi save_xp(char filename[], int xp) yang menyimpan XP ke file, menggantikan isi lamanya. Jika file-nya gagal dibuka, tampilkan Gagal menyimpan progres. Kode di main menyimpan total XP setelah setiap kuis, lalu memuatnya lagi.
+  code: |
+    #include <stdio.h>
+
+    int load_xp(char filename[]) {
+        FILE *f = fopen(filename, "r");
+        if (f == NULL) {
+            return 0;
+        }
+        int xp = 0;
+        if (fscanf(f, "%d", &xp) != 1) {
+            xp = 0;
+        }
+        fclose(f);
+        return xp;
+    }
+
+    // Tulis fungsi save_xp di sini
+
+    int main(void) {
+        int total_xp = load_xp("progress.txt");
+        int count = 0;
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            int earned = 0;
+            scanf("%d", &earned);
+            total_xp += earned;
+            save_xp("progress.txt", total_xp);
+        }
+        printf("Tersimpan: %d XP\n", load_xp("progress.txt"));
+        return 0;
+    }
+  input: |-
+    3
+    50
+    30
+    40
+  answer: "Tersimpan: 120 XP"
+  solution: |
+    #include <stdio.h>
+
+    int load_xp(char filename[]) {
+        FILE *f = fopen(filename, "r");
+        if (f == NULL) {
+            return 0;
+        }
+        int xp = 0;
+        if (fscanf(f, "%d", &xp) != 1) {
+            xp = 0;
+        }
+        fclose(f);
+        return xp;
+    }
+
+    void save_xp(char filename[], int xp) {
+        FILE *f = fopen(filename, "w");
+        if (f == NULL) {
+            printf("Gagal menyimpan progres\n");
+            return;
+        }
+        fprintf(f, "%d\n", xp);
+        fclose(f);
+    }
+
+    int main(void) {
+        int total_xp = load_xp("progress.txt");
+        int count = 0;
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            int earned = 0;
+            scanf("%d", &earned);
+            total_xp += earned;
+            save_xp("progress.txt", total_xp);
+        }
+        printf("Tersimpan: %d XP\n", load_xp("progress.txt"));
+        return 0;
+    }
+  check:
+    input: |-
+      2
+      10
+      25
+    answer: "Tersimpan: 35 XP"
+  explanation: >-
+    Mode "w" mengganti isi lama, jadi file-nya hanya berisi total terakhir. Dengan mode "a", file-nya berisi 50, 80, dan 120, dan load_xp hanya membaca angka pertama, yaitu 50. Jangan lupa fclose, karena data baru benar-benar tersimpan setelah file ditutup.
+  xp: 15
 
 - id: c-l10-q06
   type: predict_output
@@ -118,9 +524,139 @@
     2
     3
   explanation: >-
-    xp dan 100 sama-sama int, jadi pembagiannya membuang desimal. 0 / 100 dan 99 / 100
-    sama-sama 0, jadi levelnya 1. 100 / 100 = 1, jadi level 2, dan 250 / 100 = 2, jadi level 3.
+    xp dan 100 sama-sama int, jadi pembagiannya membuang desimal. 0 / 100 dan 99 / 100 sama-sama 0, jadi levelnya 1. 100 / 100 = 1, jadi level 2, dan 250 / 100 = 2, jadi level 3.
   xp: 10
+
+- id: c-l10-q16
+  type: write_code
+  prompt: Tulis fungsi run_quiz(struct Question questions[], int count) yang membaca satu jawaban untuk setiap soal dengan scanf, tanpa menampilkan pertanyaannya. Periksa jawabannya dengan check_answer, tampilkan Benar! atau pesan salah seperti di bawah, lalu kembalikan skornya.
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <ctype.h>
+
+    #define XP_PER_CORRECT 10
+    #define BONUS_ALL_CORRECT 20
+
+    struct Question {
+        char text[100];
+        char answer[20];
+    };
+
+    void to_lower(char text[]) {
+        for (int i = 0; text[i] != '\0'; i++) {
+            text[i] = tolower(text[i]);
+        }
+    }
+
+    int check_answer(char user_answer[], char correct_answer[]) {
+        to_lower(user_answer);
+        return strcmp(user_answer, correct_answer) == 0;
+    }
+
+    int calculate_xp(int score, int total) {
+        int xp = score * XP_PER_CORRECT;
+        if (score == total) {
+            xp += BONUS_ALL_CORRECT;
+        }
+        return xp;
+    }
+
+    // Tulis fungsi run_quiz di sini
+
+    int main(void) {
+        struct Question questions[3] = {
+            {"Apa output dari printf(\"%d\", 2 + 3)?", "5"},
+            {"Fungsi untuk menampilkan teks di C?", "printf"},
+            {"Tipe data untuk satu karakter?", "char"},
+        };
+        int count = 3;
+
+        int score = run_quiz(questions, count);
+        printf("Skor: %d/%d, XP didapat: %d\n", score, count, calculate_xp(score, count));
+        return 0;
+    }
+  input: |-
+    5
+    PRINTF
+    int
+  answer: |-
+    Benar!
+    Benar!
+    Salah. Jawabannya: char
+    Skor: 2/3, XP didapat: 20
+  solution: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <ctype.h>
+
+    #define XP_PER_CORRECT 10
+    #define BONUS_ALL_CORRECT 20
+
+    struct Question {
+        char text[100];
+        char answer[20];
+    };
+
+    void to_lower(char text[]) {
+        for (int i = 0; text[i] != '\0'; i++) {
+            text[i] = tolower(text[i]);
+        }
+    }
+
+    int check_answer(char user_answer[], char correct_answer[]) {
+        to_lower(user_answer);
+        return strcmp(user_answer, correct_answer) == 0;
+    }
+
+    int calculate_xp(int score, int total) {
+        int xp = score * XP_PER_CORRECT;
+        if (score == total) {
+            xp += BONUS_ALL_CORRECT;
+        }
+        return xp;
+    }
+
+    int run_quiz(struct Question questions[], int count) {
+        int score = 0;
+        char answer[20] = "";
+        for (int i = 0; i < count; i++) {
+            scanf("%19s", answer);
+            if (check_answer(answer, questions[i].answer)) {
+                printf("Benar!\n");
+                score++;
+            } else {
+                printf("Salah. Jawabannya: %s\n", questions[i].answer);
+            }
+        }
+        return score;
+    }
+
+    int main(void) {
+        struct Question questions[3] = {
+            {"Apa output dari printf(\"%d\", 2 + 3)?", "5"},
+            {"Fungsi untuk menampilkan teks di C?", "printf"},
+            {"Tipe data untuk satu karakter?", "char"},
+        };
+        int count = 3;
+
+        int score = run_quiz(questions, count);
+        printf("Skor: %d/%d, XP didapat: %d\n", score, count, calculate_xp(score, count));
+        return 0;
+    }
+  check:
+    input: |-
+      4
+      printf
+      CHAR
+    answer: |-
+      Salah. Jawabannya: 5
+      Benar!
+      Benar!
+      Skor: 2/3, XP didapat: 20
+  explanation: >-
+    Array dikirim ke fungsi bersama banyaknya, count, karena fungsi tidak bisa mengetahui panjang array sendiri. Baca jawaban dengan scanf("%19s", answer) agar tidak melebihi array-nya, dan kembalikan score setelah perulangan selesai.
+  xp: 15
 
 - id: c-l10-q07
   type: predict_output
@@ -158,9 +694,94 @@
     0
     70
   explanation: >-
-    Saat pertama dimuat, test.txt belum ada, jadi fopen menghasilkan NULL dan load_xp
-    mengembalikan 0. Setelah save_xp menulis 70, load_xp membacanya kembali.
+    Saat pertama dimuat, test.txt belum ada, jadi fopen menghasilkan NULL dan load_xp mengembalikan 0. Setelah save_xp menulis 70, load_xp membacanya kembali.
   xp: 10
+
+- id: c-l10-q17
+  type: write_code
+  prompt: Selain total XP, simpan juga riwayat setiap kuis di file history.txt, satu kuis per baris dengan format seperti Skor 3/3. Tulis fungsi add_history(char filename[], int score, int total) yang menambahkan satu baris di akhir file, tanpa menghapus riwayat yang lama. Kode di main menampilkan seluruh riwayatnya.
+  code: |
+    #include <stdio.h>
+
+    // Tulis fungsi add_history di sini
+
+    int main(void) {
+        FILE *start = fopen("history.txt", "w");
+        fprintf(start, "Skor 1/3\n");
+        fprintf(start, "Skor 2/3\n");
+        fclose(start);
+
+        int score = 0;
+        int total = 0;
+        scanf("%d %d", &score, &total);
+        add_history("history.txt", score, total);
+
+        FILE *saved = fopen("history.txt", "r");
+        if (saved == NULL) {
+            printf("history.txt tidak ditemukan\n");
+            return 1;
+        }
+        char line[100];
+        int number = 0;
+        while (fgets(line, sizeof(line), saved) != NULL) {
+            number++;
+            printf("%d. %s", number, line);
+        }
+        fclose(saved);
+        return 0;
+    }
+  input: "3 3"
+  answer: |-
+    1. Skor 1/3
+    2. Skor 2/3
+    3. Skor 3/3
+  solution: |
+    #include <stdio.h>
+
+    void add_history(char filename[], int score, int total) {
+        FILE *f = fopen(filename, "a");
+        if (f == NULL) {
+            printf("Gagal menyimpan riwayat\n");
+            return;
+        }
+        fprintf(f, "Skor %d/%d\n", score, total);
+        fclose(f);
+    }
+
+    int main(void) {
+        FILE *start = fopen("history.txt", "w");
+        fprintf(start, "Skor 1/3\n");
+        fprintf(start, "Skor 2/3\n");
+        fclose(start);
+
+        int score = 0;
+        int total = 0;
+        scanf("%d %d", &score, &total);
+        add_history("history.txt", score, total);
+
+        FILE *saved = fopen("history.txt", "r");
+        if (saved == NULL) {
+            printf("history.txt tidak ditemukan\n");
+            return 1;
+        }
+        char line[100];
+        int number = 0;
+        while (fgets(line, sizeof(line), saved) != NULL) {
+            number++;
+            printf("%d. %s", number, line);
+        }
+        fclose(saved);
+        return 0;
+    }
+  check:
+    input: "0 5"
+    answer: |-
+      1. Skor 1/3
+      2. Skor 2/3
+      3. Skor 0/5
+  explanation: >-
+    Riwayat menyimpan banyak catatan, jadi pakai mode "a" agar baris baru ditambahkan di akhir file. Ini berbeda dari progress.txt, yang hanya menyimpan satu angka total dengan mode "w". Akhiri setiap catatan dengan \n agar catatan berikutnya dimulai di baris baru.
+  xp: 15
 
 - id: c-l10-q08
   type: multiple_choice
@@ -172,9 +793,149 @@
     - "Tidak ada bedanya"
   answer: "fscanf mencoba membaca dari NULL, dan programnya bisa crash"
   explanation: >-
-    Saat pertama kali dijalankan, progress.txt belum ada, jadi fopen dengan mode "r"
-    menghasilkan NULL. Memakai pointer NULL seperti file sungguhan bisa membuat program berhenti tiba-tiba.
+    Saat pertama kali dijalankan, progress.txt belum ada, jadi fopen dengan mode "r" menghasilkan NULL. Memakai pointer NULL seperti file sungguhan bisa membuat program berhenti tiba-tiba.
   xp: 5
+
+- id: c-l10-q18
+  type: write_code
+  prompt: File players.txt menyimpan XP beberapa pemain, satu pemain per baris dengan format nama dan XP, misalnya Budi 120. Tulis fungsi load_players(char filename[], struct Player players[]) yang memuat file itu ke array players dan mengembalikan banyaknya pemain yang dimuat. Jika file-nya belum ada, hasilnya 0.
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int get_level(int xp) {
+        return xp / 100 + 1;
+    }
+
+    // Tulis fungsi load_players di sini
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        FILE *start = fopen("players.txt", "w");
+        for (int i = 0; i < count; i++) {
+            char name[20] = "";
+            int xp = 0;
+            scanf("%19s %d", name, &xp);
+            fprintf(start, "%s %d\n", name, xp);
+        }
+        fclose(start);
+
+        struct Player players[20];
+        int loaded = load_players("players.txt", players);
+        printf("%d pemain dimuat\n", loaded);
+
+        int queries = 0;
+        scanf("%d", &queries);
+        for (int q = 0; q < queries; q++) {
+            char name[20] = "";
+            scanf("%19s", name);
+            int found = -1;
+            for (int i = 0; i < loaded; i++) {
+                if (strcmp(players[i].name, name) == 0) {
+                    found = i;
+                }
+            }
+            if (found == -1) {
+                printf("%s belum pernah bermain\n", name);
+            } else {
+                printf("%s: %d XP (Level %d)\n", name, players[found].xp, get_level(players[found].xp));
+            }
+        }
+        return 0;
+    }
+  input: |-
+    3
+    Budi 120
+    Siti 250
+    Rina 90
+    3
+    Siti Andi Budi
+  answer: |-
+    3 pemain dimuat
+    Siti: 250 XP (Level 3)
+    Andi belum pernah bermain
+    Budi: 120 XP (Level 2)
+  solution: |
+    #include <stdio.h>
+    #include <string.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int get_level(int xp) {
+        return xp / 100 + 1;
+    }
+
+    int load_players(char filename[], struct Player players[]) {
+        FILE *f = fopen(filename, "r");
+        if (f == NULL) {
+            return 0;
+        }
+        int count = 0;
+        while (fscanf(f, "%19s %d", players[count].name, &players[count].xp) == 2) {
+            count++;
+        }
+        fclose(f);
+        return count;
+    }
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        FILE *start = fopen("players.txt", "w");
+        for (int i = 0; i < count; i++) {
+            char name[20] = "";
+            int xp = 0;
+            scanf("%19s %d", name, &xp);
+            fprintf(start, "%s %d\n", name, xp);
+        }
+        fclose(start);
+
+        struct Player players[20];
+        int loaded = load_players("players.txt", players);
+        printf("%d pemain dimuat\n", loaded);
+
+        int queries = 0;
+        scanf("%d", &queries);
+        for (int q = 0; q < queries; q++) {
+            char name[20] = "";
+            scanf("%19s", name);
+            int found = -1;
+            for (int i = 0; i < loaded; i++) {
+                if (strcmp(players[i].name, name) == 0) {
+                    found = i;
+                }
+            }
+            if (found == -1) {
+                printf("%s belum pernah bermain\n", name);
+            } else {
+                printf("%s: %d XP (Level %d)\n", name, players[found].xp, get_level(players[found].xp));
+            }
+        }
+        return 0;
+    }
+  check:
+    input: |-
+      2
+      Eko 40
+      Dewi 300
+      2
+      Dewi Eko
+    answer: |-
+      2 pemain dimuat
+      Dewi: 300 XP (Level 4)
+      Eko: 40 XP (Level 1)
+  explanation: >-
+    while (fscanf(f, "%19s %d", ...) == 2) membaca satu pemain di setiap putaran dan berhenti sendiri di akhir file. Setiap pemain disimpan di players[count], lalu count bertambah 1, jadi count sekaligus menjadi banyaknya pemain. Isi array yang diubah di dalam fungsi juga berubah di main, karena yang dikirim adalah alamat array-nya.
+  xp: 15
 
 - id: c-l10-q09
   type: fill_in
@@ -200,15 +961,143 @@
     }
   answer: "fprintf"
   explanation: >-
-    fprintf bekerja seperti printf, tetapi menulis ke file f. Kode ini menyimpan 90, lalu
-    membacanya kembali.
+    fprintf bekerja seperti printf, tetapi menulis ke file f. Kode ini menyimpan 90, lalu membacanya kembali.
   xp: 10
+
+- id: c-l10-q19
+  type: write_code
+  prompt: Program ini membaca banyaknya soal, lalu jawaban yang benar untuk setiap soal, lalu jawaban pemain. Minta memori untuk struct Question sebanyak itu dengan malloc, simpan jawaban yang benar di field answer, lalu jalankan kuisnya dan tampilkan hasilnya seperti di bawah. Kembalikan memorinya dengan free.
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    #include <ctype.h>
+
+    #define XP_PER_CORRECT 10
+    #define BONUS_ALL_CORRECT 20
+
+    struct Question {
+        char text[100];
+        char answer[20];
+    };
+
+    void to_lower(char text[]) {
+        for (int i = 0; text[i] != '\0'; i++) {
+            text[i] = tolower(text[i]);
+        }
+    }
+
+    int check_answer(char user_answer[], char correct_answer[]) {
+        to_lower(user_answer);
+        return strcmp(user_answer, correct_answer) == 0;
+    }
+
+    int calculate_xp(int score, int total) {
+        int xp = score * XP_PER_CORRECT;
+        if (score == total) {
+            xp += BONUS_ALL_CORRECT;
+        }
+        return xp;
+    }
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+
+        // Tulis kodemu di bawah ini
+
+        return 0;
+    }
+  input: |-
+    3
+    5 printf char
+    5 PRINTF int
+  answer: |-
+    Benar!
+    Benar!
+    Salah. Jawabannya: char
+    Skor: 2/3, XP didapat: 20
+  solution: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    #include <ctype.h>
+
+    #define XP_PER_CORRECT 10
+    #define BONUS_ALL_CORRECT 20
+
+    struct Question {
+        char text[100];
+        char answer[20];
+    };
+
+    void to_lower(char text[]) {
+        for (int i = 0; text[i] != '\0'; i++) {
+            text[i] = tolower(text[i]);
+        }
+    }
+
+    int check_answer(char user_answer[], char correct_answer[]) {
+        to_lower(user_answer);
+        return strcmp(user_answer, correct_answer) == 0;
+    }
+
+    int calculate_xp(int score, int total) {
+        int xp = score * XP_PER_CORRECT;
+        if (score == total) {
+            xp += BONUS_ALL_CORRECT;
+        }
+        return xp;
+    }
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+
+        struct Question *questions = malloc(count * sizeof(struct Question));
+        if (questions == NULL) {
+            printf("Memori tidak cukup\n");
+            return 1;
+        }
+        for (int i = 0; i < count; i++) {
+            scanf("%19s", questions[i].answer);
+        }
+
+        int score = 0;
+        char answer[20] = "";
+        for (int i = 0; i < count; i++) {
+            scanf("%19s", answer);
+            if (check_answer(answer, questions[i].answer)) {
+                printf("Benar!\n");
+                score++;
+            } else {
+                printf("Salah. Jawabannya: %s\n", questions[i].answer);
+            }
+        }
+        printf("Skor: %d/%d, XP didapat: %d\n", score, count, calculate_xp(score, count));
+        free(questions);
+
+        return 0;
+    }
+  check:
+    input: |-
+      4
+      int char float void
+      int CHAR float void
+    answer: |-
+      Benar!
+      Benar!
+      Benar!
+      Benar!
+      Skor: 4/4, XP didapat: 60
+  explanation: >-
+    Banyaknya soal baru diketahui saat program berjalan, jadi memorinya diminta dengan malloc(count * sizeof(struct Question)) dan dipakai seperti array, misalnya questions[i].answer. Baca semua jawaban yang benar dulu, baru jawaban pemain, sesuai urutan input. Field text tidak dipakai di sini, karena pertanyaannya tidak ditampilkan.
+  xp: 15
 
 - id: c-l10-q10
   type: case_study
   scenario: >-
-    Andi menyelesaikan kuis dan mendapat 50 XP, dan layar menampilkan Total XP: 50.
-    Tetapi setiap kali programnya dijalankan lagi, XP yang dimuat dari file tetap 0.
+    Andi menyelesaikan kuis dan mendapat 50 XP, dan layar menampilkan Total XP: 50. Tetapi setiap kali programnya dijalankan lagi, XP yang dimuat dari file tetap 0.
   code: |
     int main(void) {
         int total_xp = load_xp("progress.txt");
@@ -228,8 +1117,235 @@
     - "Ganti total_xp += earned; menjadi total_xp = earned;"
   answer: "Pindahkan save_xp(\"progress.txt\", total_xp); ke setelah total_xp += earned;"
   explanation: >-
-    save_xp dipanggil sebelum XP ditambahkan, jadi yang tersimpan selalu XP lama, yaitu 0.
-    Setelah urutannya dibalik, total yang baru yang tersimpan. Mode "a" hanya menambahkan
-    angka 0 lagi di file, memanggil load_xp dua kali tetap membaca 0, dan total_xp = earned
-    tetap disimpan setelah save_xp dipanggil.
+    save_xp dipanggil sebelum XP ditambahkan, jadi yang tersimpan selalu XP lama, yaitu 0. Setelah urutannya dibalik, total yang baru yang tersimpan. Mode "a" hanya menambahkan angka 0 lagi di file, memanggil load_xp dua kali tetap membaca 0, dan total_xp = earned tetap disimpan setelah save_xp dipanggil.
+  xp: 15
+
+- id: c-l10-q20
+  type: write_code
+  prompt: Semua fungsi kuis sudah tersedia, dan kode awal menyimpan XP dari permainan sebelumnya ke progress.txt. Tulis alur programnya di main. Muat XP dari file, jalankan kuis, hitung XP yang didapat, tambahkan ke total, simpan lagi, lalu tampilkan hasilnya seperti di bawah. Tampilkan Selamat, kamu naik level! hanya jika levelnya naik.
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <ctype.h>
+
+    #define XP_PER_CORRECT 10
+    #define BONUS_ALL_CORRECT 20
+
+    struct Question {
+        char text[100];
+        char answer[20];
+    };
+
+    void to_lower(char text[]) {
+        for (int i = 0; text[i] != '\0'; i++) {
+            text[i] = tolower(text[i]);
+        }
+    }
+
+    int check_answer(char user_answer[], char correct_answer[]) {
+        to_lower(user_answer);
+        return strcmp(user_answer, correct_answer) == 0;
+    }
+
+    int calculate_xp(int score, int total) {
+        int xp = score * XP_PER_CORRECT;
+        if (score == total) {
+            xp += BONUS_ALL_CORRECT;
+        }
+        return xp;
+    }
+
+    int get_level(int xp) {
+        return xp / 100 + 1;
+    }
+
+    int run_quiz(struct Question questions[], int count) {
+        int score = 0;
+        char answer[20] = "";
+        for (int i = 0; i < count; i++) {
+            scanf("%19s", answer);
+            if (check_answer(answer, questions[i].answer)) {
+                printf("Benar!\n");
+                score++;
+            } else {
+                printf("Salah. Jawabannya: %s\n", questions[i].answer);
+            }
+        }
+        return score;
+    }
+
+    int load_xp(char filename[]) {
+        FILE *f = fopen(filename, "r");
+        if (f == NULL) {
+            return 0;
+        }
+        int xp = 0;
+        if (fscanf(f, "%d", &xp) != 1) {
+            xp = 0;
+        }
+        fclose(f);
+        return xp;
+    }
+
+    void save_xp(char filename[], int xp) {
+        FILE *f = fopen(filename, "w");
+        if (f == NULL) {
+            printf("Gagal menyimpan progres\n");
+            return;
+        }
+        fprintf(f, "%d\n", xp);
+        fclose(f);
+    }
+
+    int main(void) {
+        struct Question questions[3] = {
+            {"Apa output dari printf(\"%d\", 2 + 3)?", "5"},
+            {"Fungsi untuk menampilkan teks di C?", "printf"},
+            {"Tipe data untuk satu karakter?", "char"},
+        };
+        int count = 3;
+
+        int saved = 0;
+        scanf("%d", &saved);
+        save_xp("progress.txt", saved);
+
+        // Tulis kodemu di sini
+
+        printf("Isi progress.txt: %d\n", load_xp("progress.txt"));
+        return 0;
+    }
+  input: |-
+    80
+    5
+    printf
+    char
+  answer: |-
+    XP kamu sekarang: 80 (Level 1)
+    Benar!
+    Benar!
+    Benar!
+    Skor: 3/3, XP didapat: 50
+    Total XP: 130 (Level 2)
+    Selamat, kamu naik level!
+    Isi progress.txt: 130
+  solution: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <ctype.h>
+
+    #define XP_PER_CORRECT 10
+    #define BONUS_ALL_CORRECT 20
+
+    struct Question {
+        char text[100];
+        char answer[20];
+    };
+
+    void to_lower(char text[]) {
+        for (int i = 0; text[i] != '\0'; i++) {
+            text[i] = tolower(text[i]);
+        }
+    }
+
+    int check_answer(char user_answer[], char correct_answer[]) {
+        to_lower(user_answer);
+        return strcmp(user_answer, correct_answer) == 0;
+    }
+
+    int calculate_xp(int score, int total) {
+        int xp = score * XP_PER_CORRECT;
+        if (score == total) {
+            xp += BONUS_ALL_CORRECT;
+        }
+        return xp;
+    }
+
+    int get_level(int xp) {
+        return xp / 100 + 1;
+    }
+
+    int run_quiz(struct Question questions[], int count) {
+        int score = 0;
+        char answer[20] = "";
+        for (int i = 0; i < count; i++) {
+            scanf("%19s", answer);
+            if (check_answer(answer, questions[i].answer)) {
+                printf("Benar!\n");
+                score++;
+            } else {
+                printf("Salah. Jawabannya: %s\n", questions[i].answer);
+            }
+        }
+        return score;
+    }
+
+    int load_xp(char filename[]) {
+        FILE *f = fopen(filename, "r");
+        if (f == NULL) {
+            return 0;
+        }
+        int xp = 0;
+        if (fscanf(f, "%d", &xp) != 1) {
+            xp = 0;
+        }
+        fclose(f);
+        return xp;
+    }
+
+    void save_xp(char filename[], int xp) {
+        FILE *f = fopen(filename, "w");
+        if (f == NULL) {
+            printf("Gagal menyimpan progres\n");
+            return;
+        }
+        fprintf(f, "%d\n", xp);
+        fclose(f);
+    }
+
+    int main(void) {
+        struct Question questions[3] = {
+            {"Apa output dari printf(\"%d\", 2 + 3)?", "5"},
+            {"Fungsi untuk menampilkan teks di C?", "printf"},
+            {"Tipe data untuk satu karakter?", "char"},
+        };
+        int count = 3;
+
+        int saved = 0;
+        scanf("%d", &saved);
+        save_xp("progress.txt", saved);
+
+        int total_xp = load_xp("progress.txt");
+        int old_level = get_level(total_xp);
+        printf("XP kamu sekarang: %d (Level %d)\n", total_xp, old_level);
+
+        int score = run_quiz(questions, count);
+        int earned = calculate_xp(score, count);
+        total_xp += earned;
+        save_xp("progress.txt", total_xp);
+
+        printf("Skor: %d/%d, XP didapat: %d\n", score, count, earned);
+        printf("Total XP: %d (Level %d)\n", total_xp, get_level(total_xp));
+        if (get_level(total_xp) > old_level) {
+            printf("Selamat, kamu naik level!\n");
+        }
+
+        printf("Isi progress.txt: %d\n", load_xp("progress.txt"));
+        return 0;
+    }
+  check:
+    input: |-
+      120
+      5
+      PRINTF
+      int
+    answer: |-
+      XP kamu sekarang: 120 (Level 2)
+      Benar!
+      Benar!
+      Salah. Jawabannya: char
+      Skor: 2/3, XP didapat: 20
+      Total XP: 140 (Level 2)
+      Isi progress.txt: 140
+  explanation: >-
+    Urutannya penting. Simpan level lama sebelum kuis, lalu tambahkan XP yang didapat ke total_xp sebelum menyimpannya. Jika save_xp dipanggil sebelum total_xp += earned, file-nya masih berisi XP lama, jadi XP dari kuis ini hilang saat program dijalankan lagi.
   xp: 15

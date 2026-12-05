@@ -33,8 +33,7 @@ Halo, Budi
 
 ## Fungsi-fungsi dari `string.h`
 
-Teks di C adalah array, jadi kamu **tidak bisa** memakai `=` untuk mengisinya, `+` untuk
-menyambungnya, atau `==` untuk membandingkannya. Pakai fungsi-fungsi ini:
+Teks di C adalah array, jadi kamu **tidak bisa** memakai `=` untuk mengisinya, `+` untuk menyambungnya, atau `==` untuk membandingkannya. Pakai fungsi-fungsi ini:
 
 | Fungsi | Fungsinya | Contoh |
 |---|---|---|
@@ -60,8 +59,7 @@ Output:
 Benar!
 ```
 
-Jangan lupa `== 0`. Karena 0 berarti salah di dalam `if`, `if (strcmp(a, b))` justru
-bernilai benar saat kedua teksnya **berbeda**.
+Jangan lupa `== 0`. Karena 0 berarti salah di dalam `if`, `if (strcmp(a, b))` justru bernilai benar saat kedua teksnya **berbeda**.
 
 ## Hati-hati: `=` dan `==` tidak bisa dipakai untuk teks
 
@@ -75,9 +73,7 @@ Pakai `strcpy(name, "Budi");` untuk mengisi, dan `strcmp(name, "Budi") == 0` unt
 
 ## Hati-hati: ukuran array harus cukup
 
-`strcpy` dan `strcat` tidak memeriksa ukuran array. Jika teksnya lebih panjang dari
-array tujuan, C menulis di luar array, dan programnya bisa berhenti tiba-tiba. Pastikan arraynya
-cukup besar untuk semua huruf, ditambah 1 untuk `'\0'`.
+`strcpy` dan `strcat` tidak memeriksa ukuran array. Jika teksnya lebih panjang dari array tujuan, C menulis di luar array, dan programnya bisa berhenti tiba-tiba. Pastikan arraynya cukup besar untuk semua huruf, ditambah 1 untuk `'\0'`.
 
 ## Ingat
 

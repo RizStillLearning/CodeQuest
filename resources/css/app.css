@@ -1456,6 +1456,25 @@ small {
     margin-top: 1rem;
 }
 
+/* After Jalankan: whether the output matches the expected one. Not a grade, so lighter than .cq-feedback. */
+.cq-run-verdict {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin: 0 0 1rem;
+    padding: .5rem .75rem;
+    border: 2px solid var(--cq-ink);
+    font-size: 1.125rem;
+}
+
+.cq-run-verdict.is-correct {
+    background: var(--cq-mint);
+}
+
+.cq-run-verdict.is-wrong {
+    background: var(--cq-coral);
+}
+
 /* Compiler and runtime messages: dark like code, since they're the computer talking. */
 .cq-program-error {
     margin: 0 0 1rem;
@@ -1470,6 +1489,17 @@ small {
 .cq-expected-output {
     margin-bottom: 1.5rem;
     border-style: dashed;
+    background: var(--cq-mint);
+}
+
+/* What a "Tulis Kode" program reads: the question's sample above the editor, and the
+   console under it where learners type their own input for Jalankan. */
+.cq-sample-input {
+    border-style: dashed;
+    background: var(--cq-peach);
+}
+
+.cq-console .cq-code-bar {
     background: var(--cq-mint);
 }
 
@@ -2515,6 +2545,109 @@ label.cq-choice:hover {
 .cq-review-state {
     font-size: 1.25rem;
     text-transform: uppercase;
+}
+
+/* The question numbers come after the question in the page, so keyboards reach the
+   question first, but show above it on phones and beside it on wide screens. */
+.cq-practice-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.cq-practice-container > .cq-study-card {
+    order: 1;
+}
+
+@media (min-width: 992px) {
+    .cq-practice-container {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 12rem;
+        align-items: start;
+        gap: 0 2rem;
+        max-width: 64rem;
+    }
+
+    .cq-practice-container > .cq-level-header {
+        grid-column: 1 / -1;
+    }
+
+    .cq-practice-container > .cq-study-card {
+        order: 0;
+    }
+}
+
+.cq-question-nav {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    border: 4px solid var(--cq-ink);
+    background: var(--cq-lavender);
+    box-shadow: var(--cq-shadow-sm);
+}
+
+@media (min-width: 992px) {
+    .cq-question-nav {
+        margin-bottom: 0;
+    }
+}
+
+.cq-question-nav-title {
+    margin-bottom: 1rem;
+    padding-bottom: .75rem;
+    border-bottom: 2px solid var(--cq-ink);
+    font-family: var(--cq-font-pixel);
+    font-size: .625rem;
+    text-transform: uppercase;
+}
+
+.cq-question-numbers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+    gap: .5rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+@media (min-width: 992px) {
+    .cq-question-numbers {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.cq-question-number {
+    display: grid;
+    place-items: center;
+    height: 2.5rem;
+    border: 2px solid var(--cq-ink);
+    background: var(--cq-lavender);
+    color: inherit;
+    font-family: var(--cq-font-pixel);
+    font-size: .625rem;
+    text-decoration: none;
+}
+
+.cq-question-number:hover {
+    background: var(--cq-peach);
+}
+
+.cq-question-number.is-correct,
+.cq-legend-dot.is-correct {
+    background: var(--cq-mint);
+}
+
+.cq-question-number.is-wrong,
+.cq-legend-dot.is-wrong {
+    background: var(--cq-coral);
+}
+
+/* The question on screen: a thicker frame that doesn't hide its color. */
+.cq-question-number[aria-current] {
+    box-shadow: inset 0 0 0 2px var(--cq-ink), var(--cq-shadow-sm);
+}
+
+.cq-question-nav-count {
+    margin-bottom: .5rem;
+    font-size: 1.125rem;
 }
 
 /* ==========================================================================

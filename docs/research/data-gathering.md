@@ -1,6 +1,7 @@
 # CodeQuest Data Gathering Analysis
 
 Questionnaire for developing the "CodeQuest" website
+
 14 respondents · responses collected 12–26 October 2026
 
 *Translated from the original Indonesian document. Charts have been converted to tables.*

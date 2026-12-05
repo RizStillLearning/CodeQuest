@@ -57,6 +57,23 @@ class QuestionTest extends TestCase
         $this->assertFalse($question->passesCheck('125'));
     }
 
+    public function test_a_run_with_the_sample_input_can_be_compared_with_the_answer(): void
+    {
+        $question = new Question('q', 'python', QuestionType::WriteCode, 'Jumlahkan.', '30', 'Karena.', 15, input: "10\n20");
+
+        $this->assertTrue($question->isSampleInput("10\r\n20\n"));
+        $this->assertFalse($question->isSampleInput("10\n21"));
+        $this->assertFalse($question->isSampleInput(null));
+    }
+
+    public function test_every_run_of_a_question_without_input_can_be_compared(): void
+    {
+        $question = new Question('q', 'python', QuestionType::WriteCode, 'Tampilkan.', 'Halo', 'Karena.', 15);
+
+        $this->assertTrue($question->isSampleInput(null));
+        $this->assertTrue($question->isSampleInput('7'));
+    }
+
     private function question(string $answer): Question
     {
         return new Question('q', 'python', QuestionType::PredictOutput, 'Apa outputnya?', $answer, 'Karena.', 10);

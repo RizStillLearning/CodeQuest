@@ -28,8 +28,7 @@ XP: 50
 
 ## Apa itu variabel?
 
-**Variabel** adalah kotak berlabel yang menyimpan sebuah nilai. Di C, setiap kotak
-punya **tipe** yang menentukan jenis nilai yang bisa disimpannya:
+**Variabel** adalah kotak berlabel yang menyimpan sebuah nilai. Di C, setiap kotak punya **tipe** yang menentukan jenis nilai yang bisa disimpannya:
 
 ```
 int    age  =  20;
@@ -38,8 +37,7 @@ tipe   nama    nilai
 
 ## Menampilkan variabel
 
-`printf` memakai **placeholder**, yaitu tanda yang "memesan tempat" untuk sebuah nilai di
-dalam teks. `%d` adalah placeholder untuk `int`. Variabelnya ditulis setelah teks, dipisahkan koma:
+`printf` memakai **placeholder**, yaitu tanda yang "memesan tempat" untuk sebuah nilai di dalam teks. `%d` adalah placeholder untuk `int`. Variabelnya ditulis setelah teks, dipisahkan koma:
 
 ```c
 printf("Umur: %d\n", age);
@@ -72,8 +70,7 @@ int score;             // tanpa nilai awal
 printf("%d\n", score); // bisa menampilkan angka acak!
 ```
 
-Variabel C tanpa nilai awal berisi sisa data apa pun yang ada di memori.
-Selalu tulis `int score = 0;`.
+Variabel C tanpa nilai awal berisi sisa data apa pun yang ada di memori. Selalu tulis `int score = 0;`.
 
 ## Aturan penamaan
 
@@ -83,9 +80,7 @@ Selalu tulis `int score = 0;`.
 | `level2` | `2level` (tidak boleh diawali angka) |
 | `user_name` | `user-name` (tidak boleh ada tanda hubung) |
 
-Nama variabel **membedakan huruf besar dan kecil**: `Age` dan `age` adalah dua variabel
-yang berbeda. Gaya penulisan C biasanya memakai huruf kecil yang disambung dengan `_`,
-seperti `total_xp`.
+Nama variabel **membedakan huruf besar dan kecil**: `Age` dan `age` adalah dua variabel yang berbeda. Gaya penulisan C biasanya memakai huruf kecil yang disambung dengan `_`, seperti `total_xp`.
 
 ## Ingat
 

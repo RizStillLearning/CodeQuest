@@ -26,9 +26,7 @@ Siti,95
 
 ## Kenapa file?
 
-Variabel hilang saat program selesai. Agar data seperti skor atau progres tetap ada
-saat program dijalankan lagi, simpan ke **file**. File-nya dibuat di folder yang sama
-dengan programmu.
+Variabel hilang saat program selesai. Agar data seperti skor atau progres tetap ada saat program dijalankan lagi, simpan ke **file**. File-nya dibuat di folder yang sama dengan programmu.
 
 ## Membuka file
 
@@ -40,8 +38,7 @@ dengan programmu.
 | `"w"` | menulis (write). **Isi lama dihapus**, atau file baru dibuat. |
 | `"a"` | menambah (append). Isi baru ditambahkan di akhir file. |
 
-`with open(...) as f:` membuka file sebagai `f`, dan **otomatis menutupnya** setelah
-blok `with` selesai. Biasakan selalu memakai `with`.
+`with open(...) as f:` membuka file sebagai `f`, dan **otomatis menutupnya** setelah blok `with` selesai. Biasakan selalu memakai `with`.
 
 ## Menulis ke file
 
@@ -78,8 +75,7 @@ Output:
 Kuis 2 selesai
 ```
 
-Setiap kali dibuka dengan `"w"`, isi lama dihapus. Untuk menambah data tanpa menghapus
-yang lama, pakai mode `"a"`.
+Setiap kali dibuka dengan `"w"`, isi lama dihapus. Untuk menambah data tanpa menghapus yang lama, pakai mode `"a"`.
 
 ## Ingat
 

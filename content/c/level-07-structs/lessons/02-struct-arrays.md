@@ -79,8 +79,7 @@ Total XP: 360
 
 ## Mencari juara
 
-Cari pemain dengan XP tertinggi. Kali ini yang disimpan adalah **indeks** pemain terbaik,
-agar nama dan XP-nya bisa diambil sekaligus:
+Cari pemain dengan XP tertinggi. Kali ini yang disimpan adalah **indeks** pemain terbaik, agar nama dan XP-nya bisa diambil sekaligus:
 
 ```c
 struct Player {
@@ -108,8 +107,7 @@ Output:
 Juara: Siti dengan 150 XP
 ```
 
-`best` dimulai dari 0, yaitu pemain pertama. Jika ada pemain dengan XP lebih tinggi,
-`best` diganti dengan indeks pemain itu.
+`best` dimulai dari 0, yaitu pemain pertama. Jika ada pemain dengan XP lebih tinggi, `best` diganti dengan indeks pemain itu.
 
 ## Ingat
 

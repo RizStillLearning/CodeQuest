@@ -11,6 +11,57 @@
     Indeks dimulai dari 0. Array berisi 5 elemen punya indeks 0, 1, 2, 3, dan 4.
   xp: 5
 
+- id: c-l5-q11
+  type: write_code
+  prompt: Program ini membaca banyaknya skor, lalu menyimpan skor-skornya ke array scores. Tampilkan skor pertama, lalu skor terakhir.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        int scores[100] = {0};
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        // Tulis kodemu di bawah ini
+
+        return 0;
+    }
+  input: |-
+    4
+    80 95 70 88
+  answer: |-
+    80
+    88
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        int scores[100] = {0};
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        printf("%d\n", scores[0]);
+        printf("%d\n", scores[count - 1]);
+
+        return 0;
+    }
+  check:
+    input: |-
+      3
+      5 9 2
+    answer: |-
+      5
+      2
+  explanation: >-
+    Ukuran array harus tetap, jadi scores dibuat berisi 100 elemen, dan hanya count elemen pertama yang dipakai. scanf("%d", &scores[i]) menyimpan angka langsung ke elemen di indeks i, sama seperti &age untuk variabel biasa. Skor pertama ada di indeks 0, dan skor terakhir di indeks count - 1, bukan count.
+  xp: 15
+
 - id: c-l5-q02
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -25,6 +76,61 @@
     levels[1] adalah elemen kedua, yaitu 20. levels[0] + levels[2] adalah 10 + 30 = 40.
   xp: 10
 
+- id: c-l5-q12
+  type: write_code
+  prompt: Array scores berisi skor-skor yang dibaca. Tampilkan semua skornya dari yang terakhir sampai yang pertama, satu skor per baris.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        int scores[100] = {0};
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        // Tulis kodemu di bawah ini
+
+        return 0;
+    }
+  input: |-
+    4
+    10 20 30 40
+  answer: |-
+    40
+    30
+    20
+    10
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        int scores[100] = {0};
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        for (int i = count - 1; i >= 0; i--) {
+            printf("%d\n", scores[i]);
+        }
+
+        return 0;
+    }
+  check:
+    input: |-
+      3
+      7 8 9
+    answer: |-
+      9
+      8
+      7
+  explanation: >-
+    Mulai dari indeks terakhir, count - 1, lalu kurangi indeksnya 1 di setiap putaran sampai indeks 0. Kondisinya i >= 0, bukan i > 0, agar elemen pertama di indeks 0 ikut ditampilkan.
+  xp: 15
+
 - id: c-l5-q03
   type: fill_in
   prompt: Lengkapi kondisi perulangan agar ketiga elemen ditampilkan tanpa keluar dari array.
@@ -35,9 +141,59 @@
     }
   answer: "<"
   explanation: >-
-    Dengan i < 3, i bernilai 0, 1, dan 2, yaitu semua indeks array ini. Dengan <=, i juga
-    bernilai 3 dan membaca di luar array.
+    Dengan i < 3, i bernilai 0, 1, dan 2, yaitu semua indeks array ini. Dengan <=, i juga bernilai 3 dan membaca di luar array.
   xp: 10
+
+- id: c-l5-q13
+  type: write_code
+  prompt: Array scores berisi skor-skor yang dibaca. Tampilkan rata-ratanya dengan 1 angka desimal.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        int scores[100] = {0};
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        // Tulis kodemu di bawah ini
+
+        return 0;
+    }
+  input: |-
+    4
+    80 95 70 85
+  answer: "82.5"
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        int scores[100] = {0};
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        int total = 0;
+        for (int i = 0; i < count; i++) {
+            total += scores[i];
+        }
+        double average = (double) total / count;
+        printf("%.1f\n", average);
+
+        return 0;
+    }
+  check:
+    input: |-
+      2
+      75 80
+    answer: "77.5"
+  explanation: >-
+    Rata-rata adalah total dibagi banyaknya elemen: 330 / 4 = 82.5. total dan count sama-sama int, jadi tanpa (double) desimalnya dibuang dan hasilnya 82.0. Bagi dengan count, bukan dengan angka 4, agar tetap benar untuk banyak skor yang lain.
+  xp: 15
 
 - id: c-l5-q04
   type: predict_output
@@ -48,9 +204,60 @@
     printf("%d\n", count);
   answer: "4"
   explanation: >-
-    sizeof(scores) adalah ukuran seluruh array, dan sizeof(scores[0]) adalah ukuran satu
-    elemen. Hasil baginya adalah jumlah elemen, yaitu 4.
+    sizeof(scores) adalah ukuran seluruh array, dan sizeof(scores[0]) adalah ukuran satu elemen. Hasil baginya adalah jumlah elemen, yaitu 4.
   xp: 10
+
+- id: c-l5-q14
+  type: write_code
+  prompt: Array scores berisi skor-skor yang dibaca. Tampilkan skor terendah.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        int scores[100] = {0};
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        // Tulis kodemu di bawah ini
+
+        return 0;
+    }
+  input: |-
+    5
+    80 95 60 70 88
+  answer: "60"
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        int scores[100] = {0};
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        int lowest = scores[0];
+        for (int i = 1; i < count; i++) {
+            if (scores[i] < lowest) {
+                lowest = scores[i];
+            }
+        }
+        printf("%d\n", lowest);
+
+        return 0;
+    }
+  check:
+    input: |-
+      4
+      55 90 30 45
+    answer: "30"
+  explanation: >-
+    Sama seperti mencari nilai terbesar, tetapi dibalik: mulai dari skor pertama, lalu ganti lowest setiap kali ada skor yang lebih kecil. Jika lowest dimulai dari 0, hasilnya tetap 0, karena tidak ada skor yang lebih kecil dari 0.
+  xp: 15
 
 - id: c-l5-q05
   type: multiple_choice
@@ -62,9 +269,71 @@
     - "Program pasti berhenti dengan pesan error yang jelas"
   answer: "Tidak ada error, tetapi hasilnya nilai acak, atau programnya bisa crash"
   explanation: >-
-    C tidak memeriksa indeks. scores[3] berada di luar array, jadi C membaca memori lain.
-    Hasilnya tidak bisa ditebak, jadi pastikan indeksnya selalu 0 sampai 2.
+    C tidak memeriksa indeks. scores[3] berada di luar array, jadi C membaca memori lain. Hasilnya tidak bisa ditebak, jadi pastikan indeksnya selalu 0 sampai 2.
   xp: 5
+
+- id: c-l5-q15
+  type: write_code
+  prompt: Program ini juga membaca target. Cari target di array scores. Jika ada, tampilkan posisi pertamanya (dimulai dari 1) seperti di bawah. Jika tidak ada, tampilkan Tidak ditemukan.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        int scores[100] = {0};
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+        int target = 0;
+        scanf("%d", &target);
+
+        // Tulis kodemu di bawah ini
+
+        return 0;
+    }
+  input: |-
+    5
+    80 95 60 95 88
+    95
+  answer: "Ditemukan di posisi 2"
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        int scores[100] = {0};
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+        int target = 0;
+        scanf("%d", &target);
+
+        int position = 0;
+        for (int i = 0; i < count; i++) {
+            if (scores[i] == target) {
+                position = i + 1;
+                break;
+            }
+        }
+        if (position > 0) {
+            printf("Ditemukan di posisi %d\n", position);
+        } else {
+            printf("Tidak ditemukan\n");
+        }
+
+        return 0;
+    }
+  check:
+    input: |-
+      3
+      10 20 30
+      25
+    answer: "Tidak ditemukan"
+  explanation: >-
+    Telusuri indeksnya, karena posisinya juga dibutuhkan. 95 ada di indeks 1, jadi posisinya 1 + 1 = 2. break menghentikan pencarian di 95 yang pertama. Tanpa break, pencariannya lanjut sampai 95 yang kedua dan menampilkan posisi 4.
+  xp: 15
 
 - id: c-l5-q06
   type: predict_output
@@ -88,6 +357,63 @@
     sum menjumlahkan semua elemen yang dikirim: 10 + 20 + 30 = 60.
   xp: 10
 
+- id: c-l5-q16
+  type: write_code
+  prompt: Array scores berisi skor-skor yang dibaca. Tampilkan berapa skor yang lebih tinggi dari rata-ratanya.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        int scores[100] = {0};
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        // Tulis kodemu di bawah ini
+
+        return 0;
+    }
+  input: |-
+    5
+    60 70 80 90 100
+  answer: "2"
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        int scores[100] = {0};
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        int total = 0;
+        for (int i = 0; i < count; i++) {
+            total += scores[i];
+        }
+        double average = (double) total / count;
+        int above = 0;
+        for (int i = 0; i < count; i++) {
+            if (scores[i] > average) {
+                above++;
+            }
+        }
+        printf("%d\n", above);
+
+        return 0;
+    }
+  check:
+    input: |-
+      4
+      10 20 30 100
+    answer: "1"
+  explanation: >-
+    Hitung rata-ratanya dulu, yaitu 80, lalu telusuri array sekali lagi untuk menghitung skor yang lebih tinggi darinya: 90 dan 100. Pakai >, bukan >=, karena 80 sama dengan rata-ratanya, tidak lebih tinggi.
+  xp: 15
+
 - id: c-l5-q07
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -102,9 +428,69 @@
     printf("%d\n", passed);
   answer: "3"
   explanation: >-
-    Skor yang minimal 75 adalah 80, 90, dan 75. passed bertambah 1 untuk setiap skor itu,
-    jadi hasilnya 3.
+    Skor yang minimal 75 adalah 80, 90, dan 75. passed bertambah 1 untuk setiap skor itu, jadi hasilnya 3.
   xp: 10
+
+- id: c-l5-q17
+  type: write_code
+  prompt: Tambahkan bonus 5 ke setiap skor di array scores, tetapi skornya tidak boleh lebih dari 100. Ubah isi array-nya, lalu tampilkan setiap skor di barisnya sendiri.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        int scores[100] = {0};
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        // Tulis kodemu di bawah ini
+
+        return 0;
+    }
+  input: |-
+    4
+    80 97 60 100
+  answer: |-
+    85
+    100
+    65
+    100
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        int scores[100] = {0};
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        for (int i = 0; i < count; i++) {
+            scores[i] = scores[i] + 5;
+            if (scores[i] > 100) {
+                scores[i] = 100;
+            }
+        }
+        for (int i = 0; i < count; i++) {
+            printf("%d\n", scores[i]);
+        }
+
+        return 0;
+    }
+  check:
+    input: |-
+      3
+      95 96 50
+    answer: |-
+      100
+      100
+      55
+  explanation: >-
+    Ubah setiap elemen lewat indeksnya: scores[i] = scores[i] + 5;. Setelah ditambah, skor yang lebih dari 100 diganti menjadi 100, jadi 97 menjadi 100, bukan 102. Tampilkan isinya dengan perulangan kedua, setelah semua elemen diubah.
+  xp: 15
 
 - id: c-l5-q08
   type: multiple_choice
@@ -116,9 +502,61 @@
     - "Agar hasilnya berupa bilangan bulat"
   answer: "Karena di dalam fungsi, C tidak bisa menghitung jumlah elemen array"
   explanation: >-
-    sizeof hanya bisa menghitung jumlah elemen di tempat array itu dibuat. Di dalam fungsi,
-    C tidak tahu berapa banyak elemennya, jadi jumlahnya harus dikirim lewat parameter.
+    sizeof hanya bisa menghitung jumlah elemen di tempat array itu dibuat. Di dalam fungsi, C tidak tahu berapa banyak elemennya, jadi jumlahnya harus dikirim lewat parameter.
   xp: 5
+
+- id: c-l5-q18
+  type: write_code
+  prompt: Array scores berisi total XP seorang pemain di akhir setiap hari. Tampilkan kenaikan XP terbesar dari satu hari ke hari berikutnya.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        int scores[100] = {0};
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        // Tulis kodemu di bawah ini
+
+        return 0;
+    }
+  input: |-
+    5
+    10 30 45 80 90
+  answer: "35"
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        int scores[100] = {0};
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        int biggest = scores[1] - scores[0];
+        for (int i = 0; i < count - 1; i++) {
+            int increase = scores[i + 1] - scores[i];
+            if (increase > biggest) {
+                biggest = increase;
+            }
+        }
+        printf("%d\n", biggest);
+
+        return 0;
+    }
+  check:
+    input: |-
+      4
+      5 5 20 21
+    answer: "15"
+  explanation: >-
+    Kenaikan setiap hari adalah scores[i + 1] - scores[i], yaitu 20, 15, 35, dan 10. Ada 5 hari, tetapi hanya 4 kenaikan, jadi kondisinya i < count - 1. Dengan i < count, putaran terakhir membaca scores[count], elemen yang tidak pernah diisi.
+  xp: 15
 
 - id: c-l5-q09
   type: fill_in
@@ -134,15 +572,66 @@
     printf("%d\n", highest);
   answer: "scores[i]"
   explanation: >-
-    Jika elemen di indeks i lebih besar dari highest, highest diganti dengan elemen itu.
-    Setelah perulangan selesai, highest berisi 95.
+    Jika elemen di indeks i lebih besar dari highest, highest diganti dengan elemen itu. Setelah perulangan selesai, highest berisi 95.
   xp: 10
+
+- id: c-l5-q19
+  type: write_code
+  prompt: Baca count angka berikutnya ke dalam array scores. Lalu tampilkan angka-angka yang lebih besar dari angka terakhir, sesuai urutannya.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        int scores[100] = {0};
+        scanf("%d", &count);
+
+        // Tulis kodemu di bawah ini
+
+        return 0;
+    }
+  input: |-
+    5
+    70 90 60 85 80
+  answer: |-
+    90
+    85
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        int scores[100] = {0};
+        scanf("%d", &count);
+
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        int last = scores[count - 1];
+        for (int i = 0; i < count; i++) {
+            if (scores[i] > last) {
+                printf("%d\n", scores[i]);
+            }
+        }
+
+        return 0;
+    }
+  check:
+    input: |-
+      4
+      50 40 60 45
+    answer: |-
+      50
+      60
+  explanation: >-
+    Angka terakhir baru diketahui setelah semua angka dibaca, jadi simpan dulu semuanya ke array dengan perulangan dan scanf("%d", &scores[i]). Setelah itu, telusuri array-nya dan tampilkan angka yang lebih besar dari scores[count - 1], yaitu 90 dan 85.
+  xp: 15
 
 - id: c-l5-q10
   type: case_study
   scenario: >-
-    Andi menjumlahkan lima skor kuis. Totalnya seharusnya 400, tetapi programnya
-    menampilkan angka yang aneh.
+    Andi menjumlahkan lima skor kuis. Totalnya seharusnya 400, tetapi programnya menampilkan angka yang aneh.
   code: |
     int scores[5] = {80, 90, 70, 85, 75};
     int total = 0;
@@ -158,8 +647,63 @@
     - "Ganti total += scores[i]; menjadi total = scores[i];"
   answer: "Ganti i <= 5 menjadi i < 5"
   explanation: >-
-    Indeksnya 0 sampai 4. Dengan i <= 5, perulangan juga membaca scores[5], yang berada di
-    luar array, dan C menambahkan nilai acak itu ke total. Dengan i < 5, hasilnya 400.
-    Mulai dari i = 1 melewatkan skor pertama dan tetap membaca scores[5], tanpa nilai awal
-    total berisi nilai acak, dan total = scores[i] hanya menyimpan satu skor.
+    Indeksnya 0 sampai 4. Dengan i <= 5, perulangan juga membaca scores[5], yang berada di luar array, dan C menambahkan nilai acak itu ke total. Dengan i < 5, hasilnya 400. Mulai dari i = 1 melewatkan skor pertama dan tetap membaca scores[5], tanpa nilai awal total berisi nilai acak, dan total = scores[i] hanya menyimpan satu skor.
+  xp: 15
+
+- id: c-l5-q20
+  type: write_code
+  prompt: Tulis fungsi best_player(int scores[], int count) yang mengembalikan nomor pemain dengan skor tertinggi, dimulai dari 1. Jika ada skor tertinggi yang sama, pilih pemain yang lebih dulu.
+  code: |
+    #include <stdio.h>
+
+    // Tulis fungsi best_player di sini
+
+    int main(void) {
+        int count = 0;
+        int scores[100] = {0};
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        printf("%d\n", best_player(scores, count));
+
+        return 0;
+    }
+  input: |-
+    4
+    70 95 80 95
+  answer: "2"
+  solution: |
+    #include <stdio.h>
+
+    int best_player(int scores[], int count) {
+        int best = 0;
+        for (int i = 0; i < count; i++) {
+            if (scores[i] > scores[best]) {
+                best = i;
+            }
+        }
+        return best + 1;
+    }
+
+    int main(void) {
+        int count = 0;
+        int scores[100] = {0};
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        printf("%d\n", best_player(scores, count));
+
+        return 0;
+    }
+  check:
+    input: |-
+      3
+      10 5 30
+    answer: "3"
+  explanation: >-
+    Simpan indeks skor tertinggi, bukan skornya, karena yang ditanya nomor pemainnya. best berpindah hanya jika ada skor yang lebih tinggi (>), jadi 95 yang kedua tidak menggantikan yang pertama. Indeksnya dimulai dari 0, jadi kembalikan best + 1. count dikirim sebagai parameter, karena fungsinya tidak bisa menghitung jumlah elemen array sendiri.
   xp: 15

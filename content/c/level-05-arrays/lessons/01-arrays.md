@@ -28,8 +28,7 @@ Output:
 
 ## Apa itu array?
 
-**Array** menyimpan banyak nilai dalam satu variabel. Setiap nilai di dalam array disebut
-**elemen**, dan semua elemennya harus bertipe sama.
+**Array** menyimpan banyak nilai dalam satu variabel. Setiap nilai di dalam array disebut **elemen**, dan semua elemennya harus bertipe sama.
 
 | Kode | Artinya |
 |---|---|
@@ -66,13 +65,11 @@ Output:
 0
 ```
 
-`{0}` membuat semua elemen bernilai 0. Seperti variabel biasa, array tanpa nilai awal
-berisi nilai acak, jadi selalu beri nilai awal.
+`{0}` membuat semua elemen bernilai 0. Seperti variabel biasa, array tanpa nilai awal berisi nilai acak, jadi selalu beri nilai awal.
 
 ## Menghitung jumlah elemen
 
-C tidak punya cara langsung seperti `.length`. Jika kamu menulis isinya, ukurannya boleh
-dikosongkan, lalu jumlah elemennya bisa dihitung dengan `sizeof`:
+C tidak punya cara langsung seperti `.length`. Jika kamu menulis isinya, ukurannya boleh dikosongkan, lalu jumlah elemennya bisa dihitung dengan `sizeof`:
 
 ```c
 int scores[] = {80, 95, 70, 88};
@@ -80,8 +77,7 @@ int count = sizeof(scores) / sizeof(scores[0]);
 printf("%d\n", count); // 4
 ```
 
-`sizeof(scores)` adalah ukuran seluruh array, dan `sizeof(scores[0])` adalah ukuran satu
-elemen. Hasil baginya adalah jumlah elemen.
+`sizeof(scores)` adalah ukuran seluruh array, dan `sizeof(scores[0])` adalah ukuran satu elemen. Hasil baginya adalah jumlah elemen.
 
 ## Hati-hati: C tidak memeriksa indeks
 
@@ -90,9 +86,7 @@ int scores[3] = {80, 95, 70};
 printf("%d\n", scores[3]); // tidak error, tetapi hasilnya nilai acak!
 ```
 
-Indeks 3 tidak ada, tetapi C **tidak menghentikan** programmu. C membaca memori di luar
-array, jadi hasilnya nilai acak, atau programnya bisa berhenti tiba-tiba. Kamu sendiri yang harus
-memastikan indeksnya benar.
+Indeks 3 tidak ada, tetapi C **tidak menghentikan** programmu. C membaca memori di luar array, jadi hasilnya nilai acak, atau programnya bisa berhenti tiba-tiba. Kamu sendiri yang harus memastikan indeksnya benar.
 
 ## Ingat
 

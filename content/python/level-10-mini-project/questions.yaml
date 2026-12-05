@@ -8,9 +8,61 @@
     - "Karena list tidak bisa berisi teks"
   answer: "Agar pertanyaan dan jawaban setiap soal tersimpan bersama, dan semua soal bisa ditelusuri dengan for"
   explanation: >-
-    Setiap dictionary menyimpan satu soal lengkap. Karena semuanya ada di satu list, for bisa
-    menampilkan soal satu per satu, dan soal baru cukup ditambahkan ke list.
+    Setiap dictionary menyimpan satu soal lengkap. Karena semuanya ada di satu list, for bisa menampilkan soal satu per satu, dan soal baru cukup ditambahkan ke list.
   xp: 5
+
+- id: python-l10-q11
+  type: write_code
+  prompt: Tulis fungsi check_answer(user_answer, correct_answer) yang mengembalikan True jika jawaban pemain sama dengan jawaban yang benar, tanpa memedulikan huruf besar atau kecil dan spasi di awal atau akhir jawaban.
+  code: |
+    # Tulis fungsi check_answer di sini
+
+
+    answers = ["5", "print", "bool"]
+    score = 0
+    for i in range(len(answers)):
+        if check_answer(input(), answers[i]):
+            print(f"Soal {i + 1}: Benar")
+            score += 1
+        else:
+            print(f"Soal {i + 1}: Salah, jawabannya {answers[i]}")
+    print(f"Skor: {score}/{len(answers)}")
+  input: |-
+    5
+      PRINT
+    int
+  answer: |-
+    Soal 1: Benar
+    Soal 2: Benar
+    Soal 3: Salah, jawabannya bool
+    Skor: 2/3
+  solution: |
+    def check_answer(user_answer, correct_answer):
+        return user_answer.strip().lower() == correct_answer.lower()
+
+
+    answers = ["5", "print", "bool"]
+    score = 0
+    for i in range(len(answers)):
+        if check_answer(input(), answers[i]):
+            print(f"Soal {i + 1}: Benar")
+            score += 1
+        else:
+            print(f"Soal {i + 1}: Salah, jawabannya {answers[i]}")
+    print(f"Skor: {score}/{len(answers)}")
+  check:
+    input: |-
+      6
+       Print
+      BOOL
+    answer: |-
+      Soal 1: Salah, jawabannya 5
+      Soal 2: Benar
+      Soal 3: Benar
+      Skor: 2/3
+  explanation: >-
+    strip() membuang spasi di awal dan akhir, dan lower() mengubah semua huruf menjadi huruf kecil, jadi "  PRINT" menjadi "print" sebelum dibandingkan. Hasil == sudah berupa True atau False, jadi bisa langsung dikembalikan dengan return.
+  xp: 15
 
 - id: python-l10-q02
   type: predict_output
@@ -25,9 +77,64 @@
     True
     False
   explanation: >-
-    "  PRINT " dibersihkan menjadi "print", jadi sama dengan jawabannya. "prin" tetap berbeda
-    dari "print", jadi hasilnya False.
+    "  PRINT " dibersihkan menjadi "print", jadi sama dengan jawabannya. "prin" tetap berbeda dari "print", jadi hasilnya False.
   xp: 10
+
+- id: python-l10-q12
+  type: write_code
+  prompt: Tulis fungsi calculate_xp(score, total) dengan aturan XP dari pelajaran. Setiap jawaban benar memberi XP_PER_CORRECT, dan BONUS_ALL_CORRECT ditambahkan jika semua jawaban benar. Program ini membaca banyaknya soal, lalu skor dari beberapa percobaan.
+  code: |
+    XP_PER_CORRECT = 10
+    BONUS_ALL_CORRECT = 20
+
+
+    # Tulis fungsi calculate_xp di sini
+
+
+    total = int(input())
+    count = int(input())
+    for i in range(count):
+        score = int(input())
+        print(f"Skor {score}/{total}: {calculate_xp(score, total)} XP")
+  input: |-
+    3
+    3
+    3
+    2
+    0
+  answer: |-
+    Skor 3/3: 50 XP
+    Skor 2/3: 20 XP
+    Skor 0/3: 0 XP
+  solution: |
+    XP_PER_CORRECT = 10
+    BONUS_ALL_CORRECT = 20
+
+
+    def calculate_xp(score, total):
+        xp = score * XP_PER_CORRECT
+        if score == total:
+            xp += BONUS_ALL_CORRECT
+        return xp
+
+
+    total = int(input())
+    count = int(input())
+    for i in range(count):
+        score = int(input())
+        print(f"Skor {score}/{total}: {calculate_xp(score, total)} XP")
+  check:
+    input: |-
+      5
+      2
+      5
+      4
+    answer: |-
+      Skor 5/5: 70 XP
+      Skor 4/5: 40 XP
+  explanation: >-
+    XP dasarnya adalah score * XP_PER_CORRECT. Semua benar berarti score == total, jadi bonusnya hanya ditambahkan di dalam if itu. Dengan konstanta, bukan angka 10 dan 20 langsung, aturannya cukup diubah di satu baris.
+  xp: 15
 
 - id: python-l10-q03
   type: fill_in
@@ -42,9 +149,60 @@
     print(calculate_xp(3, 3))
   answer: "=="
   explanation: >-
-    Semua jawaban benar artinya skor sama dengan jumlah soal, jadi kondisinya score == total.
-    Kode ini menampilkan 50.
+    Semua jawaban benar artinya skor sama dengan jumlah soal, jadi kondisinya score == total. Kode ini menampilkan 50.
   xp: 10
+
+- id: python-l10-q13
+  type: write_code
+  prompt: Tulis fungsi get_level(xp). Levelnya dimulai dari 1, dan naik satu setiap 100 XP. Lalu baca XP dari setiap kuis, tambahkan ke total_xp, dan tampilkan total dan levelnya. Jika levelnya naik, tampilkan juga Naik ke Level, diikuti level barunya dan tanda seru, seperti di bawah.
+  code: |
+    # Tulis fungsi get_level di sini
+
+
+    total_xp = int(input())
+    count = int(input())
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    80
+    3
+    50
+    30
+    120
+  answer: |-
+    Total 130 XP (Level 2)
+    Naik ke Level 2!
+    Total 160 XP (Level 2)
+    Total 280 XP (Level 3)
+    Naik ke Level 3!
+  solution: |
+    def get_level(xp):
+        return xp // 100 + 1
+
+
+    total_xp = int(input())
+    count = int(input())
+
+    for i in range(count):
+        earned = int(input())
+        old_level = get_level(total_xp)
+        total_xp += earned
+        print(f"Total {total_xp} XP (Level {get_level(total_xp)})")
+        if get_level(total_xp) > old_level:
+            print(f"Naik ke Level {get_level(total_xp)}!")
+  check:
+    input: |-
+      0
+      2
+      100
+      99
+    answer: |-
+      Total 100 XP (Level 2)
+      Naik ke Level 2!
+      Total 199 XP (Level 2)
+  explanation: >-
+    xp // 100 + 1 memberi Level 1 untuk 0 sampai 99 XP, dan Level 2 untuk 100 sampai 199 XP. Untuk tahu levelnya naik atau tidak, simpan level lama sebelum XP ditambahkan, lalu bandingkan dengan level sesudahnya. Dari 130 ke 160, levelnya tetap 2, jadi tidak ada pesan naik level.
+  xp: 15
 
 - id: python-l10-q04
   type: predict_output
@@ -67,6 +225,51 @@
     3 dari 3 benar: 30 + bonus 20 = 50. 2 dari 3 benar: 20, tanpa bonus. 0 benar: 0.
   xp: 10
 
+- id: python-l10-q14
+  type: write_code
+  prompt: Tulis fungsi load_xp(filename) yang membaca XP dari file dan mengembalikannya sebagai angka. Jika file-nya belum ada, hasilnya 0. Kode di bawahnya menyimpan XP Budi ke budi.txt, lalu menambahkan 50 XP dari kuis untuk Budi dan Siti. Siti belum pernah bermain, jadi siti.txt belum ada.
+  code: |
+    def save_xp(filename, xp):
+        with open(filename, "w") as f:
+            f.write(str(xp))
+
+
+    # Tulis fungsi load_xp di sini
+
+
+    save_xp("budi.txt", int(input()))
+    print("Budi:", load_xp("budi.txt") + 50, "XP")
+    print("Siti:", load_xp("siti.txt") + 50, "XP")
+  input: "70"
+  answer: |-
+    Budi: 120 XP
+    Siti: 50 XP
+  solution: |
+    def save_xp(filename, xp):
+        with open(filename, "w") as f:
+            f.write(str(xp))
+
+
+    def load_xp(filename):
+        try:
+            with open(filename) as f:
+                return int(f.read())
+        except FileNotFoundError:
+            return 0
+
+
+    save_xp("budi.txt", int(input()))
+    print("Budi:", load_xp("budi.txt") + 50, "XP")
+    print("Siti:", load_xp("siti.txt") + 50, "XP")
+  check:
+    input: "35"
+    answer: |-
+      Budi: 85 XP
+      Siti: 50 XP
+  explanation: >-
+    Membuka siti.txt yang belum ada menyebabkan FileNotFoundError, jadi tulis open di dalam try, dan kembalikan 0 di bagian except. Isi file selalu teks, jadi ubah dengan int(f.read()). Tanpa int(), "70" + 50 menyebabkan TypeError.
+  xp: 15
+
 - id: python-l10-q05
   type: multiple_choice
   prompt: Mengapa save_xp memakai mode "w", bukan "a"?
@@ -77,9 +280,65 @@
     - "Karena mode a akan menghapus file-nya"
   answer: "Karena file hanya menyimpan satu angka total XP, jadi isi lamanya memang harus diganti"
   explanation: >-
-    Total XP yang baru sudah termasuk XP yang lama. Dengan mode "a", angka baru akan ditulis
-    di belakang angka lama, misalnya 50 lalu 100 menjadi 50100.
+    Total XP yang baru sudah termasuk XP yang lama. Dengan mode "a", angka baru akan ditulis di belakang angka lama, misalnya 50 lalu 100 menjadi 50100.
   xp: 5
+
+- id: python-l10-q15
+  type: write_code
+  prompt: Tulis fungsi save_xp(filename, xp) yang menyimpan XP ke file, menggantikan isi lamanya. Kode di bawahnya menyimpan total XP setelah setiap kuis, lalu memuatnya lagi.
+  code: |
+    def load_xp(filename):
+        try:
+            with open(filename) as f:
+                return int(f.read())
+        except FileNotFoundError:
+            return 0
+
+
+    # Tulis fungsi save_xp di sini
+
+
+    total_xp = load_xp("progress.txt")
+    count = int(input())
+    for i in range(count):
+        total_xp += int(input())
+        save_xp("progress.txt", total_xp)
+    print("Tersimpan:", load_xp("progress.txt"), "XP")
+  input: |-
+    3
+    50
+    30
+    40
+  answer: "Tersimpan: 120 XP"
+  solution: |
+    def load_xp(filename):
+        try:
+            with open(filename) as f:
+                return int(f.read())
+        except FileNotFoundError:
+            return 0
+
+
+    def save_xp(filename, xp):
+        with open(filename, "w") as f:
+            f.write(str(xp))
+
+
+    total_xp = load_xp("progress.txt")
+    count = int(input())
+    for i in range(count):
+        total_xp += int(input())
+        save_xp("progress.txt", total_xp)
+    print("Tersimpan:", load_xp("progress.txt"), "XP")
+  check:
+    input: |-
+      2
+      10
+      25
+    answer: "Tersimpan: 35 XP"
+  explanation: >-
+    Buka file dengan mode "w", lalu tulis f.write(str(xp)). write hanya menerima teks, jadi angkanya diubah dulu dengan str(). Dengan mode "a", angka baru ditulis di belakang angka lama, jadi isi file-nya menjadi 5080120, bukan 120.
+  xp: 15
 
 - id: python-l10-q06
   type: predict_output
@@ -98,9 +357,96 @@
     2
     3
   explanation: >-
-    // membagi lalu membulatkan ke bawah. 0 // 100 dan 99 // 100 sama-sama 0, jadi levelnya 1.
-    100 // 100 = 1, jadi level 2, dan 250 // 100 = 2, jadi level 3.
+    // membagi lalu membulatkan ke bawah. 0 // 100 dan 99 // 100 sama-sama 0, jadi levelnya 1. 100 // 100 = 1, jadi level 2, dan 250 // 100 = 2, jadi level 3.
   xp: 10
+
+- id: python-l10-q16
+  type: write_code
+  prompt: Tulis fungsi run_quiz(questions) yang membaca satu jawaban untuk setiap soal, tanpa menampilkan pertanyaannya. Periksa jawabannya dengan check_answer, tampilkan Benar! atau pesan salah seperti di bawah, lalu kembalikan skornya.
+  code: |
+    XP_PER_CORRECT = 10
+    BONUS_ALL_CORRECT = 20
+
+
+    def check_answer(user_answer, correct_answer):
+        return user_answer.strip().lower() == correct_answer.lower()
+
+
+    def calculate_xp(score, total):
+        xp = score * XP_PER_CORRECT
+        if score == total:
+            xp += BONUS_ALL_CORRECT
+        return xp
+
+
+    # Tulis fungsi run_quiz di sini
+
+
+    questions = [
+        {"question": "Apa output dari print(2 + 3)?", "answer": "5"},
+        {"question": "Fungsi untuk menampilkan teks di Python?", "answer": "print"},
+        {"question": "Tipe data untuk True dan False?", "answer": "bool"},
+    ]
+
+    score = run_quiz(questions)
+    print(f"Skor: {score}/{len(questions)}, XP didapat: {calculate_xp(score, len(questions))}")
+  input: |-
+    5
+    PRINT
+    int
+  answer: |-
+    Benar!
+    Benar!
+    Salah. Jawabannya: bool
+    Skor: 2/3, XP didapat: 20
+  solution: |
+    XP_PER_CORRECT = 10
+    BONUS_ALL_CORRECT = 20
+
+
+    def check_answer(user_answer, correct_answer):
+        return user_answer.strip().lower() == correct_answer.lower()
+
+
+    def calculate_xp(score, total):
+        xp = score * XP_PER_CORRECT
+        if score == total:
+            xp += BONUS_ALL_CORRECT
+        return xp
+
+
+    def run_quiz(questions):
+        score = 0
+        for q in questions:
+            if check_answer(input(), q["answer"]):
+                print("Benar!")
+                score += 1
+            else:
+                print("Salah. Jawabannya:", q["answer"])
+        return score
+
+
+    questions = [
+        {"question": "Apa output dari print(2 + 3)?", "answer": "5"},
+        {"question": "Fungsi untuk menampilkan teks di Python?", "answer": "print"},
+        {"question": "Tipe data untuk True dan False?", "answer": "bool"},
+    ]
+
+    score = run_quiz(questions)
+    print(f"Skor: {score}/{len(questions)}, XP didapat: {calculate_xp(score, len(questions))}")
+  check:
+    input: |-
+      4
+      print
+      BOOL
+    answer: |-
+      Salah. Jawabannya: 5
+      Benar!
+      Benar!
+      Skor: 2/3, XP didapat: 20
+  explanation: >-
+    score dimulai dari 0 di dalam fungsi dan bertambah 1 setiap jawaban benar. Tulis return score setelah perulangan, bukan di dalamnya, agar semua soal ditanyakan dulu. Kode di bawahnya memakai skor itu untuk menghitung XP.
+  xp: 15
 
 - id: python-l10-q07
   type: predict_output
@@ -124,9 +470,66 @@
     0
     70
   explanation: >-
-    Saat pertama dimuat, test.txt belum ada, jadi load_xp menangkap FileNotFoundError dan
-    mengembalikan 0. Setelah save_xp menulis 70, load_xp membacanya kembali.
+    Saat pertama dimuat, test.txt belum ada, jadi load_xp menangkap FileNotFoundError dan mengembalikan 0. Setelah save_xp menulis 70, load_xp membacanya kembali.
   xp: 10
+
+- id: python-l10-q17
+  type: write_code
+  prompt: Soal-soal disimpan di file questions.txt, satu soal per baris dengan format pertanyaan;jawaban. Tulis fungsi load_questions(filename) yang memuat file itu menjadi list berisi dictionary dengan key question dan answer, seperti di pelajaran.
+  code: |
+    # Tulis fungsi load_questions di sini
+
+
+    count = int(input())
+    with open("questions.txt", "w") as f:
+        for i in range(count):
+            f.write(input() + "\n")
+
+    questions = load_questions("questions.txt")
+    print(len(questions), "soal dimuat")
+    for q in questions:
+        print("-", q["question"], "Jawaban:", q["answer"])
+  input: |-
+    3
+    Apa output dari print(2 + 3)?;5
+    Fungsi untuk menampilkan teks?;print
+    Tipe data untuk True dan False?;bool
+  answer: |-
+    3 soal dimuat
+    - Apa output dari print(2 + 3)? Jawaban: 5
+    - Fungsi untuk menampilkan teks? Jawaban: print
+    - Tipe data untuk True dan False? Jawaban: bool
+  solution: |
+    def load_questions(filename):
+        questions = []
+        with open(filename) as f:
+            for line in f:
+                parts = line.strip().split(";")
+                questions.append({"question": parts[0], "answer": parts[1]})
+        return questions
+
+
+    count = int(input())
+    with open("questions.txt", "w") as f:
+        for i in range(count):
+            f.write(input() + "\n")
+
+    questions = load_questions("questions.txt")
+    print(len(questions), "soal dimuat")
+    for q in questions:
+        print("-", q["question"], "Jawaban:", q["answer"])
+  check:
+    input: |-
+      2
+      Ibu kota Indonesia?;Jakarta
+      Hasil 7 // 2?;3
+    answer: |-
+      2 soal dimuat
+      - Ibu kota Indonesia? Jawaban: Jakarta
+      - Hasil 7 // 2? Jawaban: 3
+  explanation: >-
+    Setiap baris yang dibaca dengan for line in f masih berisi \n di akhirnya, jadi bersihkan dulu dengan strip(). split(";") memecah baris menjadi list, jadi parts[0] adalah pertanyaannya dan parts[1] jawabannya. Tanpa strip(), jawabannya menjadi "5\n", dan check_answer tidak akan pernah menganggap jawaban pemain benar.
+  xp: 15
 
 - id: python-l10-q08
   type: multiple_choice
@@ -138,9 +541,78 @@
     - "Program tetap berjalan, tetapi XP-nya None"
   answer: "Program berhenti dengan FileNotFoundError, karena progress.txt belum ada"
   explanation: >-
-    Saat pertama kali dijalankan, file progresnya belum pernah disimpan. Membuka file yang tidak
-    ada dengan mode baca menyebabkan FileNotFoundError, dan tanpa except, program berhenti.
+    Saat pertama kali dijalankan, file progresnya belum pernah disimpan. Membuka file yang tidak ada dengan mode baca menyebabkan FileNotFoundError, dan tanpa except, program berhenti.
   xp: 5
+
+- id: python-l10-q18
+  type: write_code
+  prompt: File players.txt menyimpan XP beberapa pemain, satu pemain per baris dengan format nama dan XP, misalnya Budi 120. Tulis fungsi load_players(filename) yang memuat file itu menjadi dictionary, dengan nama sebagai key dan XP (angka) sebagai value.
+  code: |
+    # Tulis fungsi load_players di sini
+
+
+    def get_level(xp):
+        return xp // 100 + 1
+
+
+    count = int(input())
+    with open("players.txt", "w") as f:
+        for i in range(count):
+            f.write(input() + "\n")
+
+    players = load_players("players.txt")
+    for name in input().split():
+        if name in players:
+            print(f"{name}: {players[name]} XP (Level {get_level(players[name])})")
+        else:
+            print(name, "belum pernah bermain")
+  input: |-
+    3
+    Budi 120
+    Siti 250
+    Rina 90
+    Siti Andi Budi
+  answer: |-
+    Siti: 250 XP (Level 3)
+    Andi belum pernah bermain
+    Budi: 120 XP (Level 2)
+  solution: |
+    def load_players(filename):
+        players = {}
+        with open(filename) as f:
+            for line in f:
+                parts = line.split()
+                players[parts[0]] = int(parts[1])
+        return players
+
+
+    def get_level(xp):
+        return xp // 100 + 1
+
+
+    count = int(input())
+    with open("players.txt", "w") as f:
+        for i in range(count):
+            f.write(input() + "\n")
+
+    players = load_players("players.txt")
+    for name in input().split():
+        if name in players:
+            print(f"{name}: {players[name]} XP (Level {get_level(players[name])})")
+        else:
+            print(name, "belum pernah bermain")
+  check:
+    input: |-
+      2
+      Eko 40
+      Dewi 300
+      Dewi Eko
+    answer: |-
+      Dewi: 300 XP (Level 4)
+      Eko: 40 XP (Level 1)
+  explanation: >-
+    split() tanpa argumen memecah baris di setiap spasi dan juga membuang \n, jadi "Budi 120\n" menjadi ["Budi", "120"]. XP-nya masih teks, jadi ubah dengan int() sebelum disimpan, agar get_level bisa menghitung levelnya.
+  xp: 15
 
 - id: python-l10-q09
   type: fill_in
@@ -152,15 +624,81 @@
     print(get_level(250))
   answer: "//"
   explanation: >-
-    // membagi lalu membulatkan ke bawah, jadi 250 // 100 = 2 dan levelnya 3. Dengan /,
-    hasilnya 3.5, padahal level seharusnya bilangan bulat.
+    // membagi lalu membulatkan ke bawah, jadi 250 // 100 = 2 dan levelnya 3. Dengan /, hasilnya 3.5, padahal level seharusnya bilangan bulat.
   xp: 10
+
+- id: python-l10-q19
+  type: write_code
+  prompt: Ubah soal kuis menjadi object. Tulis class Question dengan atribut text dan answer, dan method check(user_answer) yang mengembalikan True jika jawaban pemain sama dengan answer, tanpa memedulikan huruf besar atau kecil dan spasi di awal atau akhir jawaban.
+  code: |
+    # Tulis class Question di sini
+
+
+    questions = [
+        Question("Apa output dari print(2 + 3)?", "5"),
+        Question("Fungsi untuk menampilkan teks di Python?", "print"),
+        Question("Tipe data untuk True dan False?", "bool"),
+    ]
+
+    score = 0
+    for q in questions:
+        if q.check(input()):
+            print("Benar!")
+            score += 1
+        else:
+            print("Salah.", q.text, "Jawabannya:", q.answer)
+    print(f"Skor: {score}/{len(questions)}")
+  input: |-
+    5
+    PRINT
+    int
+  answer: |-
+    Benar!
+    Benar!
+    Salah. Tipe data untuk True dan False? Jawabannya: bool
+    Skor: 2/3
+  solution: |
+    class Question:
+        def __init__(self, text, answer):
+            self.text = text
+            self.answer = answer
+
+        def check(self, user_answer):
+            return user_answer.strip().lower() == self.answer.lower()
+
+
+    questions = [
+        Question("Apa output dari print(2 + 3)?", "5"),
+        Question("Fungsi untuk menampilkan teks di Python?", "print"),
+        Question("Tipe data untuk True dan False?", "bool"),
+    ]
+
+    score = 0
+    for q in questions:
+        if q.check(input()):
+            print("Benar!")
+            score += 1
+        else:
+            print("Salah.", q.text, "Jawabannya:", q.answer)
+    print(f"Skor: {score}/{len(questions)}")
+  check:
+    input: |-
+      4
+       print
+      Bool
+    answer: |-
+      Salah. Apa output dari print(2 + 3)? Jawabannya: 5
+      Benar!
+      Benar!
+      Skor: 2/3
+  explanation: >-
+    __init__ menyimpan kedua nilai ke self.text dan self.answer. Di dalam check, jawaban yang benar dibaca dari self.answer, jadi check hanya butuh satu parameter selain self. Dengan class, data soal dan cara memeriksanya ada di satu tempat.
+  xp: 15
 
 - id: python-l10-q10
   type: case_study
   scenario: >-
-    Rina menjalankan kuisnya untuk pertama kali, dan semuanya berjalan normal. Tetapi saat
-    dijalankan untuk kedua kalinya, programnya berhenti dengan TypeError: can only concatenate str (not "int") to str.
+    Rina menjalankan kuisnya untuk pertama kali, dan semuanya berjalan normal. Tetapi saat dijalankan untuk kedua kalinya, programnya berhenti dengan TypeError: can only concatenate str (not "int") to str.
   code: |
     def load_xp(filename):
         try:
@@ -185,8 +723,164 @@
     - 'Ganti return 0 menjadi return "0"'
   answer: "Ganti return f.read() menjadi return int(f.read())"
   explanation: >-
-    Saat pertama kali, file belum ada, jadi load_xp mengembalikan angka 0. Saat kedua kali,
-    load_xp mengembalikan teks "50" dari file, dan "50" + 50 menyebabkan TypeError. int() mengubah
-    teks itu menjadi angka. f.write(xp) gagal karena write butuh teks, mode "a" tidak mengubah
-    hasil f.read() yang tetap teks, dan return "0" justru membuat error sejak pertama kali.
+    Saat pertama kali, file belum ada, jadi load_xp mengembalikan angka 0. Saat kedua kali, load_xp mengembalikan teks "50" dari file, dan "50" + 50 menyebabkan TypeError. int() mengubah teks itu menjadi angka. f.write(xp) gagal karena write butuh teks, mode "a" tidak mengubah hasil f.read() yang tetap teks, dan return "0" justru membuat error sejak pertama kali.
+  xp: 15
+
+- id: python-l10-q20
+  type: write_code
+  prompt: Semua fungsi kuis sudah tersedia, dan kode awal menyimpan XP dari permainan sebelumnya ke progress.txt. Tulis alur programnya. Muat XP dari file, jalankan kuis, hitung XP yang didapat, tambahkan ke total, simpan lagi, lalu tampilkan hasilnya seperti di bawah. Tampilkan Selamat, kamu naik level! hanya jika levelnya naik.
+  code: |
+    PROGRESS_FILE = "progress.txt"
+    XP_PER_CORRECT = 10
+    BONUS_ALL_CORRECT = 20
+
+
+    def check_answer(user_answer, correct_answer):
+        return user_answer.strip().lower() == correct_answer.lower()
+
+
+    def calculate_xp(score, total):
+        xp = score * XP_PER_CORRECT
+        if score == total:
+            xp += BONUS_ALL_CORRECT
+        return xp
+
+
+    def get_level(xp):
+        return xp // 100 + 1
+
+
+    def run_quiz(questions):
+        score = 0
+        for q in questions:
+            if check_answer(input(), q["answer"]):
+                print("Benar!")
+                score += 1
+            else:
+                print("Salah. Jawabannya:", q["answer"])
+        return score
+
+
+    def load_xp(filename):
+        try:
+            with open(filename) as f:
+                return int(f.read())
+        except FileNotFoundError:
+            return 0
+
+
+    def save_xp(filename, xp):
+        with open(filename, "w") as f:
+            f.write(str(xp))
+
+
+    questions = [
+        {"question": "Apa output dari print(2 + 3)?", "answer": "5"},
+        {"question": "Fungsi untuk menampilkan teks di Python?", "answer": "print"},
+        {"question": "Tipe data untuk True dan False?", "answer": "bool"},
+    ]
+
+    save_xp(PROGRESS_FILE, int(input()))
+
+    # Tulis kodemu di sini
+
+    print("Isi progress.txt:", load_xp(PROGRESS_FILE))
+  input: |-
+    80
+    5
+    print
+    bool
+  answer: |-
+    XP kamu sekarang: 80 (Level 1)
+    Benar!
+    Benar!
+    Benar!
+    Skor: 3/3, XP didapat: 50
+    Total XP: 130 (Level 2)
+    Selamat, kamu naik level!
+    Isi progress.txt: 130
+  solution: |
+    PROGRESS_FILE = "progress.txt"
+    XP_PER_CORRECT = 10
+    BONUS_ALL_CORRECT = 20
+
+
+    def check_answer(user_answer, correct_answer):
+        return user_answer.strip().lower() == correct_answer.lower()
+
+
+    def calculate_xp(score, total):
+        xp = score * XP_PER_CORRECT
+        if score == total:
+            xp += BONUS_ALL_CORRECT
+        return xp
+
+
+    def get_level(xp):
+        return xp // 100 + 1
+
+
+    def run_quiz(questions):
+        score = 0
+        for q in questions:
+            if check_answer(input(), q["answer"]):
+                print("Benar!")
+                score += 1
+            else:
+                print("Salah. Jawabannya:", q["answer"])
+        return score
+
+
+    def load_xp(filename):
+        try:
+            with open(filename) as f:
+                return int(f.read())
+        except FileNotFoundError:
+            return 0
+
+
+    def save_xp(filename, xp):
+        with open(filename, "w") as f:
+            f.write(str(xp))
+
+
+    questions = [
+        {"question": "Apa output dari print(2 + 3)?", "answer": "5"},
+        {"question": "Fungsi untuk menampilkan teks di Python?", "answer": "print"},
+        {"question": "Tipe data untuk True dan False?", "answer": "bool"},
+    ]
+
+    save_xp(PROGRESS_FILE, int(input()))
+
+    total_xp = load_xp(PROGRESS_FILE)
+    old_level = get_level(total_xp)
+    print(f"XP kamu sekarang: {total_xp} (Level {old_level})")
+
+    score = run_quiz(questions)
+    earned = calculate_xp(score, len(questions))
+    total_xp += earned
+    save_xp(PROGRESS_FILE, total_xp)
+
+    print(f"Skor: {score}/{len(questions)}, XP didapat: {earned}")
+    print(f"Total XP: {total_xp} (Level {get_level(total_xp)})")
+    if get_level(total_xp) > old_level:
+        print("Selamat, kamu naik level!")
+
+    print("Isi progress.txt:", load_xp(PROGRESS_FILE))
+  check:
+    input: |-
+      120
+      5
+      PRINT
+      int
+    answer: |-
+      XP kamu sekarang: 120 (Level 2)
+      Benar!
+      Benar!
+      Salah. Jawabannya: bool
+      Skor: 2/3, XP didapat: 20
+      Total XP: 140 (Level 2)
+      Isi progress.txt: 140
+  explanation: >-
+    Urutannya penting. Simpan level lama sebelum kuis, lalu tambahkan XP yang didapat ke total_xp sebelum menyimpannya. Jika save_xp dipanggil sebelum total_xp += earned, file-nya masih berisi XP lama, jadi XP dari kuis ini hilang saat program dijalankan lagi.
   xp: 15

@@ -29,8 +29,18 @@ class PistonTest extends TestCase
         Http::assertSent(fn (Request $request) => $request->url() === 'http://piston.test/api/v2/execute'
             && $request['language'] === 'java'
             && $request['files'] === [['name' => 'Main.java', 'content' => 'class Main {}']]
+            && $request['stdin'] === ''
             && $request['run_timeout'] === 3000
             && ! $request->hasHeader('Authorization'));
+    }
+
+    public function test_sends_the_input_the_program_reads_with_plain_line_breaks(): void
+    {
+        Http::fake(['piston.test/*' => Http::response(['run' => $this->pistonStage("Halo, Budi!\n")])]);
+
+        app(Piston::class)->run('python', 'print("Halo, " + input() + "!")', "Budi\r\n20");
+
+        Http::assertSent(fn (Request $request) => $request['stdin'] === "Budi\n20");
     }
 
     public function test_sends_the_token_when_the_server_needs_one(): void
@@ -74,6 +84,16 @@ class PistonTest extends TestCase
 
         $this->assertSame("Skor:\n", $run->output);
         $this->assertSame('TypeError: can only concatenate str', $run->error);
+    }
+
+    public function test_a_java_file_that_starts_with_another_class_says_to_put_main_first(): void
+    {
+        Http::fake(['piston.test/*' => Http::response(['run' => $this->pistonStage('', 'RE', "error: can't find main(String[]) method in class: Player\n")])]);
+
+        $error = app(Piston::class)->run('java', "class Player {}\n\npublic class Main {}")->error;
+
+        $this->assertStringContainsString('class pertama di file, yaitu Player', $error);
+        $this->assertStringContainsString('Tulis public class Main, yang berisi main, paling atas', $error);
     }
 
     public function test_a_program_that_runs_too_long_is_stopped_with_a_message(): void

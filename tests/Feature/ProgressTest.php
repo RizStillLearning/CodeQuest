@@ -51,7 +51,7 @@ class ProgressTest extends TestCase
             ->assertSeeInOrder(['is-lesson is-open is-done', '(selesai)', 'Pengenalan Pemrograman'], false)
             ->assertSeeInOrder(['is-lesson is-open is-current', 'Lanjutkan', 'Variabel'], false)
             ->assertSeeInOrder(['is-lesson is-locked', '(terkunci)', 'Tipe Data'], false)
-            ->assertSee('1 dari 4 langkah selesai')
+            ->assertSee('1 dari 6 langkah selesai')
             ->assertSee('Lanjutkan Level 1')
             ->assertSee('class="is-progress"', false);
     }

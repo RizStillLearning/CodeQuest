@@ -8,14 +8,84 @@
     - "Agar program berjalan lebih cepat"
   answer: "Agar spasi tambahan dan perbedaan huruf besar atau kecil tidak membuat jawaban yang benar dianggap salah"
   explanation: >-
-    Pengguna sering mengetik spasi atau huruf kapital tanpa sengaja. trim() membuang spasinya,
-    dan equalsIgnoreCase membandingkan isi teks tanpa peduli huruf besar atau kecil.
+    Pengguna sering mengetik spasi atau huruf kapital tanpa sengaja. trim() membuang spasinya, dan equalsIgnoreCase membandingkan isi teks tanpa peduli huruf besar atau kecil.
   xp: 5
 
-- id: java-l10-q02
-  type: predict_output
-  prompt: Apa output dari kode ini?
+- id: java-l10-q11
+  type: write_code
+  prompt: Lengkapi class Question dengan method check(String userAnswer) yang mengembalikan true jika jawaban pemain sama dengan answer, tanpa memedulikan huruf besar atau kecil dan spasi di awal atau akhir jawaban.
   code: |
+    import java.util.ArrayList;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            ArrayList<Question> questions = new ArrayList<>();
+            questions.add(new Question("Apa output dari System.out.println(2 + 3)?", "5"));
+            questions.add(new Question("Method untuk menampilkan teks lalu pindah baris?", "println"));
+            questions.add(new Question("Tipe data untuk true dan false?", "boolean"));
+
+            int score = 0;
+            for (int i = 0; i < questions.size(); i++) {
+                Question q = questions.get(i);
+                if (q.check(input.nextLine())) {
+                    System.out.println("Soal " + (i + 1) + ": Benar");
+                    score++;
+                } else {
+                    System.out.println("Soal " + (i + 1) + ": Salah, jawabannya " + q.answer);
+                }
+            }
+            System.out.println("Skor: " + score + "/" + questions.size());
+        }
+    }
+
+    class Question {
+        String text;
+        String answer;
+
+        Question(String text, String answer) {
+            this.text = text;
+            this.answer = answer;
+        }
+
+        // Tulis method check di sini
+    }
+  input: |-
+    5
+      PRINTLN
+    int
+  answer: |-
+    Soal 1: Benar
+    Soal 2: Benar
+    Soal 3: Salah, jawabannya boolean
+    Skor: 2/3
+  solution: |
+    import java.util.ArrayList;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            ArrayList<Question> questions = new ArrayList<>();
+            questions.add(new Question("Apa output dari System.out.println(2 + 3)?", "5"));
+            questions.add(new Question("Method untuk menampilkan teks lalu pindah baris?", "println"));
+            questions.add(new Question("Tipe data untuk true dan false?", "boolean"));
+
+            int score = 0;
+            for (int i = 0; i < questions.size(); i++) {
+                Question q = questions.get(i);
+                if (q.check(input.nextLine())) {
+                    System.out.println("Soal " + (i + 1) + ": Benar");
+                    score++;
+                } else {
+                    System.out.println("Soal " + (i + 1) + ": Salah, jawabannya " + q.answer);
+                }
+            }
+            System.out.println("Skor: " + score + "/" + questions.size());
+        }
+    }
+
     class Question {
         String text;
         String answer;
@@ -29,7 +99,24 @@
             return userAnswer.trim().equalsIgnoreCase(answer);
         }
     }
+  check:
+    input: |-
+      6
+       Println
+      BOOLEAN
+    answer: |-
+      Soal 1: Salah, jawabannya 5
+      Soal 2: Benar
+      Soal 3: Benar
+      Skor: 2/3
+  explanation: >-
+    trim() membuang spasi di awal dan akhir, dan equalsIgnoreCase membandingkan dua String tanpa memedulikan huruf besar atau kecil, jadi "  PRINTLN" dianggap sama dengan println. Jangan bandingkan String dengan ==, karena == memeriksa apakah keduanya object yang sama, bukan isinya.
+  xp: 15
 
+- id: java-l10-q02
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
     public class Main {
         public static void main(String[] args) {
             Question q = new Question("Tipe data untuk true dan false?", "boolean");
@@ -37,13 +124,93 @@
             System.out.println(q.check("bool"));
         }
     }
+
+    class Question {
+        String text;
+        String answer;
+
+        Question(String text, String answer) {
+            this.text = text;
+            this.answer = answer;
+        }
+
+        boolean check(String userAnswer) {
+            return userAnswer.trim().equalsIgnoreCase(answer);
+        }
+    }
   answer: |-
     true
     false
   explanation: >-
-    "  Boolean " di-trim menjadi "Boolean", dan equalsIgnoreCase menganggapnya sama dengan
-    "boolean". "bool" tetap berbeda dari "boolean".
+    "  Boolean " di-trim menjadi "Boolean", dan equalsIgnoreCase menganggapnya sama dengan "boolean". "bool" tetap berbeda dari "boolean".
   xp: 10
+
+- id: java-l10-q12
+  type: write_code
+  prompt: Tulis konstanta XP_PER_CORRECT bernilai 10 dan BONUS_ALL_CORRECT bernilai 20, lalu method static calculateXp(int score, int total). Setiap jawaban benar memberi XP_PER_CORRECT, dan BONUS_ALL_CORRECT ditambahkan jika semua jawaban benar. Program ini membaca banyaknya soal, lalu skor dari beberapa percobaan.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        // Tulis konstanta dan method calculateXp di sini
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int total = input.nextInt();
+            int count = input.nextInt();
+            for (int i = 0; i < count; i++) {
+                int score = input.nextInt();
+                System.out.println("Skor " + score + "/" + total + ": " + calculateXp(score, total) + " XP");
+            }
+        }
+    }
+  input: |-
+    3
+    3
+    3
+    2
+    0
+  answer: |-
+    Skor 3/3: 50 XP
+    Skor 2/3: 20 XP
+    Skor 0/3: 0 XP
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        static final int XP_PER_CORRECT = 10;
+        static final int BONUS_ALL_CORRECT = 20;
+
+        static int calculateXp(int score, int total) {
+            int xp = score * XP_PER_CORRECT;
+            if (score == total) {
+                xp += BONUS_ALL_CORRECT;
+            }
+            return xp;
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int total = input.nextInt();
+            int count = input.nextInt();
+            for (int i = 0; i < count; i++) {
+                int score = input.nextInt();
+                System.out.println("Skor " + score + "/" + total + ": " + calculateXp(score, total) + " XP");
+            }
+        }
+    }
+  check:
+    input: |-
+      5
+      2
+      5
+      4
+    answer: |-
+      Skor 5/5: 70 XP
+      Skor 4/5: 40 XP
+  explanation: >-
+    Tulis konstantanya di dalam class Main, di luar main, dengan static final int, agar bisa dipakai oleh calculateXp. final membuat nilainya tidak bisa diubah lagi. Semua benar berarti score == total, jadi bonusnya hanya ditambahkan di dalam if itu.
+  xp: 15
 
 - id: java-l10-q03
   type: fill_in
@@ -62,9 +229,125 @@
     }
   answer: "=="
   explanation: >-
-    Semua jawaban benar artinya skor sama dengan jumlah soal, jadi kondisinya score == total.
-    Kode ini menampilkan 50.
+    Semua jawaban benar artinya skor sama dengan jumlah soal, jadi kondisinya score == total. Kode ini menampilkan 50.
   xp: 10
+
+- id: java-l10-q13
+  type: write_code
+  prompt: Lengkapi class Player dengan method getLevel(). Levelnya dimulai dari 1, dan naik satu setiap 100 XP. Lalu, di main, baca XP dari setiap kuis, tambahkan ke pemain dengan addXp, dan tampilkan XP dan levelnya. Jika levelnya naik, tampilkan juga Naik ke Level, diikuti level barunya dan tanda seru, seperti di bawah.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            Player player = new Player(input.nextLine(), Integer.parseInt(input.nextLine()));
+            int count = Integer.parseInt(input.nextLine());
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+
+    class Player {
+        private String name;
+        private int xp;
+
+        Player(String name, int xp) {
+            this.name = name;
+            this.xp = xp;
+        }
+
+        void addXp(int amount) {
+            if (amount > 0) {
+                xp += amount;
+            }
+        }
+
+        String getName() {
+            return name;
+        }
+
+        int getXp() {
+            return xp;
+        }
+
+        // Tulis method getLevel di sini
+    }
+  input: |-
+    Budi
+    80
+    3
+    50
+    30
+    120
+  answer: |-
+    Budi: 130 XP (Level 2)
+    Naik ke Level 2!
+    Budi: 160 XP (Level 2)
+    Budi: 280 XP (Level 3)
+    Naik ke Level 3!
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            Player player = new Player(input.nextLine(), Integer.parseInt(input.nextLine()));
+            int count = Integer.parseInt(input.nextLine());
+
+            for (int i = 0; i < count; i++) {
+                int earned = Integer.parseInt(input.nextLine());
+                int oldLevel = player.getLevel();
+                player.addXp(earned);
+                System.out.println(player.getName() + ": " + player.getXp() + " XP (Level " + player.getLevel() + ")");
+                if (player.getLevel() > oldLevel) {
+                    System.out.println("Naik ke Level " + player.getLevel() + "!");
+                }
+            }
+        }
+    }
+
+    class Player {
+        private String name;
+        private int xp;
+
+        Player(String name, int xp) {
+            this.name = name;
+            this.xp = xp;
+        }
+
+        void addXp(int amount) {
+            if (amount > 0) {
+                xp += amount;
+            }
+        }
+
+        String getName() {
+            return name;
+        }
+
+        int getXp() {
+            return xp;
+        }
+
+        int getLevel() {
+            return xp / 100 + 1;
+        }
+    }
+  check:
+    input: |-
+      Siti
+      0
+      2
+      100
+      99
+    answer: |-
+      Siti: 100 XP (Level 2)
+      Naik ke Level 2!
+      Siti: 199 XP (Level 2)
+  explanation: >-
+    xp / 100 adalah pembagian int, jadi 0 sampai 99 XP memberi Level 1, dan 100 sampai 199 XP memberi Level 2. Untuk tahu levelnya naik atau tidak, simpan level lama sebelum addXp, lalu bandingkan dengan getLevel() sesudahnya.
+  xp: 15
 
 - id: java-l10-q04
   type: predict_output
@@ -89,6 +372,76 @@
     3 dari 3 benar: 30 + bonus 20 = 50. 2 dari 3 benar: 20, tanpa bonus.
   xp: 10
 
+- id: java-l10-q14
+  type: write_code
+  prompt: Tulis method static loadXp(String filename) yang membaca XP dari file dan mengembalikannya sebagai int. Jika file-nya belum ada, hasilnya 0. Kode di main menyimpan XP Budi ke budi.txt, lalu menambahkan 50 XP dari kuis untuk Budi dan Siti. Siti belum pernah bermain, jadi siti.txt belum ada.
+  code: |
+    import java.io.IOException;
+    import java.nio.file.Files;
+    import java.nio.file.Path;
+    import java.util.Scanner;
+
+    public class Main {
+        static void saveXp(String filename, int xp) {
+            try {
+                Files.writeString(Path.of(filename), String.valueOf(xp));
+            } catch (IOException e) {
+                System.out.println("Gagal menyimpan progres");
+            }
+        }
+
+        // Tulis method loadXp di sini
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            saveXp("budi.txt", input.nextInt());
+            System.out.println("Budi: " + (loadXp("budi.txt") + 50) + " XP");
+            System.out.println("Siti: " + (loadXp("siti.txt") + 50) + " XP");
+        }
+    }
+  input: "70"
+  answer: |-
+    Budi: 120 XP
+    Siti: 50 XP
+  solution: |
+    import java.io.IOException;
+    import java.nio.file.Files;
+    import java.nio.file.Path;
+    import java.util.Scanner;
+
+    public class Main {
+        static void saveXp(String filename, int xp) {
+            try {
+                Files.writeString(Path.of(filename), String.valueOf(xp));
+            } catch (IOException e) {
+                System.out.println("Gagal menyimpan progres");
+            }
+        }
+
+        static int loadXp(String filename) {
+            try {
+                return Integer.parseInt(Files.readString(Path.of(filename)).trim());
+            } catch (IOException e) {
+                return 0;
+            }
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            saveXp("budi.txt", input.nextInt());
+            System.out.println("Budi: " + (loadXp("budi.txt") + 50) + " XP");
+            System.out.println("Siti: " + (loadXp("siti.txt") + 50) + " XP");
+        }
+    }
+  check:
+    input: "35"
+    answer: |-
+      Budi: 85 XP
+      Siti: 50 XP
+  explanation: >-
+    Files.readString membaca isi file sebagai String, jadi ubah dengan Integer.parseInt. Membaca siti.txt yang belum ada melempar IOException, dan Java mewajibkan exception itu ditangani, jadi tulis di dalam try dan kembalikan 0 di catch. Tanpa catch untuk IOException, kodenya tidak bisa dijalankan.
+  xp: 15
+
 - id: java-l10-q05
   type: multiple_choice
   prompt: Mengapa field xp di class Player dibuat private?
@@ -99,14 +452,103 @@
     - "Agar XP otomatis tersimpan ke file"
   answer: "Agar XP hanya bisa diubah lewat addXp, yang menolak jumlah negatif"
   explanation: >-
-    Dengan private, kode di luar class tidak bisa menulis player.xp = 999. XP tetap bisa
-    dibaca lewat getXp(), tetapi hanya bisa bertambah lewat aturan di addXp.
+    Dengan private, kode di luar class tidak bisa menulis player.xp = 999. XP tetap bisa dibaca lewat getXp(), tetapi hanya bisa bertambah lewat aturan di addXp.
   xp: 5
+
+- id: java-l10-q15
+  type: write_code
+  prompt: Tulis method static saveXp(String filename, int xp) yang menyimpan XP ke file, menggantikan isi lamanya. Jika gagal, tampilkan Gagal menyimpan progres. Kode di main menyimpan total XP setelah setiap kuis, lalu memuatnya lagi.
+  code: |
+    import java.io.IOException;
+    import java.nio.file.Files;
+    import java.nio.file.Path;
+    import java.util.Scanner;
+
+    public class Main {
+        static int loadXp(String filename) {
+            try {
+                return Integer.parseInt(Files.readString(Path.of(filename)).trim());
+            } catch (IOException e) {
+                return 0;
+            }
+        }
+
+        // Tulis method saveXp di sini
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int totalXp = loadXp("progress.txt");
+            int count = input.nextInt();
+            for (int i = 0; i < count; i++) {
+                totalXp += input.nextInt();
+                saveXp("progress.txt", totalXp);
+            }
+            System.out.println("Tersimpan: " + loadXp("progress.txt") + " XP");
+        }
+    }
+  input: |-
+    3
+    50
+    30
+    40
+  answer: "Tersimpan: 120 XP"
+  solution: |
+    import java.io.IOException;
+    import java.nio.file.Files;
+    import java.nio.file.Path;
+    import java.util.Scanner;
+
+    public class Main {
+        static int loadXp(String filename) {
+            try {
+                return Integer.parseInt(Files.readString(Path.of(filename)).trim());
+            } catch (IOException e) {
+                return 0;
+            }
+        }
+
+        static void saveXp(String filename, int xp) {
+            try {
+                Files.writeString(Path.of(filename), String.valueOf(xp));
+            } catch (IOException e) {
+                System.out.println("Gagal menyimpan progres");
+            }
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int totalXp = loadXp("progress.txt");
+            int count = input.nextInt();
+            for (int i = 0; i < count; i++) {
+                totalXp += input.nextInt();
+                saveXp("progress.txt", totalXp);
+            }
+            System.out.println("Tersimpan: " + loadXp("progress.txt") + " XP");
+        }
+    }
+  check:
+    input: |-
+      2
+      10
+      25
+    answer: "Tersimpan: 35 XP"
+  explanation: >-
+    Files.writeString(Path.of(filename), String.valueOf(xp)) menulis teks ke file dan mengganti isi lamanya, jadi yang tersisa hanya total terakhir. writeString hanya menerima teks, jadi angkanya diubah dulu dengan String.valueOf. Seperti readString, writeString wajib ditulis di dalam try dengan catch untuk IOException.
+  xp: 15
 
 - id: java-l10-q06
   type: predict_output
   prompt: Apa output dari kode ini?
   code: |
+    public class Main {
+        public static void main(String[] args) {
+            System.out.println(new Player(0).getLevel());
+            System.out.println(new Player(99).getLevel());
+            System.out.println(new Player(100).getLevel());
+            System.out.println(new Player(250).getLevel());
+        }
+    }
+
     class Player {
         private int xp;
 
@@ -118,24 +560,137 @@
             return xp / 100 + 1;
         }
     }
-
-    public class Main {
-        public static void main(String[] args) {
-            System.out.println(new Player(0).getLevel());
-            System.out.println(new Player(99).getLevel());
-            System.out.println(new Player(100).getLevel());
-            System.out.println(new Player(250).getLevel());
-        }
-    }
   answer: |-
     1
     1
     2
     3
   explanation: >-
-    xp dan 100 sama-sama int, jadi pembagiannya membuang desimal. 0 / 100 dan 99 / 100
-    sama-sama 0, jadi levelnya 1. 100 / 100 = 1, jadi level 2, dan 250 / 100 = 2, jadi level 3.
+    xp dan 100 sama-sama int, jadi pembagiannya membuang desimal. 0 / 100 dan 99 / 100 sama-sama 0, jadi levelnya 1. 100 / 100 = 1, jadi level 2, dan 250 / 100 = 2, jadi level 3.
   xp: 10
+
+- id: java-l10-q16
+  type: write_code
+  prompt: Tulis method static runQuiz(ArrayList<Question> questions, Scanner input) yang membaca satu jawaban untuk setiap soal dengan input.nextLine(), tanpa menampilkan pertanyaannya. Periksa jawabannya dengan check, tampilkan Benar! atau pesan salah seperti di bawah, lalu kembalikan skornya.
+  code: |
+    import java.util.ArrayList;
+    import java.util.Scanner;
+
+    public class Main {
+        static final int XP_PER_CORRECT = 10;
+        static final int BONUS_ALL_CORRECT = 20;
+
+        static int calculateXp(int score, int total) {
+            int xp = score * XP_PER_CORRECT;
+            if (score == total) {
+                xp += BONUS_ALL_CORRECT;
+            }
+            return xp;
+        }
+
+        // Tulis method runQuiz di sini
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            ArrayList<Question> questions = new ArrayList<>();
+            questions.add(new Question("Apa output dari System.out.println(2 + 3)?", "5"));
+            questions.add(new Question("Method untuk menampilkan teks lalu pindah baris?", "println"));
+            questions.add(new Question("Tipe data untuk true dan false?", "boolean"));
+
+            int score = runQuiz(questions, input);
+            System.out.println("Skor: " + score + "/" + questions.size() + ", XP didapat: " + calculateXp(score, questions.size()));
+        }
+    }
+
+    class Question {
+        String text;
+        String answer;
+
+        Question(String text, String answer) {
+            this.text = text;
+            this.answer = answer;
+        }
+
+        boolean check(String userAnswer) {
+            return userAnswer.trim().equalsIgnoreCase(answer);
+        }
+    }
+  input: |-
+    5
+    PRINTLN
+    int
+  answer: |-
+    Benar!
+    Benar!
+    Salah. Jawabannya: boolean
+    Skor: 2/3, XP didapat: 20
+  solution: |
+    import java.util.ArrayList;
+    import java.util.Scanner;
+
+    public class Main {
+        static final int XP_PER_CORRECT = 10;
+        static final int BONUS_ALL_CORRECT = 20;
+
+        static int calculateXp(int score, int total) {
+            int xp = score * XP_PER_CORRECT;
+            if (score == total) {
+                xp += BONUS_ALL_CORRECT;
+            }
+            return xp;
+        }
+
+        static int runQuiz(ArrayList<Question> questions, Scanner input) {
+            int score = 0;
+            for (Question q : questions) {
+                if (q.check(input.nextLine())) {
+                    System.out.println("Benar!");
+                    score++;
+                } else {
+                    System.out.println("Salah. Jawabannya: " + q.answer);
+                }
+            }
+            return score;
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            ArrayList<Question> questions = new ArrayList<>();
+            questions.add(new Question("Apa output dari System.out.println(2 + 3)?", "5"));
+            questions.add(new Question("Method untuk menampilkan teks lalu pindah baris?", "println"));
+            questions.add(new Question("Tipe data untuk true dan false?", "boolean"));
+
+            int score = runQuiz(questions, input);
+            System.out.println("Skor: " + score + "/" + questions.size() + ", XP didapat: " + calculateXp(score, questions.size()));
+        }
+    }
+
+    class Question {
+        String text;
+        String answer;
+
+        Question(String text, String answer) {
+            this.text = text;
+            this.answer = answer;
+        }
+
+        boolean check(String userAnswer) {
+            return userAnswer.trim().equalsIgnoreCase(answer);
+        }
+    }
+  check:
+    input: |-
+      4
+      println
+      BOOLEAN
+    answer: |-
+      Salah. Jawabannya: 5
+      Benar!
+      Benar!
+      Skor: 2/3, XP didapat: 20
+  explanation: >-
+    runQuiz menerima Scanner dari main sebagai parameter, agar seluruh program memakai satu Scanner yang sama. score bertambah 1 setiap jawaban benar, dan return score ditulis setelah perulangan, agar semua soal ditanyakan dulu.
+  xp: 15
 
 - id: java-l10-q07
   type: predict_output
@@ -166,9 +721,101 @@
     0
     70
   explanation: >-
-    Saat pertama dimuat, test.txt belum ada, jadi readString melempar IOException dan loadXp
-    mengembalikan 0. Setelah saveXp menulis 70, loadXp membacanya kembali.
+    Saat pertama dimuat, test.txt belum ada, jadi readString melempar IOException dan loadXp mengembalikan 0. Setelah saveXp menulis 70, loadXp membacanya kembali.
   xp: 10
+
+- id: java-l10-q17
+  type: write_code
+  prompt: Simpan XP beberapa pemain dalam satu HashMap. Tulis method static addResult(HashMap<String, Integer> xp, String name, int earned) yang menambahkan XP dari satu kuis ke total XP pemain itu. Pemain yang baru pertama kali bermain dimulai dari 0 XP.
+  code: |
+    import java.util.HashMap;
+    import java.util.Scanner;
+
+    public class Main {
+        // Tulis method addResult di sini
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            HashMap<String, Integer> xp = new HashMap<>();
+            int count = Integer.parseInt(input.nextLine());
+            for (int i = 0; i < count; i++) {
+                String name = input.nextLine();
+                int earned = Integer.parseInt(input.nextLine());
+                addResult(xp, name, earned);
+            }
+
+            int queries = Integer.parseInt(input.nextLine());
+            for (int i = 0; i < queries; i++) {
+                String name = input.nextLine();
+                if (xp.containsKey(name)) {
+                    System.out.println(name + ": " + xp.get(name) + " XP (Level " + (xp.get(name) / 100 + 1) + ")");
+                } else {
+                    System.out.println(name + " belum pernah bermain");
+                }
+            }
+        }
+    }
+  input: |-
+    4
+    Budi
+    50
+    Siti
+    30
+    Budi
+    70
+    Rina
+    20
+    3
+    Budi
+    Andi
+    Siti
+  answer: |-
+    Budi: 120 XP (Level 2)
+    Andi belum pernah bermain
+    Siti: 30 XP (Level 1)
+  solution: |
+    import java.util.HashMap;
+    import java.util.Scanner;
+
+    public class Main {
+        static void addResult(HashMap<String, Integer> xp, String name, int earned) {
+            xp.put(name, xp.getOrDefault(name, 0) + earned);
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            HashMap<String, Integer> xp = new HashMap<>();
+            int count = Integer.parseInt(input.nextLine());
+            for (int i = 0; i < count; i++) {
+                String name = input.nextLine();
+                int earned = Integer.parseInt(input.nextLine());
+                addResult(xp, name, earned);
+            }
+
+            int queries = Integer.parseInt(input.nextLine());
+            for (int i = 0; i < queries; i++) {
+                String name = input.nextLine();
+                if (xp.containsKey(name)) {
+                    System.out.println(name + ": " + xp.get(name) + " XP (Level " + (xp.get(name) / 100 + 1) + ")");
+                } else {
+                    System.out.println(name + " belum pernah bermain");
+                }
+            }
+        }
+    }
+  check:
+    input: |-
+      2
+      Eko
+      60
+      Eko
+      60
+      1
+      Eko
+    answer: "Eko: 120 XP (Level 2)"
+  explanation: >-
+    getOrDefault(name, 0) mengambil total XP pemain, atau 0 jika namanya belum ada, lalu put menyimpan total yang baru. put(name, earned) saja akan mengganti total lama, jadi XP Budi menjadi 70, bukan 120. get untuk nama yang belum ada menghasilkan null, dan null + earned membuat program berhenti dengan NullPointerException.
+  xp: 15
 
 - id: java-l10-q08
   type: multiple_choice
@@ -180,14 +827,126 @@
     - "File-nya dibuat otomatis"
   answer: "Kodenya tidak bisa di-compile, karena Java mewajibkan IOException ditangani"
   explanation: >-
-    Membaca file bisa gagal, jadi Java mewajibkan IOException ditangani. Tanpa try dan catch,
-    Java menolak kodenya, bahkan sebelum program dijalankan.
+    Membaca file bisa gagal, jadi Java mewajibkan IOException ditangani. Tanpa try dan catch, Java menolak kodenya, bahkan sebelum program dijalankan.
   xp: 5
+
+- id: java-l10-q18
+  type: write_code
+  prompt: Setiap pemain punya file progresnya sendiri, dengan nama pemain itu, misalnya Budi.txt untuk Budi. Tulis method static playQuiz(String name, int earned) yang memuat XP pemain dari file-nya, menambahkan earned, menyimpannya lagi, lalu menampilkan hasilnya seperti di bawah.
+  code: |
+    import java.io.IOException;
+    import java.nio.file.Files;
+    import java.nio.file.Path;
+    import java.util.Scanner;
+
+    public class Main {
+        static int loadXp(String filename) {
+            try {
+                return Integer.parseInt(Files.readString(Path.of(filename)).trim());
+            } catch (IOException e) {
+                return 0;
+            }
+        }
+
+        static void saveXp(String filename, int xp) {
+            try {
+                Files.writeString(Path.of(filename), String.valueOf(xp));
+            } catch (IOException e) {
+                System.out.println("Gagal menyimpan progres");
+            }
+        }
+
+        // Tulis method playQuiz di sini
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            for (int i = 0; i < count; i++) {
+                String name = input.nextLine();
+                int earned = Integer.parseInt(input.nextLine());
+                playQuiz(name, earned);
+            }
+        }
+    }
+  input: |-
+    3
+    Budi
+    50
+    Siti
+    30
+    Budi
+    70
+  answer: |-
+    Budi: 0 + 50 = 50 XP
+    Siti: 0 + 30 = 30 XP
+    Budi: 50 + 70 = 120 XP
+  solution: |
+    import java.io.IOException;
+    import java.nio.file.Files;
+    import java.nio.file.Path;
+    import java.util.Scanner;
+
+    public class Main {
+        static int loadXp(String filename) {
+            try {
+                return Integer.parseInt(Files.readString(Path.of(filename)).trim());
+            } catch (IOException e) {
+                return 0;
+            }
+        }
+
+        static void saveXp(String filename, int xp) {
+            try {
+                Files.writeString(Path.of(filename), String.valueOf(xp));
+            } catch (IOException e) {
+                System.out.println("Gagal menyimpan progres");
+            }
+        }
+
+        static void playQuiz(String name, int earned) {
+            String filename = name + ".txt";
+            int oldXp = loadXp(filename);
+            saveXp(filename, oldXp + earned);
+            System.out.println(name + ": " + oldXp + " + " + earned + " = " + (oldXp + earned) + " XP");
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            for (int i = 0; i < count; i++) {
+                String name = input.nextLine();
+                int earned = Integer.parseInt(input.nextLine());
+                playQuiz(name, earned);
+            }
+        }
+    }
+  check:
+    input: |-
+      2
+      Eko
+      10
+      Eko
+      15
+    answer: |-
+      Eko: 0 + 10 = 10 XP
+      Eko: 10 + 15 = 25 XP
+  explanation: >-
+    Nama file-nya dibuat dengan name + ".txt", jadi setiap pemain membaca dan menulis file-nya sendiri. Saat Budi bermain lagi, loadXp membaca 50 dari Budi.txt, sedangkan Siti memakai Siti.txt. Jika semua pemain memakai progress.txt yang sama, Siti akan melanjutkan XP milik Budi.
+  xp: 15
 
 - id: java-l10-q09
   type: fill_in
   prompt: Lengkapi kode agar XP yang didapat ditambahkan ke pemain.
   code: |
+    public class Main {
+        public static void main(String[] args) {
+            Player player = new Player();
+            int earned = 50;
+            player.____(earned);
+            System.out.println(player.getXp());
+        }
+    }
+
     class Player {
         private int xp;
 
@@ -201,28 +960,161 @@
             return xp;
         }
     }
-
-    public class Main {
-        public static void main(String[] args) {
-            Player player = new Player();
-            int earned = 50;
-            player.____(earned);
-            System.out.println(player.getXp());
-        }
-    }
   answer: "addXp"
   explanation: >-
     xp bersifat private, jadi XP ditambahkan lewat method addXp. Kode ini menampilkan 50.
   xp: 10
 
+- id: java-l10-q19
+  type: write_code
+  prompt: Tulis class MultipleChoiceQuestion yang mewarisi Question, dengan field tambahan options (array String) dan constructor MultipleChoiceQuestion(String text, String[] options, String answer). Pemain menjawab dengan nomor pilihan, dimulai dari 1, jadi override check agar mengembalikan true hanya jika pilihan bernomor itu sama dengan answer. Jika yang diketik bukan angka, atau nomornya tidak ada, hasilnya false.
+  code: |
+    import java.util.ArrayList;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String[] types = {"int", "boolean", "String", "double"};
+            String[] methods = {"print", "println", "printf", "length"};
+            ArrayList<Question> questions = new ArrayList<>();
+            questions.add(new Question("Apa output dari System.out.println(2 + 3)?", "5"));
+            questions.add(new MultipleChoiceQuestion("Tipe data untuk true dan false?", types, "boolean"));
+            questions.add(new MultipleChoiceQuestion("Method untuk menampilkan teks lalu pindah baris?", methods, "println"));
+
+            int score = 0;
+            for (Question q : questions) {
+                if (q.check(input.nextLine())) {
+                    System.out.println("Benar!");
+                    score++;
+                } else {
+                    System.out.println("Salah. Jawabannya: " + q.answer);
+                }
+            }
+            System.out.println("Skor: " + score + "/" + questions.size());
+        }
+    }
+
+    class Question {
+        String text;
+        String answer;
+
+        Question(String text, String answer) {
+            this.text = text;
+            this.answer = answer;
+        }
+
+        boolean check(String userAnswer) {
+            return userAnswer.trim().equalsIgnoreCase(answer);
+        }
+    }
+
+    // Tulis class MultipleChoiceQuestion di sini
+  input: |-
+    5
+    2
+    println
+  answer: |-
+    Benar!
+    Benar!
+    Salah. Jawabannya: println
+    Skor: 2/3
+  solution: |
+    import java.util.ArrayList;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String[] types = {"int", "boolean", "String", "double"};
+            String[] methods = {"print", "println", "printf", "length"};
+            ArrayList<Question> questions = new ArrayList<>();
+            questions.add(new Question("Apa output dari System.out.println(2 + 3)?", "5"));
+            questions.add(new MultipleChoiceQuestion("Tipe data untuk true dan false?", types, "boolean"));
+            questions.add(new MultipleChoiceQuestion("Method untuk menampilkan teks lalu pindah baris?", methods, "println"));
+
+            int score = 0;
+            for (Question q : questions) {
+                if (q.check(input.nextLine())) {
+                    System.out.println("Benar!");
+                    score++;
+                } else {
+                    System.out.println("Salah. Jawabannya: " + q.answer);
+                }
+            }
+            System.out.println("Skor: " + score + "/" + questions.size());
+        }
+    }
+
+    class Question {
+        String text;
+        String answer;
+
+        Question(String text, String answer) {
+            this.text = text;
+            this.answer = answer;
+        }
+
+        boolean check(String userAnswer) {
+            return userAnswer.trim().equalsIgnoreCase(answer);
+        }
+    }
+
+    class MultipleChoiceQuestion extends Question {
+        String[] options;
+
+        MultipleChoiceQuestion(String text, String[] options, String answer) {
+            super(text, answer);
+            this.options = options;
+        }
+
+        @Override
+        boolean check(String userAnswer) {
+            try {
+                int number = Integer.parseInt(userAnswer.trim());
+                if (number < 1 || number > options.length) {
+                    return false;
+                }
+                return options[number - 1].equals(answer);
+            } catch (NumberFormatException e) {
+                return false;
+            }
+        }
+    }
+  check:
+    input: |-
+      5
+      7
+      2
+    answer: |-
+      Benar!
+      Salah. Jawabannya: boolean
+      Benar!
+      Skor: 2/3
+  explanation: >-
+    Pilihan nomor 2 ada di options[1], karena indeks array dimulai dari 0. Integer.parseInt melempar NumberFormatException jika yang diketik bukan angka, dan nomor di luar 1 sampai options.length menyebabkan ArrayIndexOutOfBoundsException, jadi keduanya menghasilkan false lebih dulu. Di perulangan main, Java memakai check milik MultipleChoiceQuestion untuk soal pilihan ganda, dan check milik Question untuk soal biasa.
+  xp: 15
+
 - id: java-l10-q10
   type: case_study
   scenario: >-
-    Siti mengetik println sebagai jawaban, dan jawabannya memang benar. Tetapi programnya
-    tetap menampilkan Salah.
+    Siti mengetik println sebagai jawaban, dan jawabannya memang benar. Tetapi programnya tetap menampilkan Salah.
   input: "println"
   code: |
     import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            Question q = new Question("Method untuk menampilkan teks lalu pindah baris?", "println");
+            System.out.print(q.text + " ");
+            if (q.check(input.nextLine())) {
+                System.out.println("Benar!");
+            } else {
+                System.out.println("Salah");
+            }
+        }
+    }
 
     class Question {
         String text;
@@ -237,19 +1129,6 @@
             return userAnswer == answer;
         }
     }
-
-    public class Main {
-        public static void main(String[] args) {
-            Scanner input = new Scanner(System.in);
-            Question q = new Question("Method untuk menampilkan teks lalu pindah baris?", "println");
-            System.out.print(q.text + " ");
-            if (q.check(input.nextLine())) {
-                System.out.println("Benar!");
-            } else {
-                System.out.println("Salah");
-            }
-        }
-    }
   prompt: Bagaimana cara memperbaiki method check?
   options:
     - "Ganti isinya menjadi return userAnswer.trim().equalsIgnoreCase(answer);"
@@ -258,8 +1137,267 @@
     - "Ganti isinya menjadi return userAnswer.length() == answer.length();"
   answer: "Ganti isinya menjadi return userAnswer.trim().equalsIgnoreCase(answer);"
   explanation: >-
-    == memeriksa apakah dua String adalah object yang sama, bukan apakah isinya sama. Teks dari
-    Scanner selalu object baru, jadi hasilnya false. equalsIgnoreCase membandingkan isinya.
-    trim() tetap memakai ==, return userAnswer = answer; tidak bisa dijalankan, dan
-    membandingkan panjang teks akan menganggap jawaban salah seperti printf! sebagai benar.
+    == memeriksa apakah dua String adalah object yang sama, bukan apakah isinya sama. Teks dari Scanner selalu object baru, jadi hasilnya false. equalsIgnoreCase membandingkan isinya. trim() tetap memakai ==, return userAnswer = answer; tidak bisa dijalankan, dan membandingkan panjang teks akan menganggap jawaban salah seperti printf! sebagai benar.
+  xp: 15
+
+- id: java-l10-q20
+  type: write_code
+  prompt: Semua method dan class kuis sudah tersedia, dan kode awal menyimpan XP dari permainan sebelumnya ke progress.txt. Tulis alur programnya di main. Muat XP pemain dari file, jalankan kuis, hitung XP yang didapat, tambahkan ke pemain, simpan lagi, lalu tampilkan hasilnya seperti di bawah. Tampilkan Selamat, kamu naik level! hanya jika levelnya naik.
+  code: |
+    import java.io.IOException;
+    import java.nio.file.Files;
+    import java.nio.file.Path;
+    import java.util.ArrayList;
+    import java.util.Scanner;
+
+    public class Main {
+        static final String PROGRESS_FILE = "progress.txt";
+        static final int XP_PER_CORRECT = 10;
+        static final int BONUS_ALL_CORRECT = 20;
+
+        static int calculateXp(int score, int total) {
+            int xp = score * XP_PER_CORRECT;
+            if (score == total) {
+                xp += BONUS_ALL_CORRECT;
+            }
+            return xp;
+        }
+
+        static int runQuiz(ArrayList<Question> questions, Scanner input) {
+            int score = 0;
+            for (Question q : questions) {
+                if (q.check(input.nextLine())) {
+                    System.out.println("Benar!");
+                    score++;
+                } else {
+                    System.out.println("Salah. Jawabannya: " + q.answer);
+                }
+            }
+            return score;
+        }
+
+        static int loadXp(String filename) {
+            try {
+                return Integer.parseInt(Files.readString(Path.of(filename)).trim());
+            } catch (IOException e) {
+                return 0;
+            }
+        }
+
+        static void saveXp(String filename, int xp) {
+            try {
+                Files.writeString(Path.of(filename), String.valueOf(xp));
+            } catch (IOException e) {
+                System.out.println("Gagal menyimpan progres");
+            }
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            ArrayList<Question> questions = new ArrayList<>();
+            questions.add(new Question("Apa output dari System.out.println(2 + 3)?", "5"));
+            questions.add(new Question("Method untuk menampilkan teks lalu pindah baris?", "println"));
+            questions.add(new Question("Tipe data untuk true dan false?", "boolean"));
+
+            String name = input.nextLine();
+            saveXp(PROGRESS_FILE, Integer.parseInt(input.nextLine()));
+
+            // Tulis kodemu di sini
+
+            System.out.println("Isi progress.txt: " + loadXp(PROGRESS_FILE));
+        }
+    }
+
+    class Question {
+        String text;
+        String answer;
+
+        Question(String text, String answer) {
+            this.text = text;
+            this.answer = answer;
+        }
+
+        boolean check(String userAnswer) {
+            return userAnswer.trim().equalsIgnoreCase(answer);
+        }
+    }
+
+    class Player {
+        private String name;
+        private int xp;
+
+        Player(String name, int xp) {
+            this.name = name;
+            this.xp = xp;
+        }
+
+        void addXp(int amount) {
+            if (amount > 0) {
+                xp += amount;
+            }
+        }
+
+        String getName() {
+            return name;
+        }
+
+        int getXp() {
+            return xp;
+        }
+
+        int getLevel() {
+            return xp / 100 + 1;
+        }
+    }
+  input: |-
+    Budi
+    80
+    5
+    println
+    boolean
+  answer: |-
+    XP kamu sekarang: 80 (Level 1)
+    Benar!
+    Benar!
+    Benar!
+    Budi mendapat 50 XP
+    Total XP: 130 (Level 2)
+    Selamat, kamu naik level!
+    Isi progress.txt: 130
+  solution: |
+    import java.io.IOException;
+    import java.nio.file.Files;
+    import java.nio.file.Path;
+    import java.util.ArrayList;
+    import java.util.Scanner;
+
+    public class Main {
+        static final String PROGRESS_FILE = "progress.txt";
+        static final int XP_PER_CORRECT = 10;
+        static final int BONUS_ALL_CORRECT = 20;
+
+        static int calculateXp(int score, int total) {
+            int xp = score * XP_PER_CORRECT;
+            if (score == total) {
+                xp += BONUS_ALL_CORRECT;
+            }
+            return xp;
+        }
+
+        static int runQuiz(ArrayList<Question> questions, Scanner input) {
+            int score = 0;
+            for (Question q : questions) {
+                if (q.check(input.nextLine())) {
+                    System.out.println("Benar!");
+                    score++;
+                } else {
+                    System.out.println("Salah. Jawabannya: " + q.answer);
+                }
+            }
+            return score;
+        }
+
+        static int loadXp(String filename) {
+            try {
+                return Integer.parseInt(Files.readString(Path.of(filename)).trim());
+            } catch (IOException e) {
+                return 0;
+            }
+        }
+
+        static void saveXp(String filename, int xp) {
+            try {
+                Files.writeString(Path.of(filename), String.valueOf(xp));
+            } catch (IOException e) {
+                System.out.println("Gagal menyimpan progres");
+            }
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            ArrayList<Question> questions = new ArrayList<>();
+            questions.add(new Question("Apa output dari System.out.println(2 + 3)?", "5"));
+            questions.add(new Question("Method untuk menampilkan teks lalu pindah baris?", "println"));
+            questions.add(new Question("Tipe data untuk true dan false?", "boolean"));
+
+            String name = input.nextLine();
+            saveXp(PROGRESS_FILE, Integer.parseInt(input.nextLine()));
+
+            Player player = new Player(name, loadXp(PROGRESS_FILE));
+            int oldLevel = player.getLevel();
+            System.out.println("XP kamu sekarang: " + player.getXp() + " (Level " + oldLevel + ")");
+
+            int score = runQuiz(questions, input);
+            int earned = calculateXp(score, questions.size());
+            player.addXp(earned);
+            saveXp(PROGRESS_FILE, player.getXp());
+
+            System.out.println(player.getName() + " mendapat " + earned + " XP");
+            System.out.println("Total XP: " + player.getXp() + " (Level " + player.getLevel() + ")");
+            if (player.getLevel() > oldLevel) {
+                System.out.println("Selamat, kamu naik level!");
+            }
+
+            System.out.println("Isi progress.txt: " + loadXp(PROGRESS_FILE));
+        }
+    }
+
+    class Question {
+        String text;
+        String answer;
+
+        Question(String text, String answer) {
+            this.text = text;
+            this.answer = answer;
+        }
+
+        boolean check(String userAnswer) {
+            return userAnswer.trim().equalsIgnoreCase(answer);
+        }
+    }
+
+    class Player {
+        private String name;
+        private int xp;
+
+        Player(String name, int xp) {
+            this.name = name;
+            this.xp = xp;
+        }
+
+        void addXp(int amount) {
+            if (amount > 0) {
+                xp += amount;
+            }
+        }
+
+        String getName() {
+            return name;
+        }
+
+        int getXp() {
+            return xp;
+        }
+
+        int getLevel() {
+            return xp / 100 + 1;
+        }
+    }
+  check:
+    input: |-
+      Siti
+      120
+      5
+      PRINTLN
+      int
+    answer: |-
+      XP kamu sekarang: 120 (Level 2)
+      Benar!
+      Benar!
+      Salah. Jawabannya: boolean
+      Siti mendapat 20 XP
+      Total XP: 140 (Level 2)
+      Isi progress.txt: 140
+  explanation: >-
+    Urutannya penting. Simpan level lama sebelum kuis, lalu tambahkan XP yang didapat dengan addXp sebelum menyimpannya. Jika saveXp dipanggil sebelum addXp, file-nya masih berisi XP lama, jadi XP dari kuis ini hilang saat program dijalankan lagi.
   xp: 15

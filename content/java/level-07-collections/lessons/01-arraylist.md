@@ -33,8 +33,7 @@ Pemula
 
 ## Apa itu ArrayList?
 
-**ArrayList** adalah daftar yang **ukurannya bisa berubah**. Berbeda dengan array,
-kamu bisa terus menambah atau menghapus elemen.
+**ArrayList** adalah daftar yang **ukurannya bisa berubah**. Berbeda dengan array, kamu bisa terus menambah atau menghapus elemen.
 
 | Kode | Artinya |
 |---|---|
@@ -55,8 +54,7 @@ Mulai dari sini, contoh tidak menampilkan baris `import`.
 | `size()` | jumlah elemen | `badges.size()` |
 | `contains(x)` | apakah `x` ada di dalam daftar | `badges.contains("Rajin")` |
 
-Setelah `remove(0)`, elemen-elemen berikutnya **bergeser** maju: elemen yang tadinya di
-indeks 1 sekarang di indeks 0.
+Setelah `remove(0)`, elemen-elemen berikutnya **bergeser** maju: elemen yang tadinya di indeks 1 sekarang di indeks 0.
 
 Berbeda dengan array, ArrayList bisa langsung ditampilkan dengan `println`.
 
@@ -92,8 +90,7 @@ Output:
 175
 ```
 
-`ArrayList<int>` menyebabkan error saat compile. Setelah ditulis `Integer`, nilainya tetap
-bisa dipakai seperti `int` biasa.
+`ArrayList<int>` menyebabkan error saat compile. Setelah ditulis `Integer`, nilainya tetap bisa dipakai seperti `int` biasa.
 
 ## Ingat
 

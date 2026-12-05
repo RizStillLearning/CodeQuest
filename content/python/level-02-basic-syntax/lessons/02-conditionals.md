@@ -24,8 +24,7 @@ Lulus!
 
 ## Cara kerja `if`
 
-`if` memeriksa sebuah kondisi. Jika kondisinya `True`, kode di bawahnya dijalankan.
-Jika `False`, Python menjalankan kode di bawah `else`.
+`if` memeriksa sebuah kondisi. Jika kondisinya `True`, kode di bawahnya dijalankan. Jika `False`, Python menjalankan kode di bawah `else`.
 
 | Bagian | Fungsinya |
 |---|---|
@@ -35,9 +34,7 @@ Jika `False`, Python menjalankan kode di bawah `else`.
 
 ## Spasi di awal baris itu penting
 
-Python melihat **spasi di awal baris** untuk tahu baris mana yang termasuk isi `if`.
-Baris yang diawali 4 spasi (jadi agak masuk ke kanan) adalah isi `if`. Spasi ini disebut
-**indentasi**:
+Python melihat **spasi di awal baris** untuk tahu baris mana yang termasuk isi `if`. Baris yang diawali 4 spasi (jadi agak masuk ke kanan) adalah isi `if`. Spasi ini disebut **indentasi**:
 
 ```python
 score = 50
@@ -53,8 +50,7 @@ Output:
 Selesai
 ```
 
-`print("Lulus!")` diawali 4 spasi, jadi ia isi `if`. Kondisinya `False`, jadi baris itu
-dilewati. `print("Selesai")` ditulis rata kiri, jadi bukan isi `if` dan selalu dijalankan.
+`print("Lulus!")` diawali 4 spasi, jadi ia isi `if`. Kondisinya `False`, jadi baris itu dilewati. `print("Selesai")` ditulis rata kiri, jadi bukan isi `if` dan selalu dijalankan.
 
 Lupa memberi spasi di awal baris menyebabkan error:
 
@@ -82,14 +78,11 @@ Output:
 Level 2
 ```
 
-Python memeriksa kondisi dari atas ke bawah dan **hanya menjalankan bagian pertama
-yang kondisinya `True`**. Sisanya dilewati.
+Python memeriksa kondisi dari atas ke bawah dan **hanya menjalankan bagian pertama yang kondisinya `True`**. Sisanya dilewati.
 
 ## Hati-hati: urutan kondisi
 
-Karena Python berhenti di kondisi pertama yang `True`, periksa kondisi yang paling
-ketat lebih dulu. Pada contoh di atas, `xp >= 200` harus diperiksa sebelum `xp >= 100`.
-Jika urutannya dibalik, XP 250 akan masuk ke `Level 2`.
+Karena Python berhenti di kondisi pertama yang `True`, periksa kondisi yang paling ketat lebih dulu. Pada contoh di atas, `xp >= 200` harus diperiksa sebelum `xp >= 100`. Jika urutannya dibalik, XP 250 akan masuk ke `Level 2`.
 
 ## Ingat
 

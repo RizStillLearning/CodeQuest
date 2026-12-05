@@ -8,9 +8,9 @@ final readonly class Question
      * @param  string  $language  language key, e.g. "python"
      * @param  list<string>  $options  choices for multiple_choice and case_study
      * @param  list<string>  $alsoAccept  other correct answers for fill_in
-     * @param  ?string  $input  what the user types when predict_output code reads keyboard input
+     * @param  ?string  $input  what the user types when the code reads keyboard input; for write_code, what the program reads when it's graded
      * @param  ?string  $solution  a correct program for write_code, whose output is `answer`
-     * @param  ?Check  $check  for write_code that starts with given values: a second run with other values
+     * @param  ?Check  $check  for write_code that reads input or starts with given values: a second run with other ones
      */
     public function __construct(
         public string $id,
@@ -63,6 +63,15 @@ final readonly class Question
     public function passesCheck(string $output): bool
     {
         return self::normalize($this->check->answer) === self::normalize($output);
+    }
+
+    /**
+     * Whether a write_code run read the question's own input, so what it printed can be
+     * compared with `answer`. A question without input reads nothing, so every run can be.
+     */
+    public function isSampleInput(?string $input): bool
+    {
+        return $this->input === null || self::normalize($this->input) === self::normalize($input ?? '');
     }
 
     // Spaces at the end of a line can't be seen, so they never make an answer wrong.

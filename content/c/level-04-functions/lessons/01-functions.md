@@ -33,8 +33,7 @@ Selamat belajar di CodeQuest.
 
 ## Apa itu fungsi?
 
-**Fungsi** adalah sekumpulan kode yang diberi nama. Setelah dibuat, fungsi bisa
-**dipanggil** berkali-kali tanpa perlu menulis ulang kodenya.
+**Fungsi** adalah sekumpulan kode yang diberi nama. Setelah dibuat, fungsi bisa **dipanggil** berkali-kali tanpa perlu menulis ulang kodenya.
 
 | Bagian | Fungsinya |
 |---|---|
@@ -44,8 +43,7 @@ Selamat belajar di CodeQuest.
 | `{ ... }` | Isi fungsi, yang dijalankan setiap kali fungsi dipanggil. |
 | `greet();` di dalam `main` | Memanggil fungsi. |
 
-Kamu sebenarnya sudah menulis fungsi sejak Level 1: `main` adalah fungsi! `printf` dan
-`scanf` juga fungsi, yang berasal dari `stdio.h`.
+Kamu sebenarnya sudah menulis fungsi sejak Level 1: `main` adalah fungsi! `printf` dan `scanf` juga fungsi, yang berasal dari `stdio.h`.
 
 Mulai dari sini, contoh tidak menampilkan baris `#include`.
 
@@ -72,18 +70,14 @@ Halo!
 Selesai
 ```
 
-Program selalu dimulai dari `main`. Saat `greet()` dipanggil, C menjalankan isi `greet`,
-lalu kembali ke baris setelah pemanggilan.
+Program selalu dimulai dari `main`. Saat `greet()` dipanggil, C menjalankan isi `greet`, lalu kembali ke baris setelah pemanggilan.
 
 ## Hati-hati: fungsi harus dikenal sebelum dipanggil
 
-C membaca kode dari atas ke bawah. Jika `greet` ditulis **di bawah** `main`, compiler belum
-mengenalnya saat `main` memanggilnya, dan memberi peringatan atau error (tergantung versi
-compiler-nya). Ada dua cara mengatasinya:
+C membaca kode dari atas ke bawah. Jika `greet` ditulis **di bawah** `main`, compiler belum mengenalnya saat `main` memanggilnya, dan memberi peringatan atau error (tergantung versi compiler-nya). Ada dua cara mengatasinya:
 
 1. Tulis fungsinya **di atas** `main`, seperti contoh di atas.
-2. Tulis **deklarasi** di atas `main`: satu baris yang memperkenalkan fungsinya, seperti
-   berkata "nanti ada fungsi bernama `greet`". Isi fungsinya boleh ditulis di bawah:
+2. Tulis **deklarasi** di atas `main`: satu baris yang memperkenalkan fungsinya, seperti berkata "nanti ada fungsi bernama `greet`". Isi fungsinya boleh ditulis di bawah:
 
 ```c
 void greet(void); // deklarasi: "fungsi ini ada"
@@ -98,8 +92,7 @@ void greet(void) {
 }
 ```
 
-Nama fungsi mengikuti aturan yang sama seperti nama variabel. Biasakan memakai kata kerja,
-seperti `show_score` atau `add_xp`.
+Nama fungsi mengikuti aturan yang sama seperti nama variabel. Biasakan memakai kata kerja, seperti `show_score` atau `add_xp`.
 
 ## Ingat
 

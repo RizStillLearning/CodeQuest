@@ -8,9 +8,37 @@
     - "Hanya jika fungsinya punya return"
   answer: "Saat fungsinya dipanggil"
   explanation: >-
-    def hanya membuat fungsi. Isinya baru dijalankan saat fungsinya dipanggil, misalnya
-    dengan greet(), dan dijalankan lagi setiap kali dipanggil.
+    def hanya membuat fungsi. Isinya baru dijalankan saat fungsinya dipanggil, misalnya dengan greet(), dan dijalankan lagi setiap kali dipanggil.
   xp: 5
+
+- id: python-l4-q11
+  type: write_code
+  prompt: Tulis fungsi show_level(level) yang menampilkan kalimat seperti di bawah. Program di bawahnya memanggil fungsi itu dua kali.
+  code: |
+    # Tulis fungsi show_level di sini
+
+    level = int(input())
+    show_level(level)
+    show_level(level + 1)
+  input: "3"
+  answer: |-
+    Level 3 terbuka!
+    Level 4 terbuka!
+  solution: |
+    def show_level(level):
+        print(f"Level {level} terbuka!")
+
+    level = int(input())
+    show_level(level)
+    show_level(level + 1)
+  check:
+    input: "9"
+    answer: |-
+      Level 9 terbuka!
+      Level 10 terbuka!
+  explanation: >-
+    show_level menerima satu parameter, level, lalu menampilkan kalimatnya. Fungsi ini tidak perlu return, karena hasilnya hanya ditampilkan. Panggilan pertama mengirim 3, dan panggilan kedua mengirim level + 1, yaitu 4. Buat fungsinya di atas, sebelum dipanggil.
+  xp: 15
 
 - id: python-l4-q02
   type: predict_output
@@ -29,9 +57,37 @@
     Halo
     B
   explanation: >-
-    Python menampilkan A, lalu menjalankan isi greet() dua kali, lalu menampilkan B.
-    Membuat fungsi dengan def tidak menampilkan apa-apa.
+    Python menampilkan A, lalu menjalankan isi greet() dua kali, lalu menampilkan B. Membuat fungsi dengan def tidak menampilkan apa-apa.
   xp: 10
+
+- id: python-l4-q12
+  type: write_code
+  prompt: Setiap jawaban benar bernilai 10 poin, dan setiap jawaban salah mengurangi 5 poin. Tulis fungsi total_score(correct, wrong) yang mengembalikan skornya.
+  code: |
+    # Tulis fungsi total_score di sini
+
+    correct = int(input())
+    wrong = int(input())
+    print(total_score(correct, wrong))
+  input: |-
+    8
+    2
+  answer: "70"
+  solution: |
+    def total_score(correct, wrong):
+        return correct * 10 - wrong * 5
+
+    correct = int(input())
+    wrong = int(input())
+    print(total_score(correct, wrong))
+  check:
+    input: |-
+      5
+      4
+    answer: "30"
+  explanation: >-
+    8 jawaban benar bernilai 80 poin, dan 2 jawaban salah mengurangi 10 poin, jadi skornya 70. Urutan parameternya harus sama dengan urutan argumennya, correct lalu wrong. Jika tertukar, 2 dianggap jawaban benar dan hasilnya salah.
+  xp: 15
 
 - id: python-l4-q03
   type: fill_in
@@ -46,6 +102,35 @@
     return mengirim hasil a * b kembali ke tempat fungsi dipanggil, jadi kode menampilkan 12.
   xp: 10
 
+- id: python-l4-q13
+  type: write_code
+  prompt: Tulis fungsi is_passed(score) yang mengembalikan True jika score 70 ke atas, atau False jika tidak.
+  code: |
+    # Tulis fungsi is_passed di sini
+
+    score = int(input())
+    if is_passed(score):
+        print("Lulus")
+    else:
+        print("Belum lulus")
+  input: "70"
+  answer: "Lulus"
+  solution: |
+    def is_passed(score):
+        return score >= 70
+
+    score = int(input())
+    if is_passed(score):
+        print("Lulus")
+    else:
+        print("Belum lulus")
+  check:
+    input: "69"
+    answer: "Belum lulus"
+  explanation: >-
+    score >= 70 sudah bernilai True atau False, jadi hasilnya bisa langsung dikembalikan dengan return score >= 70. Pakai >=, bukan >, karena skor 70 sudah lulus. Hasil fungsinya lalu dipakai sebagai kondisi if.
+  xp: 15
+
 - id: python-l4-q04
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -56,9 +141,57 @@
     print(add_xp(30, 5) + add_xp(10, 5))
   answer: "50"
   explanation: >-
-    add_xp(30, 5) mengembalikan 35 dan add_xp(10, 5) mengembalikan 15. Hasil dari fungsi bisa
-    langsung dipakai untuk menghitung, jadi 35 + 15 = 50.
+    add_xp(30, 5) mengembalikan 35 dan add_xp(10, 5) mengembalikan 15. Hasil dari fungsi bisa langsung dipakai untuk menghitung, jadi 35 + 15 = 50.
   xp: 10
+
+- id: python-l4-q14
+  type: write_code
+  prompt: Tulis fungsi get_grade(score) yang mengembalikan A untuk skor 85 ke atas, B untuk 70 ke atas, C untuk 55 ke atas, dan D untuk skor di bawahnya.
+  code: |
+    # Tulis fungsi get_grade di sini
+
+    count = int(input())
+    for i in range(count):
+        score = int(input())
+        print(get_grade(score))
+  input: |-
+    4
+    90
+    70
+    54
+    55
+  answer: |-
+    A
+    B
+    D
+    C
+  solution: |
+    def get_grade(score):
+        if score >= 85:
+            return "A"
+        elif score >= 70:
+            return "B"
+        elif score >= 55:
+            return "C"
+        return "D"
+
+    count = int(input())
+    for i in range(count):
+        score = int(input())
+        print(get_grade(score))
+  check:
+    input: |-
+      3
+      85
+      69
+      100
+    answer: |-
+      A
+      C
+      A
+  explanation: >-
+    Periksa dari batas tertinggi dulu. return langsung menghentikan fungsi, jadi skor 90 berhenti di return "A" dan tidak sampai ke pemeriksaan berikutnya. return "D" di akhir menangkap semua skor di bawah 55. Fungsi yang sama dipanggil sekali untuk setiap skor.
+  xp: 15
 
 - id: python-l4-q05
   type: multiple_choice
@@ -73,9 +206,34 @@
     - "Tidak ada nilainya"
   answer: "10"
   explanation: >-
-    Argumen dimasukkan sesuai urutan. Argumen pertama, 50, masuk ke xp, dan argumen kedua,
-    10, masuk ke bonus.
+    Argumen dimasukkan sesuai urutan. Argumen pertama, 50, masuk ke xp, dan argumen kedua, 10, masuk ke bonus.
   xp: 5
+
+- id: python-l4-q15
+  type: write_code
+  prompt: Program ini seharusnya menampilkan XP setelah mendapat bonus 50, tetapi XP-nya tidak berubah. Perbaiki fungsi add_bonus agar mengembalikan XP barunya, lalu simpan hasilnya ke my_xp.
+  code: |
+    def add_bonus(xp):
+        xp = xp + 50
+
+    my_xp = int(input())
+    add_bonus(my_xp)
+    print(my_xp)
+  input: "120"
+  answer: "170"
+  solution: |
+    def add_bonus(xp):
+        return xp + 50
+
+    my_xp = int(input())
+    my_xp = add_bonus(my_xp)
+    print(my_xp)
+  check:
+    input: "35"
+    answer: "85"
+  explanation: >-
+    Parameter xp hanya menerima salinan nilai my_xp, jadi mengubah xp tidak mengubah my_xp. Kembalikan nilai barunya dengan return xp + 50, lalu simpan hasilnya dengan my_xp = add_bonus(my_xp). Tanpa menyimpan hasilnya, my_xp tetap 120.
+  xp: 15
 
 - id: python-l4-q06
   type: predict_output
@@ -93,9 +251,44 @@
     A
     B
   explanation: >-
-    return langsung menghentikan fungsi. Untuk 90, fungsi berhenti di return "A". Untuk 50,
-    fungsi berhenti di return "B". Baris print("C") tidak pernah dijalankan.
+    return langsung menghentikan fungsi. Untuk 90, fungsi berhenti di return "A". Untuk 50, fungsi berhenti di return "B". Baris print("C") tidak pernah dijalankan.
   xp: 10
+
+- id: python-l4-q16
+  type: write_code
+  prompt: Tulis fungsi countdown(start) yang menampilkan hitung mundur dari start sampai 1, lalu menampilkan Mulai!
+  code: |
+    # Tulis fungsi countdown di sini
+
+    start = int(input())
+    countdown(start)
+  input: "3"
+  answer: |-
+    3
+    2
+    1
+    Mulai!
+  solution: |
+    def countdown(start):
+        while start >= 1:
+            print(start)
+            start -= 1
+        print("Mulai!")
+
+    start = int(input())
+    countdown(start)
+  check:
+    input: "5"
+    answer: |-
+      5
+      4
+      3
+      2
+      1
+      Mulai!
+  explanation: >-
+    Perulangan di dalam fungsi menampilkan angka dari start, lalu menguranginya 1 di setiap putaran, selama angkanya masih 1 ke atas. Mulai! ditampilkan sekali setelah perulangan selesai, jadi tulis di luar perulangan. Fungsi ini hanya menampilkan, jadi tidak perlu return.
+  xp: 15
 
 - id: python-l4-q07
   type: predict_output
@@ -109,9 +302,43 @@
     print(xp)
   answer: "5"
   explanation: >-
-    xp di dalam change() adalah variabel lokal yang berbeda dari xp di luar. Mengubahnya
-    tidak mengubah xp di luar fungsi, jadi yang ditampilkan tetap 5.
+    xp di dalam change() adalah variabel lokal yang berbeda dari xp di luar. Mengubahnya tidak mengubah xp di luar fungsi, jadi yang ditampilkan tetap 5.
   xp: 10
+
+- id: python-l4-q17
+  type: write_code
+  prompt: Tulis fungsi bigger(a, b) yang mengembalikan angka yang lebih besar. Program di bawahnya memakai fungsi itu untuk mencari angka terbesar dari tiga angka.
+  code: |
+    # Tulis fungsi bigger di sini
+
+    a = int(input())
+    b = int(input())
+    c = int(input())
+    print(bigger(bigger(a, b), c))
+  input: |-
+    40
+    95
+    70
+  answer: "95"
+  solution: |
+    def bigger(a, b):
+        if a > b:
+            return a
+        return b
+
+    a = int(input())
+    b = int(input())
+    c = int(input())
+    print(bigger(bigger(a, b), c))
+  check:
+    input: |-
+      80
+      20
+      85
+    answer: "85"
+  explanation: >-
+    bigger(a, b) dijalankan lebih dulu dan menghasilkan 95. Hasil itu lalu dikirim ke bigger(95, c), yang membandingkannya dengan 70. Karena hasil fungsi bisa langsung dipakai sebagai argumen, satu fungsi untuk dua angka cukup untuk mencari yang terbesar dari tiga angka.
+  xp: 15
 
 - id: python-l4-q08
   type: multiple_choice
@@ -126,6 +353,38 @@
     Fungsi tanpa return tetap bisa dipanggil, tetapi hasilnya None, artinya "tidak ada nilai".
   xp: 5
 
+- id: python-l4-q18
+  type: write_code
+  prompt: Pemain mulai di Level 1 dan naik satu level setiap 100 XP. Tulis fungsi level_from_xp(xp) yang mengembalikan level pemain, dan xp_to_next(xp) yang mengembalikan XP yang masih kurang untuk naik ke level berikutnya.
+  code: |
+    # Tulis fungsi level_from_xp dan xp_to_next di sini
+
+    xp = int(input())
+    print(level_from_xp(xp))
+    print(xp_to_next(xp))
+  input: "250"
+  answer: |-
+    3
+    50
+  solution: |
+    def level_from_xp(xp):
+        return xp // 100 + 1
+
+    def xp_to_next(xp):
+        return 100 - xp % 100
+
+    xp = int(input())
+    print(level_from_xp(xp))
+    print(xp_to_next(xp))
+  check:
+    input: "430"
+    answer: |-
+      5
+      70
+  explanation: >-
+    250 // 100 menghasilkan 2 level yang sudah lewat, ditambah 1 karena pemain mulai di Level 1, jadi levelnya 3. 250 % 100 memberi sisa 50 XP di level ini, jadi masih kurang 100 - 50 = 50 XP untuk naik level.
+  xp: 15
+
 - id: python-l4-q09
   type: fill_in
   prompt: Lengkapi kode untuk membuat fungsi bernama show_score.
@@ -136,15 +395,40 @@
     show_score(90)
   answer: "def"
   explanation: >-
-    def dipakai untuk membuat fungsi, diikuti nama fungsi, parameter di dalam tanda kurung,
-    dan titik dua.
+    def dipakai untuk membuat fungsi, diikuti nama fungsi, parameter di dalam tanda kurung, dan titik dua.
   xp: 10
+
+- id: python-l4-q19
+  type: write_code
+  prompt: Tulis fungsi count_digits(number) yang mengembalikan banyaknya digit pada number, misalnya 315 punya 3 digit. Bagi number dengan 10 berulang kali sampai habis.
+  code: |
+    # Tulis fungsi count_digits di sini
+
+    number = int(input())
+    print(count_digits(number))
+  input: "2026"
+  answer: "4"
+  solution: |
+    def count_digits(number):
+        count = 0
+        while number > 0:
+            number = number // 10
+            count += 1
+        return count
+
+    number = int(input())
+    print(count_digits(number))
+  check:
+    input: "120500"
+    answer: "6"
+  explanation: >-
+    Setiap number // 10 membuang satu digit terakhir: 2026, 202, 20, 2, lalu 0. Perulangannya berjalan 4 kali, jadi count menjadi 4. Tulis return count setelah perulangan selesai. Jika return ada di dalam perulangan, fungsinya langsung berhenti di putaran pertama.
+  xp: 15
 
 - id: python-l4-q10
   type: case_study
   scenario: >-
-    Budi membuat fungsi untuk menghitung XP bonus dari streak, lalu menjumlahkannya dengan XP pengguna. Programnya menampilkan 15, lalu muncul error
-    TypeError: unsupported operand type(s) for +: 'int' and 'NoneType', dan program berhenti.
+    Budi membuat fungsi untuk menghitung XP bonus dari streak, lalu menjumlahkannya dengan XP pengguna. Programnya menampilkan 15, lalu muncul error TypeError: unsupported operand type(s) for +: 'int' and 'NoneType', dan program berhenti.
   code: |
     def bonus_xp(streak):
         print(streak * 5)
@@ -159,7 +443,37 @@
     - "Tambahkan print(bonus_xp(3)) sebelum baris total"
   answer: "Ganti print(streak * 5) menjadi return streak * 5"
   explanation: >-
-    bonus_xp hanya menampilkan 15 dengan print, tetapi tidak mengembalikan apa-apa, jadi
-    hasilnya None. 100 + None menyebabkan error. Dengan return, fungsi mengembalikan 15 dan
-    total menjadi 115. Opsi lainnya tetap menjumlahkan angka dengan None.
+    bonus_xp hanya menampilkan 15 dengan print, tetapi tidak mengembalikan apa-apa, jadi hasilnya None. 100 + None menyebabkan error. Dengan return, fungsi mengembalikan 15 dan total menjadi 115. Opsi lainnya tetap menjumlahkan angka dengan None.
+  xp: 15
+
+- id: python-l4-q20
+  type: write_code
+  prompt: Fungsi xp_for_level(level) mengembalikan XP yang dibutuhkan untuk menyelesaikan satu level. Tulis fungsi total_xp(level) yang menjumlahkan XP dari Level 1 sampai level itu dengan memanggil xp_for_level.
+  code: |
+    def xp_for_level(level):
+        return level * 100
+
+    # Tulis fungsi total_xp di sini
+
+    level = int(input())
+    print(total_xp(level))
+  input: "3"
+  answer: "600"
+  solution: |
+    def xp_for_level(level):
+        return level * 100
+
+    def total_xp(level):
+        total = 0
+        for i in range(1, level + 1):
+            total += xp_for_level(i)
+        return total
+
+    level = int(input())
+    print(total_xp(level))
+  check:
+    input: "5"
+    answer: "1500"
+  explanation: >-
+    Fungsi boleh memanggil fungsi lain. Perulangan di total_xp berjalan dari 1 sampai level, dan setiap putaran menambahkan xp_for_level(i) ke total, jadi 100 + 200 + 300 = 600. Pakai range(1, level + 1), karena range berhenti sebelum angka keduanya.
   xp: 15

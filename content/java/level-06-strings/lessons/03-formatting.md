@@ -28,8 +28,7 @@ Siti ada di Level 3 dengan 120 XP
 
 ## `String.format`
 
-`String.format` menyusun teks dari sebuah pola. Setiap **placeholder** di dalam pola
-diganti dengan nilai setelahnya, sesuai urutan:
+`String.format` menyusun teks dari sebuah pola. Setiap **placeholder** di dalam pola diganti dengan nilai setelahnya, sesuai urutan:
 
 | Placeholder | Untuk | Contoh nilai |
 |---|---|---|
@@ -57,8 +56,7 @@ Untuk teks yang panjang dengan banyak nilai, `String.format` biasanya lebih muda
 
 ## `System.out.printf`
 
-`printf` memakai pola yang sama, tetapi langsung menampilkan hasilnya. `printf` tidak
-otomatis pindah baris, jadi tambahkan `%n` di akhir:
+`printf` memakai pola yang sama, tetapi langsung menampilkan hasilnya. `printf` tidak otomatis pindah baris, jadi tambahkan `%n` di akhir:
 
 ```java
 double average = 245 / 3.0;
@@ -71,8 +69,7 @@ Output:
 Rata-rata: 81.7
 ```
 
-Catatan: di komputer dengan pengaturan bahasa Indonesia, `%.1f` bisa menampilkan **koma**
-sebagai tanda desimal, misalnya `81,7`.
+Catatan: di komputer dengan pengaturan bahasa Indonesia, `%.1f` bisa menampilkan **koma** sebagai tanda desimal, misalnya `81,7`.
 
 ## Menyusun teks di dalam perulangan
 

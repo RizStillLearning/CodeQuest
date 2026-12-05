@@ -32,8 +32,7 @@ Skor tertinggi: 95
 
 ## Mencari nilai terbesar
 
-Mulai dengan menganggap elemen pertama sebagai yang terbesar. Lalu bandingkan dengan
-setiap elemen. Jika ada yang lebih besar, ganti `highest` dengan elemen itu.
+Mulai dengan menganggap elemen pertama sebagai yang terbesar. Lalu bandingkan dengan setiap elemen. Jika ada yang lebih besar, ganti `highest` dengan elemen itu.
 
 | `score` | `score > highest`? | `highest` sekarang |
 |---|---|---|
@@ -42,8 +41,7 @@ setiap elemen. Jika ada yang lebih besar, ganti `highest` dengan elemen itu.
 | 70 | tidak | 95 |
 | 88 | tidak | 95 |
 
-Kenapa mulai dari `scores[0]`, bukan `0`? Jika semua nilainya negatif, misalnya
-`{-5, -2, -9}`, mulai dari `0` akan menghasilkan `0`, padahal `0` tidak ada di array.
+Kenapa mulai dari `scores[0]`, bukan `0`? Jika semua nilainya negatif, misalnya `{-5, -2, -9}`, mulai dari `0` akan menghasilkan `0`, padahal `0` tidak ada di array.
 
 ## Mencari apakah sebuah nilai ada
 
@@ -65,9 +63,7 @@ Output:
 true
 ```
 
-`found` dimulai dari `false`, dan berubah menjadi `true` saat nilainya ditemukan.
-`break` menghentikan perulangan, karena tidak perlu mencari lagi. Ingat, `String`
-dibandingkan dengan `.equals()`.
+`found` dimulai dari `false`, dan berubah menjadi `true` saat nilainya ditemukan. `break` menghentikan perulangan, karena tidak perlu mencari lagi. Ingat, `String` dibandingkan dengan `.equals()`.
 
 ## Menghitung elemen yang memenuhi syarat
 
