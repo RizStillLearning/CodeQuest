@@ -63,6 +63,19 @@ class LearnerProgressTest extends TestCase
         $this->assertSame('python-l2', $everything->currentLevel()->id);
     }
 
+    public function test_unlock_all_opens_every_step_while_done_and_current_level_follow_what_was_finished(): void
+    {
+        $language = $this->language();
+        $level2 = $language->levels[1];
+        $progress = new LearnerProgress($language, ['python-l2-a'], [], unlockAll: true);
+
+        $this->assertSame(['l1-a', 'l1-b', 'l1-practice', 'l2-a', 'l2-b', 'l2-practice'], $this->openSteps(unlockAll: true));
+        $this->assertTrue($progress->isLevelOpen($level2));
+        $this->assertTrue($progress->isLessonDone($level2->lessons[0]));
+        $this->assertFalse($progress->isLevelDone($level2));
+        $this->assertSame('python-l1', $progress->currentLevel()->id);
+    }
+
     public function test_started_once_any_step_in_the_language_is_done(): void
     {
         $language = $this->language();
@@ -90,10 +103,10 @@ class LearnerProgressTest extends TestCase
      * @param  list<string>  $practices
      * @return list<string>
      */
-    private function openSteps(array $lessons = [], array $practices = []): array
+    private function openSteps(array $lessons = [], array $practices = [], bool $unlockAll = false): array
     {
         $language = $this->language();
-        $progress = new LearnerProgress($language, $lessons, $practices);
+        $progress = new LearnerProgress($language, $lessons, $practices, $unlockAll);
         $open = [];
 
         foreach ($language->levels as $level) {

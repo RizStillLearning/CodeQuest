@@ -13,7 +13,9 @@ use App\Models\User;
  *
  * Steps unlock in order: a level's lessons, then its practice, then the next
  * level. A step is open when it's done or when it's the first one that isn't,
- * so nothing can be skipped and finished steps stay open for review.
+ * so nothing can be skipped and finished steps stay open for review. For user
+ * testing, $unlockAll (config codequest.unlock_all) opens every step instead;
+ * what's done is still only what the learner finished.
  */
 final class LearnerProgress
 {
@@ -34,8 +36,12 @@ final class LearnerProgress
      * @param  list<string>  $completedLessons  lesson ids
      * @param  list<string>  $completedPractices  ids of levels whose practice is passed
      */
-    public function __construct(private readonly Language $language, array $completedLessons = [], array $completedPractices = [])
-    {
+    public function __construct(
+        private readonly Language $language,
+        array $completedLessons = [],
+        array $completedPractices = [],
+        private readonly bool $unlockAll = false,
+    ) {
         $this->lessonsDone = array_fill_keys($completedLessons, true);
         $this->practicesDone = array_fill_keys($completedPractices, true);
         $this->findNextStep();
@@ -49,6 +55,7 @@ final class LearnerProgress
             $language,
             $completions->where('type', Completion::LESSON)->pluck('content_id')->all(),
             $completions->where('type', Completion::PRACTICE)->pluck('content_id')->all(),
+            config('codequest.unlock_all'),
         );
     }
 
@@ -64,12 +71,12 @@ final class LearnerProgress
 
     public function isLessonOpen(Lesson $lesson): bool
     {
-        return $this->isLessonDone($lesson) || $this->nextLessonId === $lesson->id;
+        return $this->unlockAll || $this->isLessonDone($lesson) || $this->nextLessonId === $lesson->id;
     }
 
     public function isPracticeOpen(Level $level): bool
     {
-        return $this->isPracticeDone($level) || $this->nextPracticeId === $level->id;
+        return $this->unlockAll || $this->isPracticeDone($level) || $this->nextPracticeId === $level->id;
     }
 
     /**

@@ -62,4 +62,18 @@ return [
 
     'timezone' => 'Asia/Jakarta',
 
+    /*
+    |--------------------------------------------------------------------------
+    | User testing
+    |--------------------------------------------------------------------------
+    |
+    | With `unlock_all`, every lesson, practice, and level is open, so testers
+    | can jump anywhere. Finished steps, XP, and the practice's minimum score
+    | still count as usual. On by default on the user-testing branch; set
+    | CODEQUEST_UNLOCK_ALL=false to test the unlock order.
+    |
+    */
+
+    'unlock_all' => env('CODEQUEST_UNLOCK_ALL', true),
+
 ];
