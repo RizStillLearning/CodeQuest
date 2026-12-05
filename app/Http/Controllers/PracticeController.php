@@ -6,6 +6,7 @@ use App\Content\Language;
 use App\Content\Level;
 use App\Content\Question;
 use App\Content\QuestionType;
+use App\Models\Answer;
 use App\Models\Completion;
 use App\Models\XpAward;
 use App\Piston\Piston;
@@ -13,6 +14,7 @@ use App\Piston\PistonUnavailable;
 use App\Progress\LearnerProgress;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -41,6 +43,7 @@ class PracticeController extends Controller
         $question = $level->questions[$number - 1] ?? abort(404);
         $this->ensureUnlocked(LearnerProgress::of($request->user(), $language)->isPracticeOpen($level), $language);
 
+        $answers = $request->user()->answers()->whereIn('question_id', $level->questionIds())->get()->keyBy('question_id');
         $total = count($level->questions);
         $isLast = $number === $total;
 
@@ -51,7 +54,9 @@ class PracticeController extends Controller
             'number' => $number,
             'progressLabel' => "Soal {$number} dari {$total}",
             'progress' => intdiv($number * 100, $total),
-            'attempt' => $request->user()->answers()->where('question_id', $question->id)->first(),
+            'attempt' => $answers->get($question->id),
+            'questions' => $this->review($language, $level, $answers),
+            'answered' => $answers->count(),
             'nextUrl' => $isLast
                 ? route('practice.results', [$language->key, $level->order])
                 : route('practice.show', [$language->key, $level->order, $number + 1]),
@@ -176,22 +181,7 @@ class PracticeController extends Controller
         $this->ensureUnlocked($progress->isPracticeOpen($level), $language);
 
         $answers = $request->user()->answers()->whereIn('question_id', $level->questionIds())->get()->keyBy('question_id');
-        $review = [];
-
-        foreach ($level->questions as $index => $question) {
-            $review[] = [
-                'number' => $index + 1,
-                'type' => $question->type,
-                'prompt' => $question->prompt,
-                'state' => match ($answers->get($question->id)?->correct) {
-                    true => 'correct',
-                    false => 'wrong',
-                    null => 'unanswered',
-                },
-                'url' => route('practice.show', [$language->key, $level->order, $index + 1]),
-            ];
-        }
-
+        $review = $this->review($language, $level, $answers);
         $states = array_column($review, 'state');
         $correct = count(array_keys($states, 'correct', true));
         $unanswered = count(array_keys($states, 'unanswered', true));
@@ -212,6 +202,34 @@ class PracticeController extends Controller
             'nextLevel' => $nextLevel && $progress->isLevelOpen($nextLevel) ? $nextLevel : null,
             'nextLevelUrl' => $nextLevel ? route('levels.show', [$language->key, $nextLevel->order]) : null,
         ]);
+    }
+
+    /**
+     * Every question of the level and how it was answered in the current run: the
+     * question numbers beside each question and the list on the results page.
+     *
+     * @param  Collection<string, Answer>  $answers  the level's answers, keyed by question id
+     * @return list<array{number: int, type: QuestionType, prompt: string, state: string, url: string}>
+     */
+    private function review(Language $language, Level $level, Collection $answers): array
+    {
+        $review = [];
+
+        foreach ($level->questions as $index => $question) {
+            $review[] = [
+                'number' => $index + 1,
+                'type' => $question->type,
+                'prompt' => $question->prompt,
+                'state' => match ($answers->get($question->id)?->correct) {
+                    true => 'correct',
+                    false => 'wrong',
+                    null => 'unanswered',
+                },
+                'url' => route('practice.show', [$language->key, $level->order, $index + 1]),
+            ];
+        }
+
+        return $review;
     }
 
     private function answerRules(Question $question): array

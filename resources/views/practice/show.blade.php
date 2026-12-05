@@ -1,11 +1,11 @@
-{{-- Data comes from PracticeController@show. $attempt is the saved App\Models\Answer, or null until the question is answered; $xpEarned is set right after an answer earned new XP; $run (output, error, matches: true, false, or null when it read other input than the sample) is set right after a write_code program was run. --}}
+{{-- Data comes from PracticeController@show. $attempt is the saved App\Models\Answer, or null until the question is answered; $questions and $answered feed the question numbers; $xpEarned is set right after an answer earned new XP; $run (output, error, matches: true, false, or null when it read other input than the sample) is set right after a write_code program was run. --}}
 @extends('layouts.app')
 
 @section('title', 'Latihan soal · CodeQuest')
 
 @section('content')
     <section class="cq-page cq-study">
-        <div class="container cq-study-container">
+        <div class="container cq-study-container cq-practice-container">
             @include('partials.level-header', ['language' => $language, 'level' => $level, 'label' => $progressLabel, 'progress' => $progress])
 
             <article class="cq-study-card" aria-labelledby="cq-question-prompt">
@@ -217,6 +217,8 @@
                     </div>
                 @endif
             </article>
+
+            @include('partials.question-numbers', ['questions' => $questions, 'current' => $number, 'answered' => $answered])
         </div>
     </section>
 @endsection
