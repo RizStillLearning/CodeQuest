@@ -64,6 +64,18 @@ You need PHP 8.3, Composer, Node.js, and MySQL (XAMPP works).
 
    This runs the web server, queue worker, log viewer, and Vite together. On Windows the log viewer (Laravel Pail) stops straight away because PHP on Windows has no `pcntl` extension; the rest keeps running. You can also run `php artisan serve` and `npm run dev` in two terminals instead.
 
+### Updating an existing copy
+
+`composer setup` is only for the first install. After `git pull`, install any new packages and apply any new migrations before starting the app:
+
+```bash
+composer install
+npm install
+php artisan migrate
+```
+
+Vite can't find a package that isn't installed: after a change that adds one (such as CodeMirror for the "Tulis Kode" editor), skipping `npm install` makes `npm run build` fail, and with `npm run dev` the page loads without that script (the "Tulis Kode" editor stays a plain textarea).
+
 ## Running learners' code (Piston)
 
 "Tulis Kode" questions run the learner's program on Piston, an open-source code runner. The public Piston API only serves approved projects, so CodeQuest uses its own Piston server in Docker. Without it the rest of the site works, but running or sending a "Tulis Kode" answer shows an error and saves nothing.
