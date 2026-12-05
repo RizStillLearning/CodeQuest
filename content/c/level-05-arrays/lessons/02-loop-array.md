@@ -31,11 +31,9 @@ Soal 3: 70
 
 ## `for` dengan indeks
 
-`i` dimulai dari 0 dan berhenti **sebelum** `count`, jadi `i` bernilai 0, 1, dan 2:
-semua indeks array ini. `i + 1` dipakai agar nomor soalnya dimulai dari 1.
+`i` dimulai dari 0 dan berhenti **sebelum** `count`, jadi `i` bernilai 0, 1, dan 2: semua indeks array ini. `i + 1` dipakai agar nomor soalnya dimulai dari 1.
 
-Pakai `i < count`, bukan `i <= count`. Dengan `<=`, perulangannya membaca `scores[3]`,
-yang berada di luar array, dan C tidak akan memperingatkanmu.
+Pakai `i < count`, bukan `i <= count`. Dengan `<=`, perulangannya membaca `scores[3]`, yang berada di luar array, dan C tidak akan memperingatkanmu.
 
 ## Menjumlahkan dan menghitung rata-rata
 
@@ -59,8 +57,7 @@ Total: 240
 Rata-rata: 80.0
 ```
 
-`(double)` dipakai agar pembagiannya tidak membuang desimal, karena `total` dan
-`count` sama-sama `int`.
+`(double)` dipakai agar pembagiannya tidak membuang desimal, karena `total` dan `count` sama-sama `int`.
 
 ## Mengirim array ke fungsi
 
@@ -86,9 +83,7 @@ Output:
 240
 ```
 
-`int numbers[]` berarti parameter ini menerima array `int`. Di dalam fungsi, C **tidak
-bisa** menghitung jumlah elemen array dengan `sizeof`, jadi jumlahnya harus dikirim
-sebagai parameter tambahan, seperti `count`.
+`int numbers[]` berarti parameter ini menerima array `int`. Di dalam fungsi, C **tidak bisa** menghitung jumlah elemen array dengan `sizeof`, jadi jumlahnya harus dikirim sebagai parameter tambahan, seperti `count`.
 
 ## Ingat
 

@@ -8,9 +8,31 @@
     - "Tergantung apa yang diketik pengguna"
   answer: "str"
   explanation: >-
-    input() selalu menghasilkan teks (str), walaupun pengguna mengetik angka seperti 20.
-    Ubah dengan int() atau float() jika ingin berhitung.
+    input() selalu menghasilkan teks (str), walaupun pengguna mengetik angka seperti 20. Ubah dengan int() atau float() jika ingin berhitung.
   xp: 5
+
+- id: python-l3-q11
+  type: predict_output
+  prompt: Apa output dari kode ini dengan input pengguna di bawahnya?
+  input: |-
+    3
+    10
+    5
+    20
+  code: |
+    count = int(input())
+    total = 0
+    for i in range(count):
+        xp = int(input())
+        total += xp
+        print(total)
+  answer: |-
+    10
+    15
+    35
+  explanation: >-
+    Baris pertama, 3, dibaca sebelum perulangan, jadi perulangannya berjalan 3 kali. Di setiap putaran, input() membaca baris berikutnya dan menambahkannya ke total. print ada di dalam perulangan, jadi total ditampilkan di setiap putaran: 10, lalu 10 + 5 = 15, lalu 15 + 20 = 35.
+  xp: 10
 
 - id: python-l3-q02
   type: predict_output
@@ -24,6 +46,26 @@
     int() mengubah teks "7" menjadi angka 7, jadi number * 2 = 14.
   xp: 10
 
+- id: python-l3-q12
+  type: multiple_choice
+  prompt: Kode ini menjumlahkan skor sampai pengguna mengetik -1. Apa yang terjadi jika baris terakhir di dalam perulangan dihapus, lalu pengguna mengetik 80?
+  code: |
+    total = 0
+    score = int(input())
+    while score != -1:
+        total += score
+        score = int(input())
+    print(total)
+  options:
+    - "Perulangannya tidak pernah berhenti"
+    - "Perulangannya berjalan satu kali, lalu menampilkan 80"
+    - "Program tetap membaca skor berikutnya di setiap putaran"
+    - "Program langsung menampilkan 0"
+  answer: "Perulangannya tidak pernah berhenti"
+  explanation: >-
+    Tanpa baris itu, tidak ada input() di dalam perulangan, jadi score tetap 80 selamanya. Kondisi score != -1 selalu True, dan perulangannya tidak pernah berhenti. Baris input() di akhir perulangan itulah yang membaca skor berikutnya.
+  xp: 5
+
 - id: python-l3-q03
   type: fill_in
   prompt: Lengkapi kode agar angka yang diketik pengguna bisa dijumlahkan dengan 10.
@@ -33,8 +75,21 @@
   answer: "int"
   also_accept: ["float"]
   explanation: >-
-    Hasil input() adalah teks, dan teks tidak bisa dijumlahkan dengan angka. int() mengubahnya
-    menjadi bilangan bulat. float() juga benar jika angkanya boleh desimal.
+    Hasil input() adalah teks, dan teks tidak bisa dijumlahkan dengan angka. int() mengubahnya menjadi bilangan bulat. float() juga benar jika angkanya boleh desimal.
+  xp: 10
+
+- id: python-l3-q13
+  type: fill_in
+  prompt: Program ini membaca banyaknya skor, lalu skor-skornya. Lengkapi kode agar perulangan membaca skor sebanyak itu.
+  code: |
+    count = int(input())
+    total = 0
+    for i in range(____):
+        total += int(input())
+    print(total)
+  answer: "count"
+  explanation: >-
+    range(count) membuat perulangan berjalan sebanyak angka yang dibaca di baris pertama. Jika pengguna mengetik 3, perulangannya membaca 3 skor. Angka tetap seperti range(3) hanya benar jika banyaknya skor selalu 3.
   xp: 10
 
 - id: python-l3-q04
@@ -52,9 +107,30 @@
         print("Belum selesai")
   answer: "B"
   explanation: >-
-    finished bernilai True, jadi if bagian dalam diperiksa. score >= 80 bernilai False,
-    jadi else bagian dalam dijalankan dan B ditampilkan.
+    finished bernilai True, jadi if bagian dalam diperiksa. score >= 80 bernilai False, jadi else bagian dalam dijalankan dan B ditampilkan.
   xp: 10
+
+- id: python-l3-q14
+  type: case_study
+  scenario: >-
+    Rina menulis program yang menjumlahkan skor sampai pengguna mengetik -1. Saat ia mengetik 80, 75, 90, lalu -1, programnya menampilkan 244, padahal seharusnya 245.
+  code: |
+    total = 0
+    score = 0
+    while score != -1:
+        score = int(input())
+        total += score
+    print(total)
+  prompt: Apa penyebabnya?
+  options:
+    - "-1 ikut dijumlahkan, karena skor ditambahkan sebelum kondisi while diperiksa"
+    - "Perulangannya berhenti sebelum membaca 90"
+    - "score seharusnya diberi nilai awal -1"
+    - "Seharusnya memakai for, bukan while"
+  answer: "-1 ikut dijumlahkan, karena skor ditambahkan sebelum kondisi while diperiksa"
+  explanation: >-
+    Di putaran terakhir, input() membaca -1, lalu total += score langsung menambahkannya, sehingga 245 + (-1) = 244. Kondisi while baru diperiksa setelah itu. Perbaiki dengan membaca skor pertama sebelum perulangan dan skor berikutnya di akhir perulangan, agar -1 diperiksa dulu sebelum dijumlahkan. Nilai awal -1 justru membuat perulangannya tidak berjalan sama sekali, dan for butuh banyaknya skor, yang di sini tidak diketahui.
+  xp: 15
 
 - id: python-l3-q05
   type: multiple_choice
@@ -70,9 +146,29 @@
     - "6 kali"
   answer: "6 kali"
   explanation: >-
-    Perulangan luar berjalan 2 kali. Di setiap putarannya, perulangan dalam berjalan 3 kali.
-    Jadi totalnya 2 × 3 = 6 kali.
+    Perulangan luar berjalan 2 kali. Di setiap putarannya, perulangan dalam berjalan 3 kali. Jadi totalnya 2 × 3 = 6 kali.
   xp: 5
+
+- id: python-l3-q15
+  type: predict_output
+  prompt: Apa output dari kode ini dengan input pengguna di bawahnya?
+  input: |-
+    1111
+    4321
+    1234
+  code: |
+    pin = int(input())
+    while pin != 1234:
+        print("PIN salah")
+        pin = int(input())
+    print("Masuk!")
+  answer: |-
+    PIN salah
+    PIN salah
+    Masuk!
+  explanation: >-
+    1111 bukan 1234, jadi perulangannya menampilkan PIN salah lalu membaca PIN berikutnya, 4321. PIN itu juga salah, jadi PIN salah tampil sekali lagi. PIN ketiga, 1234, membuat kondisi while bernilai False, jadi perulangannya berhenti dan Masuk! ditampilkan.
+  xp: 10
 
 - id: python-l3-q06
   type: predict_output
@@ -86,9 +182,40 @@
     1
     2
   explanation: >-
-    Saat i menjadi 3, break menghentikan perulangan sebelum print dijalankan.
-    Jadi yang ditampilkan hanya 1 dan 2.
+    Saat i menjadi 3, break menghentikan perulangan sebelum print dijalankan. Jadi yang ditampilkan hanya 1 dan 2.
   xp: 10
+
+- id: python-l3-q16
+  type: write_code
+  prompt: Program ini membaca banyaknya misi, lalu XP dari setiap misi. Tampilkan total XP-nya.
+  code: |
+    count = int(input())
+  input: |-
+    4
+    10
+    25
+    5
+    20
+  answer: "60"
+  solution: |
+    count = int(input())
+    total = 0
+    for i in range(count):
+        xp = int(input())
+        total += xp
+    print(total)
+  check:
+    input: |-
+      5
+      100
+      7
+      3
+      1
+      9
+    answer: "120"
+  explanation: >-
+    Banyaknya misi menentukan berapa kali perulangan berjalan, jadi pakai range(count). Di setiap putaran, baca XP satu misi lalu tambahkan ke total. Tampilkan total setelah perulangannya selesai, bukan di dalamnya, agar yang tampil hanya hasil akhirnya.
+  xp: 15
 
 - id: python-l3-q07
   type: predict_output
@@ -103,9 +230,43 @@
     3
     5
   explanation: >-
-    Saat i genap (2 dan 4), continue melompati print dan lanjut ke putaran berikutnya.
-    Jadi yang ditampilkan hanya angka ganjil: 1, 3, dan 5.
+    Saat i genap (2 dan 4), continue melompati print dan lanjut ke putaran berikutnya. Jadi yang ditampilkan hanya angka ganjil: 1, 3, dan 5.
   xp: 10
+
+- id: python-l3-q17
+  type: write_code
+  prompt: Program ini membaca banyaknya nilai ujian, lalu nilai-nilainya. Tampilkan berapa nilai yang lulus, yaitu 70 ke atas.
+  code: |
+    count = int(input())
+  input: |-
+    5
+    80
+    65
+    70
+    90
+    50
+  answer: "3"
+  solution: |
+    count = int(input())
+    passed = 0
+    for i in range(count):
+        score = int(input())
+        if score >= 70:
+            passed += 1
+    print(passed)
+  check:
+    input: |-
+      6
+      69
+      100
+      70
+      45
+      88
+      71
+    answer: "4"
+  explanation: >-
+    Buat penghitung passed yang dimulai dari 0. Di setiap putaran, baca satu nilai, lalu tambahkan 1 ke passed jika nilainya 70 ke atas. Pakai >=, bukan >, karena nilai 70 sudah lulus. Nilai yang lulus di sini adalah 80, 70, dan 90.
+  xp: 15
 
 - id: python-l3-q08
   type: multiple_choice
@@ -117,9 +278,43 @@
     - "Keduanya hanya bisa dipakai di dalam while"
   answer: "break menghentikan perulangan, continue melompati sisa putaran ini"
   explanation: >-
-    break keluar dari perulangan sepenuhnya. continue hanya melewati sisa putaran saat ini,
-    lalu perulangan lanjut ke putaran berikutnya. Keduanya bisa dipakai di for dan while.
+    break keluar dari perulangan sepenuhnya. continue hanya melewati sisa putaran saat ini, lalu perulangan lanjut ke putaran berikutnya. Keduanya bisa dipakai di for dan while.
   xp: 5
+
+- id: python-l3-q18
+  type: write_code
+  prompt: Program ini membaca koin yang didapat setiap hari, sampai pengguna mengetik -1. Tampilkan berapa hari yang dibaca, lalu total koinnya.
+  code: |
+    coins = int(input())
+  input: |-
+    15
+    0
+    30
+    -1
+  answer: |-
+    3
+    45
+  solution: |
+    coins = int(input())
+    days = 0
+    total = 0
+    while coins != -1:
+        days += 1
+        total += coins
+        coins = int(input())
+    print(days)
+    print(total)
+  check:
+    input: |-
+      5
+      10
+      -1
+    answer: |-
+      2
+      15
+  explanation: >-
+    -1 adalah nilai penanda, jadi perulangannya berjalan selama coins bukan -1. Di setiap putaran, tambahkan 1 ke days dan coins ke total, lalu baca koin hari berikutnya di akhir perulangan. Hari dengan 0 koin tetap dihitung, jadi ada 3 hari, bukan 2.
+  xp: 15
 
 - id: python-l3-q09
   type: fill_in
@@ -134,6 +329,36 @@
   explanation: >-
     while True berulang terus. break menghentikan perulangan setelah jawabannya benar.
   xp: 10
+
+- id: python-l3-q19
+  type: write_code
+  prompt: Program ini membaca pilihan level. Selama pilihannya di luar 1 sampai 5, tampilkan Pilih 1 sampai 5 lalu baca pilihan baru. Setelah itu, tampilkan level yang dipilih seperti di bawah.
+  code: |
+    level = int(input())
+  input: |-
+    0
+    7
+    3
+  answer: |-
+    Pilih 1 sampai 5
+    Pilih 1 sampai 5
+    Level dipilih: 3
+  solution: |
+    level = int(input())
+    while level < 1 or level > 5:
+        print("Pilih 1 sampai 5")
+        level = int(input())
+    print("Level dipilih:", level)
+  check:
+    input: |-
+      6
+      5
+    answer: |-
+      Pilih 1 sampai 5
+      Level dipilih: 5
+  explanation: >-
+    Pilihan di luar 1 sampai 5 berarti level < 1 atau level > 5, jadi gabungkan keduanya dengan or. Selama kondisinya True, tampilkan pesannya lalu baca pilihan baru di akhir perulangan. Jika pilihan pertama sudah benar, pesannya tidak tampil sama sekali.
+  xp: 15
 
 - id: python-l3-q10
   type: case_study
@@ -153,7 +378,40 @@
     - "else seharusnya ditulis sebelum if"
   answer: 'input() menghasilkan teks "10", sedangkan yang dibandingkan adalah angka 10'
   explanation: >-
-    Teks "10" tidak sama dengan angka 10, jadi kondisinya False. Perbaiki dengan mengubah
-    jawabannya menjadi angka, if int(answer) == 10:, atau membandingkannya dengan teks,
-    if answer == "10":. Memakai = di dalam if justru menyebabkan error.
+    Teks "10" tidak sama dengan angka 10, jadi kondisinya False. Perbaiki dengan mengubah jawabannya menjadi angka, if int(answer) == 10:, atau membandingkannya dengan teks, if answer == "10":. Memakai = di dalam if justru menyebabkan error.
+  xp: 15
+
+- id: python-l3-q20
+  type: write_code
+  prompt: Program ini membaca banyaknya pemain, lalu skor setiap pemain. Tampilkan skor tertinggi.
+  code: |
+    count = int(input())
+    highest = 0
+  input: |-
+    4
+    70
+    95
+    80
+    60
+  answer: "95"
+  solution: |
+    count = int(input())
+    highest = 0
+    for i in range(count):
+        score = int(input())
+        if score > highest:
+            highest = score
+    print(highest)
+  check:
+    input: |-
+      6
+      40
+      55
+      10
+      30
+      85
+      70
+    answer: "85"
+  explanation: >-
+    highest menyimpan skor tertinggi sejauh ini. Di setiap putaran, baca satu skor, lalu bandingkan dengan highest. Jika lebih besar, skor itu menjadi highest yang baru. Setelah semua skor dibaca, highest berisi skor tertinggi. Skor terakhir, 60, bukan yang tertinggi, jadi menampilkan skor terakhir saja tidak cukup.
   xp: 15

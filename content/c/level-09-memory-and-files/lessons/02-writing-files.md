@@ -41,8 +41,7 @@ Siti 95
 
 ## Kenapa file?
 
-Variabel hilang saat program selesai. Agar data seperti skor atau progres tetap ada saat
-program dijalankan lagi, simpan ke **file**. File-nya dibuat di folder tempat program dijalankan.
+Variabel hilang saat program selesai. Agar data seperti skor atau progres tetap ada saat program dijalankan lagi, simpan ke **file**. File-nya dibuat di folder tempat program dijalankan.
 
 ## Membuka, menulis, dan menutup file
 
@@ -59,8 +58,7 @@ program dijalankan lagi, simpan ke **file**. File-nya dibuat di folder tempat pr
 | `"w"` | menulis. **Isi lama dihapus**, atau file baru dibuat. |
 | `"a"` | menambah. Isi baru ditambahkan di akhir file. |
 
-Jika `fopen` gagal, misalnya karena file-nya tidak ada untuk mode `"r"`, hasilnya `NULL`.
-Selalu periksa sebelum memakai `f`.
+Jika `fopen` gagal, misalnya karena file-nya tidak ada untuk mode `"r"`, hasilnya `NULL`. Selalu periksa sebelum memakai `f`.
 
 ## Menambah tanpa menghapus
 

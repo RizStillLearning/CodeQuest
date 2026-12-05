@@ -26,8 +26,7 @@ Saya sedang belajar C.
 
 ## Apa yang terjadi?
 
-**Program** adalah daftar perintah untuk komputer. C menjalankan perintah di dalam
-`main` **satu per satu, dari atas ke bawah**.
+**Program** adalah daftar perintah untuk komputer. C menjalankan perintah di dalam `main` **satu per satu, dari atas ke bawah**.
 
 | Bagian | Fungsinya |
 |---|---|
@@ -57,8 +56,7 @@ Selesai
 
 ## Kode C perlu di-compile
 
-Sebelum kode C bisa dijalankan, **compiler** harus mengubahnya menjadi program yang
-dimengerti komputer. Contohnya, dengan compiler `gcc`:
+Sebelum kode C bisa dijalankan, **compiler** harus mengubahnya menjadi program yang dimengerti komputer. Contohnya, dengan compiler `gcc`:
 
 ```
 gcc main.c -o main

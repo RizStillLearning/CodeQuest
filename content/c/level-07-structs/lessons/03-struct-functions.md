@@ -34,15 +34,13 @@ Budi punya 120 XP
 
 ## Mengirim struct ke fungsi
 
-Struct bisa dikirim ke fungsi seperti variabel biasa. Parameter `struct Player p`
-menerima satu pemain, dan anggotanya diambil dengan titik: `p.name`, `p.xp`.
+Struct bisa dikirim ke fungsi seperti variabel biasa. Parameter `struct Player p` menerima satu pemain, dan anggotanya diambil dengan titik: `p.name`, `p.xp`.
 
 Definisi struct harus ditulis **di atas** fungsi yang memakainya.
 
 ## Hati-hati: fungsi menerima salinan
 
-Seperti `int` di Level 4, struct yang dikirim ke fungsi **disalin**. Mengubah salinannya
-tidak mengubah struct aslinya:
+Seperti `int` di Level 4, struct yang dikirim ke fungsi **disalin**. Mengubah salinannya tidak mengubah struct aslinya:
 
 ```c
 struct Player {
@@ -85,8 +83,7 @@ int main(void) {
 }
 ```
 
-Tipe hasilnya `struct Player`, dan hasilnya disimpan lagi ke `budi`.
-Ada juga cara lain dengan pointer, yang akan kamu pelajari di level selanjutnya.
+Tipe hasilnya `struct Player`, dan hasilnya disimpan lagi ke `budi`. Ada juga cara lain dengan pointer, yang akan kamu pelajari di level selanjutnya.
 
 ## Ingat
 

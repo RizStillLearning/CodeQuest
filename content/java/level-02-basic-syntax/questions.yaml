@@ -8,9 +8,44 @@
     3
     1
   explanation: >-
-    10 dan 3 sama-sama int, jadi 10 / 3 membuang desimalnya dan menghasilkan 3.
-    % memberi sisa bagi: 10 dibagi 3 adalah 3 sisa 1, jadi 10 % 3 = 1.
+    10 dan 3 sama-sama int, jadi 10 / 3 membuang desimalnya dan menghasilkan 3. % memberi sisa bagi: 10 dibagi 3 adalah 3 sisa 1, jadi 10 % 3 = 1.
   xp: 10
+
+- id: java-l2-q11
+  type: write_code
+  prompt: Program ini membaca lama belajar dalam menit. Tampilkan berapa jam penuh, lalu sisa menitnya.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int minutes = input.nextInt();
+        }
+    }
+  input: "135"
+  answer: |-
+    2
+    15
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int minutes = input.nextInt();
+            System.out.println(minutes / 60);
+            System.out.println(minutes % 60);
+        }
+    }
+  check:
+    input: "200"
+    answer: |-
+      3
+      20
+  explanation: >-
+    Satu jam ada 60 menit. minutes dan 60 sama-sama int, jadi minutes / 60 membuang desimalnya dan menghasilkan 2 jam penuh. minutes % 60 memberi sisa baginya, yaitu 15 menit.
+  xp: 15
 
 - id: java-l2-q02
   type: multiple_choice
@@ -25,6 +60,47 @@
     += adalah cara singkat untuk menambah nilai variabel. xp += 5; sama dengan xp = xp + 5;.
   xp: 5
 
+- id: java-l2-q12
+  type: write_code
+  prompt: Program ini membaca tiga nilai kuis. Tampilkan rata-ratanya.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int quiz1 = input.nextInt();
+            int quiz2 = input.nextInt();
+            int quiz3 = input.nextInt();
+        }
+    }
+  input: |-
+    70
+    80
+    96
+  answer: "82"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int quiz1 = input.nextInt();
+            int quiz2 = input.nextInt();
+            int quiz3 = input.nextInt();
+            System.out.println((quiz1 + quiz2 + quiz3) / 3);
+        }
+    }
+  check:
+    input: |-
+      50
+      64
+      99
+    answer: "71"
+  explanation: >-
+    Jumlahkan ketiga nilai di dalam tanda kurung dulu, baru dibagi 3. Tanpa tanda kurung, hanya quiz3 yang dibagi 3, karena / dihitung lebih dulu daripada +. Semua nilainya int, jadi hasilnya juga int, yaitu 82.
+  xp: 15
+
 - id: java-l2-q03
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -34,9 +110,45 @@
     System.out.println(score >= 70 && finished);
   answer: "false"
   explanation: >-
-    score >= 70 bernilai true, tetapi finished bernilai false. && butuh kedua kondisi
-    true, jadi hasilnya false.
+    score >= 70 bernilai true, tetapi finished bernilai false. && butuh kedua kondisi true, jadi hasilnya false.
   xp: 10
+
+- id: java-l2-q13
+  type: write_code
+  prompt: Pemain boleh ikut turnamen jika level minimal 5 dan xp minimal 500. Tampilkan true jika pemain ini boleh ikut, atau false jika tidak.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int level = input.nextInt();
+            int xp = input.nextInt();
+        }
+    }
+  input: |-
+    6
+    450
+  answer: "false"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int level = input.nextInt();
+            int xp = input.nextInt();
+            System.out.println(level >= 5 && xp >= 500);
+        }
+    }
+  check:
+    input: |-
+      6
+      800
+    answer: "true"
+  explanation: >-
+    level >= 5 bernilai true, tetapi xp >= 500 bernilai false. && butuh kedua kondisi true, jadi hasilnya false. Dengan ||, hasilnya true, karena || cukup satu kondisi yang true.
+  xp: 15
 
 - id: java-l2-q04
   type: fill_in
@@ -49,9 +161,49 @@
     }
   answer: "&&"
   explanation: >-
-    && berarti "dan": kedua kondisi harus true. Di sini score >= 70 dan finished
-    sama-sama true, jadi Lulus! ditampilkan.
+    && berarti "dan": kedua kondisi harus true. Di sini score >= 70 dan finished sama-sama true, jadi Lulus! ditampilkan.
   xp: 10
+
+- id: java-l2-q14
+  type: write_code
+  prompt: Tampilkan Bisa beli! jika coins sama dengan atau lebih dari price. Jika tidak, tampilkan Koin kurang.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int coins = input.nextInt();
+            int price = input.nextInt();
+        }
+    }
+  input: |-
+    120
+    150
+  answer: "Koin kurang"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int coins = input.nextInt();
+            int price = input.nextInt();
+            if (coins >= price) {
+                System.out.println("Bisa beli!");
+            } else {
+                System.out.println("Koin kurang");
+            }
+        }
+    }
+  check:
+    input: |-
+      150
+      150
+    answer: "Bisa beli!"
+  explanation: >-
+    coins >= price memeriksa apakah koinnya cukup. 120 >= 150 bernilai false, jadi yang dijalankan bagian else. Pakai >=, bukan >, karena koin yang sama persis dengan harganya juga cukup untuk membeli.
+  xp: 15
 
 - id: java-l2-q05
   type: predict_output
@@ -67,9 +219,47 @@
     }
   answer: "Level 3"
   explanation: >-
-    >= berarti lebih besar atau sama dengan. 200 >= 200 bernilai true, jadi Level 3
-    ditampilkan dan bagian lainnya dilewati.
+    >= berarti lebih besar atau sama dengan. 200 >= 200 bernilai true, jadi Level 3 ditampilkan dan bagian lainnya dilewati.
   xp: 10
+
+- id: java-l2-q15
+  type: write_code
+  prompt: Tampilkan nilai huruf dari score. A jika minimal 85, B jika minimal 70, C jika minimal 55, dan D jika di bawah 55.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int score = input.nextInt();
+        }
+    }
+  input: "78"
+  answer: "B"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int score = input.nextInt();
+            if (score >= 85) {
+                System.out.println("A");
+            } else if (score >= 70) {
+                System.out.println("B");
+            } else if (score >= 55) {
+                System.out.println("C");
+            } else {
+                System.out.println("D");
+            }
+        }
+    }
+  check:
+    input: "85"
+    answer: "A"
+  explanation: >-
+    Periksa dari batas paling tinggi: 85 dulu, lalu 70, lalu 55. Java berhenti di kondisi pertama yang true, jadi 78 berhenti di B. Jika score >= 55 diperiksa duluan, 78 mendapat C. Pakai >=, agar score yang tepat 85 juga mendapat A.
+  xp: 15
 
 - id: java-l2-q06
   type: multiple_choice
@@ -81,9 +271,47 @@
     - 'name.equals(Budi)'
   answer: 'name.equals("Budi")'
   explanation: >-
-    .equals() membandingkan isi String. == hanya memeriksa apakah keduanya objek yang sama,
-    jadi hasilnya bisa salah. = menyimpan nilai, dan Budi tanpa tanda kutip dianggap nama variabel.
+    .equals() membandingkan isi String. == hanya memeriksa apakah keduanya objek yang sama, jadi hasilnya bisa salah. = menyimpan nilai, dan Budi tanpa tanda kutip dianggap nama variabel.
   xp: 5
+
+- id: java-l2-q16
+  type: write_code
+  prompt: Tampilkan Kelipatan 3 dan 5 jika number habis dibagi 3 dan juga 5, Kelipatan 3 jika hanya habis dibagi 3, Kelipatan 5 jika hanya habis dibagi 5, dan Bukan kelipatan 3 atau 5 jika tidak keduanya.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int number = input.nextInt();
+        }
+    }
+  input: "9"
+  answer: "Kelipatan 3"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int number = input.nextInt();
+            if (number % 3 == 0 && number % 5 == 0) {
+                System.out.println("Kelipatan 3 dan 5");
+            } else if (number % 3 == 0) {
+                System.out.println("Kelipatan 3");
+            } else if (number % 5 == 0) {
+                System.out.println("Kelipatan 5");
+            } else {
+                System.out.println("Bukan kelipatan 3 atau 5");
+            }
+        }
+    }
+  check:
+    input: "30"
+    answer: "Kelipatan 3 dan 5"
+  explanation: >-
+    Habis dibagi berarti sisa baginya 0, jadi pakai number % 3 == 0. Periksa kondisi yang paling ketat, habis dibagi 3 dan 5, lebih dulu. Jika number % 3 == 0 diperiksa duluan, 30 berhenti di Kelipatan 3 dan tidak pernah sampai ke Kelipatan 3 dan 5.
+  xp: 15
 
 - id: java-l2-q07
   type: predict_output
@@ -97,9 +325,54 @@
     1
     2
   explanation: >-
-    i dimulai dari 0 dan bertambah 1 setiap putaran. Saat i menjadi 3, kondisi i < 3
-    bernilai false dan perulangan berhenti, jadi yang ditampilkan 0, 1, dan 2.
+    i dimulai dari 0 dan bertambah 1 setiap putaran. Saat i menjadi 3, kondisi i < 3 bernilai false dan perulangan berhenti, jadi yang ditampilkan 0, 1, dan 2.
   xp: 10
+
+- id: java-l2-q17
+  type: write_code
+  prompt: Dengan perulangan, tampilkan kelipatan number sebanyak count angka, mulai dari number itu sendiri.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int number = input.nextInt();
+            int count = input.nextInt();
+        }
+    }
+  input: |-
+    3
+    4
+  answer: |-
+    3
+    6
+    9
+    12
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int number = input.nextInt();
+            int count = input.nextInt();
+            for (int i = 1; i <= count; i++) {
+                System.out.println(number * i);
+            }
+        }
+    }
+  check:
+    input: |-
+      7
+      3
+    answer: |-
+      7
+      14
+      21
+  explanation: >-
+    i berjalan dari 1 sampai count. Pakai <=, agar putaran ke-count ikut dijalankan. Di setiap putaran, number * i memberi kelipatan berikutnya: 3 * 1, 3 * 2, dan seterusnya.
+  xp: 15
 
 - id: java-l2-q08
   type: multiple_choice
@@ -115,9 +388,43 @@
     - "Tidak pernah"
   answer: "5 kali"
   explanation: >-
-    i bernilai 1, 2, 3, 4, dan 5. Karena kondisinya i <= 5, angka 5 ikut dijalankan,
-    jadi totalnya 5 kali.
+    i bernilai 1, 2, 3, 4, dan 5. Karena kondisinya i <= 5, angka 5 ikut dijalankan, jadi totalnya 5 kali.
   xp: 5
+
+- id: java-l2-q18
+  type: write_code
+  prompt: Hari ke-1 kamu mendapat 1 XP, hari ke-2 mendapat 2 XP, dan seterusnya. Dengan perulangan, tampilkan total XP setelah days hari.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int days = input.nextInt();
+        }
+    }
+  input: "10"
+  answer: "55"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int days = input.nextInt();
+            int total = 0;
+            for (int day = 1; day <= days; day++) {
+                total += day;
+            }
+            System.out.println(total);
+        }
+    }
+  check:
+    input: "6"
+    answer: "21"
+  explanation: >-
+    Mulai dari total = 0, lalu tambahkan nomor harinya di setiap putaran: 1 + 2 + ... + 10 = 55. Tulis println setelah tanda } yang menutup perulangan, agar total ditampilkan sekali saja. Dengan day < days, hari terakhir tidak ikut dihitung, jadi hasilnya 45.
+  xp: 15
 
 - id: java-l2-q09
   type: fill_in
@@ -128,15 +435,60 @@
     }
   answer: "<="
   explanation: >-
-    <= berarti lebih kecil atau sama dengan, jadi angka 5 ikut ditampilkan.
-    Dengan <, perulangan berhenti di 4.
+    <= berarti lebih kecil atau sama dengan, jadi angka 5 ikut ditampilkan. Dengan <, perulangan berhenti di 4.
   xp: 10
+
+- id: java-l2-q19
+  type: write_code
+  prompt: Mulai dari 1, tampilkan angka yang terus dikali 2 (1, 2, 4, dan seterusnya) selama angkanya tidak lebih dari limit.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int limit = input.nextInt();
+        }
+    }
+  input: "20"
+  answer: |-
+    1
+    2
+    4
+    8
+    16
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int limit = input.nextInt();
+            int number = 1;
+            while (number <= limit) {
+                System.out.println(number);
+                number = number * 2;
+            }
+        }
+    }
+  check:
+    input: "64"
+    answer: |-
+      1
+      2
+      4
+      8
+      16
+      32
+      64
+  explanation: >-
+    Kamu tidak tahu berapa kali harus mengulang, jadi pakai while. Perulangannya berhenti saat number sudah lebih dari limit. Tampilkan number dulu, baru kalikan 2, agar angka 1 ikut tampil. Pakai <=, bukan <, karena angka yang sama dengan limit tidak lebih dari limit.
+  xp: 15
 
 - id: java-l2-q10
   type: case_study
   scenario: >-
-    Siti membuat hitung mundur sebelum kuis dimulai. Programnya seharusnya menampilkan
-    3, 2, 1, tetapi malah terus menampilkan 3 dan tidak pernah berhenti.
+    Siti membuat hitung mundur sebelum kuis dimulai. Programnya seharusnya menampilkan 3, 2, 1, tetapi malah terus menampilkan 3 dan tidak pernah berhenti.
   code: |
     int count = 3;
     while (count > 0) {
@@ -150,8 +502,51 @@
     - "break;"
   answer: "count--;"
   explanation: >-
-    count tidak pernah berubah, jadi count > 0 selalu true. count--; mengurangi count
-    sebanyak 1 setiap putaran: 3, 2, 1, lalu 0 membuat perulangan berhenti. count++; dan
-    count = 3; membuat count tidak pernah mencapai 0, sedangkan break; menghentikan
-    perulangan setelah menampilkan 3 saja.
+    count tidak pernah berubah, jadi count > 0 selalu true. count--; mengurangi count sebanyak 1 setiap putaran: 3, 2, 1, lalu 0 membuat perulangan berhenti. count++; dan count = 3; membuat count tidak pernah mencapai 0, sedangkan break; menghentikan perulangan setelah menampilkan 3 saja.
+  xp: 15
+
+- id: java-l2-q20
+  type: write_code
+  scenario: >-
+    Siti menabung koin di game-nya untuk membeli pedang seharga target koin. Setiap hari, ia mendapat daily koin.
+  prompt: Dengan while, hitung berapa hari sampai coins mencapai target, lalu tampilkan kalimat ini.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int daily = input.nextInt();
+            int target = input.nextInt();
+            int coins = 0;
+        }
+    }
+  input: |-
+    15
+    100
+  answer: "Target tercapai dalam 7 hari"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int daily = input.nextInt();
+            int target = input.nextInt();
+            int coins = 0;
+            int days = 0;
+            while (coins < target) {
+                coins += daily;
+                days++;
+            }
+            System.out.println("Target tercapai dalam " + days + " hari");
+        }
+    }
+  check:
+    input: |-
+      30
+      150
+    answer: "Target tercapai dalam 5 hari"
+  explanation: >-
+    Setiap putaran adalah satu hari: coins bertambah daily, dan days bertambah 1. Perulangannya berhenti saat coins sudah mencapai target. Setelah 6 hari, coins baru 90, jadi Siti butuh 7 hari. + dengan teks menyambung angka days ke dalam kalimatnya.
   xp: 15

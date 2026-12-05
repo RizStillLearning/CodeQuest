@@ -34,8 +34,7 @@ Total: 245
 
 ## Menelusuri ArrayList
 
-ArrayList bisa ditelusuri dengan for-each, sama seperti array. Jika kamu butuh indeksnya,
-pakai `i < scores.size()` dan `scores.get(i)`.
+ArrayList bisa ditelusuri dengan for-each, sama seperti array. Jika kamu butuh indeksnya, pakai `i < scores.size()` dan `scores.get(i)`.
 
 ## Menelusuri HashMap
 
@@ -63,13 +62,11 @@ Output:
 Total XP: 265
 ```
 
-Ingat, urutan isi HashMap tidak dijamin. Menjumlahkan tidak bergantung pada urutan,
-jadi hasilnya selalu sama.
+Ingat, urutan isi HashMap tidak dijamin. Menjumlahkan tidak bergantung pada urutan, jadi hasilnya selalu sama.
 
 ## Menghitung kemunculan
 
-HashMap sangat cocok untuk menghitung berapa kali sesuatu muncul. Misalnya, berapa banyak
-pengguna yang memilih setiap jawaban:
+HashMap sangat cocok untuk menghitung berapa kali sesuatu muncul. Misalnya, berapa banyak pengguna yang memilih setiap jawaban:
 
 ```java
 String[] answers = {"A", "B", "A", "C", "A", "B"};
@@ -91,8 +88,7 @@ B: 2
 C: 1
 ```
 
-`count.getOrDefault(a, 0)` mengambil jumlah sementara untuk jawaban `a`, atau 0 jika
-jawaban itu belum pernah muncul. Lalu jumlahnya ditambah 1 dan disimpan lagi dengan `put`.
+`count.getOrDefault(a, 0)` mengambil jumlah sementara untuk jawaban `a`, atau 0 jika jawaban itu belum pernah muncul. Lalu jumlahnya ditambah 1 dan disimpan lagi dengan `put`.
 
 ## Ingat
 

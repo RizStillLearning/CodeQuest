@@ -1473,6 +1473,17 @@ small {
     background: var(--cq-mint);
 }
 
+/* What a "Tulis Kode" program reads: the question's sample above the editor, and the
+   console under it where learners type their own input for Jalankan. */
+.cq-sample-input {
+    border-style: dashed;
+    background: var(--cq-peach);
+}
+
+.cq-console .cq-code-bar {
+    background: var(--cq-mint);
+}
+
 .cq-blank {
     padding: 0 .125rem;
     background: var(--cq-peach);

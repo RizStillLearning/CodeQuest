@@ -8,19 +8,60 @@
     - "Satu class hanya bisa membuat satu object"
   answer: "Class adalah cetakan, dan object adalah benda yang dibuat dari cetakan itu"
   explanation: >-
-    Class menjelaskan data dan method apa saja yang dimiliki. Dari satu class, kamu bisa
-    membuat banyak object dengan new, dan setiap object punya datanya sendiri.
+    Class menjelaskan data dan method apa saja yang dimiliki. Dari satu class, kamu bisa membuat banyak object dengan new, dan setiap object punya datanya sendiri.
   xp: 5
+
+- id: java-l8-q11
+  type: write_code
+  prompt: Tulis class Player dengan field name bertipe String dan xp bertipe int, agar kode di main bisa berjalan.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            Player p = new Player();
+            p.name = input.nextLine();
+            p.xp = input.nextInt();
+            System.out.println(p.name + " punya " + p.xp + " XP");
+        }
+    }
+
+    // Tulis class Player di sini
+  input: |-
+    Budi
+    120
+  answer: "Budi punya 120 XP"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            Player p = new Player();
+            p.name = input.nextLine();
+            p.xp = input.nextInt();
+            System.out.println(p.name + " punya " + p.xp + " XP");
+        }
+    }
+
+    class Player {
+        String name;
+        int xp;
+    }
+  check:
+    input: |-
+      Siti
+      95
+    answer: "Siti punya 95 XP"
+  explanation: >-
+    Class adalah cetakan yang menjelaskan data milik setiap object. Tulis class Player di bawah public class Main, tanpa kata public, dengan dua field, yaitu String name; dan int xp;. Jika class Player ditulis di atas Main, Java memulai dari Player dan tidak menemukan main. new Player() membuat object-nya, lalu main mengisi field-nya dengan titik.
+  xp: 15
 
 - id: java-l8-q02
   type: predict_output
   prompt: Apa output dari kode ini?
   code: |
-    class Player {
-        String name;
-        int xp;
-    }
-
     public class Main {
         public static void main(String[] args) {
             Player a = new Player();
@@ -34,15 +75,88 @@
             System.out.println(b.name + " " + b.xp);
         }
     }
+
+    class Player {
+        String name;
+        int xp;
+    }
   answer: "Siti 150"
   explanation: >-
     a dan b adalah dua object terpisah. b.xp diisi dengan a.xp + 30, yaitu 150.
   xp: 10
 
+- id: java-l8-q12
+  type: write_code
+  prompt: Lengkapi class Player dengan constructor Player(String name, int xp) yang mengisi kedua field-nya, dan method info() yang mengembalikan teks seperti di bawah.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String name = input.nextLine();
+            int xp = input.nextInt();
+            Player p = new Player(name, xp);
+            System.out.println(p.info());
+        }
+    }
+
+    class Player {
+        String name;
+        int xp;
+
+        // Tulis constructor dan method info di sini
+    }
+  input: |-
+    Budi
+    120
+  answer: "Budi (120 XP)"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String name = input.nextLine();
+            int xp = input.nextInt();
+            Player p = new Player(name, xp);
+            System.out.println(p.info());
+        }
+    }
+
+    class Player {
+        String name;
+        int xp;
+
+        Player(String name, int xp) {
+            this.name = name;
+            this.xp = xp;
+        }
+
+        String info() {
+            return name + " (" + xp + " XP)";
+        }
+    }
+  check:
+    input: |-
+      Siti
+      95
+    answer: "Siti (95 XP)"
+  explanation: >-
+    Constructor bernama sama dengan class dan tidak punya tipe hasil. this.name = name; mengisi field name dengan parameter name. Tanpa this, kedua sisi = adalah parameter, jadi field-nya tetap null dan 0. info() mengembalikan String, jadi tipe hasilnya String.
+  xp: 15
+
 - id: java-l8-q03
   type: fill_in
   prompt: Lengkapi kode untuk membuat object Player baru.
   code: |
+    public class Main {
+        public static void main(String[] args) {
+            Player budi = ____ Player("Budi", 120);
+            System.out.println(budi.name);
+        }
+    }
+
     class Player {
         String name;
         int xp;
@@ -52,22 +166,104 @@
             this.xp = xp;
         }
     }
-
-    public class Main {
-        public static void main(String[] args) {
-            Player budi = ____ Player("Budi", 120);
-            System.out.println(budi.name);
-        }
-    }
   answer: "new"
   explanation: >-
     new membuat object baru dan menjalankan constructor-nya dengan argumen "Budi" dan 120.
   xp: 10
 
+- id: java-l8-q13
+  type: write_code
+  prompt: Lengkapi class Player dengan method addXp(int amount) yang menambah XP, dan method level() yang mengembalikan level pemain, yaitu level 1 ditambah 1 level untuk setiap 100 XP.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String name = input.nextLine();
+            Player p = new Player(name, input.nextInt());
+            int count = input.nextInt();
+            for (int i = 0; i < count; i++) {
+                p.addXp(input.nextInt());
+            }
+            System.out.println(p.name + ": " + p.xp + " XP, level " + p.level());
+        }
+    }
+
+    class Player {
+        String name;
+        int xp;
+
+        Player(String name, int xp) {
+            this.name = name;
+            this.xp = xp;
+        }
+
+        // Tulis method addXp dan level di sini
+    }
+  input: |-
+    Budi
+    80
+    3
+    50 40 60
+  answer: "Budi: 230 XP, level 3"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String name = input.nextLine();
+            Player p = new Player(name, input.nextInt());
+            int count = input.nextInt();
+            for (int i = 0; i < count; i++) {
+                p.addXp(input.nextInt());
+            }
+            System.out.println(p.name + ": " + p.xp + " XP, level " + p.level());
+        }
+    }
+
+    class Player {
+        String name;
+        int xp;
+
+        Player(String name, int xp) {
+            this.name = name;
+            this.xp = xp;
+        }
+
+        void addXp(int amount) {
+            xp += amount;
+        }
+
+        int level() {
+            return xp / 100 + 1;
+        }
+    }
+  check:
+    input: |-
+      Siti
+      0
+      2
+      40 30
+    answer: "Siti: 70 XP, level 1"
+  explanation: >-
+    Method tanpa static milik setiap object, jadi di dalamnya field xp bisa dipakai langsung. addXp tidak mengembalikan apa pun, jadi tipe hasilnya void. level() mengembalikan int: pembagian int membuang desimalnya, jadi 230 / 100 = 2, ditambah 1 menjadi level 3.
+  xp: 15
+
 - id: java-l8-q04
   type: predict_output
   prompt: Apa output dari kode ini?
   code: |
+    public class Main {
+        public static void main(String[] args) {
+            Player p = new Player("Rina", 50);
+            p.addXp(30);
+            p.addXp(20);
+            System.out.println(p.xp);
+        }
+    }
+
     class Player {
         String name;
         int xp;
@@ -81,20 +277,95 @@
             xp += amount;
         }
     }
+  answer: "100"
+  explanation: >-
+    Constructor mengisi xp dengan 50. Setiap pemanggilan addXp menambah xp milik object p: 50 + 30 + 20 = 100.
+  xp: 10
+
+- id: java-l8-q14
+  type: write_code
+  prompt: Tulis class Wallet dengan field private coins, constructor Wallet(int coins), getter getCoins(), dan method spend(int price). Jika koinnya cukup, spend mengurangi koin lalu mengembalikan true. Jika tidak cukup, spend mengembalikan false tanpa mengurangi apa pun.
+  code: |
+    import java.util.Scanner;
 
     public class Main {
         public static void main(String[] args) {
-            Player p = new Player("Rina", 50);
-            p.addXp(30);
-            p.addXp(20);
-            System.out.println(p.xp);
+            Scanner input = new Scanner(System.in);
+            Wallet wallet = new Wallet(input.nextInt());
+            int count = input.nextInt();
+            for (int i = 0; i < count; i++) {
+                int price = input.nextInt();
+                if (wallet.spend(price)) {
+                    System.out.println("Beli " + price + ": berhasil");
+                } else {
+                    System.out.println("Beli " + price + ": koin tidak cukup");
+                }
+            }
+            System.out.println("Sisa koin: " + wallet.getCoins());
         }
     }
-  answer: "100"
+
+    // Tulis class Wallet di sini
+  input: |-
+    100
+    3
+    30 80 50
+  answer: |-
+    Beli 30: berhasil
+    Beli 80: koin tidak cukup
+    Beli 50: berhasil
+    Sisa koin: 20
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            Wallet wallet = new Wallet(input.nextInt());
+            int count = input.nextInt();
+            for (int i = 0; i < count; i++) {
+                int price = input.nextInt();
+                if (wallet.spend(price)) {
+                    System.out.println("Beli " + price + ": berhasil");
+                } else {
+                    System.out.println("Beli " + price + ": koin tidak cukup");
+                }
+            }
+            System.out.println("Sisa koin: " + wallet.getCoins());
+        }
+    }
+
+    class Wallet {
+        private int coins;
+
+        Wallet(int coins) {
+            this.coins = coins;
+        }
+
+        int getCoins() {
+            return coins;
+        }
+
+        boolean spend(int price) {
+            if (coins < price) {
+                return false;
+            }
+            coins -= price;
+            return true;
+        }
+    }
+  check:
+    input: |-
+      50
+      2
+      60 50
+    answer: |-
+      Beli 60: koin tidak cukup
+      Beli 50: berhasil
+      Sisa koin: 0
   explanation: >-
-    Constructor mengisi xp dengan 50. Setiap pemanggilan addXp menambah xp milik object p:
-    50 + 30 + 20 = 100.
-  xp: 10
+    Karena coins private, satu-satunya cara mengurangi koin adalah lewat spend, yang memeriksa aturannya dulu. Koin yang sama dengan harganya sudah cukup, jadi 50 koin bisa membeli barang seharga 50. Tolak hanya jika coins < price. return menghentikan method, jadi koin tidak dikurangi saat koinnya kurang.
+  xp: 15
 
 - id: java-l8-q05
   type: multiple_choice
@@ -106,14 +377,104 @@
     - "Nama class-nya"
   answer: "Field name milik object ini"
   explanation: >-
-    this.name adalah field milik object ini, sedangkan name tanpa this adalah parameter.
-    Jadi field-nya diisi dengan nilai dari parameter.
+    this.name adalah field milik object ini, sedangkan name tanpa this adalah parameter. Jadi field-nya diisi dengan nilai dari parameter.
   xp: 5
+
+- id: java-l8-q15
+  type: write_code
+  prompt: Lengkapi class Player dengan method addXp(int amount) yang menambah XP hanya jika amount lebih dari 0, lalu getter getName() dan getXp().
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            Player p = new Player(input.nextLine());
+            int count = input.nextInt();
+            for (int i = 0; i < count; i++) {
+                p.addXp(input.nextInt());
+            }
+            System.out.println(p.getName() + ": " + p.getXp() + " XP");
+        }
+    }
+
+    class Player {
+        private String name;
+        private int xp;
+
+        Player(String name) {
+            this.name = name;
+            this.xp = 0;
+        }
+
+        // Tulis method addXp, getName, dan getXp di sini
+    }
+  input: |-
+    Rina
+    3
+    50 -100 20
+  answer: "Rina: 70 XP"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            Player p = new Player(input.nextLine());
+            int count = input.nextInt();
+            for (int i = 0; i < count; i++) {
+                p.addXp(input.nextInt());
+            }
+            System.out.println(p.getName() + ": " + p.getXp() + " XP");
+        }
+    }
+
+    class Player {
+        private String name;
+        private int xp;
+
+        Player(String name) {
+            this.name = name;
+            this.xp = 0;
+        }
+
+        void addXp(int amount) {
+            if (amount > 0) {
+                xp += amount;
+            }
+        }
+
+        String getName() {
+            return name;
+        }
+
+        int getXp() {
+            return xp;
+        }
+    }
+  check:
+    input: |-
+      Budi
+      3
+      -5 0 10
+    answer: "Budi: 10 XP"
+  explanation: >-
+    Field private tidak bisa dibaca langsung dari main, jadi main memakai getter getName() dan getXp(), yang mengembalikan nilai field-nya. addXp memeriksa aturannya dulu, jadi -100 tidak mengurangi XP Rina, dan hasilnya 50 + 20 = 70.
+  xp: 15
 
 - id: java-l8-q06
   type: predict_output
   prompt: Apa output dari kode ini?
   code: |
+    public class Main {
+        public static void main(String[] args) {
+            Player a = new Player("Budi", 100);
+            Player b = new Player("Siti", 100);
+            a.addXp(50);
+            System.out.println(a.xp + " " + b.xp);
+        }
+    }
+
     class Player {
         String name;
         int xp;
@@ -127,25 +488,128 @@
             xp += amount;
         }
     }
+  answer: "150 100"
+  explanation: >-
+    a dan b punya xp-nya masing-masing. a.addXp(50) hanya mengubah xp milik a, jadi xp milik b tetap 100.
+  xp: 10
+
+- id: java-l8-q16
+  type: write_code
+  prompt: ArrayList players berisi object Player. Tampilkan pemain dengan XP tertinggi seperti di bawah. Jika ada XP tertinggi yang sama, pilih pemain yang lebih dulu.
+  code: |
+    import java.util.ArrayList;
+    import java.util.Scanner;
 
     public class Main {
         public static void main(String[] args) {
-            Player a = new Player("Budi", 100);
-            Player b = new Player("Siti", 100);
-            a.addXp(50);
-            System.out.println(a.xp + " " + b.xp);
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            ArrayList<Player> players = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                String name = input.nextLine();
+                int xp = Integer.parseInt(input.nextLine());
+                players.add(new Player(name, xp));
+            }
+
+            // Tulis kodemu di bawah ini
         }
     }
-  answer: "150 100"
+
+    class Player {
+        private String name;
+        private int xp;
+
+        Player(String name, int xp) {
+            this.name = name;
+            this.xp = xp;
+        }
+
+        String getName() {
+            return name;
+        }
+
+        int getXp() {
+            return xp;
+        }
+    }
+  input: |-
+    3
+    Budi
+    120
+    Siti
+    150
+    Rina
+    90
+  answer: "Juara: Siti dengan 150 XP"
+  solution: |
+    import java.util.ArrayList;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            ArrayList<Player> players = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                String name = input.nextLine();
+                int xp = Integer.parseInt(input.nextLine());
+                players.add(new Player(name, xp));
+            }
+
+            Player best = players.get(0);
+            for (Player p : players) {
+                if (p.getXp() > best.getXp()) {
+                    best = p;
+                }
+            }
+            System.out.println("Juara: " + best.getName() + " dengan " + best.getXp() + " XP");
+        }
+    }
+
+    class Player {
+        private String name;
+        private int xp;
+
+        Player(String name, int xp) {
+            this.name = name;
+            this.xp = xp;
+        }
+
+        String getName() {
+            return name;
+        }
+
+        int getXp() {
+            return xp;
+        }
+    }
+  check:
+    input: |-
+      3
+      Andi
+      80
+      Eko
+      95
+      Fajar
+      95
+    answer: "Juara: Eko dengan 95 XP"
   explanation: >-
-    a dan b punya xp-nya masing-masing. a.addXp(50) hanya mengubah xp milik a, jadi
-    xp milik b tetap 100.
-  xp: 10
+    Telusuri object-object di players dengan for-each, dan simpan object pemain terbaik di best, agar nama dan XP-nya bisa diambil sekaligus. Field-nya private, jadi pakai p.getXp(), bukan p.xp. best hanya berpindah jika XP-nya lebih tinggi (>), jadi Fajar tidak menggantikan Eko.
+  xp: 15
 
 - id: java-l8-q07
   type: predict_output
   prompt: Apa output dari kode ini?
   code: |
+    public class Main {
+        public static void main(String[] args) {
+            Player p = new Player();
+            p.addXp(50);
+            p.addXp(-20);
+            System.out.println(p.getXp());
+        }
+    }
+
     class Player {
         private int xp;
 
@@ -159,20 +623,82 @@
             return xp;
         }
     }
+  answer: "50"
+  explanation: >-
+    xp dimulai dari nilai bawaan 0. addXp(50) menambah 50, tetapi addXp(-20) ditolak karena jumlahnya tidak lebih dari 0. Jadi xp tetap 50.
+  xp: 10
+
+- id: java-l8-q17
+  type: write_code
+  prompt: Tulis class Quiz yang mencatat jawaban. record(boolean correct) mencatat satu jawaban, getCorrect() dan getTotal() mengembalikan banyaknya jawaban benar dan semua jawaban, dan accuracy() mengembalikan persentase jawaban benar sebagai double.
+  code: |
+    import java.util.Scanner;
 
     public class Main {
         public static void main(String[] args) {
-            Player p = new Player();
-            p.addXp(50);
-            p.addXp(-20);
-            System.out.println(p.getXp());
+            Scanner input = new Scanner(System.in);
+            Quiz quiz = new Quiz();
+            String answers = input.nextLine();
+            for (int i = 0; i < answers.length(); i++) {
+                quiz.record(answers.charAt(i) == 'B');
+            }
+            System.out.println("Benar " + quiz.getCorrect() + " dari " + quiz.getTotal());
+            System.out.println(String.format("Akurasi %.1f persen", quiz.accuracy()));
         }
     }
-  answer: "50"
+
+    // Tulis class Quiz di sini
+  input: "BBSB"
+  answer: |-
+    Benar 3 dari 4
+    Akurasi 75.0 persen
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            Quiz quiz = new Quiz();
+            String answers = input.nextLine();
+            for (int i = 0; i < answers.length(); i++) {
+                quiz.record(answers.charAt(i) == 'B');
+            }
+            System.out.println("Benar " + quiz.getCorrect() + " dari " + quiz.getTotal());
+            System.out.println(String.format("Akurasi %.1f persen", quiz.accuracy()));
+        }
+    }
+
+    class Quiz {
+        private int correct;
+        private int total;
+
+        void record(boolean isCorrect) {
+            total++;
+            if (isCorrect) {
+                correct++;
+            }
+        }
+
+        int getCorrect() {
+            return correct;
+        }
+
+        int getTotal() {
+            return total;
+        }
+
+        double accuracy() {
+            return (double) correct / total * 100;
+        }
+    }
+  check:
+    input: "BSS"
+    answer: |-
+      Benar 1 dari 3
+      Akurasi 33.3 persen
   explanation: >-
-    xp dimulai dari nilai bawaan 0. addXp(50) menambah 50, tetapi addXp(-20) ditolak karena
-    jumlahnya tidak lebih dari 0. Jadi xp tetap 50.
-  xp: 10
+    Field int yang belum diisi bernilai 0, jadi Quiz tidak butuh constructor, dan new Quiz() langsung bisa dipakai. record menambah total setiap kali, dan menambah correct hanya jika jawabannya benar. Di accuracy(), ubah dulu dengan (double), agar 1 / 3 tidak menjadi 0, lalu kalikan 100.
+  xp: 15
 
 - id: java-l8-q08
   type: multiple_choice
@@ -184,14 +710,100 @@
     - "Program tetap berjalan, tetapi baris itu dilewati"
   answer: "Error saat compile, karena xp hanya bisa diakses dari dalam class Player"
   explanation: >-
-    Field private hanya bisa diakses dari dalam class-nya sendiri. Dari luar, xp hanya bisa
-    diubah lewat method seperti addXp.
+    Field private hanya bisa diakses dari dalam class-nya sendiri. Dari luar, xp hanya bisa diubah lewat method seperti addXp.
   xp: 5
+
+- id: java-l8-q18
+  type: write_code
+  prompt: Tulis class Streak untuk menghitung hari belajar berturut-turut. study() menambah streak sekarang, skip() mengembalikannya ke 0, getCurrent() mengembalikan streak sekarang, dan getBest() mengembalikan streak terpanjang yang pernah dicapai.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            Streak streak = new Streak();
+            String days = input.nextLine();
+            for (int i = 0; i < days.length(); i++) {
+                if (days.charAt(i) == 'B') {
+                    streak.study();
+                } else {
+                    streak.skip();
+                }
+            }
+            System.out.println("Streak sekarang: " + streak.getCurrent());
+            System.out.println("Streak terbaik: " + streak.getBest());
+        }
+    }
+
+    // Tulis class Streak di sini
+  input: "BBLBBBL"
+  answer: |-
+    Streak sekarang: 0
+    Streak terbaik: 3
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            Streak streak = new Streak();
+            String days = input.nextLine();
+            for (int i = 0; i < days.length(); i++) {
+                if (days.charAt(i) == 'B') {
+                    streak.study();
+                } else {
+                    streak.skip();
+                }
+            }
+            System.out.println("Streak sekarang: " + streak.getCurrent());
+            System.out.println("Streak terbaik: " + streak.getBest());
+        }
+    }
+
+    class Streak {
+        private int current;
+        private int best;
+
+        void study() {
+            current++;
+            if (current > best) {
+                best = current;
+            }
+        }
+
+        void skip() {
+            current = 0;
+        }
+
+        int getCurrent() {
+            return current;
+        }
+
+        int getBest() {
+            return best;
+        }
+    }
+  check:
+    input: "LBBBB"
+    answer: |-
+      Streak sekarang: 4
+      Streak terbaik: 4
+  explanation: >-
+    Simpan dua field: current untuk streak sekarang, dan best untuk yang terpanjang. Perbarui best di dalam study(), setiap kali current melewatinya. Jika best hanya diperbarui di skip(), streak yang belum terputus, seperti LBBBB, tidak pernah tercatat sebagai yang terbaik.
+  xp: 15
 
 - id: java-l8-q09
   type: fill_in
   prompt: Lengkapi kode agar main menampilkan XP pemain lewat getter.
   code: |
+    public class Main {
+        public static void main(String[] args) {
+            Player p = new Player();
+            System.out.println(p.____());
+        }
+    }
+
     class Player {
         private int xp = 50;
 
@@ -199,24 +811,158 @@
             return xp;
         }
     }
-
-    public class Main {
-        public static void main(String[] args) {
-            Player p = new Player();
-            System.out.println(p.____());
-        }
-    }
   answer: "getXp"
   explanation: >-
     xp bersifat private, jadi main membacanya lewat getter getXp(). Kode ini menampilkan 50.
   xp: 10
 
+- id: java-l8-q19
+  type: write_code
+  prompt: Tulis method findPlayer(ArrayList<Player> players, String name) yang mengembalikan object Player dengan nama itu, atau null jika tidak ada.
+  code: |
+    import java.util.ArrayList;
+    import java.util.Scanner;
+
+    public class Main {
+        // Tulis method findPlayer di sini
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            ArrayList<Player> players = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                String name = input.nextLine();
+                int xp = Integer.parseInt(input.nextLine());
+                players.add(new Player(name, xp));
+            }
+            String target = input.nextLine();
+            int bonus = Integer.parseInt(input.nextLine());
+
+            Player found = findPlayer(players, target);
+            if (found == null) {
+                System.out.println(target + " tidak ditemukan");
+            } else {
+                found.addXp(bonus);
+                System.out.println(found.getName() + " sekarang punya " + found.getXp() + " XP");
+            }
+        }
+    }
+
+    class Player {
+        private String name;
+        private int xp;
+
+        Player(String name, int xp) {
+            this.name = name;
+            this.xp = xp;
+        }
+
+        String getName() {
+            return name;
+        }
+
+        int getXp() {
+            return xp;
+        }
+
+        void addXp(int amount) {
+            xp += amount;
+        }
+    }
+  input: |-
+    3
+    Budi
+    120
+    Siti
+    95
+    Rina
+    50
+    Siti
+    30
+  answer: "Siti sekarang punya 125 XP"
+  solution: |
+    import java.util.ArrayList;
+    import java.util.Scanner;
+
+    public class Main {
+        static Player findPlayer(ArrayList<Player> players, String name) {
+            for (Player p : players) {
+                if (p.getName().equals(name)) {
+                    return p;
+                }
+            }
+            return null;
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            ArrayList<Player> players = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                String name = input.nextLine();
+                int xp = Integer.parseInt(input.nextLine());
+                players.add(new Player(name, xp));
+            }
+            String target = input.nextLine();
+            int bonus = Integer.parseInt(input.nextLine());
+
+            Player found = findPlayer(players, target);
+            if (found == null) {
+                System.out.println(target + " tidak ditemukan");
+            } else {
+                found.addXp(bonus);
+                System.out.println(found.getName() + " sekarang punya " + found.getXp() + " XP");
+            }
+        }
+    }
+
+    class Player {
+        private String name;
+        private int xp;
+
+        Player(String name, int xp) {
+            this.name = name;
+            this.xp = xp;
+        }
+
+        String getName() {
+            return name;
+        }
+
+        int getXp() {
+            return xp;
+        }
+
+        void addXp(int amount) {
+            xp += amount;
+        }
+    }
+  check:
+    input: |-
+      2
+      Budi
+      120
+      Siti
+      95
+      Dewi
+      30
+    answer: "Dewi tidak ditemukan"
+  explanation: >-
+    Telusuri players, dan kembalikan object-nya begitu namanya cocok. Bandingkan String dengan equals(), bukan ==. return null; ditulis setelah perulangan, jadi hanya dijalankan jika tidak ada nama yang cocok. main memeriksa found == null sebelum memakai object-nya.
+  xp: 15
+
 - id: java-l8-q10
   type: case_study
   scenario: >-
-    Siti membuat class Player dengan constructor. Tetapi saat data pemainnya ditampilkan,
-    yang muncul justru null punya 0 XP.
+    Siti membuat class Player dengan constructor. Tetapi saat data pemainnya ditampilkan, yang muncul justru null punya 0 XP.
   code: |
+    public class Main {
+        public static void main(String[] args) {
+            Player p = new Player("Siti", 95);
+            System.out.println(p.name + " punya " + p.xp + " XP");
+        }
+    }
+
     class Player {
         String name;
         int xp;
@@ -224,13 +970,6 @@
         Player(String name, int xp) {
             name = name;
             xp = xp;
-        }
-    }
-
-    public class Main {
-        public static void main(String[] args) {
-            Player p = new Player("Siti", 95);
-            System.out.println(p.name + " punya " + p.xp + " XP");
         }
     }
   prompt: Bagaimana cara memperbaikinya?
@@ -241,8 +980,95 @@
     - "Hapus baris String name; dan int xp; di bagian atas class"
   answer: "Tulis this.name = name; dan this.xp = xp; di dalam constructor"
   explanation: >-
-    Tanpa this, name = name; hanya mengisi parameter dengan dirinya sendiri, jadi field-nya
-    tetap null dan 0. this.name menunjuk ke field milik object. Opsi kedua justru mengisi
-    parameter dengan field yang masih kosong, new Player() tidak ada karena class ini hanya
-    punya constructor dengan dua parameter, dan tanpa field, p.name menjadi error.
+    Tanpa this, name = name; hanya mengisi parameter dengan dirinya sendiri, jadi field-nya tetap null dan 0. this.name menunjuk ke field milik object. Opsi kedua justru mengisi parameter dengan field yang masih kosong, new Player() tidak ada karena class ini hanya punya constructor dengan dua parameter, dan tanpa field, p.name menjadi error.
+  xp: 15
+
+- id: java-l8-q20
+  type: write_code
+  prompt: Lengkapi class Player dengan method beats(Player other) yang mengembalikan true jika XP pemain ini lebih tinggi dari XP pemain other.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            Player first = new Player(input.nextLine(), Integer.parseInt(input.nextLine()));
+            Player second = new Player(input.nextLine(), Integer.parseInt(input.nextLine()));
+
+            if (first.beats(second)) {
+                System.out.println(first.getName() + " menang");
+            } else if (second.beats(first)) {
+                System.out.println(second.getName() + " menang");
+            } else {
+                System.out.println("Seri");
+            }
+        }
+    }
+
+    class Player {
+        private String name;
+        private int xp;
+
+        Player(String name, int xp) {
+            this.name = name;
+            this.xp = xp;
+        }
+
+        String getName() {
+            return name;
+        }
+
+        // Tulis method beats di sini
+    }
+  input: |-
+    Budi
+    120
+    Siti
+    150
+  answer: "Siti menang"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            Player first = new Player(input.nextLine(), Integer.parseInt(input.nextLine()));
+            Player second = new Player(input.nextLine(), Integer.parseInt(input.nextLine()));
+
+            if (first.beats(second)) {
+                System.out.println(first.getName() + " menang");
+            } else if (second.beats(first)) {
+                System.out.println(second.getName() + " menang");
+            } else {
+                System.out.println("Seri");
+            }
+        }
+    }
+
+    class Player {
+        private String name;
+        private int xp;
+
+        Player(String name, int xp) {
+            this.name = name;
+            this.xp = xp;
+        }
+
+        String getName() {
+            return name;
+        }
+
+        boolean beats(Player other) {
+            return xp > other.xp;
+        }
+    }
+  check:
+    input: |-
+      Rina
+      90
+      Dewi
+      90
+    answer: "Seri"
+  explanation: >-
+    Di dalam beats, xp adalah XP milik object yang dipanggil, dan other.xp adalah XP pemain lainnya. other.xp boleh dipakai walaupun private, karena kodenya ada di dalam class Player. Pakai >, bukan >=, agar XP yang sama menghasilkan Seri.
   xp: 15

@@ -111,7 +111,7 @@ class XpTest extends TestCase
         $this->actingAs($other)->get('/belajar/python/1/pelajaran/1');
 
         $this->assertSame($this->python(1)->lessons[0]->xp, $other->xp());
-        $this->assertSame($this->python(1)->lessons[0]->xp + $this->python(1)->lessons[1]->xp + $this->python(1)->lessons[2]->xp, $this->user->xp());
+        $this->assertSame(array_sum(array_column($this->python(1)->lessons, 'xp')), $this->user->xp());
     }
 
     public function test_xp_by_day_counts_the_last_seven_days_on_the_learners_clock(): void

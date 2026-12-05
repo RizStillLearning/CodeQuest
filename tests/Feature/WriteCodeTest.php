@@ -13,9 +13,10 @@ use Tests\TestCase;
 /**
  * "Tulis Kode" questions: learners write a program, run it on Piston (faked here)
  * as often as they need, and the answer is correct when the program prints the
- * expected output. Uses the real python-l1-q11 (question 2: print Halo, CodeQuest!),
- * and python-l1-q15 (question 10: add 25 to coins = 100), whose check runs the
- * program again with coins = 37 and expects 62.
+ * expected output. Uses the real python-l1-q11 (question 2: print Halo, CodeQuest!);
+ * python-l1-q15 (question 10: read coins, add 25), graded with input 100 and checked
+ * with input 37, which expects 62; and python-l1-q17 (question 14: print the types of
+ * score = 85 and height = 1.68), whose check replaces them with 8.5 and 168.
  */
 class WriteCodeTest extends TestCase
 {
@@ -25,7 +26,11 @@ class WriteCodeTest extends TestCase
 
     private const SOLUTION = 'print("Halo, CodeQuest!")';
 
-    private const CHECK_URL = '/belajar/python/1/latihan/10';
+    private const INPUT_URL = '/belajar/python/1/latihan/10';
+
+    private const VALUES_URL = '/belajar/python/1/latihan/14';
+
+    private const TYPES = "<class 'int'>\n<class 'float'>\n<class 'str'>\n";
 
     private User $user;
 
@@ -68,12 +73,93 @@ class WriteCodeTest extends TestCase
     {
         Http::fake(['*' => Http::response(['run' => $this->pistonStage("125\n")])]);
 
-        $this->post(self::CHECK_URL.'/jalankan', ['answer' => "coins = 125\nprint(coins)"]);
+        $this->post(self::INPUT_URL.'/jalankan', ['answer' => "coins = 125\nprint(coins)"]);
 
-        $this->get(self::CHECK_URL)
-            ->assertSee('data-code-reset="answer" data-code="coins = 100'."\n".'"', false)
+        $this->get(self::INPUT_URL)
+            ->assertSee('data-code-reset="answer" data-code="coins = int(input())'."\n".'"', false)
             ->assertSee('Reset kode')
             ->assertSee("coins = 125\nprint(coins)</textarea>", false);
+    }
+
+    public function test_question_that_reads_input_shows_the_sample_input_and_a_console_with_it(): void
+    {
+        $this->get(self::INPUT_URL)
+            ->assertSeeInOrder(['Contoh input', '100', 'Output yang diharapkan', '125', 'main.py', 'coins = int(input())', 'name="input"', '>100</textarea>', 'Jalankan'], false)
+            ->assertSee('Saat dikirim, programmu dijalankan dengan contoh input dan juga dengan input lain.');
+
+        $this->get(self::URL)
+            ->assertDontSee('Contoh input')
+            ->assertDontSee('name="input"', false);
+    }
+
+    public function test_running_reads_the_input_typed_in_the_console_and_keeps_it(): void
+    {
+        Http::fake(['*' => Http::response(['run' => $this->pistonStage("32\n")])]);
+
+        $this->post(self::INPUT_URL.'/jalankan', ['answer' => "coins = int(input())\nprint(coins + 25)", 'input' => '7'])
+            ->assertRedirect(url(self::INPUT_URL).'#cq-editor');
+
+        Http::assertSent(fn (Request $request) => $request['stdin'] === '7');
+        $this->get(self::INPUT_URL)
+            ->assertSee('>7</textarea>', false)
+            ->assertSeeInOrder(['Output kodemu', '32']);
+        $this->assertDatabaseCount('answers', 0);
+    }
+
+    public function test_console_input_that_is_too_long_is_rejected(): void
+    {
+        Http::fake();
+
+        $this->post(self::INPUT_URL.'/jalankan', ['answer' => 'print(input())', 'input' => str_repeat('1', 2001)])
+            ->assertSessionHasErrors(['input' => 'Input tidak boleh lebih dari 2000 karakter.']);
+
+        Http::assertNothingSent();
+    }
+
+    public function test_program_that_reads_the_input_passes_with_the_sample_and_the_other_input(): void
+    {
+        Http::fake(fn (Request $request) => Http::response([
+            'run' => $this->pistonStage(['100' => "125\n", '37' => "62\n"][$request['stdin']]),
+        ]));
+
+        // The console holds other input; only the question's input is graded.
+        $this->post(self::INPUT_URL, ['answer' => "coins = int(input())\ncoins += 25\nprint(coins)", 'input' => '5'])
+            ->assertRedirect(url(self::INPUT_URL));
+
+        Http::assertSentCount(2);
+        Http::assertSent(fn (Request $request) => $request['stdin'] === '100' && $request['files'][0]['content'] === "coins = int(input())\ncoins += 25\nprint(coins)");
+        Http::assertSent(fn (Request $request) => $request['stdin'] === '37' && $request['files'][0]['content'] === "coins = int(input())\ncoins += 25\nprint(coins)");
+        $this->assertDatabaseHas('answers', ['question_id' => 'python-l1-q15', 'output' => "125\n", 'check_output' => "62\n", 'correct' => true]);
+        $this->assertDatabaseHas('xp_awards', ['type' => XpAward::QUESTION, 'content_id' => 'python-l1-q15']);
+        $this->get(self::INPUT_URL)
+            ->assertSee('Tepat sekali!')
+            ->assertDontSee('Input lain');
+    }
+
+    public function test_program_that_prints_the_answer_directly_fails_with_the_other_input_and_shows_why(): void
+    {
+        Http::fake(['*' => Http::response(['run' => $this->pistonStage("125\n")])]);
+
+        $this->post(self::INPUT_URL, ['answer' => "coins = int(input())\nprint(125)"])->assertRedirect(url(self::INPUT_URL));
+
+        Http::assertSentCount(2);
+        Http::assertSent(fn (Request $request) => $request['stdin'] === '37');
+        $this->assertDatabaseHas('answers', ['question_id' => 'python-l1-q15', 'output' => "125\n", 'check_output' => "125\n", 'correct' => false]);
+        $this->assertSame(0, $this->user->xpAwards()->where('type', XpAward::QUESTION)->count());
+        $this->get(self::INPUT_URL)
+            ->assertSeeInOrder(['Output kodemu', '125', 'Input lain', '37', 'Output kodemu dengan input lain', '125', 'Output yang diharapkan dengan input lain', '62', 'Belum tepat.'])
+            ->assertSee('belum benar saat programmu membaca input lain di atas');
+    }
+
+    public function test_removing_the_line_that_reads_input_is_graded_and_fails_the_check(): void
+    {
+        Http::fake(['*' => Http::response(['run' => $this->pistonStage("125\n")])]);
+
+        // Unlike given values, nothing has to stay: the other input already catches it.
+        $this->post(self::INPUT_URL, ['answer' => "coins = 100\nprint(coins + 25)"])->assertSessionHasNoErrors();
+
+        Http::assertSentCount(2);
+        $this->assertDatabaseHas('answers', ['question_id' => 'python-l1-q15', 'correct' => false]);
     }
 
     public function test_running_shows_the_error_the_program_hit(): void
@@ -155,70 +241,74 @@ class WriteCodeTest extends TestCase
             ->assertSessionHasErrors(['answer' => 'Kodemu belum bisa dijalankan karena ada gangguan di server. Kodemu masih ada di editor, coba lagi sebentar lagi.']);
     }
 
-    public function test_question_with_a_check_says_the_program_also_runs_with_other_values(): void
+    public function test_question_with_given_values_says_the_program_also_runs_with_other_values(): void
     {
         $hint = 'Saat dikirim, programmu juga dijalankan dengan nilai yang berbeda dari soal.';
 
-        $this->get(self::CHECK_URL)->assertSee($hint);
+        $this->get(self::VALUES_URL)->assertSee($hint)->assertDontSee('name="input"', false);
+        $this->get(self::INPUT_URL)->assertDontSee($hint);
         $this->get(self::URL)->assertDontSee($hint);
     }
 
     public function test_program_that_uses_the_given_values_passes_the_check_and_earns_xp(): void
     {
+        $program = "score = 85\nheight = 1.68\nname = \"Siti\"\nprint(type(score))\nprint(type(height))\nprint(type(name))";
         Http::fake(fn (Request $request) => Http::response([
-            'run' => $this->pistonStage(str_contains($request['files'][0]['content'], 'coins = 37') ? "62\n" : "125\n"),
+            'run' => $this->pistonStage(str_contains($request['files'][0]['content'], 'score = 8.5') ? "<class 'float'>\n<class 'int'>\n<class 'str'>\n" : self::TYPES),
         ]));
 
-        $this->post(self::CHECK_URL, ['answer' => "coins = 100\ncoins += 25\nprint(coins)"])->assertRedirect(url(self::CHECK_URL));
+        $this->post(self::VALUES_URL, ['answer' => $program])->assertRedirect(url(self::VALUES_URL));
 
-        Http::assertSent(fn (Request $request) => $request['files'][0]['content'] === "coins = 37\ncoins += 25\nprint(coins)");
-        $this->assertDatabaseHas('answers', ['question_id' => 'python-l1-q15', 'output' => "125\n", 'check_output' => "62\n", 'correct' => true]);
-        $this->assertDatabaseHas('xp_awards', ['type' => XpAward::QUESTION, 'content_id' => 'python-l1-q15']);
-        $this->get(self::CHECK_URL)
+        Http::assertSent(fn (Request $request) => $request['files'][0]['content'] === str_replace(['score = 85', 'height = 1.68'], ['score = 8.5', 'height = 168'], $program));
+        $this->assertDatabaseHas('answers', ['question_id' => 'python-l1-q17', 'output' => self::TYPES, 'correct' => true]);
+        $this->assertDatabaseHas('xp_awards', ['type' => XpAward::QUESTION, 'content_id' => 'python-l1-q17']);
+        $this->get(self::VALUES_URL)
             ->assertSee('Tepat sekali!')
             ->assertDontSee('dengan nilai lain');
     }
 
     public function test_program_that_prints_the_answer_directly_fails_the_check_and_shows_why(): void
     {
-        Http::fake(['*' => Http::response(['run' => $this->pistonStage("125\n")])]);
+        $program = "score = 85\nheight = 1.68\nname = \"Siti\"\nprint(\"<class 'int'>\")\nprint(\"<class 'float'>\")\nprint(\"<class 'str'>\")";
+        Http::fake(['*' => Http::response(['run' => $this->pistonStage(self::TYPES)])]);
 
-        $this->post(self::CHECK_URL, ['answer' => "coins = 100\nprint(125)"])->assertRedirect(url(self::CHECK_URL));
+        $this->post(self::VALUES_URL, ['answer' => $program])->assertRedirect(url(self::VALUES_URL));
 
         Http::assertSentCount(2);
-        Http::assertSent(fn (Request $request) => $request['files'][0]['content'] === "coins = 37\nprint(125)");
-        $this->assertDatabaseHas('answers', ['question_id' => 'python-l1-q15', 'output' => "125\n", 'check_output' => "125\n", 'correct' => false]);
+        Http::assertSent(fn (Request $request) => str_starts_with($request['files'][0]['content'], "score = 8.5\nheight = 168\n"));
+        $this->assertDatabaseHas('answers', ['question_id' => 'python-l1-q17', 'check_output' => self::TYPES, 'correct' => false]);
         $this->assertSame(0, $this->user->xpAwards()->where('type', XpAward::QUESTION)->count());
-        $this->get(self::CHECK_URL)
-            ->assertSeeInOrder(['Output kodemu', '125', 'Output kodemu dengan nilai lain', '125', 'Output yang diharapkan dengan nilai lain', '62', 'Belum tepat.'])
-            ->assertSee('belum benar saat programmu dijalankan lagi dengan <code>coins = 37</code>', false);
+        $this->get(self::VALUES_URL)
+            ->assertSeeInOrder(['Output kodemu', 'Output kodemu dengan nilai lain', 'Output yang diharapkan dengan nilai lain', 'float', 'Belum tepat.'])
+            ->assertSee('belum benar saat programmu dijalankan lagi dengan <code>score = 8.5, height = 168</code>', false)
+            ->assertDontSee('Input lain');
     }
 
     public function test_wrong_output_is_wrong_without_running_the_check(): void
     {
         Http::fake(['*' => Http::response(['run' => $this->pistonStage("120\n")])]);
 
-        $this->post(self::CHECK_URL, ['answer' => "coins = 100\nprint(coins + 20)"]);
+        $this->post(self::INPUT_URL, ['answer' => "coins = int(input())\nprint(coins + 20)"]);
 
         Http::assertSentCount(1);
         $this->assertDatabaseHas('answers', ['question_id' => 'python-l1-q15', 'check_output' => null, 'correct' => false]);
-        $this->get(self::CHECK_URL)
+        $this->get(self::INPUT_URL)
             ->assertSeeInOrder(['Output kodemu', '120', 'Output yang diharapkan', '125'])
-            ->assertDontSee('dengan nilai lain');
+            ->assertDontSee('Input lain');
     }
 
     public function test_changing_a_given_value_is_not_graded_and_keeps_the_code_in_the_editor(): void
     {
         Http::fake();
 
-        $this->post(self::CHECK_URL, ['answer' => "coins = 125\nprint(coins)"])
-            ->assertRedirect(url(self::CHECK_URL))
-            ->assertSessionHasErrors(['answer' => 'Kode yang sudah diberikan jangan diubah atau dihapus: coins = 100. Kembalikan seperti semula, lalu kirim lagi.']);
+        $this->post(self::VALUES_URL, ['answer' => "score = 90\nheight = 1.68\nprint(type(score))"])
+            ->assertRedirect(url(self::VALUES_URL))
+            ->assertSessionHasErrors(['answer' => 'Kode yang sudah diberikan jangan diubah atau dihapus: score = 85. Kembalikan seperti semula, lalu kirim lagi.']);
 
         Http::assertNothingSent();
         $this->assertDatabaseCount('answers', 0);
-        $this->get(self::CHECK_URL)
-            ->assertSee("coins = 125\nprint(coins)</textarea>", false)
+        $this->get(self::VALUES_URL)
+            ->assertSee("score = 90\nheight = 1.68\nprint(type(score))</textarea>", false)
             ->assertSee('Kirim jawaban');
     }
 
@@ -228,7 +318,7 @@ class WriteCodeTest extends TestCase
             ->push(['run' => $this->pistonStage("125\n")])
             ->pushFailedConnection();
 
-        $this->post(self::CHECK_URL, ['answer' => "coins = 100\nprint(coins + 25)"])
+        $this->post(self::INPUT_URL, ['answer' => "coins = int(input())\nprint(coins + 25)"])
             ->assertSessionHasErrors(['answer' => 'Kodemu belum bisa dijalankan karena ada gangguan di server. Kodemu masih ada di editor, coba lagi sebentar lagi.']);
 
         $this->assertDatabaseCount('answers', 0);

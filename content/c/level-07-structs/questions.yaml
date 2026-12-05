@@ -11,6 +11,63 @@
     Anggota struct diambil dengan tanda titik: nama variabel struct, titik, lalu nama anggotanya.
   xp: 5
 
+- id: c-l7-q11
+  type: write_code
+  prompt: Program ini membaca nama dan XP seorang pemain ke struct p, lalu XP yang baru ia dapat. Tambahkan XP itu ke XP milik p, lalu tampilkan seperti di bawah.
+  code: |
+    #include <stdio.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        struct Player p = {"", 0};
+        int gained = 0;
+        scanf("%19s", p.name);
+        scanf("%d", &p.xp);
+        scanf("%d", &gained);
+
+        // Tulis kodemu di bawah ini
+
+        return 0;
+    }
+  input: |-
+    Budi
+    120
+    30
+  answer: "Budi punya 150 XP"
+  solution: |
+    #include <stdio.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        struct Player p = {"", 0};
+        int gained = 0;
+        scanf("%19s", p.name);
+        scanf("%d", &p.xp);
+        scanf("%d", &gained);
+
+        p.xp += gained;
+        printf("%s punya %d XP\n", p.name, p.xp);
+
+        return 0;
+    }
+  check:
+    input: |-
+      Siti
+      95
+      5
+    answer: "Siti punya 100 XP"
+  explanation: >-
+    Anggota struct dipakai seperti variabel biasa, jadi p.xp += gained; menambah XP milik p. Nama ada di p.name dan ditampilkan dengan %s, sedangkan XP-nya dengan %d. Saat dibaca dengan scanf, p.name ditulis tanpa &, sama seperti teks biasa, sedangkan p.xp memakai &.
+  xp: 15
+
 - id: c-l7-q02
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -28,9 +85,61 @@
     }
   answer: "Budi 150"
   explanation: >-
-    Nilai awal diisi sesuai urutan anggota: name berisi Budi dan xp berisi 120.
-    Setelah p.xp += 30, xp menjadi 150.
+    Nilai awal diisi sesuai urutan anggota: name berisi Budi dan xp berisi 120. Setelah p.xp += 30, xp menjadi 150.
   xp: 10
+
+- id: c-l7-q12
+  type: write_code
+  prompt: Program ini membaca nama dan XP seorang pemain ke struct p. Isi p.level dengan level pemain itu, yaitu level 1 ditambah 1 level untuk setiap 100 XP, lalu tampilkan seperti di bawah.
+  code: |
+    #include <stdio.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+        int level;
+    };
+
+    int main(void) {
+        struct Player p = {"", 0, 0};
+        scanf("%19s", p.name);
+        scanf("%d", &p.xp);
+
+        // Tulis kodemu di bawah ini
+
+        return 0;
+    }
+  input: |-
+    Budi
+    250
+  answer: "Budi ada di level 3 dengan 250 XP"
+  solution: |
+    #include <stdio.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+        int level;
+    };
+
+    int main(void) {
+        struct Player p = {"", 0, 0};
+        scanf("%19s", p.name);
+        scanf("%d", &p.xp);
+
+        p.level = p.xp / 100 + 1;
+        printf("%s ada di level %d dengan %d XP\n", p.name, p.level, p.xp);
+
+        return 0;
+    }
+  check:
+    input: |-
+      Siti
+      99
+    answer: "Siti ada di level 1 dengan 99 XP"
+  explanation: >-
+    Pembagian int membuang desimalnya, jadi 250 / 100 = 2, lalu ditambah 1 menjadi level 3. Pemain dengan 99 XP mendapat 99 / 100 = 0, jadi tetap di level 1. Simpan hasilnya ke p.level, lalu tampilkan anggota-anggotanya dengan titik.
+  xp: 15
 
 - id: c-l7-q03
   type: fill_in
@@ -50,6 +159,76 @@
   explanation: >-
     Nama tipenya adalah struct Player, jadi kata struct harus ikut ditulis saat membuat variabel.
   xp: 10
+
+- id: c-l7-q13
+  type: write_code
+  prompt: Program ini membaca dua pemain ke struct first dan second. Jika XP second lebih tinggi, tukar isi kedua struct itu, agar first selalu pemain dengan XP lebih tinggi. Lalu tampilkan keduanya seperti di bawah.
+  code: |
+    #include <stdio.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        struct Player first = {"", 0};
+        struct Player second = {"", 0};
+        scanf("%19s", first.name);
+        scanf("%d", &first.xp);
+        scanf("%19s", second.name);
+        scanf("%d", &second.xp);
+
+        // Tulis kodemu di bawah ini
+
+        return 0;
+    }
+  input: |-
+    Budi
+    120
+    Siti
+    150
+  answer: |-
+    1. Siti (150 XP)
+    2. Budi (120 XP)
+  solution: |
+    #include <stdio.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        struct Player first = {"", 0};
+        struct Player second = {"", 0};
+        scanf("%19s", first.name);
+        scanf("%d", &first.xp);
+        scanf("%19s", second.name);
+        scanf("%d", &second.xp);
+
+        if (second.xp > first.xp) {
+            struct Player temp = first;
+            first = second;
+            second = temp;
+        }
+        printf("1. %s (%d XP)\n", first.name, first.xp);
+        printf("2. %s (%d XP)\n", second.name, second.xp);
+
+        return 0;
+    }
+  check:
+    input: |-
+      Rina
+      90
+      Dewi
+      40
+    answer: |-
+      1. Rina (90 XP)
+      2. Dewi (40 XP)
+  explanation: >-
+    Struct boleh disalin dengan =, dan semua anggotanya ikut tersalin, termasuk nama. Untuk menukar, simpan dulu salinan first di temp. Tanpa temp, first = second; menimpa data Budi, jadi keduanya menjadi Siti. Menukar xp saja juga salah, karena nama dan XP-nya jadi tidak cocok.
+  xp: 15
 
 - id: c-l7-q04
   type: predict_output
@@ -74,6 +253,82 @@
     Perulangan menjumlahkan xp setiap pemain: 120 + 95 + 50 = 265.
   xp: 10
 
+- id: c-l7-q14
+  type: write_code
+  prompt: Program ini menyimpan data setiap pemain ke array players. Tampilkan pemain dengan XP terendah seperti di bawah.
+  code: |
+    #include <stdio.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        struct Player players[20];
+        for (int i = 0; i < count; i++) {
+            scanf("%19s", players[i].name);
+            scanf("%d", &players[i].xp);
+        }
+
+        // Tulis kodemu di bawah ini
+
+        return 0;
+    }
+  input: |-
+    3
+    Budi
+    120
+    Siti
+    150
+    Rina
+    90
+  answer: "Terendah: Rina dengan 90 XP"
+  solution: |
+    #include <stdio.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        struct Player players[20];
+        for (int i = 0; i < count; i++) {
+            scanf("%19s", players[i].name);
+            scanf("%d", &players[i].xp);
+        }
+
+        int lowest = 0;
+        for (int i = 1; i < count; i++) {
+            if (players[i].xp < players[lowest].xp) {
+                lowest = i;
+            }
+        }
+        printf("Terendah: %s dengan %d XP\n", players[lowest].name, players[lowest].xp);
+
+        return 0;
+    }
+  check:
+    input: |-
+      4
+      Andi
+      80
+      Dewi
+      45
+      Eko
+      60
+      Fajar
+      100
+    answer: "Terendah: Dewi dengan 45 XP"
+  explanation: >-
+    Seperti mencari juara, simpan indeks pemainnya, agar nama dan XP-nya bisa diambil sekaligus. Mulai dari indeks 0, lalu ganti lowest setiap kali ada pemain dengan XP lebih kecil (<). Di akhir, players[lowest].name dan players[lowest].xp adalah data pemain itu.
+  xp: 15
+
 - id: c-l7-q05
   type: multiple_choice
   prompt: Bagaimana cara yang benar untuk mengganti nama pemain p menjadi Siti?
@@ -84,9 +339,91 @@
     - 'p = "Siti";'
   answer: 'strcpy(p.name, "Siti");'
   explanation: >-
-    Anggota name adalah array char, dan array tidak bisa diisi dengan =. Pakai strcpy,
-    sama seperti mengisi teks di Level 6.
+    Anggota name adalah array char, dan array tidak bisa diisi dengan =. Pakai strcpy, sama seperti mengisi teks di Level 6.
   xp: 5
+
+- id: c-l7-q15
+  type: write_code
+  prompt: Program ini juga membaca nama yang dicari. Cari pemain itu di array players. Jika ada, tampilkan XP-nya seperti di bawah. Jika tidak ada, tampilkan nama itu diikuti tidak ditemukan.
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        struct Player players[20];
+        for (int i = 0; i < count; i++) {
+            scanf("%19s", players[i].name);
+            scanf("%d", &players[i].xp);
+        }
+        char target[20] = "";
+        scanf("%19s", target);
+
+        // Tulis kodemu di bawah ini
+
+        return 0;
+    }
+  input: |-
+    3
+    Budi
+    120
+    Siti
+    95
+    Rina
+    50
+    Siti
+  answer: "Siti punya 95 XP"
+  solution: |
+    #include <stdio.h>
+    #include <string.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        struct Player players[20];
+        for (int i = 0; i < count; i++) {
+            scanf("%19s", players[i].name);
+            scanf("%d", &players[i].xp);
+        }
+        char target[20] = "";
+        scanf("%19s", target);
+
+        int found = 0;
+        for (int i = 0; i < count; i++) {
+            if (strcmp(players[i].name, target) == 0) {
+                printf("%s punya %d XP\n", players[i].name, players[i].xp);
+                found = 1;
+            }
+        }
+        if (found == 0) {
+            printf("%s tidak ditemukan\n", target);
+        }
+
+        return 0;
+    }
+  check:
+    input: |-
+      2
+      Budi
+      120
+      Siti
+      95
+      Dewi
+    answer: "Dewi tidak ditemukan"
+  explanation: >-
+    Teks di C dibandingkan dengan strcmp, bukan ==. strcmp(players[i].name, target) == 0 berarti kedua nama sama. Catat apakah namanya ketemu, lalu tampilkan pesan tidak ditemukan setelah perulangan selesai, hanya jika tidak ada nama yang cocok.
+  xp: 15
 
 - id: c-l7-q06
   type: predict_output
@@ -110,9 +447,94 @@
     }
   answer: "Siti"
   explanation: >-
-    best dimulai dari indeks 0 (Budi, 120). Siti punya 150, jadi best menjadi 1.
-    Rina punya 90, jadi best tetap 1, dan yang ditampilkan Siti.
+    best dimulai dari indeks 0 (Budi, 120). Siti punya 150, jadi best menjadi 1. Rina punya 90, jadi best tetap 1, dan yang ditampilkan Siti.
   xp: 10
+
+- id: c-l7-q16
+  type: write_code
+  prompt: Program ini juga membaca batas XP untuk naik level. Tampilkan nama pemain yang XP-nya sudah mencapai batas itu, sesuai urutannya. Jika tidak ada, tampilkan Belum ada yang naik level.
+  code: |
+    #include <stdio.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        struct Player players[20];
+        for (int i = 0; i < count; i++) {
+            scanf("%19s", players[i].name);
+            scanf("%d", &players[i].xp);
+        }
+        int limit = 0;
+        scanf("%d", &limit);
+
+        // Tulis kodemu di bawah ini
+
+        return 0;
+    }
+  input: |-
+    4
+    Budi
+    120
+    Siti
+    150
+    Rina
+    90
+    Dewi
+    100
+    100
+  answer: |-
+    Budi
+    Siti
+    Dewi
+  solution: |
+    #include <stdio.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        struct Player players[20];
+        for (int i = 0; i < count; i++) {
+            scanf("%19s", players[i].name);
+            scanf("%d", &players[i].xp);
+        }
+        int limit = 0;
+        scanf("%d", &limit);
+
+        int found = 0;
+        for (int i = 0; i < count; i++) {
+            if (players[i].xp >= limit) {
+                printf("%s\n", players[i].name);
+                found++;
+            }
+        }
+        if (found == 0) {
+            printf("Belum ada yang naik level\n");
+        }
+
+        return 0;
+    }
+  check:
+    input: |-
+      2
+      Budi
+      80
+      Siti
+      95
+      100
+    answer: "Belum ada yang naik level"
+  explanation: >-
+    Mencapai batas berarti XP-nya sama dengan atau lebih dari batasnya, jadi pakai >=, dan Dewi dengan 100 XP ikut naik level. Hitung berapa nama yang ditampilkan, lalu tampilkan pesannya setelah perulangan selesai, hanya jika tidak ada satu pun.
+  xp: 15
 
 - id: c-l7-q07
   type: predict_output
@@ -132,9 +554,83 @@
     }
   answer: "120 200"
   explanation: >-
-    struct Player b = a; membuat salinan yang terpisah. Mengubah b.xp tidak mengubah a.xp,
-    jadi a tetap 120.
+    struct Player b = a; membuat salinan yang terpisah. Mengubah b.xp tidak mengubah a.xp, jadi a tetap 120.
   xp: 10
+
+- id: c-l7-q17
+  type: write_code
+  prompt: Program ini menyimpan data setiap pemain ke array players. Tampilkan total XP semua pemain, lalu rata-ratanya dengan 1 angka desimal, seperti di bawah.
+  code: |
+    #include <stdio.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        struct Player players[20];
+        for (int i = 0; i < count; i++) {
+            scanf("%19s", players[i].name);
+            scanf("%d", &players[i].xp);
+        }
+
+        // Tulis kodemu di bawah ini
+
+        return 0;
+    }
+  input: |-
+    3
+    Budi
+    120
+    Siti
+    150
+    Rina
+    90
+  answer: |-
+    Total: 360
+    Rata-rata: 120.0
+  solution: |
+    #include <stdio.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        struct Player players[20];
+        for (int i = 0; i < count; i++) {
+            scanf("%19s", players[i].name);
+            scanf("%d", &players[i].xp);
+        }
+
+        int total = 0;
+        for (int i = 0; i < count; i++) {
+            total += players[i].xp;
+        }
+        printf("Total: %d\n", total);
+        printf("Rata-rata: %.1f\n", (double) total / count);
+
+        return 0;
+    }
+  check:
+    input: |-
+      2
+      Siti
+      95
+      Rina
+      100
+    answer: |-
+      Total: 195
+      Rata-rata: 97.5
+  explanation: >-
+    Jumlahkan players[i].xp dari setiap pemain. total dan count sama-sama int, jadi ubah dulu dengan (double), agar 195 / 2 menjadi 97.5, bukan 97. %.1f menampilkan hasilnya dengan 1 angka desimal.
+  xp: 15
 
 - id: c-l7-q08
   type: multiple_choice
@@ -146,9 +642,93 @@
     - "players.xp"
   answer: "players[1].xp"
   explanation: >-
-    Pilih pemainnya dulu dengan indeks, lalu anggotanya dengan titik. Indeks dimulai dari 0,
-    jadi pemain kedua ada di indeks 1.
+    Pilih pemainnya dulu dengan indeks, lalu anggotanya dengan titik. Indeks dimulai dari 0, jadi pemain kedua ada di indeks 1.
   xp: 5
+
+- id: c-l7-q18
+  type: write_code
+  prompt: Tulis fungsi print_player(struct Player p) yang menampilkan nama, XP, dan gelar seorang pemain seperti di bawah. Gelarnya Pro jika XP-nya minimal 100, atau Pemula jika kurang.
+  code: |
+    #include <stdio.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    // Tulis fungsi print_player di sini
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        struct Player players[20];
+        for (int i = 0; i < count; i++) {
+            scanf("%19s", players[i].name);
+            scanf("%d", &players[i].xp);
+        }
+
+        for (int i = 0; i < count; i++) {
+            print_player(players[i]);
+        }
+
+        return 0;
+    }
+  input: |-
+    3
+    Budi
+    120
+    Siti
+    100
+    Rina
+    90
+  answer: |-
+    Budi: 120 XP, Pro
+    Siti: 100 XP, Pro
+    Rina: 90 XP, Pemula
+  solution: |
+    #include <stdio.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    void print_player(struct Player p) {
+        if (p.xp >= 100) {
+            printf("%s: %d XP, Pro\n", p.name, p.xp);
+        } else {
+            printf("%s: %d XP, Pemula\n", p.name, p.xp);
+        }
+    }
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        struct Player players[20];
+        for (int i = 0; i < count; i++) {
+            scanf("%19s", players[i].name);
+            scanf("%d", &players[i].xp);
+        }
+
+        for (int i = 0; i < count; i++) {
+            print_player(players[i]);
+        }
+
+        return 0;
+    }
+  check:
+    input: |-
+      2
+      Dewi
+      99
+      Eko
+      300
+    answer: |-
+      Dewi: 99 XP, Pemula
+      Eko: 300 XP, Pro
+  explanation: >-
+    Parameter struct Player p menerima satu pemain, jadi anggotanya diambil dengan p.name dan p.xp. Fungsi ini hanya menampilkan, jadi tipe hasilnya void. Minimal 100 berarti 100 juga termasuk, jadi pakai >=, dan Siti mendapat gelar Pro.
+  xp: 15
 
 - id: c-l7-q09
   type: fill_in
@@ -172,15 +752,83 @@
     }
   answer: "return"
   explanation: >-
-    Fungsi mengubah salinan p, lalu return p mengembalikannya. Hasilnya disimpan lagi ke budi,
-    jadi XP-nya menjadi 150.
+    Fungsi mengubah salinan p, lalu return p mengembalikannya. Hasilnya disimpan lagi ke budi, jadi XP-nya menjadi 150.
   xp: 10
+
+- id: c-l7-q19
+  type: write_code
+  prompt: Tulis fungsi add_xp(struct Player p, int gained) yang menambahkan gained ke XP pemain, memperbarui levelnya, lalu mengembalikan pemain itu. Levelnya adalah level 1 ditambah 1 level untuk setiap 100 XP.
+  code: |
+    #include <stdio.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+        int level;
+    };
+
+    // Tulis fungsi add_xp di sini
+
+    int main(void) {
+        struct Player p = {"", 0, 0};
+        int gained = 0;
+        scanf("%19s", p.name);
+        scanf("%d", &p.xp);
+        scanf("%d", &gained);
+        p.level = p.xp / 100 + 1;
+
+        p = add_xp(p, gained);
+        printf("%s ada di level %d dengan %d XP\n", p.name, p.level, p.xp);
+
+        return 0;
+    }
+  input: |-
+    Budi
+    180
+    50
+  answer: "Budi ada di level 3 dengan 230 XP"
+  solution: |
+    #include <stdio.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+        int level;
+    };
+
+    struct Player add_xp(struct Player p, int gained) {
+        p.xp += gained;
+        p.level = p.xp / 100 + 1;
+        return p;
+    }
+
+    int main(void) {
+        struct Player p = {"", 0, 0};
+        int gained = 0;
+        scanf("%19s", p.name);
+        scanf("%d", &p.xp);
+        scanf("%d", &gained);
+        p.level = p.xp / 100 + 1;
+
+        p = add_xp(p, gained);
+        printf("%s ada di level %d dengan %d XP\n", p.name, p.level, p.xp);
+
+        return 0;
+    }
+  check:
+    input: |-
+      Siti
+      40
+      30
+    answer: "Siti ada di level 1 dengan 70 XP"
+  explanation: >-
+    Fungsi menerima salinan p, jadi ubah salinannya, lalu kembalikan dengan return p;. Tipe hasilnya struct Player, dan kode awal menyimpannya lagi dengan p = add_xp(p, gained);. Jangan lupa memperbarui level, karena Budi dengan 230 XP sudah masuk level 3.
+  xp: 15
 
 - id: c-l7-q10
   type: case_study
   scenario: >-
-    Andi membuat fungsi untuk memberi bonus 50 XP kepada seorang pemain. Tetapi setelah
-    fungsinya dipanggil, XP pemain itu tetap 120, bukan 170.
+    Andi membuat fungsi untuk memberi bonus 50 XP kepada seorang pemain. Tetapi setelah fungsinya dipanggil, XP pemain itu tetap 120, bukan 170.
   code: |
     struct Player {
         char name[20];
@@ -205,8 +853,89 @@
     - "Ganti nama parameter p menjadi budi"
   answer: "Ubah fungsinya agar mengembalikan struct: struct Player add_bonus(struct Player p) { p.xp += 50; return p; }, lalu tulis budi = add_bonus(budi);"
   explanation: >-
-    add_bonus menerima salinan budi, jadi yang bertambah hanya salinannya. Dengan return p,
-    salinan yang sudah diubah dikembalikan dan disimpan lagi ke budi. budi tidak dikenal di
-    dalam fungsi, sehingga opsi kedua menyebabkan error. Memanggil dua kali atau mengganti
-    nama parameter tetap hanya mengubah salinan.
+    add_bonus menerima salinan budi, jadi yang bertambah hanya salinannya. Dengan return p, salinan yang sudah diubah dikembalikan dan disimpan lagi ke budi. budi tidak dikenal di dalam fungsi, sehingga opsi kedua menyebabkan error. Memanggil dua kali atau mengganti nama parameter tetap hanya mengubah salinan.
+  xp: 15
+
+- id: c-l7-q20
+  type: write_code
+  prompt: Tulis fungsi best_player(struct Player players[], int count) yang mengembalikan pemain dengan XP tertinggi. Jika ada XP tertinggi yang sama, pilih pemain yang lebih dulu.
+  code: |
+    #include <stdio.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    // Tulis fungsi best_player di sini
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        struct Player players[20];
+        for (int i = 0; i < count; i++) {
+            scanf("%19s", players[i].name);
+            scanf("%d", &players[i].xp);
+        }
+
+        struct Player best = best_player(players, count);
+        printf("Juara: %s dengan %d XP\n", best.name, best.xp);
+
+        return 0;
+    }
+  input: |-
+    4
+    Budi
+    120
+    Siti
+    150
+    Rina
+    90
+    Dewi
+    150
+  answer: "Juara: Siti dengan 150 XP"
+  solution: |
+    #include <stdio.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    struct Player best_player(struct Player players[], int count) {
+        int best = 0;
+        for (int i = 1; i < count; i++) {
+            if (players[i].xp > players[best].xp) {
+                best = i;
+            }
+        }
+        return players[best];
+    }
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        struct Player players[20];
+        for (int i = 0; i < count; i++) {
+            scanf("%19s", players[i].name);
+            scanf("%d", &players[i].xp);
+        }
+
+        struct Player best = best_player(players, count);
+        printf("Juara: %s dengan %d XP\n", best.name, best.xp);
+
+        return 0;
+    }
+  check:
+    input: |-
+      3
+      Andi
+      80
+      Eko
+      60
+      Fajar
+      95
+    answer: "Juara: Fajar dengan 95 XP"
+  explanation: >-
+    Parameter struct Player players[] menerima array, sama seperti int numbers[] di Level 5, dan count memberi tahu banyaknya pemain. Simpan indeks pemain terbaik, lalu kembalikan players[best], yaitu seluruh data pemain itu. best hanya berpindah jika XP-nya lebih tinggi (>), jadi Dewi tidak menggantikan Siti.
   xp: 15

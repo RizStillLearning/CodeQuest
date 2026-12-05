@@ -33,11 +33,9 @@ Selesai
 
 ## `break`: hentikan perulangan
 
-`break` langsung menghentikan perulangan, walaupun masih ada putaran yang tersisa.
-Program lalu lanjut ke kode setelah perulangan.
+`break` langsung menghentikan perulangan, walaupun masih ada putaran yang tersisa. Program lalu lanjut ke kode setelah perulangan.
 
-Pada contoh di atas, saat `i` menjadi 4, `break` dijalankan. Angka 4 dan 5 tidak
-pernah ditampilkan, tetapi `Selesai` tetap ditampilkan.
+Pada contoh di atas, saat `i` menjadi 4, `break` dijalankan. Angka 4 dan 5 tidak pernah ditampilkan, tetapi `Selesai` tetap ditampilkan.
 
 ## `continue`: lewati putaran ini
 
@@ -90,11 +88,9 @@ Berapa 2 + 2? 4
 Benar!
 ```
 
-Di C, `1` berarti benar, jadi `while (1)` berulang terus dan hanya bisa berhenti dengan `break`.
-Pola ini cocok untuk mengulang pertanyaan sampai jawabannya benar.
+Di C, `1` berarti benar, jadi `while (1)` berulang terus dan hanya bisa berhenti dengan `break`. Pola ini cocok untuk mengulang pertanyaan sampai jawabannya benar.
 
-Catatan: jika pengguna mengetik huruf, `scanf("%d", ...)` gagal membaca, dan perulangan ini
-bisa berulang tanpa henti. Cara memeriksa input seperti ini akan kamu pelajari di level selanjutnya.
+Catatan: jika pengguna mengetik huruf, `scanf("%d", ...)` gagal membaca, dan perulangan ini bisa berulang tanpa henti. Cara memeriksa input seperti ini akan kamu pelajari di level selanjutnya.
 
 ## Ingat
 

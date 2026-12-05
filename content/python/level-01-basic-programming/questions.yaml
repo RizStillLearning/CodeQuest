@@ -20,8 +20,7 @@
   solution: |
     print("Halo, CodeQuest!")
   explanation: >-
-    print() menampilkan apa pun yang ada di dalam tanda kurung. Teksnya harus diapit tanda
-    kutip, dan huruf besar, koma, serta tanda serunya harus sama persis dengan yang diminta.
+    print() menampilkan apa pun yang ada di dalam tanda kurung. Teksnya harus diapit tanda kutip, dan huruf besar, koma, serta tanda serunya harus sama persis dengan yang diminta.
   xp: 10
 
 - id: python-l1-q02
@@ -52,8 +51,7 @@
     print("Bahasa: Python")
     print("Level: 1")
   explanation: >-
-    Setiap print() menampilkan satu baris, lalu pindah ke baris baru. Jadi tiga baris butuh
-    tiga print(), ditulis berurutan dari atas ke bawah.
+    Setiap print() menampilkan satu baris, lalu pindah ke baris baru. Jadi tiga baris butuh tiga print(), ditulis berurutan dari atas ke bawah.
   xp: 10
 
 - id: python-l1-q03
@@ -94,8 +92,7 @@
       Langkah 2: pilih level
       Langkah 4: kerjakan latihan
   explanation: >-
-    Tambahkan # di awal baris ketiga. Python melewati baris yang diawali #, jadi baris itu
-    tidak dijalankan, tetapi tetap ada di kode kalau nanti kamu ingin memakainya lagi.
+    Tambahkan # di awal baris ketiga. Python melewati baris yang diawali #, jadi baris itu tidak dijalankan, tetapi tetap ada di kode kalau nanti kamu ingin memakainya lagi.
   xp: 10
 
 - id: python-l1-q04
@@ -125,8 +122,7 @@
     print(name)
     print(age)
   explanation: >-
-    Teks diapit tanda kutip, sedangkan angka ditulis tanpa tanda kutip. print(name) menampilkan
-    isi variabelnya, yaitu Dewi. Kalau kamu menulis print("name"), yang muncul adalah kata name.
+    Teks diapit tanda kutip, sedangkan angka ditulis tanpa tanda kutip. print(name) menampilkan isi variabelnya, yaitu Dewi. Kalau kamu menulis print("name"), yang muncul adalah kata name.
   xp: 15
 
 - id: python-l1-q05
@@ -144,21 +140,20 @@
 
 - id: python-l1-q15
   type: write_code
-  prompt: Tambahkan 25 ke coins, lalu tampilkan nilai coins yang baru.
+  prompt: Program ini membaca jumlah koin dari input. Tambahkan 25 ke coins, lalu tampilkan nilai coins yang baru.
   code: |
-    coins = 100
+    coins = int(input())
+  input: "100"
   answer: "125"
   solution: |
-    coins = 100
+    coins = int(input())
     coins = coins + 25
     print(coins)
   check:
-    replace:
-      "coins = 100": "coins = 37"
+    input: "37"
     answer: "62"
   explanation: >-
-    coins = coins + 25 memakai nilai coins saat ini, yaitu 100, menambahkan 25, lalu menyimpan
-    hasilnya kembali ke coins. Setelah itu, print(coins) menampilkan 125.
+    coins = coins + 25 memakai nilai coins saat ini, yaitu 100 dari input, menambahkan 25, lalu menyimpan hasilnya kembali ke coins. Setelah itu, print(coins) menampilkan 125.
   xp: 15
 
 - id: python-l1-q06
@@ -177,21 +172,23 @@
   type: write_code
   prompt: Tampilkan jumlah quiz_xp dan lesson_xp dengan memakai nama variabelnya.
   code: |
-    quiz_xp = 40
-    lesson_xp = 60
+    quiz_xp = int(input())
+    lesson_xp = int(input())
+  input: |-
+    40
+    60
   answer: "100"
   solution: |
-    quiz_xp = 40
-    lesson_xp = 60
+    quiz_xp = int(input())
+    lesson_xp = int(input())
     print(quiz_xp + lesson_xp)
   check:
-    replace:
-      "quiz_xp = 40": "quiz_xp = 25"
-      "lesson_xp = 60": "lesson_xp = 30"
+    input: |-
+      25
+      30
     answer: "55"
   explanation: >-
-    Keduanya berisi angka, jadi + menjumlahkannya: 40 + 60 = 100. Karena kodenya memakai nama
-    variabel, hasilnya tetap benar walaupun nilai di dalam variabelnya diganti.
+    Keduanya sudah diubah menjadi angka dengan int(), jadi + menjumlahkannya: 40 + 60 = 100. Karena kodenya memakai nama variabel, hasilnya tetap benar untuk input apa pun.
   xp: 15
 
 - id: python-l1-q07
@@ -234,8 +231,7 @@
       <class 'int'>
       <class 'str'>
   explanation: >-
-    85 adalah bilangan bulat (int), 1.68 punya titik desimal (float), dan "Siti" diapit tanda
-    kutip (str). type() memberi tahu tipenya, dan print() menampilkannya.
+    85 adalah bilangan bulat (int), 1.68 punya titik desimal (float), dan "Siti" diapit tanda kutip (str). type() memberi tahu tipenya, dan print() menampilkannya.
   xp: 15
 
 - id: python-l1-q08
@@ -251,23 +247,25 @@
 
 - id: python-l1-q18
   type: write_code
-  prompt: Tampilkan Budi ada di Level 4 dengan menyambung teks dan kedua variabel ini memakai +.
+  prompt: Sambung teks dengan kedua variabel ini memakai + agar outputnya seperti di bawah.
   code: |
-    name = "Budi"
-    level = 4
+    name = input()
+    level = int(input())
+  input: |-
+    Budi
+    4
   answer: "Budi ada di Level 4"
   solution: |
-    name = "Budi"
-    level = 4
+    name = input()
+    level = int(input())
     print(name + " ada di Level " + str(level))
   check:
-    replace:
-      'name = "Budi"': 'name = "Ani"'
-      "level = 4": "level = 7"
+    input: |-
+      Ani
+      7
     answer: "Ani ada di Level 7"
   explanation: >-
-    level berisi angka, jadi ubah dulu menjadi teks dengan str() agar bisa disambung. Perhatikan
-    spasi di dalam tanda kutip: tanpa spasi itu, hasilnya menjadi Budiada di Level4.
+    level berisi angka, jadi ubah dulu menjadi teks dengan str() agar bisa disambung. Perhatikan spasi di dalam tanda kutip: tanpa spasi itu, hasilnya menjadi Budiada di Level4.
   xp: 15
 
 - id: python-l1-q09
@@ -283,31 +281,27 @@
 
 - id: python-l1-q19
   type: write_code
-  prompt: weight tersimpan sebagai teks. Tampilkan hasil penjumlahan weight dan extra.
+  prompt: Program ini membaca weight dari input, jadi weight berisi teks. Tampilkan hasil penjumlahan weight dan extra.
   code: |
-    weight = "2.5"
+    weight = input()
     extra = 1.5
+  input: "2.5"
   answer: "4.0"
   solution: |
-    weight = "2.5"
+    weight = input()
     extra = 1.5
     print(float(weight) + extra)
   check:
-    replace:
-      'weight = "2.5"': 'weight = "3.5"'
-      "extra = 1.5": "extra = 2.5"
-    answer: "6.0"
+    input: "3.5"
+    answer: "5.0"
   explanation: >-
-    float(weight) mengubah teks "2.5" menjadi angka desimal 2.5, lalu 2.5 + 1.5 = 4.0. Hasil
-    penjumlahan float tetap float, jadi yang tampil 4.0, bukan 4. Tanpa float(), Python
-    menampilkan TypeError karena teks dan angka tidak bisa dijumlahkan.
+    input() selalu menghasilkan teks, jadi weight berisi "2.5", bukan angka 2.5. float(weight) mengubahnya menjadi angka desimal, lalu 2.5 + 1.5 = 4.0. Hasil penjumlahan float tetap float, jadi yang tampil 4.0, bukan 4. Tanpa float(), Python menampilkan TypeError karena teks dan angka tidak bisa dijumlahkan.
   xp: 15
 
 - id: python-l1-q10
   type: case_study
   scenario: >-
-    Rina sedang membuat aplikasi kuis. Skor pengguna disimpan sebagai teks: score = "80".
-    Ia ingin menambahkan 10 poin bonus dan menampilkan 90.
+    Rina sedang membuat aplikasi kuis. Skor pengguna disimpan sebagai teks: score = "80". Ia ingin menambahkan 10 poin bonus dan menampilkan 90.
   prompt: Baris mana yang menampilkan 90?
   options:
     - 'print(score + 10)'
@@ -316,40 +310,40 @@
     - 'print(str(score) + 10)'
   answer: 'print(int(score) + 10)'
   explanation: >-
-    score berisi teks "80". int(score) mengubahnya menjadi angka 80, jadi 80 + 10 = 90.
-    Menambahkan angka ke teks menyebabkan TypeError, sedangkan menambahkan "10" hanya
-    menyambung teksnya menjadi "8010".
+    score berisi teks "80". int(score) mengubahnya menjadi angka 80, jadi 80 + 10 = 90. Menambahkan angka ke teks menyebabkan TypeError, sedangkan menambahkan "10" hanya menyambung teksnya menjadi "8010".
   xp: 15
 
 - id: python-l1-q20
   type: write_code
   scenario: >-
-    Rina ingin aplikasi kuisnya menampilkan ringkasan pemain. Ia sudah menyimpan nama, XP,
-    dan bonus di variabel.
+    Rina ingin aplikasi kuisnya menampilkan ringkasan pemain. Programnya membaca nama, XP, dan bonus pemain dari input.
   prompt: Tambahkan bonus ke xp, lalu tampilkan dua baris ini.
   code: |
-    name = "Rina"
-    xp = 80
-    bonus = 15
+    name = input()
+    xp = int(input())
+    bonus = int(input())
+  input: |-
+    Rina
+    80
+    15
   answer: |-
     Pemain: Rina
     Total XP: 95
   solution: |
-    name = "Rina"
-    xp = 80
-    bonus = 15
+    name = input()
+    xp = int(input())
+    bonus = int(input())
     xp = xp + bonus
     print("Pemain: " + name)
     print("Total XP: " + str(xp))
   check:
-    replace:
-      'name = "Rina"': 'name = "Joko"'
-      "xp = 80": "xp = 50"
-      "bonus = 15": "bonus = 20"
+    input: |-
+      Joko
+      50
+      20
     answer: |-
       Pemain: Joko
       Total XP: 70
   explanation: >-
-    xp = xp + bonus mengubah xp menjadi 95. name sudah berisi teks, jadi bisa langsung
-    disambung. xp berisi angka, jadi ubah dulu dengan str() sebelum disambung dengan teks.
+    xp = xp + bonus mengubah xp menjadi 95. name sudah berisi teks, jadi bisa langsung disambung. xp berisi angka, jadi ubah dulu dengan str() sebelum disambung dengan teks.
   xp: 15

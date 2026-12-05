@@ -31,8 +31,7 @@ Output:
 
 ## Nama array adalah alamat
 
-Nama array, seperti `scores`, bisa dipakai sebagai **alamat elemen pertamanya**.
-Jadi `int *p = scores;` membuat `p` menunjuk ke `scores[0]`.
+Nama array, seperti `scores`, bisa dipakai sebagai **alamat elemen pertamanya**. Jadi `int *p = scores;` membuat `p` menunjuk ke `scores[0]`.
 
 | Kode | Artinya | Hasil |
 |---|---|---|
@@ -43,8 +42,7 @@ Jadi `int *p = scores;` membuat `p` menunjuk ke `scores[0]`.
 
 ## Array di dalam fungsi
 
-Saat array dikirim ke fungsi, yang dikirim sebenarnya adalah **alamat elemen pertamanya**,
-bukan salinan seluruh array. Karena itu, fungsi **bisa** mengubah isi array aslinya:
+Saat array dikirim ke fungsi, yang dikirim sebenarnya adalah **alamat elemen pertamanya**, bukan salinan seluruh array. Karena itu, fungsi **bisa** mengubah isi array aslinya:
 
 ```c
 void double_all(int numbers[], int count) {
@@ -67,13 +65,11 @@ Output:
 20 40 60
 ```
 
-Ini juga alasan dari Level 5: di dalam fungsi, `numbers` hanyalah sebuah alamat, jadi
-`sizeof` tidak bisa menghitung jumlah elemennya. Karena itu `count` harus dikirim.
+Ini juga alasan dari Level 5: di dalam fungsi, `numbers` hanyalah sebuah alamat, jadi `sizeof` tidak bisa menghitung jumlah elemennya. Karena itu `count` harus dikirim.
 
 ## `NULL`: pointer yang sengaja kosong
 
-`NULL` adalah nilai khusus yang berarti "pointer ini tidak menunjuk ke mana-mana".
-Beri nilai `NULL` pada pointer yang belum punya alamat, lalu periksa sebelum memakainya:
+`NULL` adalah nilai khusus yang berarti "pointer ini tidak menunjuk ke mana-mana". Beri nilai `NULL` pada pointer yang belum punya alamat, lalu periksa sebelum memakainya:
 
 ```c
 int *p = NULL;
@@ -91,8 +87,7 @@ Output:
 Pointer belum menunjuk ke mana-mana
 ```
 
-Memakai `*p` saat `p` bernilai `NULL` membuat program berhenti tiba-tiba. Pemeriksaan `p == NULL`
-mencegahnya.
+Memakai `*p` saat `p` bernilai `NULL` membuat program berhenti tiba-tiba. Pemeriksaan `p == NULL` mencegahnya.
 
 ## Ingat
 

@@ -47,16 +47,14 @@ Total: 265 XP
 
 ## Membaca dengan `fscanf`
 
-`fscanf(f, ...)` bekerja seperti `scanf`, tetapi membaca dari file `f`. Hasil `fscanf`
-adalah **jumlah nilai yang berhasil dibaca**:
+`fscanf(f, ...)` bekerja seperti `scanf`, tetapi membaca dari file `f`. Hasil `fscanf` adalah **jumlah nilai yang berhasil dibaca**:
 
 | Hasil | Artinya |
 |---|---|
 | `2` | nama dan XP berhasil dibaca |
 | kurang dari `2` | data habis, atau formatnya tidak cocok |
 
-Jadi `while (fscanf(f, "%19s %d", name, &xp) == 2)` terus membaca selama setiap baris berhasil
-dibaca, dan berhenti sendiri di akhir file.
+Jadi `while (fscanf(f, "%19s %d", name, &xp) == 2)` terus membaca selama setiap baris berhasil dibaca, dan berhenti sendiri di akhir file.
 
 ## Membaca per baris dengan `fgets`
 
@@ -84,8 +82,7 @@ Output:
 2. Kuis 2 selesai
 ```
 
-`fgets` menghasilkan `NULL` saat file sudah habis. Baris yang dibaca masih berisi `\n`
-di akhirnya, jadi `printf` di atas tidak perlu menambahkan `\n` lagi.
+`fgets` menghasilkan `NULL` saat file sudah habis. Baris yang dibaca masih berisi `\n` di akhirnya, jadi `printf` di atas tidak perlu menambahkan `\n` lagi.
 
 ## Hati-hati: jangan pakai `while (!feof(f))`
 
@@ -98,9 +95,7 @@ while (!feof(f)) {
 }
 ```
 
-`feof` baru bernilai benar **setelah** pembacaan gagal. Akibatnya, perulangan berjalan sekali
-lagi setelah data terakhir, `fscanf` gagal, dan nilai terakhir **dihitung dua kali**.
-Periksa hasil `fscanf` atau `fgets` secara langsung, seperti pada contoh-contoh di atas.
+`feof` baru bernilai benar **setelah** pembacaan gagal. Akibatnya, perulangan berjalan sekali lagi setelah data terakhir, `fscanf` gagal, dan nilai terakhir **dihitung dua kali**. Periksa hasil `fscanf` atau `fgets` secara langsung, seperti pada contoh-contoh di atas.
 
 ## Ingat
 

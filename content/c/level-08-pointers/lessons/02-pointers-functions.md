@@ -30,8 +30,7 @@ Output:
 
 ## Mengubah variabel dari dalam fungsi
 
-Di Level 4, mengubah parameter tidak mengubah variabel aslinya, karena fungsi hanya
-menerima **salinan nilainya**. Saat itu dijanjikan cara lain: inilah caranya.
+Di Level 4, mengubah parameter tidak mengubah variabel aslinya, karena fungsi hanya menerima **salinan nilainya**. Saat itu dijanjikan cara lain: inilah caranya.
 
 | Bagian | Artinya |
 |---|---|
@@ -95,8 +94,7 @@ Output:
 170
 ```
 
-Untuk pointer ke struct, anggotanya diambil dengan `->`, bukan titik. `p->xp` sama
-artinya dengan `(*p).xp`.
+Untuk pointer ke struct, anggotanya diambil dengan `->`, bukan titik. `p->xp` sama artinya dengan `(*p).xp`.
 
 ## Ingat
 

@@ -38,9 +38,7 @@ true
 | `indexOf(x)` | indeks pertama `x`, atau `-1` jika tidak ada | `"CodeQuest".indexOf("Q")` | `4` |
 | `equalsIgnoreCase(x)` | sama dengan `x`, tanpa peduli huruf besar/kecil | `"JAVA".equalsIgnoreCase("java")` | `true` |
 
-`answer.trim().toLowerCase()` menjalankan dua method berurutan: buang spasi dulu, lalu
-ubah menjadi huruf kecil. Ini cara yang bagus untuk memeriksa jawaban kuis, karena
-pengguna sering mengetik spasi atau huruf kapital tanpa sengaja.
+`answer.trim().toLowerCase()` menjalankan dua method berurutan: buang spasi dulu, lalu ubah menjadi huruf kecil. Ini cara yang bagus untuk memeriksa jawaban kuis, karena pengguna sering mengetik spasi atau huruf kapital tanpa sengaja.
 
 ## Hati-hati: method tidak mengubah teks aslinya
 
@@ -53,9 +51,7 @@ word = word.toUpperCase();
 System.out.println(word); // KUIS
 ```
 
-Isi `String` tidak bisa diubah. Method seperti `toUpperCase()` dan `trim()` selalu
-menghasilkan **String baru**, dan teks aslinya tetap sama. Simpan hasilnya ke variabel
-jika ingin memakainya.
+Isi `String` tidak bisa diubah. Method seperti `toUpperCase()` dan `trim()` selalu menghasilkan **String baru**, dan teks aslinya tetap sama. Simpan hasilnya ke variabel jika ingin memakainya.
 
 ## Ingat
 

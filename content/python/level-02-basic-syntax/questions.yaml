@@ -8,9 +8,30 @@
     3
     1
   explanation: >-
-    // membagi lalu membulatkan ke bawah, jadi 7 // 2 = 3. % memberi sisa bagi:
-    7 dibagi 2 adalah 3 sisa 1, jadi 7 % 2 = 1.
+    // membagi lalu membulatkan ke bawah, jadi 7 // 2 = 3. % memberi sisa bagi: 7 dibagi 2 adalah 3 sisa 1, jadi 7 % 2 = 1.
   xp: 10
+
+- id: python-l2-q11
+  type: write_code
+  prompt: Program ini membaca lama belajar dalam menit. Tampilkan berapa jam penuh, lalu sisa menitnya.
+  code: |
+    minutes = int(input())
+  input: "135"
+  answer: |-
+    2
+    15
+  solution: |
+    minutes = int(input())
+    print(minutes // 60)
+    print(minutes % 60)
+  check:
+    input: "200"
+    answer: |-
+      3
+      20
+  explanation: >-
+    Satu jam ada 60 menit. minutes // 60 membagi lalu membulatkan ke bawah, jadi 135 // 60 menghasilkan 2 jam penuh. minutes % 60 memberi sisa baginya, yaitu 15 menit.
+  xp: 15
 
 - id: python-l2-q02
   type: multiple_choice
@@ -22,9 +43,35 @@
     - "9"
   answer: "14"
   explanation: >-
-    Perkalian dihitung lebih dulu daripada penjumlahan. 3 * 4 = 12, lalu 2 + 12 = 14.
-    Untuk mendapat 20, tulis (2 + 3) * 4.
+    Perkalian dihitung lebih dulu daripada penjumlahan. 3 * 4 = 12, lalu 2 + 12 = 14. Untuk mendapat 20, tulis (2 + 3) * 4.
   xp: 5
+
+- id: python-l2-q12
+  type: write_code
+  prompt: Program ini membaca tiga nilai kuis. Tampilkan rata-ratanya.
+  code: |
+    quiz1 = int(input())
+    quiz2 = int(input())
+    quiz3 = int(input())
+  input: |-
+    70
+    80
+    96
+  answer: "82.0"
+  solution: |
+    quiz1 = int(input())
+    quiz2 = int(input())
+    quiz3 = int(input())
+    print((quiz1 + quiz2 + quiz3) / 3)
+  check:
+    input: |-
+      50
+      64
+      99
+    answer: "71.0"
+  explanation: >-
+    Jumlahkan ketiga nilai di dalam tanda kurung dulu, baru dibagi 3. Tanpa tanda kurung, hanya quiz3 yang dibagi 3, karena / dihitung lebih dulu daripada +. / selalu menghasilkan float, jadi yang tampil 82.0, bukan 82.
+  xp: 15
 
 - id: python-l2-q03
   type: predict_output
@@ -35,9 +82,31 @@
     print(score >= 70 and finished)
   answer: "False"
   explanation: >-
-    score >= 70 bernilai True, tetapi finished bernilai False. and butuh kedua kondisi
-    True, jadi hasilnya False.
+    score >= 70 bernilai True, tetapi finished bernilai False. and butuh kedua kondisi True, jadi hasilnya False.
   xp: 10
+
+- id: python-l2-q13
+  type: write_code
+  prompt: Pemain boleh ikut turnamen jika level minimal 5 dan xp minimal 500. Tampilkan True jika pemain ini boleh ikut, atau False jika tidak.
+  code: |
+    level = int(input())
+    xp = int(input())
+  input: |-
+    6
+    450
+  answer: "False"
+  solution: |
+    level = int(input())
+    xp = int(input())
+    print(level >= 5 and xp >= 500)
+  check:
+    input: |-
+      6
+      800
+    answer: "True"
+  explanation: >-
+    level >= 5 bernilai True, tetapi xp >= 500 bernilai False. and butuh kedua kondisi True, jadi hasilnya False. Dengan or, hasilnya True, karena or cukup satu kondisi yang True.
+  xp: 15
 
 - id: python-l2-q04
   type: fill_in
@@ -50,6 +119,32 @@
   explanation: >-
     % memberi sisa bagi. Jika number % 2 hasilnya 0, number habis dibagi 2, jadi genap.
   xp: 10
+
+- id: python-l2-q14
+  type: write_code
+  prompt: Tampilkan Bisa beli! jika coins sama dengan atau lebih dari price. Jika tidak, tampilkan Koin kurang.
+  code: |
+    coins = int(input())
+    price = int(input())
+  input: |-
+    120
+    150
+  answer: "Koin kurang"
+  solution: |
+    coins = int(input())
+    price = int(input())
+    if coins >= price:
+        print("Bisa beli!")
+    else:
+        print("Koin kurang")
+  check:
+    input: |-
+      150
+      150
+    answer: "Bisa beli!"
+  explanation: >-
+    coins >= price memeriksa apakah koinnya cukup. 120 >= 150 bernilai False, jadi yang dijalankan bagian else. Pakai >=, bukan >, karena koin yang sama persis dengan harganya juga cukup untuk membeli.
+  xp: 15
 
 - id: python-l2-q05
   type: predict_output
@@ -64,9 +159,32 @@
         print("Level 1")
   answer: "Level 2"
   explanation: >-
-    xp >= 200 bernilai False, jadi Python lanjut ke elif. xp >= 100 bernilai True,
-    jadi Level 2 ditampilkan dan bagian else dilewati.
+    xp >= 200 bernilai False, jadi Python lanjut ke elif. xp >= 100 bernilai True, jadi Level 2 ditampilkan dan bagian else dilewati.
   xp: 10
+
+- id: python-l2-q15
+  type: write_code
+  prompt: Tampilkan nilai huruf dari score. A jika minimal 85, B jika minimal 70, C jika minimal 55, dan D jika di bawah 55.
+  code: |
+    score = int(input())
+  input: "78"
+  answer: "B"
+  solution: |
+    score = int(input())
+    if score >= 85:
+        print("A")
+    elif score >= 70:
+        print("B")
+    elif score >= 55:
+        print("C")
+    else:
+        print("D")
+  check:
+    input: "85"
+    answer: "A"
+  explanation: >-
+    Periksa dari batas paling tinggi: 85 dulu, lalu 70, lalu 55. Python berhenti di kondisi pertama yang True, jadi 78 berhenti di B. Jika score >= 55 diperiksa duluan, 78 mendapat C. Pakai >=, agar score yang tepat 85 juga mendapat A.
+  xp: 15
 
 - id: python-l2-q06
   type: multiple_choice
@@ -78,9 +196,32 @@
     - "== hanya bisa dipakai untuk teks"
   answer: "= menyimpan nilai, == membandingkan dua nilai"
   explanation: >-
-    xp = 10 menyimpan 10 ke dalam xp. xp == 10 memeriksa apakah xp sama dengan 10,
-    dan hasilnya True atau False.
+    xp = 10 menyimpan 10 ke dalam xp. xp == 10 memeriksa apakah xp sama dengan 10, dan hasilnya True atau False.
   xp: 5
+
+- id: python-l2-q16
+  type: write_code
+  prompt: Tampilkan Kelipatan 3 dan 5 jika number habis dibagi 3 dan juga 5, Kelipatan 3 jika hanya habis dibagi 3, Kelipatan 5 jika hanya habis dibagi 5, dan Bukan kelipatan 3 atau 5 jika tidak keduanya.
+  code: |
+    number = int(input())
+  input: "9"
+  answer: "Kelipatan 3"
+  solution: |
+    number = int(input())
+    if number % 3 == 0 and number % 5 == 0:
+        print("Kelipatan 3 dan 5")
+    elif number % 3 == 0:
+        print("Kelipatan 3")
+    elif number % 5 == 0:
+        print("Kelipatan 5")
+    else:
+        print("Bukan kelipatan 3 atau 5")
+  check:
+    input: "30"
+    answer: "Kelipatan 3 dan 5"
+  explanation: >-
+    Habis dibagi berarti sisa baginya 0, jadi pakai number % 3 == 0. Periksa kondisi yang paling ketat, habis dibagi 3 dan 5, lebih dulu. Jika number % 3 == 0 diperiksa duluan, 30 berhenti di Kelipatan 3 dan tidak pernah sampai ke Kelipatan 3 dan 5.
+  xp: 15
 
 - id: python-l2-q07
   type: predict_output
@@ -96,6 +237,37 @@
     range(3) dimulai dari 0 dan berhenti sebelum 3, jadi menghasilkan 0, 1, dan 2.
   xp: 10
 
+- id: python-l2-q17
+  type: write_code
+  prompt: Dengan perulangan, tampilkan kelipatan number sebanyak count angka, mulai dari number itu sendiri.
+  code: |
+    number = int(input())
+    count = int(input())
+  input: |-
+    3
+    4
+  answer: |-
+    3
+    6
+    9
+    12
+  solution: |
+    number = int(input())
+    count = int(input())
+    for i in range(1, count + 1):
+        print(number * i)
+  check:
+    input: |-
+      7
+      3
+    answer: |-
+      7
+      14
+      21
+  explanation: >-
+    range(1, count + 1) menghasilkan 1, 2, 3, dan 4, karena angka terakhir range tidak ikut. Di setiap putaran, number * i memberi kelipatan berikutnya: 3 * 1, 3 * 2, dan seterusnya.
+  xp: 15
+
 - id: python-l2-q08
   type: multiple_choice
   prompt: Angka berapa saja yang dihasilkan range(1, 5)?
@@ -109,6 +281,26 @@
     range(1, 5) dimulai dari 1 dan berhenti sebelum 5. Angka terakhir tidak ikut.
   xp: 5
 
+- id: python-l2-q18
+  type: write_code
+  prompt: Hari ke-1 kamu mendapat 1 XP, hari ke-2 mendapat 2 XP, dan seterusnya. Dengan perulangan, tampilkan total XP setelah days hari.
+  code: |
+    days = int(input())
+  input: "10"
+  answer: "55"
+  solution: |
+    days = int(input())
+    total = 0
+    for day in range(1, days + 1):
+        total += day
+    print(total)
+  check:
+    input: "6"
+    answer: "21"
+  explanation: >-
+    Mulai dari total = 0, lalu tambahkan nomor harinya di setiap putaran: 1 + 2 + ... + 10 = 55. Tulis print(total) tanpa spasi di awal baris, agar total ditampilkan sekali saja setelah perulangannya selesai. Dengan range(days), hitungannya mulai dari 0 dan berhenti di 9, jadi hasilnya 45.
+  xp: 15
+
 - id: python-l2-q09
   type: fill_in
   prompt: Lengkapi kode agar xp terus bertambah 10 selama nilainya masih di bawah 50.
@@ -119,15 +311,45 @@
     print(xp)
   answer: "while"
   explanation: >-
-    while mengulang selama kondisinya True. Setelah xp menjadi 50, xp < 50 bernilai
-    False dan perulangan berhenti, jadi kode menampilkan 50.
+    while mengulang selama kondisinya True. Setelah xp menjadi 50, xp < 50 bernilai False dan perulangan berhenti, jadi kode menampilkan 50.
   xp: 10
+
+- id: python-l2-q19
+  type: write_code
+  prompt: Mulai dari 1, tampilkan angka yang terus dikali 2 (1, 2, 4, dan seterusnya) selama angkanya tidak lebih dari limit.
+  code: |
+    limit = int(input())
+  input: "20"
+  answer: |-
+    1
+    2
+    4
+    8
+    16
+  solution: |
+    limit = int(input())
+    number = 1
+    while number <= limit:
+        print(number)
+        number *= 2
+  check:
+    input: "64"
+    answer: |-
+      1
+      2
+      4
+      8
+      16
+      32
+      64
+  explanation: >-
+    Kamu tidak tahu berapa kali harus mengulang, jadi pakai while. Perulangannya berhenti saat number sudah lebih dari limit. Tampilkan number dulu, baru kalikan 2, agar angka 1 ikut tampil. Pakai <=, bukan <, karena angka yang sama dengan limit tidak lebih dari limit.
+  xp: 15
 
 - id: python-l2-q10
   type: case_study
   scenario: >-
-    Budi membuat fitur lencana. Pengguna dengan XP 250 seharusnya mendapat lencana Emas,
-    tetapi kode ini malah menampilkan Perak.
+    Budi membuat fitur lencana. Pengguna dengan XP 250 seharusnya mendapat lencana Emas, tetapi kode ini malah menampilkan Perak.
   code: |
     xp = 250
     if xp >= 100:
@@ -144,8 +366,36 @@
     - "Hapus bagian else"
   answer: "Periksa xp >= 200 lebih dulu, baru xp >= 100"
   explanation: >-
-    Python berhenti di kondisi pertama yang True. 250 >= 100 sudah True, jadi Perak
-    ditampilkan dan elif tidak pernah diperiksa. Periksa kondisi yang paling ketat lebih dulu.
-    Mengganti elif menjadi if akan menampilkan Perak dan Emas sekaligus, mengganti >= menjadi ==
-    akan menampilkan Perunggu, dan menghapus else tidak mengubah apa-apa.
+    Python berhenti di kondisi pertama yang True. 250 >= 100 sudah True, jadi Perak ditampilkan dan elif tidak pernah diperiksa. Periksa kondisi yang paling ketat lebih dulu. Mengganti elif menjadi if akan menampilkan Perak dan Emas sekaligus, mengganti >= menjadi == akan menampilkan Perunggu, dan menghapus else tidak mengubah apa-apa.
+  xp: 15
+
+- id: python-l2-q20
+  type: write_code
+  scenario: >-
+    Budi menabung koin di game-nya untuk membeli pedang seharga target koin. Setiap hari, ia mendapat daily koin.
+  prompt: Dengan while, hitung berapa hari sampai coins mencapai target, lalu tampilkan kalimat ini.
+  code: |
+    daily = int(input())
+    target = int(input())
+    coins = 0
+  input: |-
+    15
+    100
+  answer: "Target tercapai dalam 7 hari"
+  solution: |
+    daily = int(input())
+    target = int(input())
+    coins = 0
+    days = 0
+    while coins < target:
+        coins += daily
+        days += 1
+    print("Target tercapai dalam " + str(days) + " hari")
+  check:
+    input: |-
+      30
+      150
+    answer: "Target tercapai dalam 5 hari"
+  explanation: >-
+    Setiap putaran adalah satu hari: coins bertambah daily, dan days bertambah 1. Perulangannya berhenti saat coins sudah mencapai target. Setelah 6 hari, coins baru 90, jadi Budi butuh 7 hari. days berisi angka, jadi ubah dengan str() sebelum disambung dengan teks.
   xp: 15

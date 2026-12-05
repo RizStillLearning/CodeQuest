@@ -28,8 +28,7 @@ Soal 3
 
 ## Perulangan `for`
 
-**Perulangan** menjalankan kode yang sama berkali-kali. `for` punya tiga bagian,
-dipisahkan titik koma:
+**Perulangan** menjalankan kode yang sama berkali-kali. `for` punya tiga bagian, dipisahkan titik koma:
 
 | Bagian | Fungsinya |
 |---|---|
@@ -45,8 +44,7 @@ dipisahkan titik koma:
 | `for (int i = 0; i <= 3; i++)` | 0, 1, 2, 3 | 4 kali |
 | `for (int i = 1; i <= 5; i++)` | 1, 2, 3, 4, 5 | 5 kali |
 
-Perhatikan bedanya `<` dan `<=`: salah satu tanda ini sering membuat perulangan
-berjalan satu kali terlalu banyak atau terlalu sedikit.
+Perhatikan bedanya `<` dan `<=`: salah satu tanda ini sering membuat perulangan berjalan satu kali terlalu banyak atau terlalu sedikit.
 
 ## Menjumlahkan dengan perulangan
 
@@ -80,8 +78,7 @@ Output:
 
 Setelah `xp` menjadi 30, kondisi `xp < 30` bernilai salah, jadi perulangan berhenti.
 
-Pakai `for` jika kamu tahu berapa kali harus mengulang. Pakai `while` jika kamu
-mengulang sampai sesuatu terjadi.
+Pakai `for` jika kamu tahu berapa kali harus mengulang. Pakai `while` jika kamu mengulang sampai sesuatu terjadi.
 
 ## Hati-hati: perulangan tanpa akhir
 

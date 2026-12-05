@@ -38,8 +38,7 @@ Budi
 
 ## Apa itu struct?
 
-**Struct** mengelompokkan beberapa data yang saling berhubungan menjadi **satu tipe baru**.
-Seorang pemain punya nama, XP, dan level, jadi ketiganya dikelompokkan dalam `struct Player`.
+**Struct** mengelompokkan beberapa data yang saling berhubungan menjadi **satu tipe baru**. Seorang pemain punya nama, XP, dan level, jadi ketiganya dikelompokkan dalam `struct Player`.
 
 | Bagian | Artinya |
 |---|---|
@@ -52,8 +51,7 @@ Berbeda dengan array, anggota struct boleh bertipe berbeda-beda.
 
 ## Hati-hati: titik koma setelah `}`
 
-Definisi struct **harus** diakhiri `};`. Lupa titik koma di sini menyebabkan error
-yang sering membingungkan, karena compiler melaporkannya di baris berikutnya.
+Definisi struct **harus** diakhiri `};`. Lupa titik koma di sini menyebabkan error yang sering membingungkan, karena compiler melaporkannya di baris berikutnya.
 
 ## Mengubah anggota
 

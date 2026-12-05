@@ -8,9 +8,9 @@ final readonly class Question
      * @param  string  $language  language key, e.g. "python"
      * @param  list<string>  $options  choices for multiple_choice and case_study
      * @param  list<string>  $alsoAccept  other correct answers for fill_in
-     * @param  ?string  $input  what the user types when predict_output code reads keyboard input
+     * @param  ?string  $input  what the user types when the code reads keyboard input; for write_code, what the program reads when it's graded
      * @param  ?string  $solution  a correct program for write_code, whose output is `answer`
-     * @param  ?Check  $check  for write_code that starts with given values: a second run with other values
+     * @param  ?Check  $check  for write_code that reads input or starts with given values: a second run with other ones
      */
     public function __construct(
         public string $id,

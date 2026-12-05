@@ -53,8 +53,7 @@ Semua yang dibaca dari file adalah **teks**. Jangan lupa `int()` sebelum memakai
 
 ## File yang belum ada
 
-Saat program pertama kali dijalankan, file progresnya belum ada. Membukanya untuk
-dibaca menyebabkan `FileNotFoundError`. Tangani dengan `try` dan `except`:
+Saat program pertama kali dijalankan, file progresnya belum ada. Membukanya untuk dibaca menyebabkan `FileNotFoundError`. Tangani dengan `try` dan `except`:
 
 ```python
 try:

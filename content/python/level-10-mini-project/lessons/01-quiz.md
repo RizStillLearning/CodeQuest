@@ -59,18 +59,15 @@ Program di atas hanya memakai hal-hal yang sudah kamu pelajari:
 | `input()` | membaca jawaban | Level 3 |
 | `strip()` dan `lower()` | menyamakan jawaban sebelum dibandingkan | Level 6 |
 | `if` dan `else` | memeriksa benar atau salah | Level 2 |
-| f-string | menampilkan skor akhir | Level 6 |
+| f-string | menampilkan skor akhir | Level 1 |
 
 ## Merancang data soal
 
-Setiap soal punya dua data: pertanyaan dan jawabannya. Karena itu, setiap soal disimpan
-sebagai satu dictionary, dan semua soal dikumpulkan dalam satu list.
+Setiap soal punya dua data: pertanyaan dan jawabannya. Karena itu, setiap soal disimpan sebagai satu dictionary, dan semua soal dikumpulkan dalam satu list.
 
-Jawaban di dalam data ditulis dengan **huruf kecil semua**. Jawaban pengguna juga diubah
-menjadi huruf kecil dengan `lower()`, jadi `PRINT`, `Print`, dan `print` sama-sama dianggap benar.
+Jawaban di dalam data ditulis dengan **huruf kecil semua**. Jawaban pengguna juga diubah menjadi huruf kecil dengan `lower()`, jadi `PRINT`, `Print`, dan `print` sama-sama dianggap benar.
 
-Untuk menambah soal, cukup tambahkan satu dictionary baru ke dalam list. Kode di bawahnya
-tidak perlu diubah sama sekali.
+Untuk menambah soal, cukup tambahkan satu dictionary baru ke dalam list. Kode di bawahnya tidak perlu diubah sama sekali.
 
 ## Ingat
 

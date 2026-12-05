@@ -84,13 +84,9 @@ Di level terakhir ini, kamu akan membuat versi kecil dari CodeQuest sendiri, dal
 
 ## Merancang data soal
 
-Setiap soal punya teks dan jawaban, jadi keduanya dikelompokkan dalam `struct Question`,
-dan semua soal disimpan dalam array of struct.
+Setiap soal punya teks dan jawaban, jadi keduanya dikelompokkan dalam `struct Question`, dan semua soal disimpan dalam array of struct.
 
-Jawaban di dalam data ditulis dengan **huruf kecil semua**. Jawaban pengguna juga diubah
-menjadi huruf kecil dengan `to_lower`, jadi `PRINTF`, `Printf`, dan `printf` sama-sama
-dianggap benar. `to_lower` bisa mengubah isi `answer` milik `main` karena array dikirim
-sebagai alamat, seperti yang kamu pelajari di Level 8.
+Jawaban di dalam data ditulis dengan **huruf kecil semua**. Jawaban pengguna juga diubah menjadi huruf kecil dengan `to_lower`, jadi `PRINTF`, `Printf`, dan `printf` sama-sama dianggap benar. `to_lower` bisa mengubah isi `answer` milik `main` karena array dikirim sebagai alamat, seperti yang kamu pelajari di Level 8.
 
 Di dalam teks soal, `\"` dipakai untuk menulis tanda kutip dua di dalam teks.
 

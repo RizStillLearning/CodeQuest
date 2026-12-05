@@ -8,9 +8,48 @@
     - "Tergantung isi list-nya"
   answer: "0"
   explanation: >-
-    Indeks list selalu dimulai dari 0. Jadi elemen pertama adalah list[0], elemen kedua
-    list[1], dan seterusnya.
+    Indeks list selalu dimulai dari 0. Jadi elemen pertama adalah list[0], elemen kedua list[1], dan seterusnya.
   xp: 5
+
+- id: python-l5-q11
+  type: write_code
+  prompt: Program ini membaca banyaknya skor, lalu menyimpan skor-skornya ke list scores. Tampilkan skor pertama, lalu skor terakhir.
+  code: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    4
+    80
+    95
+    70
+    88
+  answer: |-
+    80
+    88
+  solution: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    print(scores[0])
+    print(scores[-1])
+  check:
+    input: |-
+      3
+      5
+      9
+      2
+    answer: |-
+      5
+      2
+  explanation: >-
+    scores = [] membuat list kosong, lalu append menambahkan setiap skor yang dibaca ke akhir list. Skor pertama ada di indeks 0, dan skor terakhir di indeks -1 atau len(scores) - 1. scores[len(scores)] menyebabkan IndexError, karena list berisi 4 elemen hanya punya indeks 0 sampai 3.
+  xp: 15
 
 - id: python-l5-q02
   type: predict_output
@@ -23,9 +62,53 @@
     Sintaks
     3
   explanation: >-
-    Indeks dimulai dari 0, jadi levels[1] adalah elemen kedua, yaitu Sintaks.
-    len(levels) menghitung jumlah elemennya, yaitu 3.
+    Indeks dimulai dari 0, jadi levels[1] adalah elemen kedua, yaitu Sintaks. len(levels) menghitung jumlah elemennya, yaitu 3.
   xp: 10
+
+- id: python-l5-q12
+  type: write_code
+  prompt: List scores berisi skor-skor yang dibaca. Tampilkan semua skornya dari yang terakhir sampai yang pertama, satu skor per baris.
+  code: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    4
+    10
+    20
+    30
+    40
+  answer: |-
+    40
+    30
+    20
+    10
+  solution: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    i = len(scores) - 1
+    while i >= 0:
+        print(scores[i])
+        i -= 1
+  check:
+    input: |-
+      3
+      7
+      8
+      9
+    answer: |-
+      9
+      8
+      7
+  explanation: >-
+    Mulai dari indeks terakhir, len(scores) - 1, lalu kurangi indeksnya 1 di setiap putaran sampai indeks 0. Kondisinya i >= 0, bukan i > 0, agar elemen pertama di indeks 0 ikut ditampilkan.
+  xp: 15
 
 - id: python-l5-q03
   type: fill_in
@@ -39,6 +122,40 @@
     append() menambahkan sebuah elemen di akhir list, jadi hasilnya [80, 70, 90].
   xp: 10
 
+- id: python-l5-q13
+  type: write_code
+  prompt: List scores berisi skor-skor yang dibaca. Tampilkan rata-ratanya.
+  code: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    4
+    80
+    95
+    70
+    85
+  answer: "82.5"
+  solution: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    print(sum(scores) / len(scores))
+  check:
+    input: |-
+      2
+      75
+      80
+    answer: "77.5"
+  explanation: >-
+    Rata-rata adalah total dibagi banyaknya elemen: 330 / 4 = 82.5. Bagi dengan len(scores), bukan dengan angka 4, agar tetap benar untuk banyak skor yang lain. Pakai /, bukan //, karena // membuang desimalnya dan menghasilkan 82.
+  xp: 15
+
 - id: python-l5-q04
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -48,9 +165,49 @@
     print(scores[0] + scores[-1])
   answer: "80"
   explanation: >-
-    scores[0] diganti menjadi 50. scores[-1] adalah elemen terakhir, yaitu 30.
-    Jadi 50 + 30 = 80.
+    scores[0] diganti menjadi 50. scores[-1] adalah elemen terakhir, yaitu 30. Jadi 50 + 30 = 80.
   xp: 10
+
+- id: python-l5-q14
+  type: write_code
+  prompt: List scores berisi skor-skor yang dibaca. Tampilkan skor terendah.
+  code: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    5
+    80
+    95
+    60
+    70
+    88
+  answer: "60"
+  solution: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    lowest = scores[0]
+    for score in scores:
+        if score < lowest:
+            lowest = score
+    print(lowest)
+  check:
+    input: |-
+      4
+      55
+      90
+      30
+      45
+    answer: "30"
+  explanation: >-
+    Sama seperti mencari nilai terbesar, tetapi dibalik: mulai dari skor pertama, lalu ganti lowest setiap kali ada skor yang lebih kecil. Jika lowest dimulai dari 0, hasilnya tetap 0, karena tidak ada skor yang lebih kecil dari 0. min(scores) juga menghasilkan jawaban yang sama.
+  xp: 15
 
 - id: python-l5-q05
   type: multiple_choice
@@ -65,9 +222,57 @@
     - "Menampilkan None"
   answer: "IndexError, karena indeks terakhirnya adalah 2"
   explanation: >-
-    List berisi 3 elemen punya indeks 0, 1, dan 2. Indeks 3 tidak ada, jadi Python berhenti
-    dengan IndexError.
+    List berisi 3 elemen punya indeks 0, 1, dan 2. Indeks 3 tidak ada, jadi Python berhenti dengan IndexError.
   xp: 5
+
+- id: python-l5-q15
+  type: write_code
+  prompt: Program ini juga membaca target. Cari target di list scores. Jika ada, tampilkan posisi pertamanya (dimulai dari 1) seperti di bawah. Jika tidak ada, tampilkan Tidak ditemukan.
+  code: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+    target = int(input())
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    5
+    80
+    95
+    60
+    95
+    88
+    95
+  answer: "Ditemukan di posisi 2"
+  solution: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+    target = int(input())
+
+    position = 0
+    for i in range(len(scores)):
+        if scores[i] == target:
+            position = i + 1
+            break
+
+    if position > 0:
+        print(f"Ditemukan di posisi {position}")
+    else:
+        print("Tidak ditemukan")
+  check:
+    input: |-
+      3
+      10
+      20
+      30
+      25
+    answer: "Tidak ditemukan"
+  explanation: >-
+    Telusuri indeksnya dengan range(len(scores)), karena posisinya juga dibutuhkan. 95 ada di indeks 1, jadi posisinya 1 + 1 = 2. break menghentikan pencarian di 95 yang pertama. Tanpa break, pencariannya lanjut sampai 95 yang kedua dan menampilkan posisi 4.
+  xp: 15
 
 - id: python-l5-q06
   type: predict_output
@@ -79,9 +284,50 @@
     print(total)
   answer: "60"
   explanation: >-
-    Perulangan mengambil 10, 20, lalu 30, dan menambahkannya ke total satu per satu.
-    10 + 20 + 30 = 60.
+    Perulangan mengambil 10, 20, lalu 30, dan menambahkannya ke total satu per satu. 10 + 20 + 30 = 60.
   xp: 10
+
+- id: python-l5-q16
+  type: write_code
+  prompt: List scores berisi skor-skor yang dibaca. Tampilkan berapa skor yang lebih tinggi dari rata-ratanya.
+  code: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    5
+    60
+    70
+    80
+    90
+    100
+  answer: "2"
+  solution: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    average = sum(scores) / len(scores)
+    above = 0
+    for score in scores:
+        if score > average:
+            above += 1
+    print(above)
+  check:
+    input: |-
+      4
+      10
+      20
+      30
+      100
+    answer: "1"
+  explanation: >-
+    Hitung rata-ratanya dulu, yaitu 80, lalu telusuri list sekali lagi untuk menghitung skor yang lebih tinggi darinya: 90 dan 100. Pakai >, bukan >=, karena 80 sama dengan rata-ratanya, tidak lebih tinggi.
+  xp: 15
 
 - id: python-l5-q07
   type: predict_output
@@ -95,9 +341,56 @@
     print(passed)
   answer: "3"
   explanation: >-
-    Skor yang minimal 75 adalah 80, 90, dan 75. passed bertambah 1 untuk setiap skor itu,
-    jadi hasilnya 3.
+    Skor yang minimal 75 adalah 80, 90, dan 75. passed bertambah 1 untuk setiap skor itu, jadi hasilnya 3.
   xp: 10
+
+- id: python-l5-q17
+  type: write_code
+  prompt: Tambahkan bonus 5 ke setiap skor di list scores, tetapi skornya tidak boleh lebih dari 100. Ubah isi list-nya, lalu tampilkan setiap skor di barisnya sendiri.
+  code: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    4
+    80
+    97
+    60
+    100
+  answer: |-
+    85
+    100
+    65
+    100
+  solution: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    for i in range(len(scores)):
+        scores[i] = scores[i] + 5
+        if scores[i] > 100:
+            scores[i] = 100
+
+    for score in scores:
+        print(score)
+  check:
+    input: |-
+      3
+      95
+      96
+      50
+    answer: |-
+      100
+      100
+      55
+  explanation: >-
+    Untuk mengubah elemen, kamu butuh indeksnya: scores[i] = scores[i] + 5. Mengubah variabel score di dalam for score in scores tidak mengubah isi list. Setelah ditambah, skor yang lebih dari 100 diganti menjadi 100, jadi 97 menjadi 100, bukan 102.
+  xp: 15
 
 - id: python-l5-q08
   type: multiple_choice
@@ -109,10 +402,50 @@
     - "Karena scores[0] selalu nilai yang terbesar"
   answer: "Agar hasilnya tetap benar walaupun semua nilai di list negatif"
   explanation: >-
-    Jika list-nya [-5, -2, -9] dan highest dimulai dari 0, tidak ada elemen yang lebih besar
-    dari 0, jadi hasilnya 0, padahal 0 tidak ada di list. Dimulai dari scores[0], hasilnya
-    benar: -2.
+    Jika list-nya [-5, -2, -9] dan highest dimulai dari 0, tidak ada elemen yang lebih besar dari 0, jadi hasilnya 0, padahal 0 tidak ada di list. Dimulai dari scores[0], hasilnya benar: -2.
   xp: 5
+
+- id: python-l5-q18
+  type: write_code
+  prompt: List scores berisi total XP seorang pemain di akhir setiap hari. Tampilkan kenaikan XP terbesar dari satu hari ke hari berikutnya.
+  code: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    5
+    10
+    30
+    45
+    80
+    90
+  answer: "35"
+  solution: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    biggest = scores[1] - scores[0]
+    for i in range(len(scores) - 1):
+        increase = scores[i + 1] - scores[i]
+        if increase > biggest:
+            biggest = increase
+    print(biggest)
+  check:
+    input: |-
+      4
+      5
+      5
+      20
+      21
+    answer: "15"
+  explanation: >-
+    Kenaikan setiap hari adalah scores[i + 1] - scores[i], yaitu 20, 15, 35, dan 10. Ada 5 hari, tetapi hanya 4 kenaikan, jadi perulangannya memakai range(len(scores) - 1). Dengan range(len(scores)), scores[i + 1] di putaran terakhir menyebabkan IndexError.
+  xp: 15
 
 - id: python-l5-q09
   type: fill_in
@@ -125,11 +458,52 @@
     in memeriksa apakah sebuah nilai ada di dalam list. "Juara" ada di badges, jadi hasilnya True.
   xp: 10
 
+- id: python-l5-q19
+  type: write_code
+  prompt: Baca count angka berikutnya ke dalam list scores. Lalu tampilkan angka-angka yang lebih besar dari angka terakhir, sesuai urutannya.
+  code: |
+    count = int(input())
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    5
+    70
+    90
+    60
+    85
+    80
+  answer: |-
+    90
+    85
+  solution: |
+    count = int(input())
+
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    last = scores[-1]
+    for score in scores:
+        if score > last:
+            print(score)
+  check:
+    input: |-
+      4
+      50
+      40
+      60
+      45
+    answer: |-
+      50
+      60
+  explanation: >-
+    Angka terakhir baru diketahui setelah semua angka dibaca, jadi simpan dulu semuanya ke list: mulai dari scores = [], lalu append setiap angka. Setelah itu, telusuri list-nya dan tampilkan angka yang lebih besar dari scores[-1], yaitu 90 dan 85.
+  xp: 15
+
 - id: python-l5-q10
   type: case_study
   scenario: >-
-    Rina ingin menampilkan skor kuis terakhir dari sebuah list. Tetapi programnya
-    berhenti dengan IndexError: list index out of range.
+    Rina ingin menampilkan skor kuis terakhir dari sebuah list. Tetapi programnya berhenti dengan IndexError: list index out of range.
   code: |
     scores = [80, 95, 70, 88]
     print(scores[len(scores)])
@@ -141,8 +515,49 @@
     - "print(scores[0])"
   answer: "print(scores[-1])"
   explanation: >-
-    len(scores) adalah 4, tetapi indeks terakhirnya 3, karena indeks dimulai dari 0.
-    scores[-1] selalu mengambil elemen terakhir, apa pun panjang list-nya.
-    scores[len(scores) - 1] juga benar. scores[4] dan scores[len(scores) + 1] berada di luar
-    list, sedangkan scores[0] adalah elemen pertama.
+    len(scores) adalah 4, tetapi indeks terakhirnya 3, karena indeks dimulai dari 0. scores[-1] selalu mengambil elemen terakhir, apa pun panjang list-nya. scores[len(scores) - 1] juga benar. scores[4] dan scores[len(scores) + 1] berada di luar list, sedangkan scores[0] adalah elemen pertama.
+  xp: 15
+
+- id: python-l5-q20
+  type: write_code
+  prompt: Tulis fungsi best_player(scores) yang mengembalikan nomor pemain dengan skor tertinggi, dimulai dari 1. Jika ada skor tertinggi yang sama, pilih pemain yang lebih dulu.
+  code: |
+    # Tulis fungsi best_player di sini
+
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    print(best_player(scores))
+  input: |-
+    4
+    70
+    95
+    80
+    95
+  answer: "2"
+  solution: |
+    def best_player(scores):
+        best = 0
+        for i in range(len(scores)):
+            if scores[i] > scores[best]:
+                best = i
+        return best + 1
+
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    print(best_player(scores))
+  check:
+    input: |-
+      3
+      10
+      5
+      30
+    answer: "3"
+  explanation: >-
+    Simpan indeks skor tertinggi, bukan skornya, karena yang ditanya nomor pemainnya. best berpindah hanya jika ada skor yang lebih tinggi (>), jadi 95 yang kedua tidak menggantikan yang pertama. Indeksnya dimulai dari 0, jadi kembalikan best + 1.
   xp: 15

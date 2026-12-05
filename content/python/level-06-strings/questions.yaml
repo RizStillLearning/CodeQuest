@@ -8,9 +8,33 @@
     - "uest"
   answer: "Quest"
   explanation: >-
-    [4:] mengambil karakter dari indeks 4 sampai akhir. Indeks 4 adalah huruf Q,
-    jadi hasilnya Quest.
+    [4:] mengambil karakter dari indeks 4 sampai akhir. Indeks 4 adalah huruf Q, jadi hasilnya Quest.
   xp: 5
+
+- id: python-l6-q14
+  type: write_code
+  prompt: Program ini membaca sebuah kata. Tampilkan huruf pertamanya, huruf terakhirnya, lalu jumlah hurufnya.
+  code: |
+    word = input()
+  input: "CodeQuest"
+  answer: |-
+    C
+    t
+    9
+  solution: |
+    word = input()
+    print(word[0])
+    print(word[-1])
+    print(len(word))
+  check:
+    input: "Java"
+    answer: |-
+      J
+      a
+      4
+  explanation: >-
+    Seperti list, huruf pertama ada di indeks 0, dan huruf terakhir di indeks -1 atau len(word) - 1. len(word) menghitung jumlah hurufnya. word[len(word)] menyebabkan IndexError, karena kata berisi 9 huruf hanya punya indeks 0 sampai 8.
+  xp: 15
 
 - id: python-l6-q02
   type: predict_output
@@ -25,9 +49,25 @@
     n
     6
   explanation: >-
-    word[0] adalah karakter pertama (P), word[-1] adalah karakter terakhir (n), dan
-    Python terdiri dari 6 karakter.
+    word[0] adalah karakter pertama (P), word[-1] adalah karakter terakhir (n), dan Python terdiri dari 6 karakter.
   xp: 10
+
+- id: python-l6-q15
+  type: write_code
+  prompt: Program ini membaca sebuah nama yang huruf besar dan kecilnya acak. Tampilkan nama itu dengan huruf pertama kapital dan huruf lainnya kecil.
+  code: |
+    name = input()
+  input: "bUDi"
+  answer: "Budi"
+  solution: |
+    name = input()
+    print(name[0].upper() + name[1:].lower())
+  check:
+    input: "aNDINI"
+    answer: "Andini"
+  explanation: >-
+    name[0] adalah huruf pertama, dan name[1:] adalah sisanya, dari indeks 1 sampai akhir. Ubah huruf pertama dengan upper() dan sisanya dengan lower(), lalu sambung keduanya dengan +. Isi string tidak bisa diubah, jadi hasilnya adalah string baru.
+  xp: 15
 
 - id: python-l6-q03
   type: fill_in
@@ -40,6 +80,27 @@
     upper() mengubah semua huruf menjadi huruf kapital.
   xp: 10
 
+- id: python-l6-q16
+  type: write_code
+  prompt: Program ini membaca sebuah kata. Tampilkan berapa huruf vokal (a, i, u, e, o) di dalamnya, baik huruf kecil maupun kapital.
+  code: |
+    word = input()
+  input: "Pemrograman"
+  answer: "4"
+  solution: |
+    word = input()
+    vowels = 0
+    for ch in word.lower():
+        if ch in "aiueo":
+            vowels += 1
+    print(vowels)
+  check:
+    input: "AyoBelajar"
+    answer: "5"
+  explanation: >-
+    Ubah katanya menjadi huruf kecil dulu dengan lower(), agar A kapital juga terhitung. Lalu telusuri setiap hurufnya. ch in "aiueo" memeriksa apakah huruf itu ada di dalam string "aiueo", yaitu apakah huruf itu vokal.
+  xp: 15
+
 - id: python-l6-q04
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -48,9 +109,30 @@
     print(answer.strip().lower() == "java")
   answer: "True"
   explanation: >-
-    strip() membuang spasi di awal dan akhir menjadi "Java", lalu lower() mengubahnya
-    menjadi "java". Hasilnya sama dengan "java", jadi True.
+    strip() membuang spasi di awal dan akhir menjadi "Java", lalu lower() mengubahnya menjadi "java". Hasilnya sama dengan "java", jadi True.
   xp: 10
+
+- id: python-l6-q17
+  type: write_code
+  prompt: Program ini membaca sebuah kata. Tampilkan huruf-hurufnya dengan tanda - di antara setiap huruf.
+  code: |
+    word = input()
+  input: "kuis"
+  answer: "k-u-i-s"
+  solution: |
+    word = input()
+    result = ""
+    for i in range(len(word)):
+        result += word[i]
+        if i < len(word) - 1:
+            result += "-"
+    print(result)
+  check:
+    input: "CodeQuest"
+    answer: "C-o-d-e-Q-u-e-s-t"
+  explanation: >-
+    Susun hasilnya huruf demi huruf, mulai dari string kosong. Tanda - hanya ditambahkan jika hurufnya bukan yang terakhir, jadi tidak ada tanda - di akhir. Cara singkatnya "-".join(word), karena join juga bisa menggabungkan huruf-huruf sebuah string.
+  xp: 15
 
 - id: python-l6-q05
   type: multiple_choice
@@ -65,21 +147,76 @@
     - "Tidak terjadi apa-apa"
   answer: "TypeError, karena isi string tidak bisa diubah"
   explanation: >-
-    Karakter di dalam string tidak bisa diganti satu per satu. Untuk mendapat Mode,
-    buat string baru: word = "M" + word[1:].
+    Karakter di dalam string tidak bisa diganti satu per satu. Untuk mendapat Mode, buat string baru: word = "M" + word[1:].
   xp: 5
 
-- id: python-l6-q06
+- id: python-l6-q18
+  type: write_code
+  prompt: Program ini membaca nama depan, lalu nama belakang. Tampilkan nama lengkapnya dengan satu spasi di antaranya, lalu jumlah karakternya.
+  code: |
+    first = input()
+    last = input()
+  input: |-
+    Budi
+    Santoso
+  answer: |-
+    Budi Santoso
+    12
+  solution: |
+    first = input()
+    last = input()
+    full = first + " " + last
+    print(full)
+    print(len(full))
+  check:
+    input: |-
+      Siti
+      Aisyah
+    answer: |-
+      Siti Aisyah
+      11
+  explanation: >-
+    Sambung ketiga bagiannya dengan +, yaitu nama depan, satu spasi, dan nama belakang. len(full) juga menghitung spasinya, jadi Budi Santoso punya 4 + 1 + 7 = 12 karakter.
+  xp: 15
+
+- id: python-l6-q11
   type: predict_output
   prompt: Apa output dari kode ini?
   code: |
-    name = "Budi"
-    xp = 120
-    print(f"{name} punya {xp + 30} XP")
-  answer: "Budi punya 150 XP"
+    words = "belajar python setiap hari".split()
+    print("-".join(words))
+  answer: "belajar-python-setiap-hari"
   explanation: >-
-    Di dalam f-string, {name} diganti dengan Budi, dan {xp + 30} dihitung dulu menjadi 150.
+    split() tanpa argumen memecah string di setiap spasi, jadi words berisi 4 kata. "-".join(words) menggabungkan keempat kata itu dengan - di antara setiap kata, tetapi tidak di awal atau di akhir.
   xp: 10
+
+- id: python-l6-q19
+  type: write_code
+  prompt: Program ini membaca nama pemain, jumlah jawaban benar, dan jumlah soal. Tampilkan kalimat seperti di bawah, dengan akurasi dalam persen dan 1 angka desimal.
+  code: |
+    name = input()
+    correct = int(input())
+    total = int(input())
+  input: |-
+    Siti
+    8
+    10
+  answer: "Siti menjawab benar 8 dari 10 soal (akurasi 80.0 persen)"
+  solution: |
+    name = input()
+    correct = int(input())
+    total = int(input())
+    accuracy = correct / total * 100
+    print(f"{name} menjawab benar {correct} dari {total} soal (akurasi {accuracy:.1f} persen)")
+  check:
+    input: |-
+      Budi
+      2
+      3
+    answer: "Budi menjawab benar 2 dari 3 soal (akurasi 66.7 persen)"
+  explanation: >-
+    Akurasi dalam persen adalah correct / total * 100, yaitu 8 / 10 * 100 = 80.0. Di dalam f-string, {accuracy:.1f} menampilkannya dengan 1 angka desimal, jadi 66.666... menjadi 66.7.
+  xp: 15
 
 - id: python-l6-q07
   type: predict_output
@@ -93,23 +230,62 @@
     print(count)
   answer: "3"
   explanation: >-
-    Perulangan memeriksa setiap karakter di banana. Huruf a muncul 3 kali, jadi count menjadi 3.
-    Hasil yang sama bisa didapat dengan word.count("a").
+    Perulangan memeriksa setiap karakter di banana. Huruf a muncul 3 kali, jadi count menjadi 3. Hasil yang sama bisa didapat dengan word.count("a").
   xp: 10
 
-- id: python-l6-q08
-  type: multiple_choice
-  prompt: Apa output dari print(f"{80 / 3:.1f}")?
-  options:
-    - "26.7"
-    - "26.6"
-    - "26.66"
-    - "27"
-  answer: "26.7"
+- id: python-l6-q20
+  type: write_code
+  prompt: Program ini membaca sebuah nama pengguna. Tampilkan huruf pertama dan terakhirnya, dan ganti setiap huruf di antaranya dengan *.
+  code: |
+    username = input()
+  input: "budiman"
+  answer: "b*****n"
+  solution: |
+    username = input()
+    hidden = username[0]
+    for i in range(1, len(username) - 1):
+        hidden += "*"
+    hidden += username[-1]
+    print(hidden)
+  check:
+    input: "siti"
+    answer: "s**i"
   explanation: >-
-    80 / 3 adalah 26.666... dan :.1f menampilkan 1 angka desimal yang sudah dibulatkan,
-    jadi hasilnya 26.7.
+    Huruf di antara yang pertama dan terakhir ada di indeks 1 sampai len(username) - 2, jadi perulangannya memakai range(1, len(username) - 1). Isi string tidak bisa diubah, jadi susun string baru dari huruf pertama, tanda * sebanyak itu, dan huruf terakhir.
+  xp: 15
+
+- id: python-l6-q12
+  type: multiple_choice
+  prompt: Apa output dari kode ini?
+  code: |
+    letters = ["C", "o", "d", "e"]
+    print("".join(letters))
+  options:
+    - "Code"
+    - "C o d e"
+    - "C,o,d,e"
+    - "['C', 'o', 'd', 'e']"
+  answer: "Code"
+  explanation: >-
+    Pemisahnya string kosong "", jadi tidak ada apa pun di antara huruf-hurufnya, dan hasilnya satu kata Code. Untuk mendapat C o d e, pemisahnya harus satu spasi, " ".
   xp: 5
+
+- id: python-l6-q21
+  type: write_code
+  prompt: Ubah kata yang dibaca menjadi gaya hacker dengan mengganti setiap a menjadi 4, e menjadi 3, dan o menjadi 0.
+  code: |
+    word = input()
+  input: "codequest"
+  answer: "c0d3qu3st"
+  solution: |
+    word = input()
+    print(word.replace("a", "4").replace("e", "3").replace("o", "0"))
+  check:
+    input: "pemrograman"
+    answer: "p3mr0gr4m4n"
+  explanation: >-
+    replace() menghasilkan string baru, jadi hasilnya bisa langsung di-replace lagi. Tiga replace() berurutan mengganti a, lalu e, lalu o. word.replace("a", "4") saja tidak mengubah word, jadi tampilkan atau simpan hasilnya.
+  xp: 15
 
 - id: python-l6-q09
   type: fill_in
@@ -122,23 +298,64 @@
     split(",") memecah string di setiap koma, dan hasilnya list ['Python', 'Java', 'C'].
   xp: 10
 
-- id: python-l6-q10
+- id: python-l6-q22
+  type: write_code
+  prompt: Program ini membaca jawaban kuis untuk pertanyaan fungsi apa yang menampilkan teks di Python. Jawabannya bisa berisi spasi di awal dan akhir, dan huruf kapital. Tampilkan Benar! jika jawabannya print, atau Salah jika bukan.
+  code: |
+    answer = input()
+  input: "  PrInT  "
+  answer: "Benar!"
+  solution: |
+    answer = input()
+    if answer.strip().lower() == "print":
+        print("Benar!")
+    else:
+        print("Salah")
+  check:
+    input: "prints"
+    answer: "Salah"
+  explanation: >-
+    Samakan jawabannya dulu, yaitu buang spasinya dengan strip() lalu ubah menjadi huruf kecil dengan lower(), baru bandingkan dengan "print". Pakai ==, bukan in, karena "print" in "prints" bernilai True, padahal prints bukan jawaban yang benar.
+  xp: 15
+
+- id: python-l6-q13
   type: case_study
   scenario: >-
-    Rina ingin menampilkan sapaan dengan nama pengguna. Tetapi yang muncul justru tulisan
-    Halo, {name}! apa adanya, bukan nama penggunanya.
+    Dimas ingin menampilkan semua lencananya dalam satu baris, dipisah koma. Tetapi programnya berhenti dengan error AttributeError: 'list' object has no attribute 'join'.
   code: |
-    name = "Rina"
-    print("Halo, {name}!")
+    badges = ["Pemula", "Rajin", "Juara"]
+    print(badges.join(", "))
   prompt: Bagaimana cara memperbaikinya?
   options:
-    - 'Tambahkan huruf f sebelum tanda kutip: print(f"Halo, {name}!")'
-    - 'Hapus kurung kurawalnya: print("Halo, name!")'
-    - "Ganti tanda kutip dua dengan tanda kutip satu"
-    - 'Tulis print("Halo, " {name} "!")'
-  answer: 'Tambahkan huruf f sebelum tanda kutip: print(f"Halo, {name}!")'
+    - 'Panggil join dari pemisahnya: print(", ".join(badges))'
+    - 'Ganti join dengan split: print(badges.split(", "))'
+    - "Hapus pemisahnya: print(badges.join())"
+    - "Tampilkan list-nya langsung: print(badges)"
+  answer: 'Panggil join dari pemisahnya: print(", ".join(badges))'
   explanation: >-
-    Tanpa huruf f, Python menganggap {name} sebagai bagian biasa dari string. Dengan f di
-    depan tanda kutip, {name} diganti dengan Rina. Menghapus kurung kurawal menampilkan kata
-    name, tanda kutip satu tidak mengubah apa-apa, dan opsi terakhir menyebabkan SyntaxError.
+    join() adalah method string, bukan method list. Method ini dipanggil dari pemisahnya, dan list-nya diberikan di dalam kurung, sehingga hasilnya Pemula, Rajin, Juara. split() juga method string, jadi menyebabkan error yang sama, begitu juga join() tanpa pemisah. print(badges) tidak error, tetapi menampilkan kurung siku dan tanda kutipnya.
+  xp: 15
+
+- id: python-l6-q23
+  type: write_code
+  prompt: Program ini membaca sebuah kata. Tampilkan Palindrom jika kata itu sama saat dibaca dari depan maupun dari belakang, tanpa peduli huruf kapital. Jika tidak, tampilkan Bukan palindrom.
+  code: |
+    word = input()
+  input: "Katak"
+  answer: "Palindrom"
+  solution: |
+    word = input()
+    word = word.lower()
+    reversed_word = ""
+    for ch in word:
+        reversed_word = ch + reversed_word
+    if word == reversed_word:
+        print("Palindrom")
+    else:
+        print("Bukan palindrom")
+  check:
+    input: "Kotak"
+    answer: "Bukan palindrom"
+  explanation: >-
+    Ubah katanya menjadi huruf kecil dulu, karena K dan k dianggap berbeda. ch + reversed_word menaruh setiap huruf di depan hasil sebelumnya, jadi katak menjadi katak lagi saat dibalik. Bandingkan seluruh kata, bukan hanya huruf pertama dan terakhir. Kotak diawali dan diakhiri k, tetapi dibalik menjadi katok.
   xp: 15

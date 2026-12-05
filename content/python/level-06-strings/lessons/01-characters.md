@@ -29,8 +29,7 @@ Quest
 
 ## String adalah deretan karakter
 
-**String** (teks) adalah deretan **karakter**: huruf, angka, spasi, atau tanda baca.
-Seperti list, setiap karakter punya indeks yang dimulai dari 0.
+**String** (teks) adalah deretan **karakter**: huruf, angka, spasi, atau tanda baca. Seperti list, setiap karakter punya indeks yang dimulai dari 0.
 
 | Indeks | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -76,8 +75,7 @@ word = "Code"
 word[0] = "M"  # TypeError: string tidak bisa diubah
 ```
 
-Berbeda dengan list, karakter di dalam string tidak bisa diganti satu per satu. Untuk
-mengubahnya, buat string baru, misalnya `word = "M" + word[1:]`, yang menghasilkan `Mode`.
+Berbeda dengan list, karakter di dalam string tidak bisa diganti satu per satu. Untuk mengubahnya, buat string baru, misalnya `word = "M" + word[1:]`, yang menghasilkan `Mode`.
 
 ## Ingat
 

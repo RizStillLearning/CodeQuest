@@ -17,12 +17,17 @@ class Piston
     // Piston's own default; learners' programs are small, so a slower one is a mistake.
     private const RUN_SECONDS = 3;
 
+    // Piston runs a Java file the way `java Main.java` does, starting from its first class,
+    // so a class written above Main hides main and Java reports this in English.
+    private const JAVA_FIRST_CLASS_WITHOUT_MAIN = "/^error: can't find main\\(String\\[\\]\\) method in class: (\\w+)$/";
+
     /**
      * @param  string  $language  language key from config/codequest.php, e.g. "python"
+     * @param  string  $input  what the program reads, as if typed on the keyboard
      *
      * @throws PistonUnavailable when the server can't be reached or can't run the code
      */
-    public function run(string $language, string $code): Run
+    public function run(string $language, string $code, string $input = ''): Run
     {
         $token = config('services.piston.token');
 
@@ -37,6 +42,8 @@ class Piston
                     'language' => config("codequest.languages.{$language}.piston"),
                     'version' => '*',
                     'files' => [['name' => config("codequest.languages.{$language}.file"), 'content' => $code]],
+                    // Browsers send a textarea's lines with \r\n, and a program reading a line would keep the \r.
+                    'stdin' => str_replace("\r\n", "\n", $input),
                     'run_timeout' => self::RUN_SECONDS * 1000,
                 ])
                 ->throw()
@@ -60,13 +67,17 @@ class Piston
      */
     private function problem(array $stage): ?string
     {
+        $stderr = trim($stage['stderr']);
+
         return match ($stage['status']) {
             null => null,
             'TO' => 'Programmu dihentikan karena berjalan lebih dari '.self::RUN_SECONDS.' detik. Mungkin ada perulangan yang tidak pernah berhenti.',
             'OL', 'EL' => 'Programmu dihentikan karena menampilkan terlalu banyak teks.',
-            'SG' => trim($stage['stderr']) ?: "Programmu berhenti tiba-tiba ({$stage['signal']}).",
+            'SG' => $stderr ?: "Programmu berhenti tiba-tiba ({$stage['signal']}).",
             'XX' => throw new PistonUnavailable("Piston internal error: {$stage['message']}"),
-            default => trim($stage['stderr']) ?: "Programmu berhenti dengan kode {$stage['code']}.",
+            default => preg_match(self::JAVA_FIRST_CLASS_WITHOUT_MAIN, $stderr, $class)
+                ? "Java memulai program dari class pertama di file, yaitu {$class[1]}, tetapi class itu tidak punya method main. Tulis public class Main, yang berisi main, paling atas, lalu class lainnya di bawahnya."
+                : ($stderr ?: "Programmu berhenti dengan kode {$stage['code']}."),
         };
     }
 }

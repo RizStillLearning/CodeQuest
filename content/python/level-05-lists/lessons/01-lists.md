@@ -27,25 +27,21 @@ Output:
 
 ## Apa itu list?
 
-**List** menyimpan banyak nilai dalam satu variabel. Nilainya ditulis di dalam
-kurung siku `[ ]` dan dipisahkan koma. Setiap nilai di dalam list disebut **elemen**.
+**List** menyimpan banyak nilai dalam satu variabel. Nilainya ditulis di dalam kurung siku `[ ]` dan dipisahkan koma. Setiap nilai di dalam list disebut **elemen**.
 
 `len(scores)` memberi tahu jumlah elemen di dalam list.
 
 ## Indeks dimulai dari 0
 
-Setiap elemen punya nomor posisi yang disebut **indeks**. Ambil elemen dengan
-menulis indeksnya di dalam kurung siku: `scores[0]`.
+Setiap elemen punya nomor posisi yang disebut **indeks**. Ambil elemen dengan menulis indeksnya di dalam kurung siku: `scores[0]`.
 
 | Indeks | 0 | 1 | 2 |
 |---|---|---|---|
 | Elemen | 80 | 95 | 70 |
 
-Elemen pertama ada di indeks **0**, bukan 1. Elemen terakhir ada di indeks
-`len(scores) - 1`, yaitu 2.
+Elemen pertama ada di indeks **0**, bukan 1. Elemen terakhir ada di indeks `len(scores) - 1`, yaitu 2.
 
-Python juga punya indeks negatif yang dihitung dari belakang: `scores[-1]` adalah elemen
-terakhir (70), dan `scores[-2]` adalah elemen kedua dari belakang (95).
+Python juga punya indeks negatif yang dihitung dari belakang: `scores[-1]` adalah elemen terakhir (70), dan `scores[-2]` adalah elemen kedua dari belakang (95).
 
 ## Mengubah dan menambah elemen
 

@@ -20,6 +20,10 @@
                 <h1 class="cq-study-title" id="cq-question-prompt">{{ $question->prompt }}</h1>
 
                 @if ($question->type->expectsProgram())
+                    @if ($question->input !== null)
+                        <p class="cq-answer-label">Contoh input</p>
+                        <pre class="cq-answer cq-sample-input">{{ $question->input }}</pre>
+                    @endif
                     <p class="cq-answer-label">Output yang diharapkan</p>
                     <pre class="cq-answer cq-expected-output">{{ $question->answer }}</pre>
                 @elseif ($question->code)
@@ -31,7 +35,9 @@
                         @csrf
 
                         @if ($question->type->expectsProgram())
-                            @if ($question->check)
+                            @if ($question->check?->input !== null)
+                                <p class="cq-editor-hint">Saat dikirim, programmu dijalankan dengan contoh input dan juga dengan input lain. Jadi jangan langsung menulis outputnya, tetapi buat kodemu menghitungnya dari input yang dibaca.</p>
+                            @elseif ($question->check)
                                 <p class="cq-editor-hint">Saat dikirim, programmu juga dijalankan dengan nilai yang berbeda dari soal. Jadi jangan langsung menulis outputnya, tetapi buat kodemu yang menghasilkannya.</p>
                             @endif
                             {{-- No autocomplete="off": it would stop browsers from bringing the code back after a reload. --}}
@@ -83,6 +89,24 @@
                         @enderror
 
                         @if ($question->type->expectsProgram())
+                            @if ($question->input !== null)
+                                {{-- Only for Jalankan: the answer is always graded with the question's own input. --}}
+                                <figure class="cq-code cq-editor cq-console">
+                                    <figcaption class="cq-code-bar">
+                                        <span class="cq-code-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                                        <label class="cq-code-file" for="input">Input</label>
+                                    </figcaption>
+                                    <textarea id="input" name="input" rows="{{ substr_count(trim((string) old('input', $question->input)), "\n") + 2 }}"
+                                              @class(['cq-editor-input', 'is-invalid' => $errors->has('input')])
+                                              autocapitalize="off" spellcheck="false" wrap="off"
+                                              aria-describedby="cq-console-hint @error('input') input-error @enderror">{{ old('input', $question->input) }}</textarea>
+                                </figure>
+                                @error('input')
+                                    <p class="invalid-feedback d-block" id="input-error">{{ $message }}</p>
+                                @enderror
+                                <p class="cq-editor-hint" id="cq-console-hint">Ini yang dibaca programmu saat kamu menekan Jalankan, satu baris untuk setiap input. Ganti isinya untuk mencoba input lain.</p>
+                            @endif
+
                             @if ($run)
                                 <div class="cq-run" role="status">
                                     <p class="cq-answer-label">Output kodemu</p>
@@ -107,7 +131,14 @@
                         @include('partials.code-block', ['code' => $attempt->answer, 'fileName' => $language->fileName])
                         <p class="cq-answer-label">Output kodemu</p>
                         @include('partials.program-output', ['output' => $attempt->output, 'error' => $attempt->error, 'correct' => $attempt->correct || $attempt->failedCheck()])
-                        @if ($attempt->failedCheck())
+                        @if ($attempt->failedCheck() && $question->check->input !== null)
+                            <p class="cq-answer-label">Input lain</p>
+                            <pre class="cq-answer cq-sample-input">{{ $question->check->input }}</pre>
+                            <p class="cq-answer-label">Output kodemu dengan input lain</p>
+                            @include('partials.program-output', ['output' => $attempt->check_output, 'error' => $attempt->check_error, 'correct' => false])
+                            <p class="cq-answer-label">Output yang diharapkan dengan input lain</p>
+                            <pre class="cq-answer is-correct">{{ $question->check->answer }}</pre>
+                        @elseif ($attempt->failedCheck())
                             <p class="cq-answer-label">Output kodemu dengan nilai lain</p>
                             @include('partials.program-output', ['output' => $attempt->check_output, 'error' => $attempt->check_error, 'correct' => false])
                             <p class="cq-answer-label">Output yang diharapkan dengan nilai lain</p>
@@ -148,7 +179,9 @@
                                 <i class="pixelart-icons-font-close" aria-hidden="true"></i> Belum tepat.
                             @endif
                         </p>
-                        @if ($attempt->failedCheck())
+                        @if ($attempt->failedCheck() && $question->check->input !== null)
+                            <p>Outputmu sudah benar untuk contoh input, tetapi belum benar saat programmu membaca input lain di atas. Jangan langsung menulis outputnya, tetapi buat kodemu menghitungnya dari input yang dibaca.</p>
+                        @elseif ($attempt->failedCheck())
                             <p>Outputmu sudah benar untuk nilai di soal, tetapi belum benar saat programmu dijalankan lagi dengan <code>{{ implode(', ', $question->check->replace) }}</code>. Jangan langsung menulis outputnya, tetapi buat kodemu yang menghasilkannya.</p>
                         @endif
                         <p class="mb-0">{{ $question->explanation }}</p>

@@ -43,8 +43,7 @@ Operator aritmetika dipakai untuk berhitung.
 
 `%` sering dipakai untuk mengecek bilangan genap: jika `number % 2` hasilnya `0`, angkanya genap.
 
-Seperti di matematika, `*`, `/`, dan `%` dihitung lebih dulu daripada `+` dan `-`.
-Pakai tanda kurung untuk mengubah urutannya:
+Seperti di matematika, `*`, `/`, dan `%` dihitung lebih dulu daripada `+` dan `-`. Pakai tanda kurung untuk mengubah urutannya:
 
 ```java
 System.out.println(2 + 3 * 4);   // 14
@@ -100,8 +99,7 @@ String name = "Budi";
 System.out.println(name.equals("Budi")); // true
 ```
 
-`==` memeriksa apakah dua `String` adalah objek yang sama, bukan apakah isinya sama,
-jadi hasilnya bisa salah.
+`==` memeriksa apakah dua `String` adalah objek yang sama, bukan apakah isinya sama, jadi hasilnya bisa salah.
 
 ## Ingat
 

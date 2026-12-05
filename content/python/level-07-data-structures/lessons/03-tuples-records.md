@@ -30,8 +30,7 @@ Juara: Siti dengan 150 XP
 
 ## List berisi dictionary
 
-Setiap pemain punya beberapa data (nama dan XP), jadi setiap pemain disimpan sebagai
-satu dictionary. Semua pemain dikumpulkan di dalam satu list.
+Setiap pemain punya beberapa data (nama dan XP), jadi setiap pemain disimpan sebagai satu dictionary. Semua pemain dikumpulkan di dalam satu list.
 
 | Kode | Hasil |
 |---|---|
@@ -39,13 +38,11 @@ satu dictionary. Semua pemain dikumpulkan di dalam satu list.
 | `players[1]["name"]` | `Siti` |
 | `len(players)` | `3` |
 
-Mencari juaranya memakai cara yang sama seperti di Level 5: mulai dari elemen pertama,
-lalu bandingkan satu per satu. Bedanya, yang dibandingkan adalah `p["xp"]`.
+Mencari juaranya memakai cara yang sama seperti di Level 5: mulai dari elemen pertama, lalu bandingkan satu per satu. Bedanya, yang dibandingkan adalah `p["xp"]`.
 
 ## Tuple
 
-**Tuple** mirip list, tetapi ditulis dengan **kurung biasa** `( )`, dan isinya **tidak
-bisa diubah** setelah dibuat:
+**Tuple** mirip list, tetapi ditulis dengan **kurung biasa** `( )`, dan isinya **tidak bisa diubah** setelah dibuat:
 
 ```python
 player = ("Budi", 120)

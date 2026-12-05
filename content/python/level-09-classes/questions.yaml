@@ -8,9 +8,41 @@
     - "Hanya dijalankan jika dipanggil secara manual"
   answer: "Dijalankan otomatis saat object dibuat, biasanya untuk mengisi atributnya"
   explanation: >-
-    Setiap kali kamu menulis Player(...), Python membuat object baru dan langsung menjalankan
-    __init__ untuk mengisi atribut-atributnya.
+    Setiap kali kamu menulis Player(...), Python membuat object baru dan langsung menjalankan __init__ untuk mengisi atribut-atributnya.
   xp: 5
+
+- id: python-l9-q11
+  type: write_code
+  prompt: Tulis class Player dengan __init__ yang menerima name dan xp, lalu menyimpan keduanya sebagai atribut, agar kode di bawahnya bisa berjalan.
+  code: |
+    # Tulis class Player di sini
+
+    name = input()
+    xp = int(input())
+    p = Player(name, xp)
+    print(p.name, "punya", p.xp, "XP")
+  input: |-
+    Budi
+    120
+  answer: "Budi punya 120 XP"
+  solution: |
+    class Player:
+        def __init__(self, name, xp):
+            self.name = name
+            self.xp = xp
+
+    name = input()
+    xp = int(input())
+    p = Player(name, xp)
+    print(p.name, "punya", p.xp, "XP")
+  check:
+    input: |-
+      Siti
+      95
+    answer: "Siti punya 95 XP"
+  explanation: >-
+    __init__ dijalankan otomatis saat Player(name, xp) membuat object baru. self.name = name menyimpan nilai parameter name sebagai atribut milik object itu. Tanpa self., name = name hanya mengisi variabel lokal, dan p.name menyebabkan AttributeError.
+  xp: 15
 
 - id: python-l9-q02
   type: predict_output
@@ -27,9 +59,63 @@
     print(a.xp, b.xp)
   answer: "120 125"
   explanation: >-
-    a dan b adalah dua object terpisah. b.xp += 30 hanya mengubah xp milik b menjadi 125,
-    jadi xp milik a tetap 120.
+    a dan b adalah dua object terpisah. b.xp += 30 hanya mengubah xp milik b menjadi 125, jadi xp milik a tetap 120.
   xp: 10
+
+- id: python-l9-q12
+  type: write_code
+  prompt: Lengkapi class Player dengan method add_xp(amount) yang menambah XP, dan method level() yang mengembalikan level pemain, yaitu level 1 ditambah 1 level untuk setiap 100 XP.
+  code: |
+    class Player:
+        def __init__(self, name, xp):
+            self.name = name
+            self.xp = xp
+
+        # Tulis method add_xp dan level di sini
+
+    name = input()
+    p = Player(name, int(input()))
+    count = int(input())
+    for i in range(count):
+        p.add_xp(int(input()))
+    print(f"{p.name}: {p.xp} XP, level {p.level()}")
+  input: |-
+    Budi
+    80
+    3
+    50
+    40
+    60
+  answer: "Budi: 230 XP, level 3"
+  solution: |
+    class Player:
+        def __init__(self, name, xp):
+            self.name = name
+            self.xp = xp
+
+        def add_xp(self, amount):
+            self.xp += amount
+
+        def level(self):
+            return self.xp // 100 + 1
+
+    name = input()
+    p = Player(name, int(input()))
+    count = int(input())
+    for i in range(count):
+        p.add_xp(int(input()))
+    print(f"{p.name}: {p.xp} XP, level {p.level()}")
+  check:
+    input: |-
+      Siti
+      0
+      2
+      40
+      30
+    answer: "Siti: 70 XP, level 1"
+  explanation: >-
+    Parameter pertama setiap method adalah self, dan atributnya dipakai lewat self.xp, bukan xp saja. level() memakai //, karena 230 / 100 menghasilkan 2.3, sedangkan 230 // 100 menghasilkan 2, lalu ditambah 1 menjadi level 3.
+  xp: 15
 
 - id: python-l9-q03
   type: fill_in
@@ -45,6 +131,66 @@
   explanation: >-
     Parameter pertama setiap method, termasuk __init__, adalah self, yaitu object itu sendiri.
   xp: 10
+
+- id: python-l9-q13
+  type: write_code
+  prompt: Tulis class Wallet dengan __init__(self, coins) dan method spend(self, price). Jika koinnya cukup, spend mengurangi koin lalu mengembalikan True. Jika tidak cukup, spend mengembalikan False tanpa mengurangi apa pun.
+  code: |
+    # Tulis class Wallet di sini
+
+    wallet = Wallet(int(input()))
+    count = int(input())
+    for i in range(count):
+        price = int(input())
+        if wallet.spend(price):
+            print(f"Beli {price}: berhasil")
+        else:
+            print(f"Beli {price}: koin tidak cukup")
+    print("Sisa koin:", wallet.coins)
+  input: |-
+    100
+    3
+    30
+    80
+    50
+  answer: |-
+    Beli 30: berhasil
+    Beli 80: koin tidak cukup
+    Beli 50: berhasil
+    Sisa koin: 20
+  solution: |
+    class Wallet:
+        def __init__(self, coins):
+            self.coins = coins
+
+        def spend(self, price):
+            if self.coins < price:
+                return False
+            self.coins -= price
+            return True
+
+    wallet = Wallet(int(input()))
+    count = int(input())
+    for i in range(count):
+        price = int(input())
+        if wallet.spend(price):
+            print(f"Beli {price}: berhasil")
+        else:
+            print(f"Beli {price}: koin tidak cukup")
+    print("Sisa koin:", wallet.coins)
+  check:
+    input: |-
+      50
+      2
+      60
+      50
+    answer: |-
+      Beli 60: koin tidak cukup
+      Beli 50: berhasil
+      Sisa koin: 0
+  explanation: >-
+    Aturan belanja cukup ditulis sekali di dalam spend. Koin yang sama dengan harganya sudah cukup, jadi 50 koin bisa membeli barang seharga 50, dan spend menolak hanya jika self.coins < price. return menghentikan method, jadi koin tidak dikurangi saat koinnya kurang.
+  xp: 15
 
 - id: python-l9-q04
   type: predict_output
@@ -66,9 +212,61 @@
     print(p.xp)
   answer: "70"
   explanation: >-
-    xp dimulai dari 0. add_xp menambah 50 dan 20, tetapi menolak -10 karena tidak lebih dari 0.
-    0 + 50 + 20 = 70.
+    xp dimulai dari 0. add_xp menambah 50 dan 20, tetapi menolak -10 karena tidak lebih dari 0. 0 + 50 + 20 = 70.
   xp: 10
+
+- id: python-l9-q14
+  type: write_code
+  prompt: Lengkapi class Player dengan method add_xp(amount) yang menambah XP hanya jika amount lebih dari 0, dan method __str__ yang membuat print(p) menampilkan teks seperti di bawah.
+  code: |
+    class Player:
+        def __init__(self, name):
+            self.name = name
+            self.xp = 0
+
+        # Tulis method add_xp dan __str__ di sini
+
+    p = Player(input())
+    count = int(input())
+    for i in range(count):
+        p.add_xp(int(input()))
+    print(p)
+  input: |-
+    Rina
+    3
+    50
+    -100
+    20
+  answer: "Rina (70 XP)"
+  solution: |
+    class Player:
+        def __init__(self, name):
+            self.name = name
+            self.xp = 0
+
+        def add_xp(self, amount):
+            if amount > 0:
+                self.xp += amount
+
+        def __str__(self):
+            return f"{self.name} ({self.xp} XP)"
+
+    p = Player(input())
+    count = int(input())
+    for i in range(count):
+        p.add_xp(int(input()))
+    print(p)
+  check:
+    input: |-
+      Budi
+      3
+      -5
+      0
+      10
+    answer: "Budi (10 XP)"
+  explanation: >-
+    add_xp memeriksa aturannya dulu, jadi -100 tidak mengurangi XP Rina, dan hasilnya 50 + 20 = 70. __str__ harus mengembalikan teks dengan return, bukan menampilkannya dengan print. print(p) lalu menampilkan teks itu.
+  xp: 15
 
 - id: python-l9-q05
   type: multiple_choice
@@ -80,9 +278,76 @@
     - "None"
   answer: "Object rina"
   explanation: >-
-    Python otomatis mengisi self dengan object yang memanggil method, yaitu rina.
-    Angka 50 masuk ke parameter berikutnya, amount.
+    Python otomatis mengisi self dengan object yang memanggil method, yaitu rina. Angka 50 masuk ke parameter berikutnya, amount.
   xp: 5
+
+- id: python-l9-q15
+  type: write_code
+  prompt: List players berisi object Player. Tampilkan pemain dengan XP tertinggi dan pemain dengan XP terendah seperti di bawah. Jika ada XP yang sama, pilih pemain yang lebih dulu.
+  code: |
+    class Player:
+        def __init__(self, name, xp):
+            self.name = name
+            self.xp = xp
+
+    count = int(input())
+    players = []
+    for i in range(count):
+        name = input()
+        xp = int(input())
+        players.append(Player(name, xp))
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    3
+    Budi
+    120
+    Siti
+    150
+    Rina
+    90
+  answer: |-
+    Juara: Siti dengan 150 XP
+    Perlu semangat: Rina dengan 90 XP
+  solution: |
+    class Player:
+        def __init__(self, name, xp):
+            self.name = name
+            self.xp = xp
+
+    count = int(input())
+    players = []
+    for i in range(count):
+        name = input()
+        xp = int(input())
+        players.append(Player(name, xp))
+
+    best = players[0]
+    lowest = players[0]
+    for p in players:
+        if p.xp > best.xp:
+            best = p
+        if p.xp < lowest.xp:
+            lowest = p
+    print("Juara:", best.name, "dengan", best.xp, "XP")
+    print("Perlu semangat:", lowest.name, "dengan", lowest.xp, "XP")
+  check:
+    input: |-
+      4
+      Andi
+      80
+      Eko
+      95
+      Fajar
+      95
+      Gita
+      80
+    answer: |-
+      Juara: Eko dengan 95 XP
+      Perlu semangat: Andi dengan 80 XP
+  explanation: >-
+    Simpan object-nya, bukan XP-nya saja, agar nama dan XP-nya bisa diambil sekaligus. Mulai keduanya dari pemain pertama, lalu bandingkan p.xp. best dan lowest hanya berpindah jika XP-nya lebih tinggi (>) atau lebih rendah (<), jadi Fajar tidak menggantikan Eko, dan Gita tidak menggantikan Andi.
+  xp: 15
 
 - id: python-l9-q06
   type: predict_output
@@ -103,6 +368,51 @@
     print(p) memakai method __str__ untuk menentukan teks yang ditampilkan.
   xp: 10
 
+- id: python-l9-q16
+  type: write_code
+  prompt: Tulis class Quiz yang mencatat jawaban. Atribut correct dan total dimulai dari 0. Method record(is_correct) mencatat satu jawaban, dan accuracy() mengembalikan persentase jawaban benar.
+  code: |
+    # Tulis class Quiz di sini
+
+    quiz = Quiz()
+    answers = input()
+    for ch in answers:
+        quiz.record(ch == "B")
+    print(f"Benar {quiz.correct} dari {quiz.total}")
+    print(f"Akurasi {quiz.accuracy():.1f} persen")
+  input: "BBSB"
+  answer: |-
+    Benar 3 dari 4
+    Akurasi 75.0 persen
+  solution: |
+    class Quiz:
+        def __init__(self):
+            self.correct = 0
+            self.total = 0
+
+        def record(self, is_correct):
+            self.total += 1
+            if is_correct:
+                self.correct += 1
+
+        def accuracy(self):
+            return self.correct / self.total * 100
+
+    quiz = Quiz()
+    answers = input()
+    for ch in answers:
+        quiz.record(ch == "B")
+    print(f"Benar {quiz.correct} dari {quiz.total}")
+    print(f"Akurasi {quiz.accuracy():.1f} persen")
+  check:
+    input: "BSS"
+    answer: |-
+      Benar 1 dari 3
+      Akurasi 33.3 persen
+  explanation: >-
+    __init__ hanya punya parameter self, karena Quiz() dibuat tanpa argumen, dan isinya membuat atribut correct dan total yang dimulai dari 0. record menambah total setiap kali, dan menambah correct hanya jika jawabannya benar. ch == "B" menghasilkan True atau False, yang dikirim ke is_correct.
+  xp: 15
+
 - id: python-l9-q07
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -120,9 +430,59 @@
     print(best.name)
   answer: "Siti"
   explanation: >-
-    best dimulai dari Budi (120). Siti punya 150, jadi best menjadi Siti. Rina punya 90,
-    jadi best tetap Siti.
+    best dimulai dari Budi (120). Siti punya 150, jadi best menjadi Siti. Rina punya 90, jadi best tetap Siti.
   xp: 10
+
+- id: python-l9-q17
+  type: write_code
+  prompt: Tulis class Streak untuk menghitung hari belajar berturut-turut. Atribut current dan best dimulai dari 0. study() menambah current, skip() mengembalikan current ke 0, dan best menyimpan current terpanjang yang pernah dicapai.
+  code: |
+    # Tulis class Streak di sini
+
+    streak = Streak()
+    days = input()
+    for day in days:
+        if day == "B":
+            streak.study()
+        else:
+            streak.skip()
+    print("Streak sekarang:", streak.current)
+    print("Streak terbaik:", streak.best)
+  input: "BBLBBBL"
+  answer: |-
+    Streak sekarang: 0
+    Streak terbaik: 3
+  solution: |
+    class Streak:
+        def __init__(self):
+            self.current = 0
+            self.best = 0
+
+        def study(self):
+            self.current += 1
+            if self.current > self.best:
+                self.best = self.current
+
+        def skip(self):
+            self.current = 0
+
+    streak = Streak()
+    days = input()
+    for day in days:
+        if day == "B":
+            streak.study()
+        else:
+            streak.skip()
+    print("Streak sekarang:", streak.current)
+    print("Streak terbaik:", streak.best)
+  check:
+    input: "LBBBB"
+    answer: |-
+      Streak sekarang: 4
+      Streak terbaik: 4
+  explanation: >-
+    Perbarui best di dalam study(), setiap kali current melewatinya. Jika best hanya diperbarui di skip(), streak yang belum terputus, seperti LBBBB, tidak pernah tercatat sebagai yang terbaik.
+  xp: 15
 
 - id: python-l9-q08
   type: multiple_choice
@@ -134,9 +494,92 @@
     - "None"
   answer: "Teks seperti <__main__.Player object at 0x...>"
   explanation: >-
-    Tanpa __str__, Python tidak tahu cara menampilkan object-mu dengan rapi, jadi yang
-    ditampilkan hanya nama class dan alamat memorinya.
+    Tanpa __str__, Python tidak tahu cara menampilkan object-mu dengan rapi, jadi yang ditampilkan hanya nama class dan alamat memorinya.
   xp: 5
+
+- id: python-l9-q18
+  type: write_code
+  prompt: Tulis fungsi find_player(players, name) yang mengembalikan object Player dengan nama itu, atau None jika tidak ada.
+  code: |
+    class Player:
+        def __init__(self, name, xp):
+            self.name = name
+            self.xp = xp
+
+        def add_xp(self, amount):
+            self.xp += amount
+
+    # Tulis fungsi find_player di sini
+
+    count = int(input())
+    players = []
+    for i in range(count):
+        name = input()
+        xp = int(input())
+        players.append(Player(name, xp))
+    target = input()
+    bonus = int(input())
+
+    found = find_player(players, target)
+    if found is None:
+        print(target, "tidak ditemukan")
+    else:
+        found.add_xp(bonus)
+        print(found.name, "sekarang punya", found.xp, "XP")
+  input: |-
+    3
+    Budi
+    120
+    Siti
+    95
+    Rina
+    50
+    Siti
+    30
+  answer: "Siti sekarang punya 125 XP"
+  solution: |
+    class Player:
+        def __init__(self, name, xp):
+            self.name = name
+            self.xp = xp
+
+        def add_xp(self, amount):
+            self.xp += amount
+
+    def find_player(players, name):
+        for p in players:
+            if p.name == name:
+                return p
+        return None
+
+    count = int(input())
+    players = []
+    for i in range(count):
+        name = input()
+        xp = int(input())
+        players.append(Player(name, xp))
+    target = input()
+    bonus = int(input())
+
+    found = find_player(players, target)
+    if found is None:
+        print(target, "tidak ditemukan")
+    else:
+        found.add_xp(bonus)
+        print(found.name, "sekarang punya", found.xp, "XP")
+  check:
+    input: |-
+      2
+      Budi
+      120
+      Siti
+      95
+      Dewi
+      30
+    answer: "Dewi tidak ditemukan"
+  explanation: >-
+    Kembalikan object-nya begitu namanya cocok. return None ditulis setelah perulangan, jadi hanya dijalankan jika tidak ada nama yang cocok. Jika ditulis di dalam else, pencariannya berhenti di pemain pertama. found is None memeriksa apakah hasilnya None. Object yang dikembalikan adalah object yang sama dengan yang ada di list, jadi add_xp mengubah pemain itu.
+  xp: 15
 
 - id: python-l9-q09
   type: fill_in
@@ -154,11 +597,93 @@
     Object dibuat dengan memanggil nama class-nya seperti fungsi. Argumennya dikirim ke __init__.
   xp: 10
 
+- id: python-l9-q19
+  type: write_code
+  prompt: Tulis class Team dengan __init__(self, name) yang menyimpan nama tim dan list players yang masih kosong, method add(player), method total_xp(), dan method best() yang mengembalikan pemain dengan XP tertinggi. Jika ada XP tertinggi yang sama, pilih pemain yang lebih dulu ditambahkan.
+  code: |
+    class Player:
+        def __init__(self, name, xp):
+            self.name = name
+            self.xp = xp
+
+    # Tulis class Team di sini
+
+    team = Team(input())
+    count = int(input())
+    for i in range(count):
+        name = input()
+        xp = int(input())
+        team.add(Player(name, xp))
+    print(f"Tim {team.name}: {team.total_xp()} XP")
+    best = team.best()
+    print(f"Terbaik: {best.name} ({best.xp} XP)")
+  input: |-
+    Elang
+    3
+    Budi
+    120
+    Siti
+    150
+    Rina
+    90
+  answer: |-
+    Tim Elang: 360 XP
+    Terbaik: Siti (150 XP)
+  solution: |
+    class Player:
+        def __init__(self, name, xp):
+            self.name = name
+            self.xp = xp
+
+    class Team:
+        def __init__(self, name):
+            self.name = name
+            self.players = []
+
+        def add(self, player):
+            self.players.append(player)
+
+        def total_xp(self):
+            total = 0
+            for p in self.players:
+                total += p.xp
+            return total
+
+        def best(self):
+            best = self.players[0]
+            for p in self.players:
+                if p.xp > best.xp:
+                    best = p
+            return best
+
+    team = Team(input())
+    count = int(input())
+    for i in range(count):
+        name = input()
+        xp = int(input())
+        team.add(Player(name, xp))
+    print(f"Tim {team.name}: {team.total_xp()} XP")
+    best = team.best()
+    print(f"Terbaik: {best.name} ({best.xp} XP)")
+  check:
+    input: |-
+      Hiu
+      2
+      Andi
+      80
+      Eko
+      80
+    answer: |-
+      Tim Hiu: 160 XP
+      Terbaik: Andi (80 XP)
+  explanation: >-
+    Object Team menyimpan object-object Player di atributnya, self.players. Buat list kosongnya di __init__, agar setiap tim punya list-nya sendiri. Method lain menelusuri self.players, dan best() mengembalikan object pemainnya, bukan XP-nya, agar nama dan XP-nya bisa ditampilkan.
+  xp: 15
+
 - id: python-l9-q10
   type: case_study
   scenario: >-
-    Budi membuat class Player dengan method add_xp. Tetapi saat ia memanggil p.add_xp(50),
-    programnya berhenti dengan TypeError: Player.add_xp() takes 1 positional argument but 2 were given.
+    Budi membuat class Player dengan method add_xp. Tetapi saat ia memanggil p.add_xp(50), programnya berhenti dengan TypeError: Player.add_xp() takes 1 positional argument but 2 were given.
   code: |
     class Player:
         def __init__(self, name):
@@ -179,8 +704,61 @@
     - "Ganti self.xp += amount menjadi xp += amount"
   answer: "Ganti def add_xp(amount): menjadi def add_xp(self, amount):"
   explanation: >-
-    Python selalu mengirim object-nya sebagai argumen pertama, jadi p.add_xp(50) mengirim
-    2 argumen: p dan 50. Method harus menyediakan self untuk menerima p. Dua opsi berikutnya
-    membuat self tidak dikenal di dalam method, dan opsi terakhir tetap menyisakan TypeError
-    yang sama.
+    Python selalu mengirim object-nya sebagai argumen pertama, jadi p.add_xp(50) mengirim 2 argumen: p dan 50. Method harus menyediakan self untuk menerima p. Dua opsi berikutnya membuat self tidak dikenal di dalam method, dan opsi terakhir tetap menyisakan TypeError yang sama.
+  xp: 15
+
+- id: python-l9-q20
+  type: write_code
+  prompt: Tulis class Badge dengan __init__(self, name, min_xp) dan method unlocked_by(player) yang mengembalikan True jika XP pemain itu sudah mencapai min_xp.
+  code: |
+    class Player:
+        def __init__(self, name, xp):
+            self.name = name
+            self.xp = xp
+
+    # Tulis class Badge di sini
+
+    badges = [Badge("Pemula", 0), Badge("Rajin", 100), Badge("Juara", 250), Badge("Master", 500)]
+    p = Player(input(), int(input()))
+    print("Lencana milik", p.name)
+    for badge in badges:
+        if badge.unlocked_by(p):
+            print("-", badge.name)
+  input: |-
+    Budi
+    250
+  answer: |-
+    Lencana milik Budi
+    - Pemula
+    - Rajin
+    - Juara
+  solution: |
+    class Player:
+        def __init__(self, name, xp):
+            self.name = name
+            self.xp = xp
+
+    class Badge:
+        def __init__(self, name, min_xp):
+            self.name = name
+            self.min_xp = min_xp
+
+        def unlocked_by(self, player):
+            return player.xp >= self.min_xp
+
+    badges = [Badge("Pemula", 0), Badge("Rajin", 100), Badge("Juara", 250), Badge("Master", 500)]
+    p = Player(input(), int(input()))
+    print("Lencana milik", p.name)
+    for badge in badges:
+        if badge.unlocked_by(p):
+            print("-", badge.name)
+  check:
+    input: |-
+      Siti
+      99
+    answer: |-
+      Lencana milik Siti
+      - Pemula
+  explanation: >-
+    Di dalam unlocked_by, self adalah lencananya dan player adalah pemain yang dikirim, jadi bandingkan player.xp dengan self.min_xp. Mencapai berarti sama dengan atau lebih, jadi pakai >=, dan Budi dengan 250 XP mendapat lencana Juara.
   xp: 15

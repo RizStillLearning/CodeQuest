@@ -8,9 +8,52 @@
     - "Fungsi ini hanya bisa dipanggil sekali"
   answer: "Fungsi ini tidak mengembalikan nilai dan tidak punya parameter"
   explanation: >-
-    void yang pertama adalah tipe hasilnya: tidak ada nilai yang dikembalikan. (void) di dalam
-    tanda kurung berarti fungsi ini tidak menerima parameter.
+    void yang pertama adalah tipe hasilnya: tidak ada nilai yang dikembalikan. (void) di dalam tanda kurung berarti fungsi ini tidak menerima parameter.
   xp: 5
+
+- id: c-l4-q11
+  type: write_code
+  prompt: Tulis fungsi show_level(int level) yang menampilkan kalimat seperti di bawah. main memanggil fungsi itu dua kali.
+  code: |
+    #include <stdio.h>
+
+    // Tulis fungsi show_level di sini
+
+    int main(void) {
+        int level = 0;
+        scanf("%d", &level);
+        show_level(level);
+        show_level(level + 1);
+
+        return 0;
+    }
+  input: "3"
+  answer: |-
+    Level 3 terbuka!
+    Level 4 terbuka!
+  solution: |
+    #include <stdio.h>
+
+    void show_level(int level) {
+        printf("Level %d terbuka!\n", level);
+    }
+
+    int main(void) {
+        int level = 0;
+        scanf("%d", &level);
+        show_level(level);
+        show_level(level + 1);
+
+        return 0;
+    }
+  check:
+    input: "9"
+    answer: |-
+      Level 9 terbuka!
+      Level 10 terbuka!
+  explanation: >-
+    show_level menerima satu parameter, int level, lalu menampilkan kalimatnya. Fungsi ini hanya menampilkan, jadi tipe hasilnya void. Panggilan pertama mengirim 3, dan panggilan kedua mengirim level + 1, yaitu 4. Tulis fungsinya di atas main agar sudah dikenal saat dipanggil.
+  xp: 15
 
 - id: c-l4-q02
   type: predict_output
@@ -33,9 +76,54 @@
     Halo
     B
   explanation: >-
-    Program dimulai dari main. C menampilkan A, lalu menjalankan isi greet() dua kali,
-    lalu menampilkan B.
+    Program dimulai dari main. C menampilkan A, lalu menjalankan isi greet() dua kali, lalu menampilkan B.
   xp: 10
+
+- id: c-l4-q12
+  type: write_code
+  prompt: Setiap jawaban benar bernilai 10 poin, dan setiap jawaban salah mengurangi 5 poin. Tulis fungsi total_score(int correct, int wrong) yang mengembalikan skornya.
+  code: |
+    #include <stdio.h>
+
+    // Tulis fungsi total_score di sini
+
+    int main(void) {
+        int correct = 0;
+        int wrong = 0;
+        scanf("%d", &correct);
+        scanf("%d", &wrong);
+        printf("%d\n", total_score(correct, wrong));
+
+        return 0;
+    }
+  input: |-
+    8
+    2
+  answer: "70"
+  solution: |
+    #include <stdio.h>
+
+    int total_score(int correct, int wrong) {
+        return correct * 10 - wrong * 5;
+    }
+
+    int main(void) {
+        int correct = 0;
+        int wrong = 0;
+        scanf("%d", &correct);
+        scanf("%d", &wrong);
+        printf("%d\n", total_score(correct, wrong));
+
+        return 0;
+    }
+  check:
+    input: |-
+      5
+      4
+    answer: "30"
+  explanation: >-
+    8 jawaban benar bernilai 80 poin, dan 2 jawaban salah mengurangi 10 poin, jadi skornya 70. Tipe hasilnya int, karena skornya bilangan bulat. Urutan parameternya harus sama dengan urutan argumennya, correct lalu wrong. Jika tertukar, 2 dianggap jawaban benar.
+  xp: 15
 
 - id: c-l4-q03
   type: fill_in
@@ -54,6 +142,52 @@
     return mengirim hasil a * b kembali ke tempat fungsi dipanggil, jadi kode menampilkan 12.
   xp: 10
 
+- id: c-l4-q13
+  type: write_code
+  prompt: Tulis fungsi is_passed(int score) yang mengembalikan 1 jika score 70 ke atas, atau 0 jika tidak.
+  code: |
+    #include <stdio.h>
+
+    // Tulis fungsi is_passed di sini
+
+    int main(void) {
+        int score = 0;
+        scanf("%d", &score);
+        if (is_passed(score)) {
+            printf("Lulus\n");
+        } else {
+            printf("Belum lulus\n");
+        }
+
+        return 0;
+    }
+  input: "70"
+  answer: "Lulus"
+  solution: |
+    #include <stdio.h>
+
+    int is_passed(int score) {
+        return score >= 70;
+    }
+
+    int main(void) {
+        int score = 0;
+        scanf("%d", &score);
+        if (is_passed(score)) {
+            printf("Lulus\n");
+        } else {
+            printf("Belum lulus\n");
+        }
+
+        return 0;
+    }
+  check:
+    input: "69"
+    answer: "Belum lulus"
+  explanation: >-
+    Di C, score >= 70 bernilai 1 jika benar dan 0 jika salah, jadi hasilnya bisa langsung dikembalikan dengan return score >= 70;. Pakai >=, bukan >, karena skor 70 sudah lulus. if menganggap 1 sebagai benar dan 0 sebagai salah.
+  xp: 15
+
 - id: c-l4-q04
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -68,9 +202,77 @@
     }
   answer: "35"
   explanation: >-
-    Pemanggilan yang di dalam dijalankan lebih dulu: add_xp(10, 5) mengembalikan 15.
-    Lalu add_xp(15, 20) mengembalikan 35.
+    Pemanggilan yang di dalam dijalankan lebih dulu: add_xp(10, 5) mengembalikan 15. Lalu add_xp(15, 20) mengembalikan 35.
   xp: 10
+
+- id: c-l4-q14
+  type: write_code
+  prompt: Tulis fungsi get_grade(int score) yang mengembalikan A untuk skor 85 ke atas, B untuk 70 ke atas, C untuk 55 ke atas, dan D untuk skor di bawahnya.
+  code: |
+    #include <stdio.h>
+
+    // Tulis fungsi get_grade di sini
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            int score = 0;
+            scanf("%d", &score);
+            printf("%c\n", get_grade(score));
+        }
+
+        return 0;
+    }
+  input: |-
+    4
+    90
+    70
+    54
+    55
+  answer: |-
+    A
+    B
+    D
+    C
+  solution: |
+    #include <stdio.h>
+
+    char get_grade(int score) {
+        if (score >= 85) {
+            return 'A';
+        } else if (score >= 70) {
+            return 'B';
+        } else if (score >= 55) {
+            return 'C';
+        }
+        return 'D';
+    }
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        for (int i = 0; i < count; i++) {
+            int score = 0;
+            scanf("%d", &score);
+            printf("%c\n", get_grade(score));
+        }
+
+        return 0;
+    }
+  check:
+    input: |-
+      3
+      85
+      69
+      100
+    answer: |-
+      A
+      C
+      A
+  explanation: >-
+    Tipe hasilnya char, karena yang dikembalikan satu huruf, misalnya 'A'. Periksa dari batas tertinggi dulu. return langsung menghentikan fungsi, jadi skor 90 berhenti di return 'A';. return 'D'; di akhir menangkap semua skor di bawah 55, sehingga setiap jalur berakhir dengan return.
+  xp: 15
 
 - id: c-l4-q05
   type: multiple_choice
@@ -93,9 +295,50 @@
     - "Baris itu tidak berguna dan bisa dihapus tanpa masalah"
   answer: "Agar compiler sudah mengenal greet saat main memanggilnya"
   explanation: >-
-    Baris itu adalah deklarasi, yaitu perkenalan fungsi greet. C membaca dari atas ke bawah,
-    jadi tanpa perkenalan itu, compiler belum mengenal greet saat main memanggilnya. Program tetap dimulai dari main.
+    Baris itu adalah deklarasi, yaitu perkenalan fungsi greet. C membaca dari atas ke bawah, jadi tanpa perkenalan itu, compiler belum mengenal greet saat main memanggilnya. Program tetap dimulai dari main.
   xp: 5
+
+- id: c-l4-q15
+  type: write_code
+  prompt: Program ini seharusnya menampilkan XP setelah mendapat bonus 50, tetapi XP-nya tidak berubah. Perbaiki fungsi add_bonus agar mengembalikan XP barunya, lalu simpan hasilnya ke my_xp.
+  code: |
+    #include <stdio.h>
+
+    void add_bonus(int xp) {
+        xp = xp + 50;
+    }
+
+    int main(void) {
+        int my_xp = 0;
+        scanf("%d", &my_xp);
+        add_bonus(my_xp);
+        printf("%d\n", my_xp);
+
+        return 0;
+    }
+  input: "120"
+  answer: "170"
+  solution: |
+    #include <stdio.h>
+
+    int add_bonus(int xp) {
+        return xp + 50;
+    }
+
+    int main(void) {
+        int my_xp = 0;
+        scanf("%d", &my_xp);
+        my_xp = add_bonus(my_xp);
+        printf("%d\n", my_xp);
+
+        return 0;
+    }
+  check:
+    input: "35"
+    answer: "85"
+  explanation: >-
+    Parameter xp hanya menerima salinan nilai my_xp, jadi mengubah xp tidak mengubah my_xp. Ganti tipe hasilnya dari void menjadi int, kembalikan nilai barunya dengan return xp + 50;, lalu simpan hasilnya dengan my_xp = add_bonus(my_xp);.
+  xp: 15
 
 - id: c-l4-q06
   type: predict_output
@@ -117,9 +360,59 @@
     A
     B
   explanation: >-
-    return langsung menghentikan fungsi. Untuk 90, fungsi berhenti di return 'A'. Untuk 50,
-    kondisi if salah, jadi fungsi lanjut ke return 'B'.
+    return langsung menghentikan fungsi. Untuk 90, fungsi berhenti di return 'A'. Untuk 50, kondisi if salah, jadi fungsi lanjut ke return 'B'.
   xp: 10
+
+- id: c-l4-q16
+  type: write_code
+  prompt: Tulis fungsi countdown(int start) yang menampilkan hitung mundur dari start sampai 1, lalu menampilkan Mulai!
+  code: |
+    #include <stdio.h>
+
+    // Tulis fungsi countdown di sini
+
+    int main(void) {
+        int start = 0;
+        scanf("%d", &start);
+        countdown(start);
+
+        return 0;
+    }
+  input: "3"
+  answer: |-
+    3
+    2
+    1
+    Mulai!
+  solution: |
+    #include <stdio.h>
+
+    void countdown(int start) {
+        for (int i = start; i >= 1; i--) {
+            printf("%d\n", i);
+        }
+        printf("Mulai!\n");
+    }
+
+    int main(void) {
+        int start = 0;
+        scanf("%d", &start);
+        countdown(start);
+
+        return 0;
+    }
+  check:
+    input: "5"
+    answer: |-
+      5
+      4
+      3
+      2
+      1
+      Mulai!
+  explanation: >-
+    Perulangan di dalam fungsi dimulai dari start, lalu berkurang 1 di setiap putaran selama angkanya masih 1 ke atas. Mulai! ditampilkan sekali setelah perulangan selesai, jadi tulis di luar perulangan. Fungsi ini hanya menampilkan, jadi tipe hasilnya void.
+  xp: 15
 
 - id: c-l4-q07
   type: predict_output
@@ -140,9 +433,59 @@
     2
     1
   explanation: >-
-    level di dalam level_up adalah variabel lokal yang berbeda dari level di main. level_up
-    menampilkan 2, lalu main menampilkan level miliknya sendiri, yaitu 1.
+    level di dalam level_up adalah variabel lokal yang berbeda dari level di main. level_up menampilkan 2, lalu main menampilkan level miliknya sendiri, yaitu 1.
   xp: 10
+
+- id: c-l4-q17
+  type: write_code
+  prompt: Tulis fungsi bigger(int a, int b) yang mengembalikan angka yang lebih besar. main memakai fungsi itu untuk mencari angka terbesar dari tiga angka.
+  code: |
+    #include <stdio.h>
+
+    // Tulis fungsi bigger di sini
+
+    int main(void) {
+        int a = 0;
+        int b = 0;
+        int c = 0;
+        scanf("%d %d %d", &a, &b, &c);
+        printf("%d\n", bigger(bigger(a, b), c));
+
+        return 0;
+    }
+  input: |-
+    40
+    95
+    70
+  answer: "95"
+  solution: |
+    #include <stdio.h>
+
+    int bigger(int a, int b) {
+        if (a > b) {
+            return a;
+        }
+        return b;
+    }
+
+    int main(void) {
+        int a = 0;
+        int b = 0;
+        int c = 0;
+        scanf("%d %d %d", &a, &b, &c);
+        printf("%d\n", bigger(bigger(a, b), c));
+
+        return 0;
+    }
+  check:
+    input: |-
+      80
+      20
+      85
+    answer: "85"
+  explanation: >-
+    bigger(a, b) dijalankan lebih dulu dan menghasilkan 95. Hasil itu lalu dikirim ke bigger(95, c), yang membandingkannya dengan 70. Karena hasil fungsi bisa langsung dipakai sebagai argumen, satu fungsi untuk dua angka cukup untuk mencari yang terbesar dari tiga angka.
+  xp: 15
 
 - id: c-l4-q08
   type: multiple_choice
@@ -154,10 +497,56 @@
     - "int add(int a, int b) { a + b; }"
   answer: "int add(int a, int b) { return a + b; }"
   explanation: >-
-    Fungsi yang mengembalikan int harus punya tipe hasil int, setiap parameter harus ditulis
-    dengan tipenya, dan hasilnya harus dikembalikan dengan return. Tanpa return, hasil
-    fungsinya menjadi nilai acak.
+    Fungsi yang mengembalikan int harus punya tipe hasil int, setiap parameter harus ditulis dengan tipenya, dan hasilnya harus dikembalikan dengan return. Tanpa return, hasil fungsinya menjadi nilai acak.
   xp: 5
+
+- id: c-l4-q18
+  type: write_code
+  prompt: Pemain mulai di Level 1 dan naik satu level setiap 100 XP. Tulis fungsi level_from_xp(int xp) yang mengembalikan level pemain, dan xp_to_next(int xp) yang mengembalikan XP yang masih kurang untuk naik ke level berikutnya.
+  code: |
+    #include <stdio.h>
+
+    // Tulis fungsi level_from_xp dan xp_to_next di sini
+
+    int main(void) {
+        int xp = 0;
+        scanf("%d", &xp);
+        printf("%d\n", level_from_xp(xp));
+        printf("%d\n", xp_to_next(xp));
+
+        return 0;
+    }
+  input: "250"
+  answer: |-
+    3
+    50
+  solution: |
+    #include <stdio.h>
+
+    int level_from_xp(int xp) {
+        return xp / 100 + 1;
+    }
+
+    int xp_to_next(int xp) {
+        return 100 - xp % 100;
+    }
+
+    int main(void) {
+        int xp = 0;
+        scanf("%d", &xp);
+        printf("%d\n", level_from_xp(xp));
+        printf("%d\n", xp_to_next(xp));
+
+        return 0;
+    }
+  check:
+    input: "430"
+    answer: |-
+      5
+      70
+  explanation: >-
+    xp dan 100 sama-sama int, jadi 250 / 100 membuang desimalnya dan menghasilkan 2 level yang sudah lewat, ditambah 1 karena pemain mulai di Level 1, jadi levelnya 3. 250 % 100 memberi sisa 50 XP di level ini, jadi masih kurang 100 - 50 = 50 XP untuk naik level.
+  xp: 15
 
 - id: c-l4-q09
   type: fill_in
@@ -175,15 +564,56 @@
     }
   answer: "void"
   explanation: >-
-    Baris pertama memperkenalkan fungsinya, jadi harus sama persis dengan fungsinya: tipe hasil,
-    nama, dan parameternya. show_score tidak mengembalikan nilai, jadi tipe hasilnya void.
+    Baris pertama memperkenalkan fungsinya, jadi harus sama persis dengan fungsinya: tipe hasil, nama, dan parameternya. show_score tidak mengembalikan nilai, jadi tipe hasilnya void.
   xp: 10
+
+- id: c-l4-q19
+  type: write_code
+  prompt: Tulis fungsi count_digits(int number) yang mengembalikan banyaknya digit pada number, misalnya 315 punya 3 digit. Bagi number dengan 10 berulang kali sampai habis.
+  code: |
+    #include <stdio.h>
+
+    // Tulis fungsi count_digits di sini
+
+    int main(void) {
+        int number = 0;
+        scanf("%d", &number);
+        printf("%d\n", count_digits(number));
+
+        return 0;
+    }
+  input: "2026"
+  answer: "4"
+  solution: |
+    #include <stdio.h>
+
+    int count_digits(int number) {
+        int count = 0;
+        while (number > 0) {
+            number = number / 10;
+            count++;
+        }
+        return count;
+    }
+
+    int main(void) {
+        int number = 0;
+        scanf("%d", &number);
+        printf("%d\n", count_digits(number));
+
+        return 0;
+    }
+  check:
+    input: "120500"
+    answer: "6"
+  explanation: >-
+    Setiap number / 10 membuang satu digit terakhir, karena pembagian int membuang desimalnya: 2026, 202, 20, 2, lalu 0. Perulangannya berjalan 4 kali, jadi count menjadi 4. Tulis return count; setelah perulangan selesai, bukan di dalamnya.
+  xp: 15
 
 - id: c-l4-q10
   type: case_study
   scenario: >-
-    Andi membuat fungsi untuk menambah 10 XP bonus. Ia memanggil fungsinya, tetapi XP yang
-    ditampilkan tetap 50, bukan 60.
+    Andi membuat fungsi untuk menambah 10 XP bonus. Ia memanggil fungsinya, tetapi XP yang ditampilkan tetap 50, bukan 60.
   code: |
     void add_bonus(int xp) {
         xp = xp + 10;
@@ -203,8 +633,55 @@
     - 'Tambahkan printf("%d\n", xp); di dalam add_bonus'
   answer: "Ubah fungsinya menjadi int add_bonus(int xp) { return xp + 10; }, lalu tulis my_xp = add_bonus(my_xp);"
   explanation: >-
-    add_bonus hanya menerima salinan nilai my_xp, jadi mengubah xp tidak mengubah my_xp.
-    Dengan return, fungsi mengembalikan 60, lalu hasilnya disimpan ke my_xp. Mengganti nama
-    parameter tetap membuat salinan, memanggilnya dua kali tetap tidak mengubah apa-apa, dan
-    printf di dalam fungsi memang menampilkan 60, tetapi my_xp di main tetap 50.
+    add_bonus hanya menerima salinan nilai my_xp, jadi mengubah xp tidak mengubah my_xp. Dengan return, fungsi mengembalikan 60, lalu hasilnya disimpan ke my_xp. Mengganti nama parameter tetap membuat salinan, memanggilnya dua kali tetap tidak mengubah apa-apa, dan printf di dalam fungsi memang menampilkan 60, tetapi my_xp di main tetap 50.
+  xp: 15
+
+- id: c-l4-q20
+  type: write_code
+  prompt: Fungsi xp_for_level(int level) mengembalikan XP yang dibutuhkan untuk menyelesaikan satu level. Tulis fungsi total_xp(int level) yang menjumlahkan XP dari Level 1 sampai level itu dengan memanggil xp_for_level.
+  code: |
+    #include <stdio.h>
+
+    int xp_for_level(int level) {
+        return level * 100;
+    }
+
+    // Tulis fungsi total_xp di sini
+
+    int main(void) {
+        int level = 0;
+        scanf("%d", &level);
+        printf("%d\n", total_xp(level));
+
+        return 0;
+    }
+  input: "3"
+  answer: "600"
+  solution: |
+    #include <stdio.h>
+
+    int xp_for_level(int level) {
+        return level * 100;
+    }
+
+    int total_xp(int level) {
+        int total = 0;
+        for (int i = 1; i <= level; i++) {
+            total += xp_for_level(i);
+        }
+        return total;
+    }
+
+    int main(void) {
+        int level = 0;
+        scanf("%d", &level);
+        printf("%d\n", total_xp(level));
+
+        return 0;
+    }
+  check:
+    input: "5"
+    answer: "1500"
+  explanation: >-
+    Fungsi boleh memanggil fungsi lain. Perulangan di total_xp berjalan dari 1 sampai level, dan setiap putaran menambahkan xp_for_level(i) ke total, jadi 100 + 200 + 300 = 600. Pakai i <= level agar level terakhirnya ikut dijumlahkan. total_xp ditulis di bawah xp_for_level, jadi xp_for_level sudah dikenal saat dipanggil.
   xp: 15

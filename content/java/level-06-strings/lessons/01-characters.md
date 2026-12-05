@@ -31,8 +31,7 @@ Quest
 
 ## String adalah deretan karakter
 
-**String** (teks) adalah deretan **karakter**: huruf, angka, spasi, atau tanda baca.
-Seperti array, setiap karakter punya indeks yang dimulai dari 0.
+**String** (teks) adalah deretan **karakter**: huruf, angka, spasi, atau tanda baca. Seperti array, setiap karakter punya indeks yang dimulai dari 0.
 
 | Indeks | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -43,8 +42,7 @@ Seperti array, setiap karakter punya indeks yang dimulai dari 0.
 | `word.charAt(0)` | `'C'` | karakter di indeks 0, bertipe `char` |
 | `word.length()` | `9` | jumlah karakter, termasuk spasi |
 
-Perhatikan bedanya: String memakai `length()` **dengan** tanda kurung, sedangkan array
-memakai `length` **tanpa** tanda kurung.
+Perhatikan bedanya: String memakai `length()` **dengan** tanda kurung, sedangkan array memakai `length` **tanpa** tanda kurung.
 
 ## Mengambil potongan teks: `substring`
 
@@ -75,8 +73,7 @@ s
 
 ## `char` dan `String` berbeda
 
-`charAt()` menghasilkan `char`, jadi bandingkan dengan tanda kutip satu dan `==`:
-`word.charAt(0) == 'k'`. Untuk `String` (tanda kutip dua), tetap pakai `.equals()`.
+`charAt()` menghasilkan `char`, jadi bandingkan dengan tanda kutip satu dan `==`: `word.charAt(0) == 'k'`. Untuk `String` (tanda kutip dua), tetap pakai `.equals()`.
 
 ## Ingat
 

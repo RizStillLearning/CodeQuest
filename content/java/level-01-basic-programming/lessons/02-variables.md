@@ -27,16 +27,14 @@ Budi
 
 ## Apa itu variabel?
 
-**Variabel** adalah kotak berlabel yang menyimpan sebuah nilai. Di Java, setiap kotak
-punya **tipe** yang menentukan jenis nilai yang bisa disimpannya:
+**Variabel** adalah kotak berlabel yang menyimpan sebuah nilai. Di Java, setiap kotak punya **tipe** yang menentukan jenis nilai yang bisa disimpannya:
 
 ```
 int    age  =  20;
 tipe   nama    nilai
 ```
 
-`String name = "Budi";` artinya: buat kotak bernama `name` yang menyimpan teks,
-lalu masukkan `"Budi"` ke dalamnya.
+`String name = "Budi";` artinya: buat kotak bernama `name` yang menyimpan teks, lalu masukkan `"Budi"` ke dalamnya.
 
 Mulai dari sini, contoh hanya menampilkan kode di dalam `main`.
 
@@ -72,9 +70,7 @@ int age = "20"; // Error: "20" adalah teks, bukan int
 | `level2` | `2level` (tidak boleh diawali angka) |
 | `userName` | `user-name` (tidak boleh ada tanda hubung) |
 
-Nama variabel **membedakan huruf besar dan kecil**: `Age` dan `age` adalah dua variabel
-yang berbeda. Gaya penulisan Java adalah **camelCase**: diawali huruf kecil, dan setiap
-kata baru diawali huruf besar, seperti `totalXp`.
+Nama variabel **membedakan huruf besar dan kecil**: `Age` dan `age` adalah dua variabel yang berbeda. Gaya penulisan Java adalah **camelCase**: diawali huruf kecil, dan setiap kata baru diawali huruf besar, seperti `totalXp`.
 
 ## Ingat
 

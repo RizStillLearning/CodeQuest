@@ -160,7 +160,7 @@ class PracticeTest extends TestCase
         $this->answerQuestions('python', 2);
         $this->readLessons('python', 3);
 
-        $this->get('/belajar/python/3/latihan/2')
+        $this->get('/belajar/python/3/latihan/3')
             ->assertOk()
             ->assertSeeInOrder(['number = int(input())', 'Input pengguna', '<kbd class="cq-code-input-value">7</kbd>'], false);
     }

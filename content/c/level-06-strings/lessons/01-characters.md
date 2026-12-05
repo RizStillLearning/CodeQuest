@@ -32,15 +32,13 @@ C
 
 ## Teks adalah array `char`
 
-C tidak punya tipe khusus untuk teks. Teks disimpan sebagai **array `char`**: setiap
-elemen berisi satu karakter, dengan indeks yang dimulai dari 0.
+C tidak punya tipe khusus untuk teks. Teks disimpan sebagai **array `char`**: setiap elemen berisi satu karakter, dengan indeks yang dimulai dari 0.
 
 | Indeks | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Isi | C | o | d | e | Q | u | e | s | t | `\0` |
 
-Di akhir setiap teks, C menambahkan karakter khusus `'\0'` (**penanda akhir teks**).
-Dari situlah `printf("%s")` dan fungsi lain tahu di mana teksnya berakhir.
+Di akhir setiap teks, C menambahkan karakter khusus `'\0'` (**penanda akhir teks**). Dari situlah `printf("%s")` dan fungsi lain tahu di mana teksnya berakhir.
 
 ## Panjang teks: `strlen`
 
@@ -49,9 +47,7 @@ Dari situlah `printf("%s")` dan fungsi lain tahu di mana teksnya berakhir.
 | `strlen(word)` | `9` | jumlah karakter, **tanpa** `'\0'` |
 | `sizeof(word)` | `10` | ukuran array, **termasuk** `'\0'` |
 
-`strlen` berasal dari `string.h`, jadi tambahkan `#include <string.h>` di paling atas.
-Karena ada `'\0'`, array untuk teks harus selalu 1 lebih besar dari jumlah hurufnya:
-teks `"Halo"` butuh `char name[5]`.
+`strlen` berasal dari `string.h`, jadi tambahkan `#include <string.h>` di paling atas. Karena ada `'\0'`, array untuk teks harus selalu 1 lebih besar dari jumlah hurufnya: teks `"Halo"` butuh `char name[5]`.
 
 Mulai dari sini, contoh tidak menampilkan baris `#include`.
 

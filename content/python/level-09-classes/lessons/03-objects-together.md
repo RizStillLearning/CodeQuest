@@ -74,8 +74,7 @@ Juara: Siti
 Total XP: 360
 ```
 
-Bandingkan dengan Level 7: dulu ditulis `p["xp"]`, sekarang `p.xp`. Bedanya, object juga
-punya method, jadi aturan seperti "siapa yang lebih baik" tersimpan di dalam class-nya.
+Bandingkan dengan Level 7: dulu ditulis `p["xp"]`, sekarang `p.xp`. Bedanya, object juga punya method, jadi aturan seperti "siapa yang lebih baik" tersimpan di dalam class-nya.
 
 ## Kapan memakai class?
 

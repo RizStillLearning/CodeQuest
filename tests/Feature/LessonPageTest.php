@@ -31,11 +31,11 @@ class LessonPageTest extends TestCase
 
     public function test_first_lesson_of_every_language_loads(): void
     {
-        foreach (['python', 'java', 'c'] as $language) {
+        foreach (['python' => 5, 'java' => 4, 'c' => 4] as $language => $lessons) {
             $this->get("/belajar/{$language}/1/pelajaran/1")
                 ->assertOk()
                 ->assertSee('Pengenalan Pemrograman')
-                ->assertSee('Pelajaran 1 dari 3');
+                ->assertSee("Pelajaran 1 dari {$lessons}");
         }
     }
 
@@ -64,6 +64,14 @@ class LessonPageTest extends TestCase
             ->assertSee(url('/belajar/python/1/pelajaran/3'));
 
         $this->get('/belajar/python/1/pelajaran/3')
+            ->assertSee(url('/belajar/python/1/pelajaran/4'))
+            ->assertSee('Lanjut: Input dari Pengguna');
+
+        $this->get('/belajar/python/1/pelajaran/4')
+            ->assertSee(url('/belajar/python/1/pelajaran/5'))
+            ->assertSee('Lanjut: Menyusun Teks dengan f-string');
+
+        $this->get('/belajar/python/1/pelajaran/5')
             ->assertSee('Mulai latihan soal')
             ->assertSee(url('/belajar/python/1/latihan/1'));
     }

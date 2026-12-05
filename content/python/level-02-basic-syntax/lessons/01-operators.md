@@ -43,8 +43,7 @@ Di Python, `/` selalu menghasilkan `float`, walaupun hasilnya bulat: `6 / 2` men
 
 `%` sering dipakai untuk mengecek bilangan genap: jika `angka % 2` hasilnya `0`, angkanya genap.
 
-Seperti di matematika, `*` dan `/` dihitung lebih dulu daripada `+` dan `-`.
-Pakai tanda kurung untuk mengubah urutannya:
+Seperti di matematika, `*` dan `/` dihitung lebih dulu daripada `+` dan `-`. Pakai tanda kurung untuk mengubah urutannya:
 
 ```python
 print(2 + 3 * 4)    # 14

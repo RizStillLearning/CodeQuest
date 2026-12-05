@@ -8,9 +8,44 @@
     2
     3
   explanation: >-
-    17 dibagi 5 adalah 3 sisa 2. % memberi sisanya, jadi 17 % 5 = 2. 17 / 5 dengan dua int
-    membuang desimalnya, jadi hasilnya 3.
+    17 dibagi 5 adalah 3 sisa 2. % memberi sisanya, jadi 17 % 5 = 2. 17 / 5 dengan dua int membuang desimalnya, jadi hasilnya 3.
   xp: 10
+
+- id: c-l2-q11
+  type: write_code
+  prompt: Program ini membaca lama belajar dalam menit. Tampilkan berapa jam penuh, lalu sisa menitnya.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int minutes = 0;
+        scanf("%d", &minutes);
+
+        return 0;
+    }
+  input: "135"
+  answer: |-
+    2
+    15
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int minutes = 0;
+        scanf("%d", &minutes);
+        printf("%d\n", minutes / 60);
+        printf("%d\n", minutes % 60);
+
+        return 0;
+    }
+  check:
+    input: "200"
+    answer: |-
+      3
+      20
+  explanation: >-
+    Satu jam ada 60 menit. minutes dan 60 sama-sama int, jadi minutes / 60 membuang desimalnya dan menghasilkan 2 jam penuh. minutes % 60 memberi sisa baginya, yaitu 15 menit.
+  xp: 15
 
 - id: c-l2-q02
   type: predict_output
@@ -22,9 +57,53 @@
     1
     0
   explanation: >-
-    Di C, perbandingan menghasilkan angka. 5 > 3 benar, jadi hasilnya 1. 5 == 3 salah,
-    jadi hasilnya 0.
+    Di C, perbandingan menghasilkan angka. 5 > 3 benar, jadi hasilnya 1. 5 == 3 salah, jadi hasilnya 0.
   xp: 10
+
+- id: c-l2-q12
+  type: write_code
+  prompt: Program ini membaca tiga nilai kuis. Tampilkan rata-ratanya.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int quiz1 = 0;
+        int quiz2 = 0;
+        int quiz3 = 0;
+        scanf("%d", &quiz1);
+        scanf("%d", &quiz2);
+        scanf("%d", &quiz3);
+
+        return 0;
+    }
+  input: |-
+    70
+    80
+    96
+  answer: "82"
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int quiz1 = 0;
+        int quiz2 = 0;
+        int quiz3 = 0;
+        scanf("%d", &quiz1);
+        scanf("%d", &quiz2);
+        scanf("%d", &quiz3);
+        printf("%d\n", (quiz1 + quiz2 + quiz3) / 3);
+
+        return 0;
+    }
+  check:
+    input: |-
+      50
+      64
+      99
+    answer: "71"
+  explanation: >-
+    Jumlahkan ketiga nilai di dalam tanda kurung dulu, baru dibagi 3. Tanpa tanda kurung, hanya quiz3 yang dibagi 3, karena / dihitung lebih dulu daripada +. Semua nilainya int, jadi hasilnya juga int dan ditampilkan dengan %d.
+  xp: 15
 
 - id: c-l2-q03
   type: multiple_choice
@@ -39,6 +118,45 @@
     xp++; adalah cara singkat menulis xp = xp + 1;. Kebalikannya, xp--; mengurangi xp sebanyak 1.
   xp: 5
 
+- id: c-l2-q13
+  type: write_code
+  prompt: Pemain boleh ikut turnamen jika level minimal 5 dan xp minimal 500. Tampilkan 1 jika pemain ini boleh ikut, atau 0 jika tidak.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int level = 0;
+        int xp = 0;
+        scanf("%d", &level);
+        scanf("%d", &xp);
+
+        return 0;
+    }
+  input: |-
+    6
+    450
+  answer: "0"
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int level = 0;
+        int xp = 0;
+        scanf("%d", &level);
+        scanf("%d", &xp);
+        printf("%d\n", level >= 5 && xp >= 500);
+
+        return 0;
+    }
+  check:
+    input: |-
+      6
+      800
+    answer: "1"
+  explanation: >-
+    level >= 5 benar, tetapi xp >= 500 salah. && butuh kedua kondisi benar, jadi hasilnya 0. Dengan ||, hasilnya 1, karena || cukup satu kondisi yang benar.
+  xp: 15
+
 - id: c-l2-q04
   type: fill_in
   prompt: Lengkapi kode agar menampilkan Bonus! jika streak lebih dari 7 atau xp minimal 100.
@@ -50,9 +168,51 @@
     }
   answer: "||"
   explanation: >-
-    || berarti "atau": cukup salah satu kondisi yang benar. streak > 7 salah, tetapi
-    xp >= 100 benar, jadi Bonus! ditampilkan.
+    || berarti "atau": cukup salah satu kondisi yang benar. streak > 7 salah, tetapi xp >= 100 benar, jadi Bonus! ditampilkan.
   xp: 10
+
+- id: c-l2-q14
+  type: write_code
+  prompt: Tampilkan Bisa beli! jika coins sama dengan atau lebih dari price. Jika tidak, tampilkan Koin kurang.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int coins = 0;
+        int price = 0;
+        scanf("%d", &coins);
+        scanf("%d", &price);
+
+        return 0;
+    }
+  input: |-
+    120
+    150
+  answer: "Koin kurang"
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int coins = 0;
+        int price = 0;
+        scanf("%d", &coins);
+        scanf("%d", &price);
+        if (coins >= price) {
+            printf("Bisa beli!\n");
+        } else {
+            printf("Koin kurang\n");
+        }
+
+        return 0;
+    }
+  check:
+    input: |-
+      150
+      150
+    answer: "Bisa beli!"
+  explanation: >-
+    coins >= price memeriksa apakah koinnya cukup. 120 >= 150 salah, jadi yang dijalankan bagian else. Pakai >=, bukan >, karena koin yang sama persis dengan harganya juga cukup untuk membeli.
+  xp: 15
 
 - id: c-l2-q05
   type: predict_output
@@ -68,9 +228,47 @@
     }
   answer: "B"
   explanation: >-
-    score >= 80 salah, jadi C lanjut ke else if. score >= 60 benar, jadi B ditampilkan
-    dan bagian else dilewati.
+    score >= 80 salah, jadi C lanjut ke else if. score >= 60 benar, jadi B ditampilkan dan bagian else dilewati.
   xp: 10
+
+- id: c-l2-q15
+  type: write_code
+  prompt: Tampilkan nilai huruf dari score. A jika minimal 85, B jika minimal 70, C jika minimal 55, dan D jika di bawah 55.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int score = 0;
+        scanf("%d", &score);
+
+        return 0;
+    }
+  input: "78"
+  answer: "B"
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int score = 0;
+        scanf("%d", &score);
+        if (score >= 85) {
+            printf("A\n");
+        } else if (score >= 70) {
+            printf("B\n");
+        } else if (score >= 55) {
+            printf("C\n");
+        } else {
+            printf("D\n");
+        }
+
+        return 0;
+    }
+  check:
+    input: "85"
+    answer: "A"
+  explanation: >-
+    Periksa dari batas paling tinggi: 85 dulu, lalu 70, lalu 55. C berhenti di kondisi pertama yang benar, jadi 78 berhenti di B. Jika score >= 55 diperiksa duluan, 78 mendapat C. Pakai >=, agar score yang tepat 85 juga mendapat A.
+  xp: 15
 
 - id: c-l2-q06
   type: multiple_choice
@@ -86,9 +284,47 @@
     - "Tidak pernah"
   answer: "4 kali"
   explanation: >-
-    i bernilai 0, 1, 2, dan 3. Saat i menjadi 4, kondisi i < 4 salah dan perulangan
-    berhenti, jadi totalnya 4 kali.
+    i bernilai 0, 1, 2, dan 3. Saat i menjadi 4, kondisi i < 4 salah dan perulangan berhenti, jadi totalnya 4 kali.
   xp: 5
+
+- id: c-l2-q16
+  type: write_code
+  prompt: Tampilkan Kelipatan 3 dan 5 jika number habis dibagi 3 dan juga 5, Kelipatan 3 jika hanya habis dibagi 3, Kelipatan 5 jika hanya habis dibagi 5, dan Bukan kelipatan 3 atau 5 jika tidak keduanya.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int number = 0;
+        scanf("%d", &number);
+
+        return 0;
+    }
+  input: "9"
+  answer: "Kelipatan 3"
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int number = 0;
+        scanf("%d", &number);
+        if (number % 3 == 0 && number % 5 == 0) {
+            printf("Kelipatan 3 dan 5\n");
+        } else if (number % 3 == 0) {
+            printf("Kelipatan 3\n");
+        } else if (number % 5 == 0) {
+            printf("Kelipatan 5\n");
+        } else {
+            printf("Bukan kelipatan 3 atau 5\n");
+        }
+
+        return 0;
+    }
+  check:
+    input: "30"
+    answer: "Kelipatan 3 dan 5"
+  explanation: >-
+    Habis dibagi berarti sisa baginya 0, jadi pakai number % 3 == 0. Periksa kondisi yang paling ketat, habis dibagi 3 dan 5, lebih dulu. Jika number % 3 == 0 diperiksa duluan, 30 berhenti di Kelipatan 3 dan tidak pernah sampai ke Kelipatan 3 dan 5.
+  xp: 15
 
 - id: c-l2-q07
   type: predict_output
@@ -104,6 +340,54 @@
     Setiap putaran menambahkan nilai i ke total: 1 + 2 + 3 + 4 = 10.
   xp: 10
 
+- id: c-l2-q17
+  type: write_code
+  prompt: Dengan perulangan, tampilkan kelipatan number sebanyak count angka, mulai dari number itu sendiri.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int number = 0;
+        int count = 0;
+        scanf("%d", &number);
+        scanf("%d", &count);
+
+        return 0;
+    }
+  input: |-
+    3
+    4
+  answer: |-
+    3
+    6
+    9
+    12
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int number = 0;
+        int count = 0;
+        scanf("%d", &number);
+        scanf("%d", &count);
+        for (int i = 1; i <= count; i++) {
+            printf("%d\n", number * i);
+        }
+
+        return 0;
+    }
+  check:
+    input: |-
+      7
+      3
+    answer: |-
+      7
+      14
+      21
+  explanation: >-
+    i berjalan dari 1 sampai count. Pakai <=, agar putaran ke-count ikut dijalankan. Di setiap putaran, number * i memberi kelipatan berikutnya: 3 * 1, 3 * 2, dan seterusnya.
+  xp: 15
+
 - id: c-l2-q08
   type: multiple_choice
   prompt: Jika xp bernilai 50, kondisi mana yang benar?
@@ -114,10 +398,43 @@
     - "xp == 40"
   answer: "xp > 40 && xp < 60"
   explanation: >-
-    50 lebih besar dari 40 dan lebih kecil dari 60, jadi kedua kondisi benar dan && bernilai
-    benar. Pada opsi kedua, kedua kondisinya salah. Pada opsi ketiga, xp == 50 benar, lalu
-    ! membaliknya menjadi salah.
+    50 lebih besar dari 40 dan lebih kecil dari 60, jadi kedua kondisi benar dan && bernilai benar. Pada opsi kedua, kedua kondisinya salah. Pada opsi ketiga, xp == 50 benar, lalu ! membaliknya menjadi salah.
   xp: 5
+
+- id: c-l2-q18
+  type: write_code
+  prompt: Hari ke-1 kamu mendapat 1 XP, hari ke-2 mendapat 2 XP, dan seterusnya. Dengan perulangan, tampilkan total XP setelah days hari.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int days = 0;
+        scanf("%d", &days);
+
+        return 0;
+    }
+  input: "10"
+  answer: "55"
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int days = 0;
+        scanf("%d", &days);
+        int total = 0;
+        for (int day = 1; day <= days; day++) {
+            total += day;
+        }
+        printf("%d\n", total);
+
+        return 0;
+    }
+  check:
+    input: "6"
+    answer: "21"
+  explanation: >-
+    Mulai dari total = 0, lalu tambahkan nomor harinya di setiap putaran: 1 + 2 + ... + 10 = 55. Tulis printf setelah tanda } yang menutup perulangan, agar total ditampilkan sekali saja. Dengan day < days, hari terakhir tidak ikut dihitung, jadi hasilnya 45.
+  xp: 15
 
 - id: c-l2-q09
   type: fill_in
@@ -130,15 +447,60 @@
     }
   answer: "while"
   explanation: >-
-    while mengulang selama kondisinya benar. lives berkurang 1 setiap putaran, jadi kode
-    menampilkan Nyawa: 3, Nyawa: 2, dan Nyawa: 1, lalu berhenti saat lives menjadi 0.
+    while mengulang selama kondisinya benar. lives berkurang 1 setiap putaran, jadi kode menampilkan Nyawa: 3, Nyawa: 2, dan Nyawa: 1, lalu berhenti saat lives menjadi 0.
   xp: 10
+
+- id: c-l2-q19
+  type: write_code
+  prompt: Mulai dari 1, tampilkan angka yang terus dikali 2 (1, 2, 4, dan seterusnya) selama angkanya tidak lebih dari limit.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int limit = 0;
+        scanf("%d", &limit);
+
+        return 0;
+    }
+  input: "20"
+  answer: |-
+    1
+    2
+    4
+    8
+    16
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int limit = 0;
+        scanf("%d", &limit);
+        int number = 1;
+        while (number <= limit) {
+            printf("%d\n", number);
+            number = number * 2;
+        }
+
+        return 0;
+    }
+  check:
+    input: "64"
+    answer: |-
+      1
+      2
+      4
+      8
+      16
+      32
+      64
+  explanation: >-
+    Kamu tidak tahu berapa kali harus mengulang, jadi pakai while. Perulangannya berhenti saat number sudah lebih dari limit. Tampilkan number dulu, baru kalikan 2, agar angka 1 ikut tampil. Pakai <=, bukan <, karena angka yang sama dengan limit tidak lebih dari limit.
+  xp: 15
 
 - id: c-l2-q10
   type: case_study
   scenario: >-
-    Rina ingin menampilkan Sempurna! hanya jika skor kuisnya tepat 100.
-    Skornya hanya 50, tetapi programnya tetap menampilkan Sempurna!
+    Rina ingin menampilkan Sempurna! hanya jika skor kuisnya tepat 100. Skornya hanya 50, tetapi programnya tetap menampilkan Sempurna!
   code: |
     int score = 50;
     if (score = 100) {
@@ -152,7 +514,53 @@
     - "Angka 100 terlalu besar untuk disimpan di int"
   answer: "= menyimpan 100 ke score, jadi kondisinya selalu benar. Seharusnya memakai =="
   explanation: >-
-    score = 100 tidak membandingkan, tetapi menyimpan 100 ke score. Di C, angka selain 0
-    dianggap benar, jadi isi if selalu dijalankan. Dengan if (score == 100), kode ini tidak
-    menampilkan apa-apa karena 50 tidak sama dengan 100.
+    score = 100 tidak membandingkan, tetapi menyimpan 100 ke score. Di C, angka selain 0 dianggap benar, jadi isi if selalu dijalankan. Dengan if (score == 100), kode ini tidak menampilkan apa-apa karena 50 tidak sama dengan 100.
+  xp: 15
+
+- id: c-l2-q20
+  type: write_code
+  scenario: >-
+    Rina menabung koin di game-nya untuk membeli pedang seharga target koin. Setiap hari, ia mendapat daily koin.
+  prompt: Dengan while, hitung berapa hari sampai coins mencapai target, lalu tampilkan kalimat ini.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int daily = 0;
+        int target = 0;
+        scanf("%d", &daily);
+        scanf("%d", &target);
+        int coins = 0;
+
+        return 0;
+    }
+  input: |-
+    15
+    100
+  answer: "Target tercapai dalam 7 hari"
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int daily = 0;
+        int target = 0;
+        scanf("%d", &daily);
+        scanf("%d", &target);
+        int coins = 0;
+        int days = 0;
+        while (coins < target) {
+            coins += daily;
+            days++;
+        }
+        printf("Target tercapai dalam %d hari\n", days);
+
+        return 0;
+    }
+  check:
+    input: |-
+      30
+      150
+    answer: "Target tercapai dalam 5 hari"
+  explanation: >-
+    Setiap putaran adalah satu hari: coins bertambah daily, dan days bertambah 1. Perulangannya berhenti saat coins sudah mencapai target. Setelah 6 hari, coins baru 90, jadi Rina butuh 7 hari. %d di dalam teks diganti dengan nilai days.
   xp: 15

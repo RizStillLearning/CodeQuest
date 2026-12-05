@@ -22,11 +22,12 @@ use Illuminate\View\View;
  * the browser, and each one is saved as soon as it's given. The practice is done,
  * and the next level unlocks, once every question is answered with at least the
  * level's minimum score. Each question gives its XP for its first correct answer.
- * A write_code answer is a program: Piston runs it, and it's correct when it prints
- * the question's `answer`. A question with a `check` then runs it again with other
- * starting values, so a program that prints the answer directly instead of computing
- * it fails. Before answering, learners can run their code to see what it prints;
- * only the answer is graded.
+ * A write_code answer is a program: Piston runs it with the question's `input`, and
+ * it's correct when it prints the question's `answer`. A question with a `check` then
+ * runs it again with other input or other starting values, so a program that prints
+ * the answer directly instead of computing it fails. Before answering, learners can
+ * run their code, with input they type, to see what it prints; only the answer is
+ * graded.
  */
 class PracticeController extends Controller
 {
@@ -71,7 +72,10 @@ class PracticeController extends Controller
         $this->ensureUnlocked(LearnerProgress::of($request->user(), $language)->isPracticeOpen($level), $language);
         abort_unless($question->type->expectsProgram(), 404);
 
-        $code = $request->validate(['answer' => $this->answerRules($question)])['answer'];
+        $data = $request->validate([
+            'answer' => $this->answerRules($question),
+            'input' => ['nullable', 'string', 'max:2000'],
+        ]);
         // Back to the editor, with the output right under it.
         $back = redirect()->to(route('practice.show', [$language->key, $level->order, $number]).'#cq-editor')->withInput();
         $limit = "code-runs:{$request->user()->id}";
@@ -83,7 +87,7 @@ class PracticeController extends Controller
         RateLimiter::hit($limit);
 
         try {
-            $result = $piston->run($language->key, $code);
+            $result = $piston->run($language->key, $data['answer'], $data['input'] ?? '');
         } catch (PistonUnavailable $e) {
             report($e);
 
@@ -118,12 +122,12 @@ class PracticeController extends Controller
             }
 
             try {
-                $result = $piston->run($language->key, $answer);
+                $result = $piston->run($language->key, $answer, $question->input ?? '');
                 $correct = $result->error === null && $question->isCorrect($result->output);
 
                 // A wrong output is wrong already; the check only catches a right one printed directly.
                 if ($correct && $question->check !== null) {
-                    $check = $piston->run($language->key, $question->check->program($answer));
+                    $check = $piston->run($language->key, $question->check->program($answer), $question->check->input ?? '');
                     $correct = $check->error === null && $question->passesCheck($check->output);
                 }
             } catch (PistonUnavailable $e) {

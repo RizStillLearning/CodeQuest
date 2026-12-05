@@ -26,11 +26,9 @@ Di luar fungsi: 1
 
 ## Variabel lokal
 
-Variabel yang dibuat di dalam fungsi disebut **variabel lokal**. Variabel ini hanya ada
-di dalam fungsi tersebut.
+Variabel yang dibuat di dalam fungsi disebut **variabel lokal**. Variabel ini hanya ada di dalam fungsi tersebut.
 
-Pada contoh di atas, `level` di dalam fungsi adalah kotak yang **berbeda** dari `level`
-di luar fungsi, walaupun namanya sama. Mengubah yang satu tidak mengubah yang lain.
+Pada contoh di atas, `level` di dalam fungsi adalah kotak yang **berbeda** dari `level` di luar fungsi, walaupun namanya sama. Mengubah yang satu tidak mengubah yang lain.
 
 Variabel lokal juga hilang setelah fungsinya selesai, jadi tidak bisa dipakai di luar:
 
@@ -53,8 +51,7 @@ add_bonus(my_xp)
 print(my_xp)  # 50, bukan 60
 ```
 
-Parameter `xp` hanya menerima **salinan nilai** 50. Mengubah `xp` di dalam fungsi tidak
-mengubah `my_xp`.
+Parameter `xp` hanya menerima **salinan nilai** 50. Mengubah `xp` di dalam fungsi tidak mengubah `my_xp`.
 
 ## Cara yang benar: kembalikan nilainya
 
@@ -69,8 +66,7 @@ print(my_xp)  # 60
 
 Fungsi mengembalikan nilai baru dengan `return`, lalu hasilnya disimpan lagi ke `my_xp`.
 
-Python juga punya kata kunci `global` untuk mengubah variabel di luar fungsi, tetapi
-sebaiknya hindari. Kode yang memakai `return` lebih mudah dibaca dan diperiksa.
+Python juga punya kata kunci `global` untuk mengubah variabel di luar fungsi, tetapi sebaiknya hindari. Kode yang memakai `return` lebih mudah dibaca dan diperiksa.
 
 ## Ingat
 

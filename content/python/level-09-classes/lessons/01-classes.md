@@ -35,16 +35,13 @@ Siti 95
 | **Object** | benda nyata yang dibuat dari cetakan | `budi` dan `siti` |
 | **Atribut** | data yang dimiliki setiap object | `name` dan `xp` |
 
-`Player("Budi", 120)` membuat object baru dari class `Player`. Setiap object punya
-datanya sendiri: mengubah `budi.xp` tidak mengubah `siti.xp`. Atribut diambil atau
-diubah dengan titik, seperti `budi.xp`.
+`Player("Budi", 120)` membuat object baru dari class `Player`. Setiap object punya datanya sendiri: mengubah `budi.xp` tidak mengubah `siti.xp`. Atribut diambil atau diubah dengan titik, seperti `budi.xp`.
 
 Nama class biasanya diawali huruf kapital, seperti `Player`.
 
 ## `__init__` dan `self`
 
-`__init__` (dua garis bawah di depan dan di belakang) dijalankan **otomatis** setiap kali
-object baru dibuat. Isinya biasanya mengisi atribut-atribut object.
+`__init__` (dua garis bawah di depan dan di belakang) dijalankan **otomatis** setiap kali object baru dibuat. Isinya biasanya mengisi atribut-atribut object.
 
 `self` adalah **object yang sedang dibuat**. Saat Python menjalankan `Player("Budi", 120)`:
 
@@ -54,8 +51,7 @@ object baru dibuat. Isinya biasanya mengisi atribut-atribut object.
 | `name` | `"Budi"` |
 | `xp` | `120` |
 
-`self.name = name` artinya: buat atribut `name` milik object ini, dan isi dengan nilai
-parameter `name`. Kamu tidak perlu mengirim `self`, karena Python mengisinya sendiri.
+`self.name = name` artinya: buat atribut `name` milik object ini, dan isi dengan nilai parameter `name`. Kamu tidak perlu mengirim `self`, karena Python mengisinya sendiri.
 
 ## Hati-hati: lupa `self.`
 
@@ -68,8 +64,7 @@ p = Player("Budi")
 print(p.name)  # AttributeError: 'Player' object has no attribute 'name'
 ```
 
-Tanpa `self.`, `name = name` hanya mengisi variabel lokal di dalam `__init__`, dan
-object-nya tidak pernah punya atribut `name`.
+Tanpa `self.`, `name = name` hanya mengisi variabel lokal di dalam `__init__`, dan object-nya tidak pernah punya atribut `name`.
 
 ## Ingat
 

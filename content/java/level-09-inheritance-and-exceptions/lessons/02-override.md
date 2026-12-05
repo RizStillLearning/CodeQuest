@@ -10,6 +10,18 @@ xp: 20
 ```java
 import java.util.ArrayList;
 
+public class Main {
+    public static void main(String[] args) {
+        ArrayList<Player> members = new ArrayList<>();
+        members.add(new Player("Budi"));
+        members.add(new Mentor("Siti"));
+
+        for (Player m : members) {
+            System.out.println(m.info());
+        }
+    }
+}
+
 class Player {
     String name;
 
@@ -36,18 +48,6 @@ class Mentor extends Player {
         return "Mentor";
     }
 }
-
-public class Main {
-    public static void main(String[] args) {
-        ArrayList<Player> members = new ArrayList<>();
-        members.add(new Player("Budi"));
-        members.add(new Mentor("Siti"));
-
-        for (Player m : members) {
-            System.out.println(m.info());
-        }
-    }
-}
 ```
 
 Output:
@@ -59,19 +59,13 @@ Siti (Mentor)
 
 ## Override: mengganti method induk
 
-`Mentor` menulis ulang method `role()` milik `Player` dengan nama, parameter, dan tipe
-hasil yang **sama persis**. Ini disebut **override**. Untuk object `Mentor`, yang dipakai
-adalah versi milik `Mentor`.
+`Mentor` menulis ulang method `role()` milik `Player` dengan nama, parameter, dan tipe hasil yang **sama persis**. Ini disebut **override**. Untuk object `Mentor`, yang dipakai adalah versi milik `Mentor`.
 
-`@Override` di atas method meminta Java memeriksa bahwa method itu memang mengganti method
-induk. Jika kamu salah ketik, misalnya `String rol()`, Java langsung memberi error,
-daripada diam-diam membuat method baru.
+`@Override` di atas method meminta Java memeriksa bahwa method itu memang mengganti method induk. Jika kamu salah ketik, misalnya `String rol()`, Java langsung memberi error, daripada diam-diam membuat method baru.
 
 ## Polimorfisme
 
-Perhatikan `ArrayList<Player>` pada contoh di atas: isinya boleh `Player` maupun `Mentor`,
-karena seorang mentor juga seorang pemain. Saat `m.info()` memanggil `role()`, Java memakai
-versi milik **object yang sebenarnya**:
+Perhatikan `ArrayList<Player>` pada contoh di atas: isinya boleh `Player` maupun `Mentor`, karena seorang mentor juga seorang pemain. Saat `m.info()` memanggil `role()`, Java memakai versi milik **object yang sebenarnya**:
 
 | Object | `role()` yang dipakai | Hasil `info()` |
 |---|---|---|
@@ -82,11 +76,15 @@ Kemampuan satu perintah yang sama bekerja berbeda sesuai object-nya disebut **po
 
 ## Override `toString`
 
-Setiap class di Java mewarisi method `toString()`, yang dipakai saat object ditampilkan
-dengan `println`. Itulah sumber teks aneh seperti `[I@6d06d69c` di Level 5. Override
-`toString()` agar object-mu tampil rapi:
+Setiap class di Java mewarisi method `toString()`, yang dipakai saat object ditampilkan dengan `println`. Itulah sumber teks aneh seperti `[I@6d06d69c` di Level 5. Override `toString()` agar object-mu tampil rapi:
 
 ```java
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(new Player("Rina"));
+    }
+}
+
 class Player {
     String name;
 
@@ -97,12 +95,6 @@ class Player {
     @Override
     public String toString() {
         return "Pemain " + name;
-    }
-}
-
-public class Main {
-    public static void main(String[] args) {
-        System.out.println(new Player("Rina"));
     }
 }
 ```

@@ -11,6 +11,48 @@
     int() tidak bisa mengubah teks "abc" menjadi angka, jadi Python berhenti dengan ValueError.
   xp: 5
 
+- id: python-l8-q11
+  type: write_code
+  prompt: Program ini membaca beberapa baris, dan sebagian bukan bilangan bulat. Jumlahkan hanya baris yang berupa bilangan bulat, lalu tampilkan totalnya dan banyaknya baris yang dilewati seperti di bawah.
+  code: |
+    count = int(input())
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    5
+    80
+    abc
+    95
+    7x
+    70
+  answer: |-
+    Total: 245
+    Dilewati: 2
+  solution: |
+    count = int(input())
+
+    total = 0
+    skipped = 0
+    for i in range(count):
+        try:
+            total += int(input())
+        except ValueError:
+            skipped += 1
+    print("Total:", total)
+    print("Dilewati:", skipped)
+  check:
+    input: |-
+      3
+      10
+      sepuluh
+      5
+    answer: |-
+      Total: 15
+      Dilewati: 1
+  explanation: >-
+    int("abc") menyebabkan ValueError, jadi tulis int(input()) di dalam try. Jika gagal, Python langsung melompat ke except, jadi total += tidak dijalankan untuk baris itu, dan skipped bertambah 1. Tanpa try, program berhenti di baris abc.
+  xp: 15
+
 - id: python-l8-q02
   type: predict_output
   prompt: Jika pengguna mengetik abc, apa output dari kode ini?
@@ -23,9 +65,38 @@
         print("Bukan angka")
   answer: "Bukan angka"
   explanation: >-
-    int("abc") menyebabkan ValueError, jadi Python langsung melompat ke except.
-    print(number * 2) tidak pernah dijalankan.
+    int("abc") menyebabkan ValueError, jadi Python langsung melompat ke except. print(number * 2) tidak pernah dijalankan.
   xp: 10
+
+- id: python-l8-q12
+  type: write_code
+  prompt: Program ini membaca total XP dan banyaknya hari belajar. Tampilkan rata-rata XP per hari dengan 1 angka desimal. Jika banyaknya hari 0, tangani ZeroDivisionError dan tampilkan Belum ada hari belajar.
+  code: |
+    total = int(input())
+    days = int(input())
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    200
+    3
+  answer: "66.7"
+  solution: |
+    total = int(input())
+    days = int(input())
+
+    try:
+        average = total / days
+        print(f"{average:.1f}")
+    except ZeroDivisionError:
+        print("Belum ada hari belajar")
+  check:
+    input: |-
+      100
+      0
+    answer: "Belum ada hari belajar"
+  explanation: >-
+    Membagi dengan 0 menyebabkan ZeroDivisionError, jadi tulis pembagiannya di dalam try. Jika days bernilai 0, Python melompat ke except sebelum print di dalam try dijalankan, jadi hanya pesannya yang tampil. {average:.1f} menampilkan 200 / 3 = 66.666... sebagai 66.7.
+  xp: 15
 
 - id: python-l8-q03
   type: fill_in
@@ -37,9 +108,45 @@
         print("Tidak bisa membagi dengan nol")
   answer: "except"
   explanation: >-
-    except ZeroDivisionError: menangkap error saat membagi dengan nol, jadi program menampilkan
-    pesan tanpa berhenti.
+    except ZeroDivisionError: menangkap error saat membagi dengan nol, jadi program menampilkan pesan tanpa berhenti.
   xp: 10
+
+- id: python-l8-q13
+  type: write_code
+  prompt: Program ini meminta nomor level sampai pengguna mengetik angka 1 sampai 10. Jika yang diketik bukan angka, tampilkan Masukkan angka, ya. Jika angkanya di luar 1 sampai 10, tampilkan Level harus 1 sampai 10. Setelah benar, tampilkan level yang dibuka seperti di bawah.
+  code: |
+    # Tulis kodemu di sini
+  input: |-
+    abc
+    12
+    3
+  answer: |-
+    Masukkan angka, ya.
+    Level harus 1 sampai 10.
+    Membuka Level 3
+  solution: |
+    while True:
+        try:
+            level = int(input())
+            if level >= 1 and level <= 10:
+                break
+            print("Level harus 1 sampai 10.")
+        except ValueError:
+            print("Masukkan angka, ya.")
+
+    print("Membuka Level", level)
+  check:
+    input: |-
+      0
+      sepuluh
+      10
+    answer: |-
+      Level harus 1 sampai 10.
+      Masukkan angka, ya.
+      Membuka Level 10
+  explanation: >-
+    while True mengulang pertanyaannya sampai ada break. Jika int() gagal, Python melompat ke except dan menampilkan pesan angka. Jika berhasil tetapi levelnya di luar 1 sampai 10, break dilewati dan pesan level yang tampil. break hanya dijalankan jika levelnya benar, termasuk 1 dan 10.
+  xp: 15
 
 - id: python-l8-q04
   type: predict_output
@@ -54,9 +161,33 @@
     print(len(lines))
   answer: "2"
   explanation: >-
-    Dua baris ditulis ke data.txt. readlines() menghasilkan list berisi setiap baris, jadi
-    panjangnya 2.
+    Dua baris ditulis ke data.txt. readlines() menghasilkan list berisi setiap baris, jadi panjangnya 2.
   xp: 10
+
+- id: python-l8-q14
+  type: write_code
+  prompt: List badges berisi lencana yang bisa didapat. Program ini membaca nomor lencana, dimulai dari 1. Tampilkan lencana itu, atau tangani IndexError dan tampilkan Lencana tidak ada jika nomornya lebih dari banyaknya lencana.
+  code: |
+    badges = ["Pemula", "Rajin", "Juara", "Master"]
+    number = int(input())
+
+    # Tulis kodemu di bawah ini
+  input: "2"
+  answer: "Rajin"
+  solution: |
+    badges = ["Pemula", "Rajin", "Juara", "Master"]
+    number = int(input())
+
+    try:
+        print(badges[number - 1])
+    except IndexError:
+        print("Lencana tidak ada")
+  check:
+    input: "7"
+    answer: "Lencana tidak ada"
+  explanation: >-
+    Nomornya dimulai dari 1, sedangkan indeks list dimulai dari 0, jadi lencana nomor 2 ada di badges[1]. badges[6] menyebabkan IndexError karena list ini hanya punya indeks 0 sampai 3, jadi tulis di dalam try.
+  xp: 15
 
 - id: python-l8-q05
   type: multiple_choice
@@ -68,9 +199,56 @@
     - "Muncul error karena file-nya sudah ada"
   answer: "Isi lamanya dihapus, lalu diganti dengan yang baru ditulis"
   explanation: >-
-    Mode "w" selalu mulai dari file kosong. Untuk menambah di akhir tanpa menghapus isi lama,
-    pakai mode "a".
+    Mode "w" selalu mulai dari file kosong. Untuk menambah di akhir tanpa menghapus isi lama, pakai mode "a".
   xp: 5
+
+- id: python-l8-q15
+  type: write_code
+  prompt: Kode awal menyimpan skor-skor yang dibaca ke file scores.txt, satu skor per baris. Baca kembali file itu, lalu tampilkan banyaknya skor, totalnya, dan skor tertingginya seperti di bawah.
+  code: |
+    count = int(input())
+    with open("scores.txt", "w") as f:
+        for i in range(count):
+            f.write(input() + "\n")
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    3
+    80
+    95
+    70
+  answer: |-
+    Banyak skor: 3
+    Total: 245
+    Tertinggi: 95
+  solution: |
+    count = int(input())
+    with open("scores.txt", "w") as f:
+        for i in range(count):
+            f.write(input() + "\n")
+
+    scores = []
+    with open("scores.txt") as f:
+        for line in f:
+            scores.append(int(line.strip()))
+
+    print("Banyak skor:", len(scores))
+    print("Total:", sum(scores))
+    print("Tertinggi:", max(scores))
+  check:
+    input: |-
+      4
+      10
+      20
+      5
+      15
+    answer: |-
+      Banyak skor: 4
+      Total: 50
+      Tertinggi: 20
+  explanation: >-
+    for line in f menelusuri file baris demi baris. Setiap baris adalah teks yang berakhiran "\n", jadi buang dulu dengan strip(), lalu ubah dengan int() sebelum dimasukkan ke list. Tanpa int(), sum() menyebabkan TypeError, karena teks tidak bisa dijumlahkan.
+  xp: 15
 
 - id: python-l8-q06
   type: predict_output
@@ -88,9 +266,46 @@
     C
     D
   explanation: >-
-    A ditampilkan, lalu int("10a") menyebabkan ValueError. Python melompat ke except dan
-    melewati print("B"). Setelah except selesai, program lanjut dan menampilkan D.
+    A ditampilkan, lalu int("10a") menyebabkan ValueError. Python melompat ke except dan melewati print("B"). Setelah except selesai, program lanjut dan menampilkan D.
   xp: 10
+
+- id: python-l8-q16
+  type: write_code
+  prompt: File log.txt sudah berisi dua catatan. Tambahkan catatan yang dibaca ke akhir log.txt tanpa menghapus isinya, lalu tampilkan seluruh isi file itu.
+  code: |
+    with open("log.txt", "w") as f:
+        f.write("Level 1 selesai\n")
+        f.write("Level 2 selesai\n")
+
+    activity = input()
+
+    # Tulis kodemu di bawah ini
+  input: "Kuis 3 selesai"
+  answer: |-
+    Level 1 selesai
+    Level 2 selesai
+    Kuis 3 selesai
+  solution: |
+    with open("log.txt", "w") as f:
+        f.write("Level 1 selesai\n")
+        f.write("Level 2 selesai\n")
+
+    activity = input()
+
+    with open("log.txt", "a") as f:
+        f.write(activity + "\n")
+
+    with open("log.txt") as f:
+        print(f.read().strip())
+  check:
+    input: "Level 3 selesai"
+    answer: |-
+      Level 1 selesai
+      Level 2 selesai
+      Level 3 selesai
+  explanation: >-
+    Mode "a" menambahkan teks di akhir file, jadi dua catatan lama tetap ada. Mode "w" menghapus isi lama, jadi yang tersisa hanya catatan baru. Tambahkan "\n" di akhir catatan, karena write tidak otomatis pindah baris.
+  xp: 15
 
 - id: python-l8-q07
   type: predict_output
@@ -106,9 +321,54 @@
     print(total)
   answer: "245"
   explanation: >-
-    Setiap baris dibaca sebagai teks, lalu diubah dengan int(). int() juga membuang "\n" di
-    akhirnya. 80 + 95 + 70 = 245.
+    Setiap baris dibaca sebagai teks, lalu diubah dengan int(). int() juga membuang "\n" di akhirnya. 80 + 95 + 70 = 245.
   xp: 10
+
+- id: python-l8-q17
+  type: write_code
+  prompt: Kode awal menyimpan progres beberapa pemain ke file xp.txt dengan format nama,xp, lalu membaca nama yang dicari. Muat file itu ke dictionary xp, lalu tampilkan XP milik nama itu seperti di bawah, atau nama itu diikuti belum punya progres jika namanya tidak ada.
+  code: |
+    count = int(input())
+    with open("xp.txt", "w") as f:
+        for i in range(count):
+            f.write(input() + "\n")
+    target = input()
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    3
+    Budi,120
+    Siti,95
+    Rina,50
+    Siti
+  answer: "Siti punya 95 XP"
+  solution: |
+    count = int(input())
+    with open("xp.txt", "w") as f:
+        for i in range(count):
+            f.write(input() + "\n")
+    target = input()
+
+    xp = {}
+    with open("xp.txt") as f:
+        for line in f:
+            name, value = line.strip().split(",")
+            xp[name] = int(value)
+
+    if target in xp:
+        print(target, "punya", xp[target], "XP")
+    else:
+        print(target, "belum punya progres")
+  check:
+    input: |-
+      2
+      Budi,120
+      Siti,95
+      Dewi
+    answer: "Dewi belum punya progres"
+  explanation: >-
+    Untuk setiap baris, buang "\n" dengan strip(), pecah di koma dengan split(","), lalu bongkar ke name dan value. value masih teks, jadi ubah dengan int() sebelum disimpan ke dictionary. Periksa dulu dengan target in xp, karena xp["Dewi"] menyebabkan KeyError.
+  xp: 15
 
 - id: python-l8-q08
   type: multiple_choice
@@ -120,9 +380,39 @@
     - "Isi file otomatis diurutkan"
   answer: "File otomatis ditutup setelah blok with selesai"
   explanation: >-
-    with menutup file secara otomatis, bahkan jika terjadi error di dalamnya. Kamu tidak perlu
-    ingat memanggil f.close().
+    with menutup file secara otomatis, bahkan jika terjadi error di dalamnya. Kamu tidak perlu ingat memanggil f.close().
   xp: 5
+
+- id: python-l8-q18
+  type: write_code
+  prompt: Kode awal menyimpan progres Budi ke file progress.txt, lalu membaca nama file yang mau dibuka. Buka file itu dan tampilkan isinya seperti di bawah. Jika file itu tidak ada, tangani FileNotFoundError dan tampilkan File, nama file-nya, lalu tidak ditemukan.
+  code: |
+    with open("progress.txt", "w") as f:
+        f.write("Budi,250\n")
+
+    filename = input()
+
+    # Tulis kodemu di bawah ini
+  input: "progress.txt"
+  answer: "Budi punya 250 XP"
+  solution: |
+    with open("progress.txt", "w") as f:
+        f.write("Budi,250\n")
+
+    filename = input()
+
+    try:
+        with open(filename) as f:
+            name, value = f.read().strip().split(",")
+        print(name, "punya", value, "XP")
+    except FileNotFoundError:
+        print("File", filename, "tidak ditemukan")
+  check:
+    input: "progres.txt"
+    answer: "File progres.txt tidak ditemukan"
+  explanation: >-
+    Membuka file yang tidak ada untuk dibaca menyebabkan FileNotFoundError, misalnya karena salah ketik progres.txt. Tulis open() di dalam try. Isi file-nya Budi,250, jadi strip() dan split(",") memecahnya menjadi nama dan XP.
+  xp: 15
 
 - id: python-l8-q09
   type: fill_in
@@ -136,15 +426,69 @@
         print(f.read().strip())
   answer: "a"
   explanation: >-
-    Mode "a" menambah isi baru di akhir file, jadi Budi dan Siti sama-sama tersimpan.
-    Dengan "w", hanya Siti yang tersisa.
+    Mode "a" menambah isi baru di akhir file, jadi Budi dan Siti sama-sama tersimpan. Dengan "w", hanya Siti yang tersisa.
   xp: 10
+
+- id: python-l8-q19
+  type: write_code
+  prompt: Kode awal menyimpan progres ke file xp.txt dengan format nama,xp, lalu membaca nama pemain dan XP yang baru ia dapat. Muat xp.txt ke dictionary, tambahkan XP itu ke pemain tersebut (pemain baru mulai dari 0), simpan lagi ke xp.txt dengan format yang sama, lalu tampilkan isi file itu.
+  code: |
+    count = int(input())
+    with open("xp.txt", "w") as f:
+        for i in range(count):
+            f.write(input() + "\n")
+    name = input()
+    gained = int(input())
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    2
+    Budi,120
+    Siti,95
+    Siti
+    30
+  answer: |-
+    Budi,120
+    Siti,125
+  solution: |
+    count = int(input())
+    with open("xp.txt", "w") as f:
+        for i in range(count):
+            f.write(input() + "\n")
+    name = input()
+    gained = int(input())
+
+    xp = {}
+    with open("xp.txt") as f:
+        for line in f:
+            player, value = line.strip().split(",")
+            xp[player] = int(value)
+
+    xp[name] = xp.get(name, 0) + gained
+
+    with open("xp.txt", "w") as f:
+        for player, value in xp.items():
+            f.write(f"{player},{value}\n")
+
+    with open("xp.txt") as f:
+        print(f.read().strip())
+  check:
+    input: |-
+      1
+      Budi,120
+      Rina
+      50
+    answer: |-
+      Budi,120
+      Rina,50
+  explanation: >-
+    Muat dulu semua baris ke dictionary, ubah XP-nya, lalu tulis ulang seluruh dictionary dengan mode "w". Mode "a" menambahkan semua baris lagi di akhir, jadi Budi dan Siti tersimpan dua kali. xp.get(name, 0) membuat pemain baru seperti Rina mulai dari 0.
+  xp: 15
 
 - id: python-l8-q10
   type: case_study
   scenario: >-
-    Rina menyimpan skor ke file setiap kali kuis selesai. Setelah tiga kuis, ia membuka
-    scores.txt, tetapi isinya hanya skor yang terakhir.
+    Rina menyimpan skor ke file setiap kali kuis selesai. Setelah tiga kuis, ia membuka scores.txt, tetapi isinya hanya skor yang terakhir.
   code: |
     def save_score(score):
         with open("scores.txt", "w") as f:
@@ -161,7 +505,55 @@
     - "Ganti str(score) menjadi score"
   answer: 'Ganti mode "w" menjadi "a"'
   explanation: >-
-    Setiap kali dibuka dengan "w", isi lama scores.txt dihapus, jadi hanya skor terakhir yang
-    tersisa. Mode "a" menambah skor baru di akhir file. Mode "r" hanya untuk membaca, menghapus
-    "\n" tidak mencegah penghapusan, dan write tanpa str() menyebabkan TypeError.
+    Setiap kali dibuka dengan "w", isi lama scores.txt dihapus, jadi hanya skor terakhir yang tersisa. Mode "a" menambah skor baru di akhir file. Mode "r" hanya untuk membaca, menghapus "\n" tidak mencegah penghapusan, dan write tanpa str() menyebabkan TypeError.
+  xp: 15
+
+- id: python-l8-q20
+  type: write_code
+  prompt: Kode awal menyimpan progres ke file xp.txt dengan format nama,xp, tetapi ada baris yang XP-nya rusak, bukan angka. Jumlahkan XP dari baris yang benar. Untuk setiap baris rusak, tampilkan baris itu seperti di bawah. Terakhir, tampilkan total XP-nya.
+  code: |
+    count = int(input())
+    with open("xp.txt", "w") as f:
+        for i in range(count):
+            f.write(input() + "\n")
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    4
+    Budi,120
+    Siti,abc
+    Rina,50
+    Dewi,7x
+  answer: |-
+    Baris rusak: Siti,abc
+    Baris rusak: Dewi,7x
+    Total XP: 170
+  solution: |
+    count = int(input())
+    with open("xp.txt", "w") as f:
+        for i in range(count):
+            f.write(input() + "\n")
+
+    total = 0
+    with open("xp.txt") as f:
+        for line in f:
+            line = line.strip()
+            name, value = line.split(",")
+            try:
+                total += int(value)
+            except ValueError:
+                print("Baris rusak:", line)
+
+    print("Total XP:", total)
+  check:
+    input: |-
+      3
+      Budi,10
+      Siti,20
+      Rina,?
+    answer: |-
+      Baris rusak: Rina,?
+      Total XP: 30
+  explanation: >-
+    Data dari file bisa rusak, jadi tulis int(value) di dalam try. Untuk baris yang rusak, Python melompat ke except, dan perulangannya lanjut ke baris berikutnya. Tanpa try, program berhenti di baris Siti,abc, dan baris-baris setelahnya tidak pernah dijumlahkan.
   xp: 15

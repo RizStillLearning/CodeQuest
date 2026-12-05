@@ -27,16 +27,14 @@ Output:
 
 ## Apa itu dictionary?
 
-**Dictionary** (`dict`) menyimpan data **berpasangan**: setiap **key** (kunci) punya
-sebuah **value** (nilai). Ditulis di dalam kurung kurawal `{ }`, dengan format `key: value`.
+**Dictionary** (`dict`) menyimpan data **berpasangan**: setiap **key** (kunci) punya sebuah **value** (nilai). Ditulis di dalam kurung kurawal `{ }`, dengan format `key: value`.
 
 | Key | Value |
 |---|---|
 | `"Budi"` | `120` |
 | `"Siti"` | `95` |
 
-List mengambil nilai dengan **indeks** (`scores[0]`), sedangkan dictionary mengambil
-nilai dengan **key** (`xp["Budi"]`). Dictionary cocok untuk data seperti "XP milik siapa".
+List mengambil nilai dengan **indeks** (`scores[0]`), sedangkan dictionary mengambil nilai dengan **key** (`xp["Budi"]`). Dictionary cocok untuk data seperti "XP milik siapa".
 
 ## Menambah dan mengubah nilai
 

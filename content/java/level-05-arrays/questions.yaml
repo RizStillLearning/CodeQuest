@@ -11,6 +11,57 @@
     Di Java, jumlah elemen array ada di .length, ditulis tanpa tanda kurung.
   xp: 5
 
+- id: java-l5-q11
+  type: write_code
+  prompt: Program ini membaca banyaknya skor, lalu menyimpan skor-skornya ke array scores. Tampilkan skor pertama, lalu skor terakhir.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int[] scores = new int[count];
+            for (int i = 0; i < count; i++) {
+                scores[i] = input.nextInt();
+            }
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    4
+    80 95 70 88
+  answer: |-
+    80
+    88
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int[] scores = new int[count];
+            for (int i = 0; i < count; i++) {
+                scores[i] = input.nextInt();
+            }
+
+            System.out.println(scores[0]);
+            System.out.println(scores[scores.length - 1]);
+        }
+    }
+  check:
+    input: |-
+      3
+      5 9 2
+    answer: |-
+      5
+      2
+  explanation: >-
+    new int[count] membuat array berisi count elemen, lalu perulangan mengisinya satu per satu dengan nextInt(). Skor pertama ada di indeks 0, dan skor terakhir di indeks scores.length - 1. scores[scores.length] menyebabkan ArrayIndexOutOfBoundsException, karena array berisi 4 elemen hanya punya indeks 0 sampai 3.
+  xp: 15
+
 - id: java-l5-q02
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -22,9 +73,63 @@
     Sintaks
     3
   explanation: >-
-    Indeks dimulai dari 0, jadi levels[1] adalah elemen kedua, yaitu Sintaks.
-    levels.length adalah jumlah elemennya, yaitu 3.
+    Indeks dimulai dari 0, jadi levels[1] adalah elemen kedua, yaitu Sintaks. levels.length adalah jumlah elemennya, yaitu 3.
   xp: 10
+
+- id: java-l5-q12
+  type: write_code
+  prompt: Array scores berisi skor-skor yang dibaca. Tampilkan semua skornya dari yang terakhir sampai yang pertama, satu skor per baris.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int[] scores = new int[count];
+            for (int i = 0; i < count; i++) {
+                scores[i] = input.nextInt();
+            }
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    4
+    10 20 30 40
+  answer: |-
+    40
+    30
+    20
+    10
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int[] scores = new int[count];
+            for (int i = 0; i < count; i++) {
+                scores[i] = input.nextInt();
+            }
+
+            for (int i = scores.length - 1; i >= 0; i--) {
+                System.out.println(scores[i]);
+            }
+        }
+    }
+  check:
+    input: |-
+      3
+      7 8 9
+    answer: |-
+      9
+      8
+      7
+  explanation: >-
+    Mulai dari indeks terakhir, scores.length - 1, lalu kurangi indeksnya 1 di setiap putaran sampai indeks 0. Kondisinya i >= 0, bukan i > 0, agar elemen pertama di indeks 0 ikut ditampilkan.
+  xp: 15
 
 - id: java-l5-q03
   type: fill_in
@@ -39,6 +144,57 @@
     scores.length adalah 3, jadi i bernilai 0, 1, dan 2, yaitu semua indeks array ini.
   xp: 10
 
+- id: java-l5-q13
+  type: write_code
+  prompt: Array scores berisi skor-skor yang dibaca. Tampilkan rata-ratanya.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int[] scores = new int[count];
+            for (int i = 0; i < count; i++) {
+                scores[i] = input.nextInt();
+            }
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    4
+    80 95 70 85
+  answer: "82.5"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int[] scores = new int[count];
+            for (int i = 0; i < count; i++) {
+                scores[i] = input.nextInt();
+            }
+
+            int total = 0;
+            for (int score : scores) {
+                total += score;
+            }
+            double average = (double) total / scores.length;
+            System.out.println(average);
+        }
+    }
+  check:
+    input: |-
+      2
+      75 80
+    answer: "77.5"
+  explanation: >-
+    Rata-rata adalah total dibagi banyaknya elemen: 330 / 4 = 82.5. total dan scores.length sama-sama int, jadi tanpa (double) desimalnya dibuang dan hasilnya 82. Bagi dengan scores.length, bukan dengan angka 4, agar tetap benar untuk banyak skor yang lain.
+  xp: 15
+
 - id: java-l5-q04
   type: predict_output
   prompt: Apa output dari kode ini?
@@ -49,9 +205,60 @@
     System.out.println(scores[0] + scores[1] + scores[2]);
   answer: "80"
   explanation: >-
-    new int[3] membuat 3 elemen bernilai 0. scores[1] tidak pernah diisi, jadi tetap 0.
-    50 + 0 + 30 = 80.
+    new int[3] membuat 3 elemen bernilai 0. scores[1] tidak pernah diisi, jadi tetap 0. 50 + 0 + 30 = 80.
   xp: 10
+
+- id: java-l5-q14
+  type: write_code
+  prompt: Array scores berisi skor-skor yang dibaca. Tampilkan skor terendah.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int[] scores = new int[count];
+            for (int i = 0; i < count; i++) {
+                scores[i] = input.nextInt();
+            }
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    5
+    80 95 60 70 88
+  answer: "60"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int[] scores = new int[count];
+            for (int i = 0; i < count; i++) {
+                scores[i] = input.nextInt();
+            }
+
+            int lowest = scores[0];
+            for (int score : scores) {
+                if (score < lowest) {
+                    lowest = score;
+                }
+            }
+            System.out.println(lowest);
+        }
+    }
+  check:
+    input: |-
+      4
+      55 90 30 45
+    answer: "30"
+  explanation: >-
+    Sama seperti mencari nilai terbesar, tetapi dibalik: mulai dari skor pertama, lalu ganti lowest setiap kali ada skor yang lebih kecil. Jika lowest dimulai dari 0, hasilnya tetap 0, karena tidak ada skor yang lebih kecil dari 0.
+  xp: 15
 
 - id: java-l5-q05
   type: multiple_choice
@@ -66,9 +273,69 @@
     - "Menampilkan null"
   answer: "Error ArrayIndexOutOfBoundsException, karena indeks terakhirnya adalah 2"
   explanation: >-
-    Array berisi 3 elemen punya indeks 0, 1, dan 2. Indeks 3 tidak ada, jadi Java berhenti
-    dengan ArrayIndexOutOfBoundsException.
+    Array berisi 3 elemen punya indeks 0, 1, dan 2. Indeks 3 tidak ada, jadi Java berhenti dengan ArrayIndexOutOfBoundsException.
   xp: 5
+
+- id: java-l5-q15
+  type: write_code
+  prompt: Program ini juga membaca target. Cari target di array scores. Jika ada, tampilkan posisi pertamanya (dimulai dari 1) seperti di bawah. Jika tidak ada, tampilkan Tidak ditemukan.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int[] scores = new int[count];
+            for (int i = 0; i < count; i++) {
+                scores[i] = input.nextInt();
+            }
+            int target = input.nextInt();
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    5
+    80 95 60 95 88
+    95
+  answer: "Ditemukan di posisi 2"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int[] scores = new int[count];
+            for (int i = 0; i < count; i++) {
+                scores[i] = input.nextInt();
+            }
+            int target = input.nextInt();
+
+            int position = 0;
+            for (int i = 0; i < scores.length; i++) {
+                if (scores[i] == target) {
+                    position = i + 1;
+                    break;
+                }
+            }
+            if (position > 0) {
+                System.out.println("Ditemukan di posisi " + position);
+            } else {
+                System.out.println("Tidak ditemukan");
+            }
+        }
+    }
+  check:
+    input: |-
+      3
+      10 20 30
+      25
+    answer: "Tidak ditemukan"
+  explanation: >-
+    Telusuri indeksnya, karena posisinya juga dibutuhkan. 95 ada di indeks 1, jadi posisinya 1 + 1 = 2. break menghentikan pencarian di 95 yang pertama. Tanpa break, pencariannya lanjut sampai 95 yang kedua dan menampilkan posisi 4.
+  xp: 15
 
 - id: java-l5-q06
   type: predict_output
@@ -82,9 +349,65 @@
     System.out.println(total);
   answer: "60"
   explanation: >-
-    for-each mengambil 10, 20, lalu 30, dan menambahkannya ke total satu per satu.
-    10 + 20 + 30 = 60.
+    for-each mengambil 10, 20, lalu 30, dan menambahkannya ke total satu per satu. 10 + 20 + 30 = 60.
   xp: 10
+
+- id: java-l5-q16
+  type: write_code
+  prompt: Array scores berisi skor-skor yang dibaca. Tampilkan berapa skor yang lebih tinggi dari rata-ratanya.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int[] scores = new int[count];
+            for (int i = 0; i < count; i++) {
+                scores[i] = input.nextInt();
+            }
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    5
+    60 70 80 90 100
+  answer: "2"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int[] scores = new int[count];
+            for (int i = 0; i < count; i++) {
+                scores[i] = input.nextInt();
+            }
+
+            int total = 0;
+            for (int score : scores) {
+                total += score;
+            }
+            double average = (double) total / scores.length;
+            int above = 0;
+            for (int score : scores) {
+                if (score > average) {
+                    above++;
+                }
+            }
+            System.out.println(above);
+        }
+    }
+  check:
+    input: |-
+      4
+      10 20 30 100
+    answer: "1"
+  explanation: >-
+    Hitung rata-ratanya dulu, yaitu 80, lalu telusuri array sekali lagi untuk menghitung skor yang lebih tinggi darinya: 90 dan 100. Pakai >, bukan >=, karena 80 sama dengan rata-ratanya, tidak lebih tinggi.
+  xp: 15
 
 - id: java-l5-q07
   type: predict_output
@@ -100,9 +423,69 @@
     System.out.println(passed);
   answer: "3"
   explanation: >-
-    Skor yang minimal 75 adalah 80, 90, dan 75. passed bertambah 1 untuk setiap skor itu,
-    jadi hasilnya 3.
+    Skor yang minimal 75 adalah 80, 90, dan 75. passed bertambah 1 untuk setiap skor itu, jadi hasilnya 3.
   xp: 10
+
+- id: java-l5-q17
+  type: write_code
+  prompt: Tambahkan bonus 5 ke setiap skor di array scores, tetapi skornya tidak boleh lebih dari 100. Ubah isi array-nya, lalu tampilkan setiap skor di barisnya sendiri.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int[] scores = new int[count];
+            for (int i = 0; i < count; i++) {
+                scores[i] = input.nextInt();
+            }
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    4
+    80 97 60 100
+  answer: |-
+    85
+    100
+    65
+    100
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int[] scores = new int[count];
+            for (int i = 0; i < count; i++) {
+                scores[i] = input.nextInt();
+            }
+
+            for (int i = 0; i < scores.length; i++) {
+                scores[i] = scores[i] + 5;
+                if (scores[i] > 100) {
+                    scores[i] = 100;
+                }
+            }
+            for (int score : scores) {
+                System.out.println(score);
+            }
+        }
+    }
+  check:
+    input: |-
+      3
+      95 96 50
+    answer: |-
+      100
+      100
+      55
+  explanation: >-
+    Untuk mengubah elemen, kamu butuh indeksnya: scores[i] = scores[i] + 5;. Mengubah variabel score di dalam for-each tidak mengubah isi array. Setelah ditambah, skor yang lebih dari 100 diganti menjadi 100, jadi 97 menjadi 100, bukan 102.
+  xp: 15
 
 - id: java-l5-q08
   type: multiple_choice
@@ -114,10 +497,61 @@
     - "Karena scores[0] selalu nilai yang terbesar"
   answer: "Agar hasilnya tetap benar walaupun semua nilai di array negatif"
   explanation: >-
-    Jika array-nya {-5, -2, -9} dan highest dimulai dari 0, tidak ada elemen yang lebih besar
-    dari 0, jadi hasilnya 0, padahal 0 tidak ada di array. Dimulai dari scores[0], hasilnya
-    benar: -2.
+    Jika array-nya {-5, -2, -9} dan highest dimulai dari 0, tidak ada elemen yang lebih besar dari 0, jadi hasilnya 0, padahal 0 tidak ada di array. Dimulai dari scores[0], hasilnya benar: -2.
   xp: 5
+
+- id: java-l5-q18
+  type: write_code
+  prompt: Array scores berisi total XP seorang pemain di akhir setiap hari. Tampilkan kenaikan XP terbesar dari satu hari ke hari berikutnya.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int[] scores = new int[count];
+            for (int i = 0; i < count; i++) {
+                scores[i] = input.nextInt();
+            }
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    5
+    10 30 45 80 90
+  answer: "35"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int[] scores = new int[count];
+            for (int i = 0; i < count; i++) {
+                scores[i] = input.nextInt();
+            }
+
+            int biggest = scores[1] - scores[0];
+            for (int i = 0; i < scores.length - 1; i++) {
+                int increase = scores[i + 1] - scores[i];
+                if (increase > biggest) {
+                    biggest = increase;
+                }
+            }
+            System.out.println(biggest);
+        }
+    }
+  check:
+    input: |-
+      4
+      5 5 20 21
+    answer: "15"
+  explanation: >-
+    Kenaikan setiap hari adalah scores[i + 1] - scores[i], yaitu 20, 15, 35, dan 10. Ada 5 hari, tetapi hanya 4 kenaikan, jadi kondisinya i < scores.length - 1. Dengan i < scores.length, scores[i + 1] di putaran terakhir menyebabkan ArrayIndexOutOfBoundsException.
+  xp: 15
 
 - id: java-l5-q09
   type: fill_in
@@ -129,15 +563,65 @@
     }
   answer: ":"
   explanation: >-
-    for-each ditulis for (tipe nama : array). Titik dua dibaca "di dalam": untuk setiap
-    score di dalam scores.
+    for-each ditulis for (tipe nama : array). Titik dua dibaca "di dalam": untuk setiap score di dalam scores.
   xp: 10
+
+- id: java-l5-q19
+  type: write_code
+  prompt: Baca count angka berikutnya ke dalam array scores. Lalu tampilkan angka-angka yang lebih besar dari angka terakhir, sesuai urutannya.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    5
+    70 90 60 85 80
+  answer: |-
+    90
+    85
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+
+            int[] scores = new int[count];
+            for (int i = 0; i < count; i++) {
+                scores[i] = input.nextInt();
+            }
+
+            int last = scores[count - 1];
+            for (int score : scores) {
+                if (score > last) {
+                    System.out.println(score);
+                }
+            }
+        }
+    }
+  check:
+    input: |-
+      4
+      50 40 60 45
+    answer: |-
+      50
+      60
+  explanation: >-
+    Angka terakhir baru diketahui setelah semua angka dibaca, jadi simpan dulu semuanya ke array: buat new int[count], lalu isi setiap elemennya dengan nextInt(). Setelah itu, telusuri array-nya dan tampilkan angka yang lebih besar dari scores[count - 1], yaitu 90 dan 85.
+  xp: 15
 
 - id: java-l5-q10
   type: case_study
   scenario: >-
-    Siti ingin menampilkan semua skor kuisnya. Tetapi yang muncul bukan angka-angkanya,
-    melainkan teks aneh seperti [I@6d06d69c.
+    Siti ingin menampilkan semua skor kuisnya. Tetapi yang muncul bukan angka-angkanya, melainkan teks aneh seperti [I@6d06d69c.
   code: |
     int[] scores = {80, 95, 70};
     System.out.println(scores);
@@ -149,7 +633,63 @@
     - 'Ganti menjadi System.out.println("" + scores);'
   answer: "Ganti menjadi System.out.println(Arrays.toString(scores)); dan tambahkan import java.util.Arrays;"
   explanation: >-
-    println tidak menampilkan isi array, tetapi kode pengenal array-nya. Arrays.toString(scores)
-    mengubah isinya menjadi teks [80, 95, 70]. scores.length hanya menampilkan 3, scores[3]
-    berada di luar array, dan "" + scores tetap menampilkan teks aneh yang sama.
+    println tidak menampilkan isi array, tetapi kode pengenal array-nya. Arrays.toString(scores) mengubah isinya menjadi teks [80, 95, 70]. scores.length hanya menampilkan 3, scores[3] berada di luar array, dan "" + scores tetap menampilkan teks aneh yang sama.
+  xp: 15
+
+- id: java-l5-q20
+  type: write_code
+  prompt: Tulis method bestPlayer(int[] scores) yang mengembalikan nomor pemain dengan skor tertinggi, dimulai dari 1. Jika ada skor tertinggi yang sama, pilih pemain yang lebih dulu.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        // Tulis method bestPlayer di sini
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int[] scores = new int[count];
+            for (int i = 0; i < count; i++) {
+                scores[i] = input.nextInt();
+            }
+
+            System.out.println(bestPlayer(scores));
+        }
+    }
+  input: |-
+    4
+    70 95 80 95
+  answer: "2"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        static int bestPlayer(int[] scores) {
+            int best = 0;
+            for (int i = 0; i < scores.length; i++) {
+                if (scores[i] > scores[best]) {
+                    best = i;
+                }
+            }
+            return best + 1;
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int[] scores = new int[count];
+            for (int i = 0; i < count; i++) {
+                scores[i] = input.nextInt();
+            }
+
+            System.out.println(bestPlayer(scores));
+        }
+    }
+  check:
+    input: |-
+      3
+      10 5 30
+    answer: "3"
+  explanation: >-
+    Parameter int[] scores menerima array. Simpan indeks skor tertinggi, bukan skornya, karena yang ditanya nomor pemainnya. best berpindah hanya jika ada skor yang lebih tinggi (>), jadi 95 yang kedua tidak menggantikan yang pertama. Indeksnya dimulai dari 0, jadi kembalikan best + 1.
   xp: 15

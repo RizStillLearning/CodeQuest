@@ -46,8 +46,7 @@ Operator aritmetika dipakai untuk berhitung.
 
 `%` sering dipakai untuk mengecek bilangan genap: jika `number % 2` hasilnya `0`, angkanya genap.
 
-Seperti di matematika, `*`, `/`, dan `%` dihitung lebih dulu daripada `+` dan `-`.
-Pakai tanda kurung untuk mengubah urutannya:
+Seperti di matematika, `*`, `/`, dan `%` dihitung lebih dulu daripada `+` dan `-`. Pakai tanda kurung untuk mengubah urutannya:
 
 ```c
 printf("%d\n", 2 + 3 * 4);   // 14

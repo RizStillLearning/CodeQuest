@@ -8,14 +8,104 @@
     - "Mentor menghapus class Player"
   answer: "Mentor mewarisi field dan method milik Player"
   explanation: >-
-    extends membuat Mentor menjadi class anak dari Player. Mentor otomatis punya semua field
-    dan method milik Player, dan boleh menambah miliknya sendiri.
+    extends membuat Mentor menjadi class anak dari Player. Mentor otomatis punya semua field dan method milik Player, dan boleh menambah miliknya sendiri.
   xp: 5
+
+- id: java-l9-q11
+  type: write_code
+  prompt: Tulis class Student yang mewarisi Player dan punya field tambahan school bertipe String. Constructor Student(String name, String school) memanggil constructor Player untuk name, lalu mengisi school.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String name = input.nextLine();
+            String school = input.nextLine();
+            Student s = new Student(name, school);
+            s.addXp(input.nextInt());
+            System.out.println(s.name + " dari " + s.school + ": " + s.xp + " XP");
+        }
+    }
+
+    class Player {
+        String name;
+        int xp;
+
+        Player(String name) {
+            this.name = name;
+        }
+
+        void addXp(int amount) {
+            xp += amount;
+        }
+    }
+
+    // Tulis class Student di sini
+  input: |-
+    Budi
+    SMA 1 Bandung
+    120
+  answer: "Budi dari SMA 1 Bandung: 120 XP"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String name = input.nextLine();
+            String school = input.nextLine();
+            Student s = new Student(name, school);
+            s.addXp(input.nextInt());
+            System.out.println(s.name + " dari " + s.school + ": " + s.xp + " XP");
+        }
+    }
+
+    class Player {
+        String name;
+        int xp;
+
+        Player(String name) {
+            this.name = name;
+        }
+
+        void addXp(int amount) {
+            xp += amount;
+        }
+    }
+
+    class Student extends Player {
+        String school;
+
+        Student(String name, String school) {
+            super(name);
+            this.school = school;
+        }
+    }
+  check:
+    input: |-
+      Siti
+      Universitas Indonesia
+      95
+    answer: "Siti dari Universitas Indonesia: 95 XP"
+  explanation: >-
+    extends Player membuat Student mewarisi name, xp, dan addXp, jadi s.addXp bisa dipanggil walaupun tidak ditulis di Student. Constructor Player membutuhkan name, jadi constructor Student wajib memanggil super(name); di baris pertama, lalu mengisi field miliknya sendiri dengan this.school = school;.
+  xp: 15
 
 - id: java-l9-q02
   type: predict_output
   prompt: Apa output dari kode ini?
   code: |
+    public class Main {
+        public static void main(String[] args) {
+            Mentor m = new Mentor("Siti");
+            Player b = new Player("Budi");
+            m.help(b);
+            m.addXp(5);
+            System.out.println(b.xp + " " + m.xp);
+        }
+    }
+
     class Player {
         String name;
         int xp;
@@ -38,26 +128,144 @@
             p.addXp(10);
         }
     }
+  answer: "10 5"
+  explanation: >-
+    m.help(b) menambah 10 XP pada b. m.addXp(5) memakai method addXp yang diwarisi dari Player, jadi XP milik m menjadi 5.
+  xp: 10
+
+- id: java-l9-q12
+  type: write_code
+  prompt: Tulis class Premium yang mewarisi Player dan meng-override maxHearts() agar mengembalikan 10. Program ini membaca banyaknya anggota, lalu jenis (biasa atau premium) dan nama setiap anggota.
+  code: |
+    import java.util.ArrayList;
+    import java.util.Scanner;
 
     public class Main {
         public static void main(String[] args) {
-            Mentor m = new Mentor("Siti");
-            Player b = new Player("Budi");
-            m.help(b);
-            m.addXp(5);
-            System.out.println(b.xp + " " + m.xp);
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            ArrayList<Player> players = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                String type = input.nextLine();
+                String name = input.nextLine();
+                if (type.equals("premium")) {
+                    players.add(new Premium(name));
+                } else {
+                    players.add(new Player(name));
+                }
+            }
+
+            for (Player p : players) {
+                System.out.println(p.info());
+            }
         }
     }
-  answer: "10 5"
+
+    class Player {
+        String name;
+
+        Player(String name) {
+            this.name = name;
+        }
+
+        int maxHearts() {
+            return 5;
+        }
+
+        String info() {
+            return name + ": " + maxHearts() + " nyawa";
+        }
+    }
+
+    // Tulis class Premium di sini
+  input: |-
+    3
+    biasa
+    Budi
+    premium
+    Siti
+    biasa
+    Rina
+  answer: |-
+    Budi: 5 nyawa
+    Siti: 10 nyawa
+    Rina: 5 nyawa
+  solution: |
+    import java.util.ArrayList;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            ArrayList<Player> players = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                String type = input.nextLine();
+                String name = input.nextLine();
+                if (type.equals("premium")) {
+                    players.add(new Premium(name));
+                } else {
+                    players.add(new Player(name));
+                }
+            }
+
+            for (Player p : players) {
+                System.out.println(p.info());
+            }
+        }
+    }
+
+    class Player {
+        String name;
+
+        Player(String name) {
+            this.name = name;
+        }
+
+        int maxHearts() {
+            return 5;
+        }
+
+        String info() {
+            return name + ": " + maxHearts() + " nyawa";
+        }
+    }
+
+    class Premium extends Player {
+        Premium(String name) {
+            super(name);
+        }
+
+        @Override
+        int maxHearts() {
+            return 10;
+        }
+    }
+  check:
+    input: |-
+      2
+      premium
+      Andi
+      premium
+      Dewi
+    answer: |-
+      Andi: 10 nyawa
+      Dewi: 10 nyawa
   explanation: >-
-    m.help(b) menambah 10 XP pada b. m.addXp(5) memakai method addXp yang diwarisi dari
-    Player, jadi XP milik m menjadi 5.
-  xp: 10
+    Override berarti menulis ulang maxHearts() dengan nama, parameter, dan tipe hasil yang sama persis. info() milik Player memanggil maxHearts(), dan Java memakai versi milik object sebenarnya, jadi Siti mendapat 10. @Override membuat Java memberi error jika nama method-nya salah ketik.
+  xp: 15
 
 - id: java-l9-q03
   type: fill_in
   prompt: Lengkapi constructor Mentor agar memanggil constructor milik Player.
   code: |
+    public class Main {
+        public static void main(String[] args) {
+            Mentor m = new Mentor("Siti");
+            System.out.println(m.name);
+        }
+    }
+
     class Player {
         String name;
 
@@ -71,23 +279,156 @@
             ____(name);
         }
     }
+  answer: "super"
+  explanation: >-
+    super(name) menjalankan constructor milik Player, sehingga name milik mentor ikut terisi. Kode ini menampilkan Siti.
+  xp: 10
+
+- id: java-l9-q13
+  type: write_code
+  prompt: Tulis class Rookie yang mewarisi Player. Pemain baru (rookie) mendapat bonus 5 XP setiap kali mendapat XP, jadi override addXp(int amount) agar menambahkan amount + 5. Program ini membaca banyaknya pemain, jenis (biasa atau rookie) dan nama setiap pemain, lalu XP yang didapat semua pemain di setiap putaran.
+  code: |
+    import java.util.ArrayList;
+    import java.util.Scanner;
 
     public class Main {
         public static void main(String[] args) {
-            Mentor m = new Mentor("Siti");
-            System.out.println(m.name);
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            ArrayList<Player> players = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                String type = input.nextLine();
+                String name = input.nextLine();
+                if (type.equals("rookie")) {
+                    players.add(new Rookie(name));
+                } else {
+                    players.add(new Player(name));
+                }
+            }
+            int rounds = Integer.parseInt(input.nextLine());
+            for (int r = 0; r < rounds; r++) {
+                int amount = Integer.parseInt(input.nextLine());
+                for (Player p : players) {
+                    p.addXp(amount);
+                }
+            }
+
+            for (Player p : players) {
+                System.out.println(p.name + ": " + p.xp + " XP");
+            }
         }
     }
-  answer: "super"
+
+    class Player {
+        String name;
+        int xp;
+
+        Player(String name) {
+            this.name = name;
+        }
+
+        void addXp(int amount) {
+            xp += amount;
+        }
+    }
+
+    // Tulis class Rookie di sini
+  input: |-
+    2
+    biasa
+    Budi
+    rookie
+    Siti
+    2
+    20
+    30
+  answer: |-
+    Budi: 50 XP
+    Siti: 60 XP
+  solution: |
+    import java.util.ArrayList;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            ArrayList<Player> players = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                String type = input.nextLine();
+                String name = input.nextLine();
+                if (type.equals("rookie")) {
+                    players.add(new Rookie(name));
+                } else {
+                    players.add(new Player(name));
+                }
+            }
+            int rounds = Integer.parseInt(input.nextLine());
+            for (int r = 0; r < rounds; r++) {
+                int amount = Integer.parseInt(input.nextLine());
+                for (Player p : players) {
+                    p.addXp(amount);
+                }
+            }
+
+            for (Player p : players) {
+                System.out.println(p.name + ": " + p.xp + " XP");
+            }
+        }
+    }
+
+    class Player {
+        String name;
+        int xp;
+
+        Player(String name) {
+            this.name = name;
+        }
+
+        void addXp(int amount) {
+            xp += amount;
+        }
+    }
+
+    class Rookie extends Player {
+        Rookie(String name) {
+            super(name);
+        }
+
+        @Override
+        void addXp(int amount) {
+            xp += amount + 5;
+        }
+    }
+  check:
+    input: |-
+      2
+      rookie
+      Andi
+      rookie
+      Dewi
+      1
+      10
+    answer: |-
+      Andi: 15 XP
+      Dewi: 15 XP
   explanation: >-
-    super(name) menjalankan constructor milik Player, sehingga name milik mentor ikut terisi.
-    Kode ini menampilkan Siti.
-  xp: 10
+    Untuk object Rookie, p.addXp(amount) memakai versi milik Rookie, walaupun variabelnya bertipe Player. Bonusnya didapat setiap kali addXp dipanggil, jadi Siti mendapat 20 + 5 dan 30 + 5, yaitu 60. Field xp diwarisi dari Player, jadi bisa dipakai langsung di dalam Rookie.
+  xp: 15
 
 - id: java-l9-q04
   type: predict_output
   prompt: Apa output dari kode ini?
   code: |
+    public class Main {
+        public static void main(String[] args) {
+            Player a = new Player();
+            Player b = new Mentor();
+            System.out.println(a.role());
+            System.out.println(b.role());
+        }
+    }
+
     class Player {
         String role() {
             return "Pemain";
@@ -100,22 +441,99 @@
             return "Mentor";
         }
     }
-
-    public class Main {
-        public static void main(String[] args) {
-            Player a = new Player();
-            Player b = new Mentor();
-            System.out.println(a.role());
-            System.out.println(b.role());
-        }
-    }
   answer: |-
     Pemain
     Mentor
   explanation: >-
-    Walaupun b bertipe Player, object sebenarnya adalah Mentor. Java memakai role() milik
-    object sebenarnya, jadi hasilnya Mentor. Inilah polimorfisme.
+    Walaupun b bertipe Player, object sebenarnya adalah Mentor. Java memakai role() milik object sebenarnya, jadi hasilnya Mentor. Inilah polimorfisme.
   xp: 10
+
+- id: java-l9-q14
+  type: write_code
+  prompt: Lengkapi class Player dengan override toString() agar object Player tampil seperti di bawah, baik sendiri maupun di dalam ArrayList.
+  code: |
+    import java.util.ArrayList;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            ArrayList<Player> players = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                String name = input.nextLine();
+                int xp = Integer.parseInt(input.nextLine());
+                players.add(new Player(name, xp));
+            }
+            System.out.println(players.get(0));
+            System.out.println(players);
+        }
+    }
+
+    class Player {
+        private String name;
+        private int xp;
+
+        Player(String name, int xp) {
+            this.name = name;
+            this.xp = xp;
+        }
+
+        // Tulis method toString di sini
+    }
+  input: |-
+    2
+    Budi
+    120
+    Siti
+    95
+  answer: |-
+    Budi (120 XP)
+    [Budi (120 XP), Siti (95 XP)]
+  solution: |
+    import java.util.ArrayList;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            ArrayList<Player> players = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                String name = input.nextLine();
+                int xp = Integer.parseInt(input.nextLine());
+                players.add(new Player(name, xp));
+            }
+            System.out.println(players.get(0));
+            System.out.println(players);
+        }
+    }
+
+    class Player {
+        private String name;
+        private int xp;
+
+        Player(String name, int xp) {
+            this.name = name;
+            this.xp = xp;
+        }
+
+        @Override
+        public String toString() {
+            return name + " (" + xp + " XP)";
+        }
+    }
+  check:
+    input: |-
+      1
+      Rina
+      50
+    answer: |-
+      Rina (50 XP)
+      [Rina (50 XP)]
+  explanation: >-
+    println memakai toString() untuk menampilkan object, dan ArrayList juga memakai toString() milik setiap isinya. toString harus ditulis public, karena versi induknya juga public. Tanpa public, Java menolak menjalankan kodenya.
+  xp: 15
 
 - id: java-l9-q05
   type: multiple_choice
@@ -127,9 +545,67 @@
     - "Membuat object baru dari class induk"
   answer: "Meminta Java memeriksa bahwa method itu benar-benar mengganti method milik class induk"
   explanation: >-
-    Dengan @Override, salah ketik pada nama atau parameter method langsung menjadi error saat
-    compile, daripada diam-diam membuat method baru yang tidak pernah dipakai.
+    Dengan @Override, salah ketik pada nama atau parameter method langsung menjadi error saat compile, daripada diam-diam membuat method baru yang tidak pernah dipakai.
   xp: 5
+
+- id: java-l9-q15
+  type: write_code
+  prompt: Program ini membaca beberapa baris, dan sebagian bukan bilangan bulat. Jumlahkan hanya baris yang berupa bilangan bulat, lalu tampilkan totalnya dan banyaknya baris yang dilewati seperti di bawah.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    5
+    80
+    abc
+    95
+    7x
+    70
+  answer: |-
+    Total: 245
+    Dilewati: 2
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+
+            int total = 0;
+            int skipped = 0;
+            for (int i = 0; i < count; i++) {
+                String line = input.nextLine();
+                try {
+                    total += Integer.parseInt(line);
+                } catch (NumberFormatException e) {
+                    skipped++;
+                }
+            }
+            System.out.println("Total: " + total);
+            System.out.println("Dilewati: " + skipped);
+        }
+    }
+  check:
+    input: |-
+      3
+      10
+      sepuluh
+      5
+    answer: |-
+      Total: 15
+      Dilewati: 1
+  explanation: >-
+    Integer.parseInt("abc") menyebabkan NumberFormatException, jadi tulis di dalam try. Jika gagal, Java langsung melompat ke catch, jadi total tidak berubah untuk baris itu, dan skipped bertambah 1. Tanpa try, program berhenti di baris abc.
+  xp: 15
 
 - id: java-l9-q06
   type: predict_output
@@ -146,9 +622,52 @@
     Bukan angka
     Selesai
   explanation: >-
-    "12a" bukan angka, jadi parseInt melempar NumberFormatException. Java melompat ke catch
-    dan melewati println(n), lalu program lanjut menampilkan Selesai.
+    "12a" bukan angka, jadi parseInt melempar NumberFormatException. Java melompat ke catch dan melewati println(n), lalu program lanjut menampilkan Selesai.
   xp: 10
+
+- id: java-l9-q16
+  type: write_code
+  prompt: Program ini membaca total XP dan banyaknya hari belajar. Tampilkan rata-rata XP per hari sebagai bilangan bulat seperti di bawah. Jika banyaknya hari 0, tangani ArithmeticException dan tampilkan Belum ada hari belajar.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int total = input.nextInt();
+            int days = input.nextInt();
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    250
+    4
+  answer: "Rata-rata: 62 XP per hari"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int total = input.nextInt();
+            int days = input.nextInt();
+
+            try {
+                System.out.println("Rata-rata: " + total / days + " XP per hari");
+            } catch (ArithmeticException e) {
+                System.out.println("Belum ada hari belajar");
+            }
+        }
+    }
+  check:
+    input: |-
+      100
+      0
+    answer: "Belum ada hari belajar"
+  explanation: >-
+    total / days adalah pembagian int, jadi 250 / 4 = 62. Membagi int dengan 0 menyebabkan ArithmeticException, jadi tulis pembagiannya di dalam try. Pembagian double dengan 0 tidak menyebabkan exception, tetapi menghasilkan Infinity.
+  xp: 15
 
 - id: java-l9-q07
   type: predict_output
@@ -169,6 +688,52 @@
     scores[2] berada di luar array, jadi catch dijalankan. finally selalu dijalankan setelahnya.
   xp: 10
 
+- id: java-l9-q17
+  type: write_code
+  prompt: Array badges berisi lencana yang bisa didapat. Program ini membaca nomor lencana, dimulai dari 1. Tampilkan lencana itu seperti di bawah, atau tangani ArrayIndexOutOfBoundsException dan tampilkan Lencana tidak ada. Apa pun hasilnya, tampilkan Pencarian selesai di dalam finally.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String[] badges = {"Pemula", "Rajin", "Juara", "Master"};
+            int number = input.nextInt();
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: "2"
+  answer: |-
+    Lencana: Rajin
+    Pencarian selesai
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String[] badges = {"Pemula", "Rajin", "Juara", "Master"};
+            int number = input.nextInt();
+
+            try {
+                System.out.println("Lencana: " + badges[number - 1]);
+            } catch (ArrayIndexOutOfBoundsException e) {
+                System.out.println("Lencana tidak ada");
+            } finally {
+                System.out.println("Pencarian selesai");
+            }
+        }
+    }
+  check:
+    input: "7"
+    answer: |-
+      Lencana tidak ada
+      Pencarian selesai
+  explanation: >-
+    Nomornya dimulai dari 1, sedangkan indeks array dimulai dari 0, jadi lencana nomor 2 ada di badges[1]. badges[6] menyebabkan ArrayIndexOutOfBoundsException, karena array ini hanya punya indeks 0 sampai 3. Kode di dalam finally dijalankan baik exception terjadi maupun tidak.
+  xp: 15
+
 - id: java-l9-q08
   type: multiple_choice
   prompt: Kapan kode di dalam blok finally dijalankan?
@@ -179,9 +744,104 @@
     - "Tidak pernah, kecuali dipanggil secara manual"
   answer: "Selalu, baik terjadi exception maupun tidak"
   explanation: >-
-    finally dipakai untuk kode yang harus selalu dijalankan, misalnya menampilkan pesan
-    penutup atau menutup file, apa pun yang terjadi di dalam try.
+    finally dipakai untuk kode yang harus selalu dijalankan, misalnya menampilkan pesan penutup atau menutup file, apa pun yang terjadi di dalam try.
   xp: 5
+
+- id: java-l9-q18
+  type: write_code
+  prompt: Lengkapi class Player dengan method addXp(int amount) yang menambah XP. Jika amount tidak lebih dari 0, lempar IllegalArgumentException dengan pesan XP harus lebih dari 0.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            Player p = new Player(input.nextLine());
+            int count = input.nextInt();
+            for (int i = 0; i < count; i++) {
+                int amount = input.nextInt();
+                try {
+                    p.addXp(amount);
+                    System.out.println("XP sekarang " + p.getXp());
+                } catch (IllegalArgumentException e) {
+                    System.out.println("Gagal: " + e.getMessage());
+                }
+            }
+        }
+    }
+
+    class Player {
+        private String name;
+        private int xp;
+
+        Player(String name) {
+            this.name = name;
+        }
+
+        int getXp() {
+            return xp;
+        }
+
+        // Tulis method addXp di sini
+    }
+  input: |-
+    Rina
+    3
+    50 -10 20
+  answer: |-
+    XP sekarang 50
+    Gagal: XP harus lebih dari 0
+    XP sekarang 70
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            Player p = new Player(input.nextLine());
+            int count = input.nextInt();
+            for (int i = 0; i < count; i++) {
+                int amount = input.nextInt();
+                try {
+                    p.addXp(amount);
+                    System.out.println("XP sekarang " + p.getXp());
+                } catch (IllegalArgumentException e) {
+                    System.out.println("Gagal: " + e.getMessage());
+                }
+            }
+        }
+    }
+
+    class Player {
+        private String name;
+        private int xp;
+
+        Player(String name) {
+            this.name = name;
+        }
+
+        int getXp() {
+            return xp;
+        }
+
+        void addXp(int amount) {
+            if (amount <= 0) {
+                throw new IllegalArgumentException("XP harus lebih dari 0");
+            }
+            xp += amount;
+        }
+    }
+  check:
+    input: |-
+      Budi
+      2
+      0 5
+    answer: |-
+      Gagal: XP harus lebih dari 0
+      XP sekarang 5
+  explanation: >-
+    throw menghentikan method dan melempar exception ke kode yang memanggilnya, jadi xp += amount; tidak dijalankan. main menangkapnya dengan catch, dan e.getMessage() mengambil pesan yang kamu tulis. Tidak lebih dari 0 berarti amount <= 0, jadi 0 juga ditolak.
+  xp: 15
 
 - id: java-l9-q09
   type: fill_in
@@ -203,16 +863,78 @@
     }
   answer: "throw"
   explanation: >-
-    throw melempar exception, jadi method langsung berhenti dan catch di main menangkapnya.
-    Kode ini menampilkan XP harus positif.
+    throw melempar exception, jadi method langsung berhenti dan catch di main menangkapnya. Kode ini menampilkan XP harus positif.
   xp: 10
+
+- id: java-l9-q19
+  type: write_code
+  prompt: Baca jawaban pengguna baris demi baris sampai ia mengetik nomor level 1 sampai 10. Jika yang diketik bukan angka, tampilkan Masukkan angka, ya. Jika angkanya di luar 1 sampai 10, tampilkan Level harus 1 sampai 10. Setelah benar, tampilkan level yang dibuka seperti di bawah.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    abc
+    12
+    3
+  answer: |-
+    Masukkan angka, ya.
+    Level harus 1 sampai 10.
+    Membuka Level 3
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+
+            int level = 0;
+            while (true) {
+                String line = input.nextLine();
+                try {
+                    level = Integer.parseInt(line);
+                    if (level >= 1 && level <= 10) {
+                        break;
+                    }
+                    System.out.println("Level harus 1 sampai 10.");
+                } catch (NumberFormatException e) {
+                    System.out.println("Masukkan angka, ya.");
+                }
+            }
+            System.out.println("Membuka Level " + level);
+        }
+    }
+  check:
+    input: |-
+      0
+      sepuluh
+      10
+    answer: |-
+      Level harus 1 sampai 10.
+      Masukkan angka, ya.
+      Membuka Level 10
+  explanation: >-
+    Baca setiap jawaban sebagai teks dengan nextLine(), lalu ubah dengan Integer.parseInt di dalam try. Jika gagal, Java melompat ke catch. Jika berhasil tetapi angkanya di luar 1 sampai 10, break dilewati, jadi pesan Level harus 1 sampai 10 yang tampil. level dibuat di luar perulangan, agar masih bisa dipakai setelah break.
+  xp: 15
 
 - id: java-l9-q10
   type: case_study
   scenario: >-
-    Dimas membuat class Mentor yang mewarisi Player. Tetapi programnya tidak bisa
-    dijalankan, dan muncul error constructor Player in class Player cannot be applied to given types.
+    Dimas membuat class Mentor yang mewarisi Player. Tetapi programnya tidak bisa dijalankan, dan muncul error constructor Player in class Player cannot be applied to given types.
   code: |
+    public class Main {
+        public static void main(String[] args) {
+            Mentor m = new Mentor("Siti");
+            System.out.println(m.name);
+        }
+    }
+
     class Player {
         String name;
 
@@ -226,13 +948,6 @@
             this.name = name;
         }
     }
-
-    public class Main {
-        public static void main(String[] args) {
-            Mentor m = new Mentor("Siti");
-            System.out.println(m.name);
-        }
-    }
   prompt: Bagaimana cara memperbaikinya?
   options:
     - "Ganti isi constructor Mentor menjadi super(name);"
@@ -241,8 +956,92 @@
     - "Hapus kata extends Player"
   answer: "Ganti isi constructor Mentor menjadi super(name);"
   explanation: >-
-    Constructor anak selalu memanggil constructor induk lebih dulu. Karena Player hanya punya
-    constructor yang membutuhkan name, Mentor harus memanggil super(name). super() tanpa
-    argumen tidak ada di Player, mengganti baris this.name tidak menyelesaikan masalahnya, dan
-    tanpa extends, Mentor tidak lagi punya field name.
+    Constructor anak selalu memanggil constructor induk lebih dulu. Karena Player hanya punya constructor yang membutuhkan name, Mentor harus memanggil super(name). super() tanpa argumen tidak ada di Player, mengganti baris this.name tidak menyelesaikan masalahnya, dan tanpa extends, Mentor tidak lagi punya field name.
+  xp: 15
+
+- id: java-l9-q20
+  type: write_code
+  prompt: Lengkapi class Player dengan constructor Player(String name). Jika nama itu kurang dari 3 huruf, lempar IllegalArgumentException dengan pesan Nama minimal 3 huruf. Jika tidak, simpan namanya.
+  code: |
+    import java.util.ArrayList;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            ArrayList<Player> players = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                String name = input.nextLine();
+                try {
+                    players.add(new Player(name));
+                    System.out.println(name + " terdaftar");
+                } catch (IllegalArgumentException e) {
+                    System.out.println("Gagal: " + e.getMessage());
+                }
+            }
+            System.out.println("Jumlah pemain: " + players.size());
+        }
+    }
+
+    class Player {
+        private String name;
+
+        // Tulis constructor Player di sini
+    }
+  input: |-
+    4
+    Budi
+    Al
+    Siti
+    X
+  answer: |-
+    Budi terdaftar
+    Gagal: Nama minimal 3 huruf
+    Siti terdaftar
+    Gagal: Nama minimal 3 huruf
+    Jumlah pemain: 2
+  solution: |
+    import java.util.ArrayList;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = Integer.parseInt(input.nextLine());
+            ArrayList<Player> players = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                String name = input.nextLine();
+                try {
+                    players.add(new Player(name));
+                    System.out.println(name + " terdaftar");
+                } catch (IllegalArgumentException e) {
+                    System.out.println("Gagal: " + e.getMessage());
+                }
+            }
+            System.out.println("Jumlah pemain: " + players.size());
+        }
+    }
+
+    class Player {
+        private String name;
+
+        Player(String name) {
+            if (name.length() < 3) {
+                throw new IllegalArgumentException("Nama minimal 3 huruf");
+            }
+            this.name = name;
+        }
+    }
+  check:
+    input: |-
+      2
+      Eko
+      Yo
+    answer: |-
+      Eko terdaftar
+      Gagal: Nama minimal 3 huruf
+      Jumlah pemain: 1
+  explanation: >-
+    Constructor juga boleh melempar exception. Jika dilempar, object-nya tidak jadi dibuat, jadi players.add tidak dijalankan dan Al tidak masuk ke daftar. Kurang dari 3 huruf berarti name.length() < 3, jadi Eko dengan 3 huruf tetap boleh.
   xp: 15

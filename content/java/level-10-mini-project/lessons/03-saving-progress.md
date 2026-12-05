@@ -54,18 +54,14 @@ Output:
 
 Keduanya butuh `import java.nio.file.Files;` dan `import java.nio.file.Path;`, serta Java 11 atau yang lebih baru.
 
-- Isi file selalu teks, jadi `loadXp` mengubahnya dengan `Integer.parseInt`. `trim()` membuang
-  spasi atau baris baru yang mungkin ada di file.
+- Isi file selalu teks, jadi `loadXp` mengubahnya dengan `Integer.parseInt`. `trim()` membuang spasi atau baris baru yang mungkin ada di file.
 - File ini hanya menyimpan **satu angka total**, jadi isi lamanya memang harus diganti.
 
 ## `IOException` wajib ditangani
 
-Membaca dan menulis file bisa gagal, misalnya karena file-nya belum ada. Untuk method seperti
-`Files.readString`, Java **mewajibkan** kamu menangani `IOException` dengan `try` dan `catch`.
-Jika tidak, kodenya tidak bisa dijalankan.
+Membaca dan menulis file bisa gagal, misalnya karena file-nya belum ada. Untuk method seperti `Files.readString`, Java **mewajibkan** kamu menangani `IOException` dengan `try` dan `catch`. Jika tidak, kodenya tidak bisa dijalankan.
 
-Saat program pertama kali dijalankan, `progress.txt` belum ada, jadi `readString` melempar
-exception. `loadXp` menangkapnya dan mengembalikan 0.
+Saat program pertama kali dijalankan, `progress.txt` belum ada, jadi `readString` melempar exception. `loadXp` menangkapnya dan mengembalikan 0.
 
 ## Program lengkap
 
@@ -77,48 +73,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Scanner;
-
-class Question {
-    String text;
-    String answer;
-
-    Question(String text, String answer) {
-        this.text = text;
-        this.answer = answer;
-    }
-
-    boolean check(String userAnswer) {
-        return userAnswer.trim().equalsIgnoreCase(answer);
-    }
-}
-
-class Player {
-    private String name;
-    private int xp;
-
-    Player(String name, int xp) {
-        this.name = name;
-        this.xp = xp;
-    }
-
-    void addXp(int amount) {
-        if (amount > 0) {
-            xp += amount;
-        }
-    }
-
-    String getName() {
-        return name;
-    }
-
-    int getXp() {
-        return xp;
-    }
-
-    int getLevel() {
-        return xp / 100 + 1;
-    }
-}
 
 public class Main {
     static final String PROGRESS_FILE = "progress.txt";
@@ -185,6 +139,48 @@ public class Main {
         if (player.getLevel() > oldLevel) {
             System.out.println("Selamat, kamu naik level!");
         }
+    }
+}
+
+class Question {
+    String text;
+    String answer;
+
+    Question(String text, String answer) {
+        this.text = text;
+        this.answer = answer;
+    }
+
+    boolean check(String userAnswer) {
+        return userAnswer.trim().equalsIgnoreCase(answer);
+    }
+}
+
+class Player {
+    private String name;
+    private int xp;
+
+    Player(String name, int xp) {
+        this.name = name;
+        this.xp = xp;
+    }
+
+    void addXp(int amount) {
+        if (amount > 0) {
+            xp += amount;
+        }
+    }
+
+    String getName() {
+        return name;
+    }
+
+    int getXp() {
+        return xp;
+    }
+
+    int getLevel() {
+        return xp / 100 + 1;
     }
 }
 ```

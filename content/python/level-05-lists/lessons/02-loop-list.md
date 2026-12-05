@@ -24,8 +24,7 @@ Skor: 70
 
 ## `for` pada list
 
-`for score in scores` mengambil elemen list **satu per satu, sesuai urutannya**.
-Di setiap putaran, `score` berisi elemen berikutnya.
+`for score in scores` mengambil elemen list **satu per satu, sesuai urutannya**. Di setiap putaran, `score` berisi elemen berikutnya.
 
 ## Menjumlahkan dan menghitung rata-rata
 
@@ -67,8 +66,7 @@ Soal 2 skornya 90
 Soal 3 skornya 70
 ```
 
-`range(len(scores))` menghasilkan 0, 1, dan 2, yaitu semua indeks list ini.
-`i + 1` dipakai agar nomor soalnya dimulai dari 1.
+`range(len(scores))` menghasilkan 0, 1, dan 2, yaitu semua indeks list ini. `i + 1` dipakai agar nomor soalnya dimulai dari 1.
 
 | Pakai | Jika kamu butuh |
 |---|---|

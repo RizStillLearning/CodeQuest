@@ -26,8 +26,7 @@ Skor tertinggi: 95
 
 ## Mencari nilai terbesar
 
-Mulai dengan menganggap elemen pertama sebagai yang terbesar. Lalu bandingkan dengan
-setiap elemen. Jika ada yang lebih besar, ganti `highest` dengan elemen itu.
+Mulai dengan menganggap elemen pertama sebagai yang terbesar. Lalu bandingkan dengan setiap elemen. Jika ada yang lebih besar, ganti `highest` dengan elemen itu.
 
 | `score` | `score > highest`? | `highest` sekarang |
 |---|---|---|
@@ -36,8 +35,7 @@ setiap elemen. Jika ada yang lebih besar, ganti `highest` dengan elemen itu.
 | 70 | tidak | 95 |
 | 88 | tidak | 95 |
 
-Kenapa mulai dari `scores[0]`, bukan `0`? Jika semua nilainya negatif, misalnya
-`[-5, -2, -9]`, mulai dari `0` akan menghasilkan `0`, padahal `0` tidak ada di list.
+Kenapa mulai dari `scores[0]`, bukan `0`? Jika semua nilainya negatif, misalnya `[-5, -2, -9]`, mulai dari `0` akan menghasilkan `0`, padahal `0` tidak ada di list.
 
 Python juga punya fungsi bawaan `max()` dan `min()`: `max(scores)` langsung menghasilkan 95.
 

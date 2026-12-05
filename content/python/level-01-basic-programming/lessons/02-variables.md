@@ -23,8 +23,7 @@ Budi
 
 ## Apa itu variabel?
 
-**Variabel** adalah kotak berlabel yang menyimpan sebuah nilai. `name = "Budi"` artinya:
-buat kotak bernama `name`, lalu masukkan `"Budi"` ke dalamnya.
+**Variabel** adalah kotak berlabel yang menyimpan sebuah nilai. `name = "Budi"` artinya: buat kotak bernama `name`, lalu masukkan `"Budi"` ke dalamnya.
 
 Tanda `=` artinya **"simpan nilai ini"**, bukan "sama dengan".
 
@@ -54,9 +53,7 @@ print(xp)  # 60
 | `level2` | `2level` (tidak boleh diawali angka) |
 | `user_name` | `user-name` (tidak boleh ada tanda hubung) |
 
-Nama variabel **membedakan huruf besar dan kecil**: `Age` dan `age` adalah dua variabel
-yang berbeda. Gaya penulisan Python memakai huruf kecil yang disambung dengan `_`,
-seperti `total_xp`.
+Nama variabel **membedakan huruf besar dan kecil**: `Age` dan `age` adalah dua variabel yang berbeda. Gaya penulisan Python memakai huruf kecil yang disambung dengan `_`, seperti `total_xp`.
 
 ## Ingat
 

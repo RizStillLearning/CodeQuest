@@ -31,16 +31,14 @@ Program tetap berjalan
 
 ## Menangkap exception
 
-**Exception** adalah error yang terjadi saat program berjalan. Tanpa ditangani, program
-langsung berhenti. Dengan `try` dan `catch`, kamu bisa menangkapnya:
+**Exception** adalah error yang terjadi saat program berjalan. Tanpa ditangani, program langsung berhenti. Dengan `try` dan `catch`, kamu bisa menangkapnya:
 
 | Bagian | Fungsinya |
 |---|---|
 | `try { ... }` | Kode yang mungkin menyebabkan exception. |
 | `catch (NumberFormatException e) { ... }` | Dijalankan jika terjadi exception jenis itu di dalam `try`. |
 
-Saat exception terjadi, Java **langsung melompat** ke `catch`. Baris di dalam `try` setelah
-baris yang error tidak dijalankan.
+Saat exception terjadi, Java **langsung melompat** ke `catch`. Baris di dalam `try` setelah baris yang error tidak dijalankan.
 
 ## Exception yang sudah kamu temui
 

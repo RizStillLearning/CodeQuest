@@ -55,10 +55,8 @@ Output:
 | `load_xp` | membaca XP dari file. Jika file-nya belum ada, atau isinya bukan angka, hasilnya 0. |
 | `save_xp` | menulis XP ke file. |
 
-- Saat program pertama kali dijalankan, `progress.txt` belum ada, jadi `fopen` dengan mode `"r"`
-  menghasilkan `NULL`. Karena itu `load_xp` memeriksa `NULL` lebih dulu, lalu mengembalikan 0.
-- `save_xp` memakai mode `"w"`, bukan `"a"`. File ini hanya menyimpan **satu angka total**,
-  jadi isi lamanya memang harus diganti.
+- Saat program pertama kali dijalankan, `progress.txt` belum ada, jadi `fopen` dengan mode `"r"` menghasilkan `NULL`. Karena itu `load_xp` memeriksa `NULL` lebih dulu, lalu mengembalikan 0.
+- `save_xp` memakai mode `"w"`, bukan `"a"`. File ini hanya menyimpan **satu angka total**, jadi isi lamanya memang harus diganti.
 - `return;` di dalam fungsi `void` langsung menghentikan fungsinya.
 
 ## Program lengkap
