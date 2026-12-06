@@ -1,21 +1,20 @@
 /**
  * The code editor of "Tulis Kode" questions: CodeMirror over the form's textarea, which
- * keeps the code for the form and stays the editor when this script can't load. Tab
- * indents and Shift+Tab takes the indent off again; Escape, then Tab, still moves focus
- * on, so keyboard users can leave the editor. While typing it suggests words from
+ * keeps the code for the form and stays the editor when this script can't load. Tab and
+ * Shift+Tab move to the next and previous tab stop (indent.js); Escape, then Tab, still
+ * moves focus on, so keyboard users can leave the editor. While typing it suggests words from
  * code-words.js and names from the learner's own code, never whole blocks of code, so
  * learners still write the program themselves. Its reset button puts the question's
  * starter code back.
  */
 import { acceptCompletion, autocompletion, closeBrackets, closeBracketsKeymap } from '@codemirror/autocomplete';
-import { defaultKeymap, history, historyKeymap, indentLess, indentMore, isolateHistory } from '@codemirror/commands';
+import { defaultKeymap, history, historyKeymap, isolateHistory } from '@codemirror/commands';
 import { bracketMatching, ensureSyntaxTree, HighlightStyle, indentOnInput, indentUnit, syntaxHighlighting, syntaxTree } from '@codemirror/language';
-import { EditorState } from '@codemirror/state';
+import { EditorSelection, EditorState } from '@codemirror/state';
 import { EditorView, keymap, lineNumbers } from '@codemirror/view';
 import { tags } from '@lezer/highlight';
 import { CODE_WORDS } from './code-words';
-
-const INDENT = '    ';
+import { shiftIndent, spacesToNextStop, TAB_SIZE } from './indent';
 
 // Each page needs one language's parser, so each is loaded on its own.
 const LANGUAGES = {
@@ -177,12 +176,45 @@ function namesSource(words, label) {
     };
 }
 
-// Tab takes a suggestion when one is open, indents the selected lines, or adds an indent at the cursor.
+// Moves the indent of the selected lines, or the cursor's line, to the next or previous tab stop.
+function shiftLines(view, direction) {
+    const { doc } = view.state;
+    const { anchor, head, from, to } = view.state.selection.main;
+    // A selection that ends at the start of a line leaves that line alone.
+    const last = doc.lineAt(to > from && doc.lineAt(to).from === to ? to - 1 : to).number;
+    const changes = [];
+
+    for (let number = doc.lineAt(from).number; number <= last; number++) {
+        const line = doc.line(number);
+        const change = shiftIndent(line.text, direction);
+
+        changes.push({ from: line.from + change.from, to: line.from + change.to, insert: change.insert });
+    }
+
+    const changeSet = view.state.changes(changes);
+    // The start of a selection stays before an indent added there, so whole lines stay selected.
+    const moved = (position) => changeSet.mapPos(position, position === from ? -1 : 1);
+
+    view.dispatch({
+        changes: changeSet,
+        selection: EditorSelection.single(moved(anchor), moved(head)),
+        scrollIntoView: true,
+        userEvent: direction > 0 ? 'input.indent' : 'delete.dedent',
+    });
+
+    return true;
+}
+
+// Tab takes a suggestion when one is open, indents the selected lines, or adds spaces up to the next tab stop.
 function tab(view) {
     if (acceptCompletion(view)) return true;
-    if (view.state.selection.ranges.some((range) => !range.empty)) return indentMore(view);
 
-    view.dispatch(view.state.replaceSelection(INDENT), { scrollIntoView: true, userEvent: 'input' });
+    const { head, empty } = view.state.selection.main;
+
+    if (!empty) return shiftLines(view, 1);
+
+    const line = view.state.doc.lineAt(head);
+    view.dispatch(view.state.replaceSelection(spacesToNextStop(line.text.slice(0, head - line.from))), { scrollIntoView: true, userEvent: 'input' });
 
     return true;
 }
@@ -233,10 +265,10 @@ export async function initCodeEditor(textarea) {
                     filterStrict: true,
                     icons: false,
                 }),
-                keymap.of([{ key: 'Tab', run: tab, shift: indentLess }, ...closeBracketsKeymap, ...defaultKeymap, ...historyKeymap]),
+                keymap.of([{ key: 'Tab', run: tab, shift: (view) => shiftLines(view, -1) }, ...closeBracketsKeymap, ...defaultKeymap, ...historyKeymap]),
                 language,
-                indentUnit.of(INDENT),
-                EditorState.tabSize.of(4),
+                indentUnit.of(' '.repeat(TAB_SIZE)),
+                EditorState.tabSize.of(TAB_SIZE),
                 syntaxHighlighting(highlight),
                 theme,
                 EditorView.contentAttributes.of({
