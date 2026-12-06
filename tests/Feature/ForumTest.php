@@ -173,6 +173,18 @@ class ForumTest extends TestCase
             ->assertSee('name="body"', false);
     }
 
+    public function test_the_post_boxes_indent_code_with_tab(): void
+    {
+        $discussion = $this->discussion($this->siti);
+
+        foreach (['/diskusi/baru', route('forum.show', $discussion)] as $url) {
+            $this->actingAs($this->siti)->get($url)
+                ->assertSee('data-tab-indent', false)
+                ->assertSee('Tab maju ke kelipatan 4 spasi berikutnya, Shift+Tab mundur.')
+                ->assertSee('tekan Esc lalu Tab');
+        }
+    }
+
     public function test_a_learner_can_start_a_discussion(): void
     {
         $response = $this->actingAs($this->siti)->post('/diskusi', [

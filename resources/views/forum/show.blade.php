@@ -64,6 +64,8 @@
                         'type' => 'textarea',
                         'rows' => 5,
                         'maxlength' => 5000,
+                        'tabIndent' => true,
+                        'hint' => 'Tab maju ke kelipatan 4 spasi berikutnya, Shift+Tab mundur. Untuk keluar dari kotak ini dengan keyboard, tekan Esc lalu Tab.',
                     ])
 
                     <button type="submit" class="btn btn-primary" data-loading-text="Mengirim…">

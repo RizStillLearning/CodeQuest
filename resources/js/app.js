@@ -2,11 +2,13 @@ import './bootstrap';
 import * as bootstrap from 'bootstrap';
 import { focusFirstInvalidField, initConfirm, initPasswordReveal, initSubmitOnce } from './forms';
 import { initTryQuestion } from './home/try-question';
+import { initTabIndent } from './indent';
 
 initPasswordReveal();
 initConfirm();
 initSubmitOnce();
 focusFirstInvalidField();
+initTabIndent();
 
 // Answer feedback takes focus so screen readers read it before the "next" button.
 document.querySelector('[data-autofocus]')?.focus();

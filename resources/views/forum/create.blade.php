@@ -48,7 +48,8 @@
                         'type' => 'textarea',
                         'rows' => 10,
                         'maxlength' => 5000,
-                        'hint' => 'Tempel kodemu di sini kalau ada. Spasi dan baris baru tetap seperti yang kamu ketik.',
+                        'tabIndent' => true,
+                        'hint' => 'Tempel kodemu di sini kalau ada. Spasi dan baris baru tetap seperti yang kamu ketik. Tab maju ke kelipatan 4 spasi berikutnya, Shift+Tab mundur. Untuk keluar dari kotak ini dengan keyboard, tekan Esc lalu Tab.',
                     ])
 
                     <button type="submit" class="btn btn-primary" data-loading-text="Mengirim…">

@@ -14,6 +14,7 @@
         'minlength' => 8,              optional
         'maxlength' => 255,            optional
         'plainText' => true,           optional, turns off capitalization and spellcheck (emails)
+        'tabIndent' => true,           optional, Tab and Shift+Tab indent like the code editor (textareas for code)
     ])
 --}}
 <div class="cq-field">
@@ -23,6 +24,7 @@
             <textarea id="field-{{ $name }}" name="{{ $name }}" rows="{{ $rows ?? 6 }}" required
                       @class(['form-control', 'is-invalid' => $errors->has($name)])
                       @isset($maxlength) maxlength="{{ $maxlength }}" @endisset
+                      @if ($tabIndent ?? false) data-tab-indent @endif
                       @if (isset($hint) || $errors->has($name))
                           aria-describedby="{{ trim((isset($hint) ? "field-{$name}-hint " : '').($errors->has($name) ? "field-{$name}-error" : '')) }}"
                       @endif
