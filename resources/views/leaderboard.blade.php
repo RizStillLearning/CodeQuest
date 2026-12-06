@@ -12,7 +12,7 @@
                 <p>Kumpulkan XP dari pelajaran dan latihan soal untuk naik peringkat.</p>
             </div>
 
-            <nav class="cq-period-tabs" aria-label="Periode peringkat">
+            <nav class="cq-filter-tabs" aria-label="Periode peringkat">
                 <a href="{{ route('leaderboard') }}" @class(['is-active' => $weekly]) @if ($weekly) aria-current="true" @endif>Minggu ini</a>
                 <a href="{{ route('leaderboard', ['periode' => 'semua']) }}" @class(['is-active' => ! $weekly]) @if (! $weekly) aria-current="true" @endif>Sepanjang waktu</a>
             </nav>

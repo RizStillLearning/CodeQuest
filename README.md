@@ -16,8 +16,7 @@ It is built for university and school students, from complete beginners to fairl
 - **XP:** a lesson gives its XP the first time it's finished, and a practice question the first time it's answered correctly. Each is earned once, so retries can't farm XP. The total is always in the navbar.
 - **Progress page:** total XP and finished lessons, practice, and levels; each language's progress and XP; XP earned on each of the last 7 days; and practice with wrong answers to review.
 - **Leaderboard:** learners ranked by XP this week (a fresh start every Monday) or of all time. It shows the top 10, the learner's own position, and first names with a last-name initial.
-
-Not built yet: the forum. Its page shows "segera hadir".
+- **Forum:** learners ask about lessons and questions under a topic (Python, Java, C, or general) and reply to each other. The list shows the most recently active discussions first and can be filtered by topic. Posts are plain text that keeps line breaks and code indentation; authors can delete their own posts, and posting is rate-limited.
 
 ## Tech stack
 

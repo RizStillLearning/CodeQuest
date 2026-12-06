@@ -46,7 +46,7 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a @class(['nav-link', 'active' => request()->routeIs('forum')]) href="{{ route('forum') }}"
+                        <a @class(['nav-link', 'active' => request()->routeIs('forum', 'forum.*')]) href="{{ route('forum') }}"
                            @if (request()->routeIs('forum')) aria-current="page" @endif>
                             Diskusi
                         </a>

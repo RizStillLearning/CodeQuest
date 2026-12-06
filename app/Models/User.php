@@ -105,6 +105,22 @@ class User extends Authenticatable
     }
 
     /**
+     * @return HasMany<Discussion, $this>
+     */
+    public function discussions(): HasMany
+    {
+        return $this->hasMany(Discussion::class);
+    }
+
+    /**
+     * @return HasMany<Reply, $this>
+     */
+    public function replies(): HasMany
+    {
+        return $this->hasMany(Reply::class);
+    }
+
+    /**
      * Gives the XP for a lesson or question once: reviewing a lesson or
      * retrying a practice earns nothing more. Returns whether it's new XP.
      */

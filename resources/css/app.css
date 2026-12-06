@@ -392,6 +392,39 @@ small {
     background-image: none;
 }
 
+.form-select {
+    padding-top: .5rem;
+    padding-bottom: .5rem;
+    border: 2px solid var(--cq-ink);
+    background-color: var(--cq-lavender);
+    color: var(--cq-ink);
+    font-family: var(--cq-font-mono);
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+.form-select:focus {
+    border-color: var(--cq-ink);
+    background-color: var(--cq-cyan);
+    box-shadow: var(--cq-shadow-sm);
+}
+
+/* Like .form-control.is-invalid: coral, without Bootstrap's warning icon and red glow. */
+.form-select.is-invalid:not([multiple]):not([size]) {
+    --bs-form-select-bg-icon: none;
+    padding-right: 2.25rem;
+}
+
+.form-select.is-invalid,
+.form-select.is-invalid:focus {
+    border-color: var(--cq-ink);
+    background-color: var(--cq-coral);
+}
+
+.form-select.is-invalid:focus {
+    box-shadow: var(--cq-shadow-sm);
+}
+
 .form-control.is-valid,
 .form-control.is-valid:focus {
     border-color: var(--cq-ink);
@@ -939,7 +972,7 @@ small {
     margin-left: 1rem;
 }
 
-/* Centered message block: "segera hadir" pages and error pages. */
+/* Centered message block: empty lists and error pages. */
 .cq-message {
     max-width: 36rem;
     margin: 0 auto;
@@ -1890,7 +1923,7 @@ small {
     max-width: 46rem;
 }
 
-.cq-period-tabs {
+.cq-filter-tabs {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -1898,7 +1931,7 @@ small {
     margin-bottom: 2rem;
 }
 
-.cq-period-tabs a {
+.cq-filter-tabs a {
     padding: .625rem 1rem;
     border: 2px solid var(--cq-ink);
     background: var(--cq-lavender);
@@ -1910,11 +1943,11 @@ small {
     box-shadow: 0 6px 0 0 var(--cq-coral);
 }
 
-.cq-period-tabs a:hover {
+.cq-filter-tabs a:hover {
     background: var(--cq-peach);
 }
 
-.cq-period-tabs a.is-active {
+.cq-filter-tabs a.is-active {
     background: var(--cq-peach);
     box-shadow: 0 2px 0 0 var(--cq-coral);
     transform: translateY(4px);
@@ -2042,6 +2075,157 @@ small {
 .cq-path-page-head h1 {
     margin-bottom: .5rem;
     font-size: clamp(1.25rem, 2vw + .75rem, 2rem);
+}
+
+/* ==========================================================================
+   Forum
+   ========================================================================== */
+
+.cq-forum {
+    max-width: 46rem;
+}
+
+.cq-forum-ask {
+    margin-top: 1.75rem;
+}
+
+.cq-discussion-list,
+.cq-reply-list {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* The whole row opens the discussion: the title's .stretched-link covers it. */
+.cq-discussion-row {
+    position: relative;
+    padding: 1rem 1.25rem;
+    border: 2px solid var(--cq-ink);
+    background: var(--cq-lavender);
+    box-shadow: var(--cq-shadow-sm);
+}
+
+.cq-discussion-row:hover,
+.cq-discussion-row:focus-within {
+    background: var(--cq-peach);
+}
+
+.cq-discussion-row-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    margin-bottom: .75rem;
+}
+
+.cq-discussion-row h2 {
+    margin-bottom: .625rem;
+    font-size: .75rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.cq-discussion-row h2 a {
+    text-decoration: none;
+}
+
+.cq-reply-count {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    font-size: 1.25rem;
+}
+
+.cq-reply-count i {
+    font-size: 16px;
+}
+
+.cq-topic {
+    background: var(--lang-bg, var(--cq-peach));
+}
+
+.cq-post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.cq-post-meta .cq-avatar {
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: .625rem;
+}
+
+.cq-discussion .cq-topic {
+    margin-bottom: 1.25rem;
+}
+
+.cq-discussion h1 {
+    margin-bottom: 1rem;
+    font-size: clamp(.875rem, 1vw + .6rem, 1.125rem);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Learners' own text: plain, with their line breaks and the indentation of pasted code. */
+.cq-post-body {
+    margin-top: 1rem;
+    font-size: 1.5rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.cq-discussion .cq-post-body {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 2px dashed var(--cq-ink);
+}
+
+.cq-post-actions {
+    margin-top: 1.5rem;
+}
+
+.cq-replies {
+    margin-top: 3.5rem;
+}
+
+.cq-replies > h2 {
+    margin-bottom: 1.25rem;
+    font-size: .875rem;
+}
+
+.cq-reply {
+    padding: 1rem 1.25rem;
+    border: 2px solid var(--cq-ink);
+    background: var(--cq-lavender);
+    box-shadow: var(--cq-shadow-sm);
+}
+
+.cq-reply .cq-post-body {
+    margin-top: .75rem;
+}
+
+.cq-reply .cq-post-actions {
+    margin-top: 1rem;
+}
+
+.cq-reply-form {
+    margin-top: 2.5rem;
+}
+
+.cq-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+    font-size: 1.25rem;
 }
 
 /* ==========================================================================

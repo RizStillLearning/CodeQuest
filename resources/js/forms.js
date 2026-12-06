@@ -19,6 +19,16 @@ export function initPasswordReveal() {
     });
 }
 
+// Ask before a form that can't be undone, such as deleting a discussion
+// ([data-confirm] holds the question). Runs before initSubmitOnce's handler.
+export function initConfirm() {
+    document.querySelectorAll('form[data-confirm]').forEach((form) => {
+        form.addEventListener('submit', (event) => {
+            if (!window.confirm(form.dataset.confirm)) event.preventDefault();
+        });
+    });
+}
+
 // Disable the submit button while a form is sending, so a double tap
 // can't register the same account twice.
 export function initSubmitOnce() {
@@ -26,6 +36,9 @@ export function initSubmitOnce() {
 
     forms.forEach((form) => {
         form.addEventListener('submit', (event) => {
+            // Cancelled, e.g. by initConfirm: the form isn't sending.
+            if (event.defaultPrevented) return;
+
             if (form.dataset.submitting) {
                 event.preventDefault();
                 return;

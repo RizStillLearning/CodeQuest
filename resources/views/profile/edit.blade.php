@@ -52,7 +52,7 @@
 
                 <div class="cq-card">
                     <h2>Hapus akun</h2>
-                    <p>Semua progres dan XP-mu ikut terhapus, dan tidak bisa dikembalikan.</p>
+                    <p>Semua progres, XP, diskusi, dan balasanmu di forum ikut terhapus, dan tidak bisa dikembalikan.</p>
                     <form method="POST" action="{{ route('profile.destroy') }}" data-submit-once novalidate>
                         @csrf
                         @method('DELETE')
