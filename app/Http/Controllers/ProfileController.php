@@ -25,7 +25,8 @@ class ProfileController extends Controller
     }
 
     /**
-     * Deletes the account with all its progress (completions and answers cascade).
+     * Deletes the account with all its progress, XP, discussions, and replies
+     * (their rows cascade).
      */
     public function destroy(Request $request): RedirectResponse
     {

@@ -72,6 +72,9 @@ return [
         'current_password' => 'kata sandi saat ini',
         'password' => 'kata sandi',
         'password_confirmation' => 'konfirmasi kata sandi',
+        'topic' => 'topik',
+        'title' => 'judul',
+        'body' => 'isi',
     ],
 
 ];
