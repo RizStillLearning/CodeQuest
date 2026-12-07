@@ -247,7 +247,7 @@
 
 - id: python-l1-q18
   type: write_code
-  prompt: Sambung teks dengan kedua variabel ini memakai + agar outputnya seperti di bawah.
+  prompt: Sambung teks dengan kedua variabel ini agar outputnya seperti di bawah.
   code: |
     name = input()
     level = int(input())
