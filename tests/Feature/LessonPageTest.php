@@ -31,7 +31,7 @@ class LessonPageTest extends TestCase
 
     public function test_first_lesson_of_every_language_loads(): void
     {
-        foreach (['python' => 5, 'java' => 4, 'c' => 4] as $language => $lessons) {
+        foreach (['python' => 5, 'java' => 5, 'c' => 5] as $language => $lessons) {
             $this->get("/belajar/{$language}/1/pelajaran/1")
                 ->assertOk()
                 ->assertSee('Pengenalan Pemrograman')

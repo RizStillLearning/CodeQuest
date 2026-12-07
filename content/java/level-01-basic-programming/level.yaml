@@ -1,6 +1,6 @@
 id: java-l1
 title: Dasar Pemrograman
 order: 1
-description: Tulis program Java pertamamu, simpan nilai di variabel, kenali tipe data dasar di Java, dan baca input dari pengguna.
+description: Tulis program Java pertamamu, simpan nilai di variabel, kenali tipe data dasar di Java, baca input dari pengguna, dan susun teks dengan printf.
 unlock:
   min_score: 70  # sementara: % jawaban benar untuk membuka Level 2
