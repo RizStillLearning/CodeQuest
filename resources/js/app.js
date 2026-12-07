@@ -1,4 +1,3 @@
-import './bootstrap';
 import * as bootstrap from 'bootstrap';
 import { focusFirstInvalidField, initConfirm, initPasswordReveal, initSubmitOnce } from './forms';
 import { initTryQuestion } from './home/try-question';
