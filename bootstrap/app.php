@@ -13,6 +13,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        // Hosts like Railway end HTTPS at their proxy and forward plain HTTP. Trusting
+        // its X-Forwarded-* headers keeps generated links and asset URLs on https.
+        $middleware->trustProxies(at: '*');
+
         // Signed-in users who open /login or /register go straight to learning.
         $middleware->redirectUsersTo(fn () => route('learn'));
     })

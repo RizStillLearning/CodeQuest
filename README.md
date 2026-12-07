@@ -107,6 +107,36 @@ Vite can't find a package that isn't installed: after a change that adds one (su
    php artisan content:check-solutions
    ```
 
+## Deploying to Railway
+
+Railway builds the app with Railpack: it detects Laravel, installs the Composer and npm packages, runs `npm run build`, and serves `public/` with FrankenPHP. Each time the app starts, it runs the migrations and caches the config, routes, and views. CodeQuest has no queued jobs or scheduled tasks, so it needs only the app service and a MySQL database.
+
+1. Create a Railway project, add a **MySQL** database, and add a service that deploys this GitHub repository.
+2. In the service's **Settings**, generate a domain under **Networking**, and set the **Healthcheck Path** to `/up` so a deploy only goes live once the app answers.
+3. In the service's **Variables**, set these (the raw editor takes them as they are):
+
+   ```ini
+   APP_NAME=CodeQuest
+   APP_ENV=production
+   APP_DEBUG=false
+   APP_KEY=base64:...
+   APP_URL=https://your-domain.up.railway.app
+   APP_LOCALE=id
+   DB_CONNECTION=mysql
+   DB_URL=${{MySQL.MYSQL_URL}}
+   LOG_CHANNEL=stderr
+   PISTON_URL=https://your-piston-server/api/v2
+   ```
+
+   Generate `APP_KEY` locally with `php artisan key:generate --show`, and use the domain from step 2 in `APP_URL`. `DB_URL` takes the database's private address from the MySQL service. `LOG_CHANNEL=stderr` sends Laravel's logs to Railway's log view, because files written in the service are lost on every deploy.
+
+4. Deploy, open the domain, and register an account.
+
+Two parts need more than Railway:
+
+- **Piston** can't run on Railway, which doesn't allow `--privileged` containers. Run it on a server with Docker as described above, put it behind HTTPS with a proxy that asks for a bearer token, and set `PISTON_URL` and `PISTON_TOKEN`. Without it the rest of the site works, but "Tulis Kode" answers show an error.
+- **Email:** Railway blocks SMTP on its Free, Trial, and Hobby plans. Until a mailer is set up, `MAIL_MAILER` stays `log`, so password reset emails only show up in the logs. On the Pro plan, set the `MAIL_*` SMTP variables; on the other plans, use an email service with an HTTPS API instead.
+
 ## Commands
 
 | Command | What it does |

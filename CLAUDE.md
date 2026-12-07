@@ -14,6 +14,7 @@ Core flow: Register/Login → Choose language → Level → Lesson → Questions
 - Frontend: Blade, built with Vite
 - Database: MySQL with XAMPP 3.3.0
 - Tests: PHPUnit
+- Hosting: Railway (Railpack) with MySQL; Piston runs elsewhere because Railway has no privileged containers. Steps in README "Deploying to Railway".
 
 ## Commands
 - First-time setup: composer setup (installs dependencies, creates .env, generates the app key, runs migrations, builds assets)
@@ -35,7 +36,7 @@ Core flow: Register/Login → Choose language → Level → Lesson → Questions
 - `app/Progress/LearnerProgress.php`: the unlock rule. From a learner's completions in one language it says which lessons, practice sets, and levels are done and which are open; the path and level pages and the study controllers all use it.
 - `app/ViewModels/`: display data that needs real logic, built by controllers and passed to views, e.g. `LearningPath` (path nodes and the SVG line; `forLanguage()` has a node per level for the path page, `forLevel()` has one level's lessons and practice for the level page, `preview()` is level 1 for the homepage)
 - `app/Providers/AppServiceProvider.php`: binds `{language}` (key) and `{level}` (order number) in URLs to the content's `Language` and `Level`; unknown ones are a 404. It also sets the forum's `forum-posts` rate limit, which sends the form back with what the learner wrote instead of an error page
-- `bootstrap/app.php`: middleware and exception setup, e.g. an expired form (419) goes back to the form with a message
+- `bootstrap/app.php`: middleware and exception setup, e.g. it trusts the hosting proxy's forwarded headers so links stay on https on Railway, and an expired form (419) goes back to the form with a message
 - `config/codequest.php`: enabled languages (display order, name, tagline, example file name, Piston language name), the homepage demo question, and the learners' timezone (where a day starts for the XP-per-day chart; stored times stay UTC)
 - `content/`: lessons and questions as data files, organized by language and level
 - `docs/`: research, design notes, and decisions

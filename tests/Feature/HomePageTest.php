@@ -75,6 +75,14 @@ class HomePageTest extends TestCase
             ->assertSee('Daftar sekarang');
     }
 
+    public function test_links_stay_on_https_behind_the_hosting_proxy(): void
+    {
+        $this->get('/', ['X-Forwarded-Proto' => 'https', 'X-Forwarded-Host' => 'codequest.up.railway.app', 'X-Forwarded-Port' => '443'])
+            ->assertOk()
+            ->assertSee('href="https://codequest.up.railway.app/login"', false)
+            ->assertDontSee('http://codequest.up.railway.app', false);
+    }
+
     public function test_signed_in_users_go_to_learn_instead_of_the_landing_page(): void
     {
         $this->actingAs(User::factory()->make())
