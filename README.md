@@ -126,16 +126,82 @@ Railway builds the app with Railpack: it detects Laravel, installs the Composer 
    DB_URL=${{MySQL.MYSQL_URL}}
    LOG_CHANNEL=stderr
    PISTON_URL=https://your-piston-server/api/v2
+   PISTON_TOKEN=...
    ```
 
-   Generate `APP_KEY` locally with `php artisan key:generate --show`, and use the domain from step 2 in `APP_URL`. `DB_URL` takes the database's private address from the MySQL service. `LOG_CHANNEL=stderr` sends Laravel's logs to Railway's log view, because files written in the service are lost on every deploy.
+   Generate `APP_KEY` locally with `php artisan key:generate --show`, and use the domain from step 2 in `APP_URL`. `DB_URL` takes the database's private address from the MySQL service. `LOG_CHANNEL=stderr` sends Laravel's logs to Railway's log view, because files written in the service are lost on every deploy. `PISTON_URL` and `PISTON_TOKEN` come from the Piston server ([see below](#running-piston-on-a-vps)).
 
 4. Deploy, open the domain, and register an account.
 
 Two parts need more than Railway:
 
-- **Piston** can't run on Railway, which doesn't allow `--privileged` containers. Run it on a server with Docker as described above, put it behind HTTPS with a proxy that asks for a bearer token, and set `PISTON_URL` and `PISTON_TOKEN`. Without it the rest of the site works, but "Tulis Kode" answers show an error.
+- **Piston** can't run on Railway, which doesn't allow `--privileged` containers, so it runs on a server of its own ([see below](#running-piston-on-a-vps)). Without it the rest of the site works, but "Tulis Kode" answers show an error.
 - **Email:** Railway blocks SMTP on its Free, Trial, and Hobby plans. Until a mailer is set up, `MAIL_MAILER` stays `log`, so password reset emails only show up in the logs. On the Pro plan, set the `MAIL_*` SMTP variables; on the other plans, use an email service with an HTTPS API instead.
+
+### Running Piston on a VPS
+
+Piston needs a server where Docker may run `--privileged` containers, such as an Ubuntu VPS (22.04 or newer, x86-64). 2 GB of memory and 2 cores are enough; Java is the heaviest language to run. Caddy sits in front of Piston: it adds HTTPS and turns away requests without the token, because Piston has no login of its own.
+
+1. Let SSH, HTTP, and HTTPS through the firewall, and open the same ports in the VPS provider's firewall if it has one:
+
+   ```bash
+   sudo ufw allow OpenSSH
+   sudo ufw allow 80,443/tcp
+   sudo ufw enable
+   ```
+
+2. Install Docker and start Piston:
+
+   ```bash
+   sudo apt install -y docker.io
+   sudo docker run --privileged -dit -p 127.0.0.1:2000:2000 -v piston-data:/piston \
+     -e PISTON_MAX_CONCURRENT_JOBS=2 \
+     -e PISTON_RUN_MEMORY_LIMIT=268435456 \
+     -e PISTON_COMPILE_MEMORY_LIMIT=268435456 \
+     -e PISTON_LIMIT_OVERRIDES='{"java":{"run_cpu_time":10000}}' \
+     --name piston_api --restart unless-stopped ghcr.io/engineer-man/piston
+   ```
+
+   - `127.0.0.1:2000` keeps Piston reachable only from the server itself, so everything from outside goes through Caddy.
+   - `PISTON_MAX_CONCURRENT_JOBS` is the number of cores (`nproc`). Runs beyond it wait in Piston's queue.
+   - The memory limits give each program 256 MB, so one runaway program can't use up the server's memory.
+   - Java gets 10 seconds of CPU time instead of Piston's default 3. Piston compiles a Java file when it runs it, and the JVM works on several threads at once, so a Java run uses more CPU time than clock time: on a 2-core VPS the slowest solutions came close to 3 seconds of CPU time in under 2 seconds. The app's 3-second limit on clock time still stops a program that never ends.
+   - `--restart unless-stopped` starts Piston again after a reboot.
+
+   Then install the languages on the server as in step 2 of [Running learners' code](#running-learners-code-piston).
+
+3. Make a token with `openssl rand -hex 32`, [install Caddy](https://caddyserver.com/docs/install), and write `/etc/caddy/Caddyfile`. A server without a domain name can use sslip.io: `203-0-113-10.sslip.io`, the server's IP with dashes, points to `203.0.113.10`, and Caddy gets a certificate for it as for any domain.
+
+   ```
+   203-0-113-10.sslip.io {
+       @authorized header Authorization "Bearer <token>"
+       handle @authorized {
+           reverse_proxy 127.0.0.1:2000
+       }
+       respond 401
+   }
+   ```
+
+   The file holds the token, so only root and Caddy should read it:
+
+   ```bash
+   sudo chown root:caddy /etc/caddy/Caddyfile
+   sudo chmod 640 /etc/caddy/Caddyfile
+   sudo systemctl reload caddy
+   ```
+
+   `sudo journalctl -u caddy` shows "certificate obtained successfully" once HTTPS works.
+
+4. Check it from your own computer (in Windows PowerShell, type `curl.exe`). With the token, Piston lists its languages; without it, Caddy answers 401:
+
+   ```bash
+   curl -H "Authorization: Bearer <token>" https://203-0-113-10.sslip.io/api/v2/runtimes
+   curl -i https://203-0-113-10.sslip.io/api/v2/runtimes
+   ```
+
+   Then set `PISTON_URL=https://203-0-113-10.sslip.io/api/v2` and `PISTON_TOKEN` in your shell and run `php artisan content:check-solutions`, which runs every "Tulis Kode" solution on the server.
+
+5. Set the same `PISTON_URL` and `PISTON_TOKEN` in the Railway service's **Variables**.
 
 ## Commands
 
