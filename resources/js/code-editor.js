@@ -32,19 +32,19 @@ const theme = EditorView.theme({
     '&': {
         backgroundColor: 'var(--cq-ink)',
         color: 'var(--cq-lavender)',
-        fontSize: '1.5rem',
+        fontSize: '1.125rem',
     },
     '&.cm-focused': {
         outline: '3px dashed var(--cq-cyan)',
         outlineOffset: '-6px',
     },
     '.cm-scroller': {
-        fontFamily: 'inherit',
-        lineHeight: '1.2',
+        fontFamily: 'var(--cq-font-code)',
+        lineHeight: '1.4',
     },
     '.cm-content': {
         // As tall as the textarea's rows, so short starter code still leaves room to write.
-        minHeight: 'calc(var(--cq-editor-rows) * 1.2em + 2rem)',
+        minHeight: 'calc(var(--cq-editor-rows) * 1.4em + 2rem)',
         padding: '1rem 0',
         caretColor: 'var(--cq-mint)',
     },
@@ -76,8 +76,8 @@ const theme = EditorView.theme({
     },
     '.cm-tooltip.cm-tooltip-autocomplete > ul': {
         maxHeight: '13.5rem',
-        fontFamily: 'var(--cq-font-mono)',
-        fontSize: '1.375rem',
+        fontFamily: 'var(--cq-font-code)',
+        fontSize: '1rem',
     },
     '.cm-tooltip.cm-tooltip-autocomplete > ul > li': {
         padding: '.125rem .75rem .125rem .5rem',

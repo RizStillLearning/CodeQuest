@@ -4,11 +4,11 @@ A nostalgic 80s terminal UI utilizing pastel tones, pixel-art fonts, and sharp b
 
 # Style
 
-The style is defined by a 'soft-brutalist' approach. Typography uses VT323 for body/mono text and Press Start 2P for headings. Colors are pastel but high-contrast: Lavender (#e8d5f2) background, Peachy-Pink (#ffd89b) accents, Mint (#a8e6cf) highlights, and Deep Purple (#4a3b52) for text and borders. Animations include CRT flicker and scanline overlays to simulate an old computer monitor.
+The style is defined by a 'soft-brutalist' approach. Typography uses VT323 for body text, Press Start 2P for headings, and Consolas for code. Colors are pastel but high-contrast: Lavender (#e8d5f2) background, Peachy-Pink (#ffd89b) accents, Mint (#a8e6cf) highlights, and Deep Purple (#4a3b52) for text and borders. Animations include CRT flicker and scanline overlays to simulate an old computer monitor.
 
 ## Spec
 
-Create a design with a soft lavender (#e8d5f2) background and a persistent scanline overlay (linear-gradient(rgba(232, 213, 242, 0) 50%, rgba(170, 230, 207, 0.2) 50%) at 4px intervals). Use two primary fonts: 'Press Start 2P' for small labels and main titles, and 'VT323' for all other text. All UI elements must have a border-radius of 0px. Borders should be 2px or 4px thick in #4a3b52. Implement a 3D effect using stacked shadows: a dark layer (#4a3b52) at 4px and a secondary warm coral layer (#ffb8a1) at 8px. Use 'pixelarticons' for all iconography. Text should be dark purple (#4a3b52). Interactive elements should have a click-down animation that translates Y by 4px and reduces shadow depth.
+Create a design with a soft lavender (#e8d5f2) background and a persistent scanline overlay (linear-gradient(rgba(232, 213, 242, 0) 50%, rgba(170, 230, 207, 0.2) 50%) at 4px intervals). Use two primary fonts: 'Press Start 2P' for small labels and main titles, and 'VT323' for all other text except code. Code (code blocks, inline code, the code editor, and program input and output) uses VS Code's font stack: Consolas, Menlo, Monaco, 'Droid Sans Mono', 'Courier New', monospace. Consolas looks larger than VT323 at the same size, so code blocks use 18px with a 1.4 line height, and inline code is 0.75em of the text around it. All UI elements must have a border-radius of 0px. Borders should be 2px or 4px thick in #4a3b52. Implement a 3D effect using stacked shadows: a dark layer (#4a3b52) at 4px and a secondary warm coral layer (#ffb8a1) at 8px. Use 'pixelarticons' for all iconography. Text should be dark purple (#4a3b52). Interactive elements should have a click-down animation that translates Y by 4px and reduces shadow depth.
 
 # Layout & Structure
 

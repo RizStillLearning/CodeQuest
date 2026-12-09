@@ -24,6 +24,9 @@
 
     --cq-font-pixel: 'Press Start 2P', monospace;
     --cq-font-mono: 'VT323', monospace;
+    /* Code looks the way it does in VS Code: Consolas on Windows, and the system's own code
+       font elsewhere. These come with the system, so there's nothing to download. */
+    --cq-font-code: Consolas, Menlo, Monaco, 'Droid Sans Mono', 'Courier New', monospace;
 
     --cq-shadow: 4px 4px 0 0 var(--cq-ink), 8px 8px 0 0 var(--cq-coral);
     --cq-shadow-sm: 4px 4px 0 0 var(--cq-ink);
@@ -43,7 +46,7 @@
     --bs-link-hover-color-rgb: 74, 59, 82;
     --bs-border-color: var(--cq-ink);
     --bs-border-width: 2px;
-    --bs-font-monospace: var(--cq-font-mono);
+    --bs-font-monospace: var(--cq-font-code);
     --bs-code-color: var(--cq-ink);
     --bs-form-valid-color: var(--cq-ink);
     --bs-form-valid-border-color: var(--cq-ink);
@@ -99,19 +102,25 @@ a {
     outline-offset: 3px;
 }
 
+/* Consolas looks far larger than VT323 at the same size, so code inside text is scaled
+   down to stand as tall as the letters around it. */
 code,
 pre,
 kbd,
 samp {
-    font-family: var(--cq-font-mono);
-    font-size: 1em;
+    font-family: var(--cq-font-code);
+    font-size: .75em;
     font-variant-ligatures: none;
 }
 
-/* VT323 looks far smaller than Press Start 2P at the same size, so code in a
-   heading is scaled up to stand as tall as the heading's letters. */
+pre code {
+    font-size: inherit;
+}
+
+/* Press Start 2P fills more of its height than Consolas, so code in a heading is
+   scaled up instead. */
 :is(h1, h2, h3, h4, h5, h6) code {
-    font-size: 1.7em;
+    font-size: 1.3em;
     line-height: 1;
 }
 
@@ -1377,8 +1386,8 @@ small {
     margin: 0;
     padding: 1rem 1.25rem 1rem .5rem;
     color: var(--cq-lavender);
-    font-size: 1.5rem;
-    line-height: 1.2;
+    font-size: 1.125rem;
+    line-height: 1.4;
     counter-reset: line;
 }
 
@@ -1393,7 +1402,7 @@ small {
 
 .cq-code-line {
     display: block;
-    min-height: 1.2em;
+    min-height: 1.4em;
     white-space: pre;
 }
 
@@ -1431,7 +1440,7 @@ small {
     padding: 0;
     background: none;
     color: inherit;
-    font-size: 1.5rem;
+    font-size: 1.125rem;
     white-space: pre-wrap;
 }
 
@@ -1449,9 +1458,9 @@ small {
     border-radius: 0;
     background: var(--cq-ink);
     color: var(--cq-lavender);
-    font-family: inherit;
-    font-size: 1.5rem;
-    line-height: 1.2;
+    font-family: var(--cq-font-code);
+    font-size: 1.125rem;
+    line-height: 1.4;
     tab-size: 4;
     white-space: pre;
     overflow-x: auto;
@@ -1515,7 +1524,7 @@ small {
     border: 2px solid var(--cq-ink);
     background: var(--cq-ink);
     color: var(--cq-coral);
-    font-size: 1.25rem;
+    font-size: 1rem;
     white-space: pre-wrap;
 }
 
@@ -2554,8 +2563,8 @@ a.cq-path-link:hover .cq-path-title {
     border: 4px solid var(--cq-ink);
     background: var(--cq-ink);
     color: var(--cq-lavender);
-    font-size: 1.5rem;
-    line-height: 1.2;
+    font-size: 1.125rem;
+    line-height: 1.4;
     box-shadow: 4px 4px 0 0 var(--cq-coral);
 }
 
@@ -2677,7 +2686,7 @@ label.cq-choice:hover {
     padding: .75rem 1rem;
     border: 2px solid var(--cq-ink);
     background: var(--cq-lavender);
-    font-size: 1.5rem;
+    font-size: 1.125rem;
     white-space: pre-wrap;
 }
 
