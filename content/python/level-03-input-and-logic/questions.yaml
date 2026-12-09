@@ -31,7 +31,7 @@
     15
     35
   explanation: >-
-    Baris pertama, 3, dibaca sebelum perulangan, jadi perulangannya berjalan 3 kali. Di setiap putaran, input() membaca baris berikutnya dan menambahkannya ke total. print ada di dalam perulangan, jadi total ditampilkan di setiap putaran: 10, lalu 10 + 5 = 15, lalu 15 + 20 = 35.
+    Baris pertama, 3, dibaca sebelum loop, jadi loop-nya berjalan 3 kali. Di setiap putaran, input() membaca baris berikutnya dan menambahkannya ke total. print ada di dalam loop, jadi total ditampilkan di setiap putaran: 10, lalu 10 + 5 = 15, lalu 15 + 20 = 35.
   xp: 10
 
 - id: python-l3-q02
@@ -48,7 +48,7 @@
 
 - id: python-l3-q12
   type: multiple_choice
-  prompt: Kode ini menjumlahkan skor sampai pengguna mengetik -1. Apa yang terjadi jika baris terakhir di dalam perulangan dihapus, lalu pengguna mengetik 80?
+  prompt: Kode ini menjumlahkan skor sampai pengguna mengetik -1. Apa yang terjadi jika baris terakhir di dalam loop dihapus, lalu pengguna mengetik 80?
   code: |
     total = 0
     score = int(input())
@@ -57,13 +57,13 @@
         score = int(input())
     print(total)
   options:
-    - "Perulangannya tidak pernah berhenti"
-    - "Perulangannya berjalan satu kali, lalu menampilkan 80"
+    - "Loop-nya tidak pernah berhenti"
+    - "Loop-nya berjalan satu kali, lalu menampilkan 80"
     - "Program tetap membaca skor berikutnya di setiap putaran"
     - "Program langsung menampilkan 0"
-  answer: "Perulangannya tidak pernah berhenti"
+  answer: "Loop-nya tidak pernah berhenti"
   explanation: >-
-    Tanpa baris itu, tidak ada input() di dalam perulangan, jadi score tetap 80 selamanya. Kondisi score != -1 selalu True, dan perulangannya tidak pernah berhenti. Baris input() di akhir perulangan itulah yang membaca skor berikutnya.
+    Tanpa baris itu, tidak ada input() di dalam loop, jadi score tetap 80 selamanya. Kondisi score != -1 selalu True, dan loop-nya tidak pernah berhenti. Baris input() di akhir loop itulah yang membaca skor berikutnya.
   xp: 5
 
 - id: python-l3-q03
@@ -80,7 +80,7 @@
 
 - id: python-l3-q13
   type: fill_in
-  prompt: Program ini membaca banyaknya skor, lalu skor-skornya. Lengkapi kode agar perulangan membaca skor sebanyak itu.
+  prompt: Program ini membaca banyaknya skor, lalu skor-skornya. Lengkapi kode agar loop membaca skor sebanyak itu.
   code: |
     count = int(input())
     total = 0
@@ -89,7 +89,7 @@
     print(total)
   answer: "count"
   explanation: >-
-    range(count) membuat perulangan berjalan sebanyak angka yang dibaca di baris pertama. Jika pengguna mengetik 3, perulangannya membaca 3 skor. Angka tetap seperti range(3) hanya benar jika banyaknya skor selalu 3.
+    range(count) membuat loop berjalan sebanyak angka yang dibaca di baris pertama. Jika pengguna mengetik 3, loop-nya membaca 3 skor. Angka tetap seperti range(3) hanya benar jika banyaknya skor selalu 3.
   xp: 10
 
 - id: python-l3-q04
@@ -124,17 +124,17 @@
   prompt: Apa penyebabnya?
   options:
     - "-1 ikut dijumlahkan, karena skor ditambahkan sebelum kondisi while diperiksa"
-    - "Perulangannya berhenti sebelum membaca 90"
+    - "Loop-nya berhenti sebelum membaca 90"
     - "score seharusnya diberi nilai awal -1"
     - "Seharusnya memakai for, bukan while"
   answer: "-1 ikut dijumlahkan, karena skor ditambahkan sebelum kondisi while diperiksa"
   explanation: >-
-    Di putaran terakhir, input() membaca -1, lalu total += score langsung menambahkannya, sehingga 245 + (-1) = 244. Kondisi while baru diperiksa setelah itu. Perbaiki dengan membaca skor pertama sebelum perulangan dan skor berikutnya di akhir perulangan, agar -1 diperiksa dulu sebelum dijumlahkan. Nilai awal -1 justru membuat perulangannya tidak berjalan sama sekali, dan for butuh banyaknya skor, yang di sini tidak diketahui.
+    Di putaran terakhir, input() membaca -1, lalu total += score langsung menambahkannya, sehingga 245 + (-1) = 244. Kondisi while baru diperiksa setelah itu. Perbaiki dengan membaca skor pertama sebelum loop dan skor berikutnya di akhir loop, agar -1 diperiksa dulu sebelum dijumlahkan. Nilai awal -1 justru membuat loop-nya tidak berjalan sama sekali, dan for butuh banyaknya skor, yang di sini tidak diketahui.
   xp: 15
 
 - id: python-l3-q05
   type: multiple_choice
-  prompt: Berapa kali print di dalam perulangan ini dijalankan?
+  prompt: Berapa kali print di dalam loop ini dijalankan?
   code: |
     for i in range(2):
         for j in range(3):
@@ -146,7 +146,7 @@
     - "6 kali"
   answer: "6 kali"
   explanation: >-
-    Perulangan luar berjalan 2 kali. Di setiap putarannya, perulangan dalam berjalan 3 kali. Jadi totalnya 2 × 3 = 6 kali.
+    Loop luar berjalan 2 kali. Di setiap putarannya, loop dalam berjalan 3 kali. Jadi totalnya 2 × 3 = 6 kali.
   xp: 5
 
 - id: python-l3-q15
@@ -167,7 +167,7 @@
     PIN salah
     Masuk!
   explanation: >-
-    1111 bukan 1234, jadi perulangannya menampilkan PIN salah lalu membaca PIN berikutnya, 4321. PIN itu juga salah, jadi PIN salah tampil sekali lagi. PIN ketiga, 1234, membuat kondisi while bernilai False, jadi perulangannya berhenti dan Masuk! ditampilkan.
+    1111 bukan 1234, jadi loop-nya menampilkan PIN salah lalu membaca PIN berikutnya, 4321. PIN itu juga salah, jadi PIN salah tampil sekali lagi. PIN ketiga, 1234, membuat kondisi while bernilai False, jadi loop-nya berhenti dan Masuk! ditampilkan.
   xp: 10
 
 - id: python-l3-q06
@@ -182,7 +182,7 @@
     1
     2
   explanation: >-
-    Saat i menjadi 3, break menghentikan perulangan sebelum print dijalankan. Jadi yang ditampilkan hanya 1 dan 2.
+    Saat i menjadi 3, break menghentikan loop sebelum print dijalankan. Jadi yang ditampilkan hanya 1 dan 2.
   xp: 10
 
 - id: python-l3-q16
@@ -214,7 +214,7 @@
       9
     answer: "120"
   explanation: >-
-    Banyaknya misi menentukan berapa kali perulangan berjalan, jadi pakai range(count). Di setiap putaran, baca XP satu misi lalu tambahkan ke total. Tampilkan total setelah perulangannya selesai, bukan di dalamnya, agar yang tampil hanya hasil akhirnya.
+    Banyaknya misi menentukan berapa kali loop berjalan, jadi pakai range(count). Di setiap putaran, baca XP satu misi lalu tambahkan ke total. Tampilkan total setelah loop-nya selesai, bukan di dalamnya, agar yang tampil hanya hasil akhirnya.
   xp: 15
 
 - id: python-l3-q07
@@ -272,13 +272,13 @@
   type: multiple_choice
   prompt: Apa perbedaan break dan continue?
   options:
-    - "break menghentikan perulangan, continue melompati sisa putaran ini"
-    - "break melompati sisa putaran ini, continue menghentikan perulangan"
+    - "break menghentikan loop, continue melompati sisa putaran ini"
+    - "break melompati sisa putaran ini, continue menghentikan loop"
     - "Keduanya menghentikan seluruh program"
     - "Keduanya hanya bisa dipakai di dalam while"
-  answer: "break menghentikan perulangan, continue melompati sisa putaran ini"
+  answer: "break menghentikan loop, continue melompati sisa putaran ini"
   explanation: >-
-    break keluar dari perulangan sepenuhnya. continue hanya melewati sisa putaran saat ini, lalu perulangan lanjut ke putaran berikutnya. Keduanya bisa dipakai di for dan while.
+    break keluar dari loop sepenuhnya. continue hanya melewati sisa putaran saat ini, lalu loop lanjut ke putaran berikutnya. Keduanya bisa dipakai di for dan while.
   xp: 5
 
 - id: python-l3-q18
@@ -313,7 +313,7 @@
       2
       15
   explanation: >-
-    -1 adalah nilai penanda, jadi perulangannya berjalan selama coins bukan -1. Di setiap putaran, tambahkan 1 ke days dan coins ke total, lalu baca koin hari berikutnya di akhir perulangan. Hari dengan 0 koin tetap dihitung, jadi ada 3 hari, bukan 2.
+    -1 adalah nilai penanda, jadi loop-nya berjalan selama coins bukan -1. Di setiap putaran, tambahkan 1 ke days dan coins ke total, lalu baca koin hari berikutnya di akhir loop. Hari dengan 0 koin tetap dihitung, jadi ada 3 hari, bukan 2.
   xp: 15
 
 - id: python-l3-q09
@@ -327,7 +327,7 @@
             ____
   answer: "break"
   explanation: >-
-    while True berulang terus. break menghentikan perulangan setelah jawabannya benar.
+    while True berulang terus. break menghentikan loop setelah jawabannya benar.
   xp: 10
 
 - id: python-l3-q19
@@ -357,7 +357,7 @@
       Pilih 1 sampai 5
       Level dipilih: 5
   explanation: >-
-    Pilihan di luar 1 sampai 5 berarti level < 1 atau level > 5, jadi gabungkan keduanya dengan or. Selama kondisinya True, tampilkan pesannya lalu baca pilihan baru di akhir perulangan. Jika pilihan pertama sudah benar, pesannya tidak tampil sama sekali.
+    Pilihan di luar 1 sampai 5 berarti level < 1 atau level > 5, jadi gabungkan keduanya dengan or. Selama kondisinya True, tampilkan pesannya lalu baca pilihan baru di akhir loop. Jika pilihan pertama sudah benar, pesannya tidak tampil sama sekali.
   xp: 15
 
 - id: python-l3-q10

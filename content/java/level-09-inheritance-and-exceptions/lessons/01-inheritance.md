@@ -61,20 +61,20 @@ Seorang mentor juga seorang pemain: punya nama, punya XP, dan bisa menambah XP. 
 
 | Istilah | Di contoh |
 |---|---|
-| class **induk** (superclass) | `Player` |
-| class **anak** (subclass) | `Mentor` |
+| **superclass** (class induk) | `Player` |
+| **subclass** (class anak) | `Mentor` |
 
 `Mentor` otomatis punya semua field dan method milik `Player` (`name`, `xp`, dan `addXp`), ditambah miliknya sendiri (`helped` dan `help`). Itulah kenapa `siti.addXp(5)` bisa dipanggil, walaupun `addXp` tidak ditulis di dalam `Mentor`.
 
-## `super(...)`: memanggil constructor induk
+## `super(...)`: memanggil constructor superclass
 
 `super(name);` menjalankan constructor milik `Player`, sehingga `name` milik mentor ikut terisi.
 
-- `super(...)` harus menjadi **baris pertama** di dalam constructor anak.
-- Jika constructor induk membutuhkan parameter, seperti `Player(String name)`, constructor anak **wajib** memanggil `super(...)` dengan argumen yang sesuai. Jika tidak, Java menolak menjalankan kodenya, dengan error `constructor Player in class Player cannot be applied to given types`.
+- `super(...)` harus menjadi **baris pertama** di dalam constructor subclass.
+- Jika constructor superclass membutuhkan parameter, seperti `Player(String name)`, constructor subclass **wajib** memanggil `super(...)` dengan argumen yang sesuai. Jika tidak, Java menolak menjalankan kodenya, dengan error `constructor Player in class Player cannot be applied to given types`.
 
 ## Ingat
 
-- `class Anak extends Induk` membuat class anak mewarisi field dan method induknya.
-- Class anak boleh menambah field dan method miliknya sendiri.
-- `super(...)` memanggil constructor induk, dan harus menjadi baris pertama constructor anak.
+- `class Mentor extends Player` membuat subclass `Mentor` mewarisi field dan method milik superclass-nya, `Player`.
+- Subclass boleh menambah field dan method miliknya sendiri.
+- `super(...)` memanggil constructor superclass, dan harus menjadi baris pertama constructor subclass.

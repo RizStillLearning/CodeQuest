@@ -1,6 +1,6 @@
 ---
 id: c-l6-characters
-title: Teks sebagai Array char
+title: String sebagai Array char
 order: 1
 xp: 20
 ---
@@ -30,24 +30,24 @@ C
 9
 ```
 
-## Teks adalah array `char`
+## String adalah array `char`
 
-C tidak punya tipe khusus untuk teks. Teks disimpan sebagai **array `char`**: setiap elemen berisi satu karakter, dengan indeks yang dimulai dari 0.
+C tidak punya tipe khusus untuk teks. Teks, yang disebut **string**, disimpan sebagai **array `char`**: setiap elemen berisi satu karakter, dengan indeks yang dimulai dari 0.
 
 | Indeks | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Isi | C | o | d | e | Q | u | e | s | t | `\0` |
 
-Di akhir setiap teks, C menambahkan karakter khusus `'\0'` (**penanda akhir teks**). Dari situlah `printf("%s")` dan fungsi lain tahu di mana teksnya berakhir.
+Di akhir setiap string, C menambahkan karakter khusus `'\0'`, yang disebut **null character**. Dari situlah `printf("%s")` dan fungsi lain tahu di mana string-nya berakhir.
 
-## Panjang teks: `strlen`
+## Panjang string: `strlen`
 
 | Kode | Hasil | Keterangan |
 |---|---|---|
 | `strlen(word)` | `9` | jumlah karakter, **tanpa** `'\0'` |
 | `sizeof(word)` | `10` | ukuran array, **termasuk** `'\0'` |
 
-`strlen` berasal dari `string.h`, jadi tambahkan `#include <string.h>` di paling atas. Karena ada `'\0'`, array untuk teks harus selalu 1 lebih besar dari jumlah hurufnya: teks `"Halo"` butuh `char name[5]`.
+`strlen` berasal dari `string.h`, jadi tambahkan `#include <string.h>` di paling atas. Karena ada `'\0'`, array untuk string harus selalu 1 lebih besar dari jumlah hurufnya: string `"Halo"` butuh `char name[5]`.
 
 Mulai dari sini, contoh tidak menampilkan baris `#include`.
 
@@ -69,11 +69,11 @@ i
 s
 ```
 
-Perulangan berjalan sampai menemukan `'\0'`, jadi tidak perlu tahu panjang teksnya lebih dulu.
+Loop berjalan sampai menemukan `'\0'`, jadi tidak perlu tahu panjang string-nya lebih dulu.
 
 ## Mengubah karakter
 
-Karena teks adalah array, karakternya boleh diganti satu per satu:
+Karena string adalah array, karakternya boleh diganti satu per satu:
 
 ```c
 char word[] = "Code";
@@ -83,7 +83,7 @@ printf("%s\n", word); // Mode
 
 ## Ingat
 
-- Teks disimpan sebagai array `char`, dan diakhiri penanda `'\0'`.
-- `strlen(teks)` menghitung jumlah karakter tanpa `'\0'`. Butuh `#include <string.h>`.
-- Array untuk teks harus 1 lebih besar dari jumlah hurufnya.
+- String disimpan sebagai array `char`, dan diakhiri null character `'\0'`.
+- `strlen(text)` menghitung jumlah karakter tanpa `'\0'`. Butuh `#include <string.h>`.
+- Array untuk string harus 1 lebih besar dari jumlah hurufnya.
 - Karakter di dalam array `char` boleh diganti: `word[0] = 'M';`.

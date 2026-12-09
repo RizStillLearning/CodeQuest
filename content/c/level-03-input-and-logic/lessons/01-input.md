@@ -43,9 +43,9 @@ Jumlah skor: 245
 
 Contoh berikutnya hanya menampilkan kode di dalam `main`.
 
-## Membaca input di dalam perulangan
+## Membaca input di dalam loop
 
-`scanf` di dalam perulangan dijalankan sekali di setiap putaran, dan setiap kali membaca **angka berikutnya**. Angka pertama (`3`) dibaca sebelum perulangan, dan menentukan berapa kali perulangannya berjalan:
+`scanf` di dalam loop dijalankan sekali di setiap putaran, dan setiap kali membaca **angka berikutnya**. Angka pertama (`3`) dibaca sebelum loop, dan menentukan berapa kali loop-nya berjalan:
 
 | Putaran | `scanf` membaca | `total` |
 |---|---|---|
@@ -124,7 +124,7 @@ Jumlah skor: 245
 | Baris | Fungsinya |
 |---|---|
 | `scanf("%d", &score);` sebelum `while` | Membaca skor pertama, agar kondisi `while` bisa diperiksa. |
-| `scanf("%d", &score);` di akhir perulangan | Membaca skor berikutnya. Tanpa baris ini, `score` tidak pernah berubah dan perulangannya tidak pernah berhenti. |
+| `scanf("%d", &score);` di akhir loop | Membaca skor berikutnya. Tanpa baris ini, `score` tidak pernah berubah dan loop-nya tidak pernah berhenti. |
 
 Pilih penanda yang tidak mungkin menjadi data asli. Skor bisa bernilai 0, jadi penandanya `-1`, bukan `0`.
 
@@ -160,16 +160,16 @@ Skor harus 0 sampai 100. Coba lagi.
 Skormu 85
 ```
 
-Selama skornya di luar 0 sampai 100, perulangan menampilkan pesan lalu membaca skor baru. Jika skor pertama sudah benar, isi perulangannya tidak dijalankan sama sekali.
+Selama skornya di luar 0 sampai 100, loop menampilkan pesan lalu membaca skor baru. Jika skor pertama sudah benar, isi loop-nya tidak dijalankan sama sekali.
 
 ## Hati-hati: jika input habis
 
-Jika input sudah habis, atau yang diketik bukan angka, `scanf` tidak menyimpan apa-apa dan variabelnya tetap berisi nilai lamanya. Pada contoh nilai penanda, jika inputnya tidak diakhiri `-1`, `score` tidak pernah menjadi `-1` dan perulangannya tidak pernah berhenti. Di soal Tulis Kode, programmu dihentikan setelah beberapa detik. Pastikan isi kotak **Input** sesuai dengan yang dibaca programmu.
+Jika input sudah habis, atau yang diketik bukan angka, `scanf` tidak menyimpan apa-apa dan variabelnya tetap berisi nilai lamanya. Pada contoh nilai penanda, jika inputnya tidak diakhiri `-1`, `score` tidak pernah menjadi `-1` dan loop-nya tidak pernah berhenti. Di soal Tulis Kode, programmu dihentikan setelah beberapa detik. Pastikan isi kotak **Input** sesuai dengan yang dibaca programmu.
 
 ## Ingat
 
-- `scanf` di dalam perulangan membaca angka berikutnya di setiap putaran, baik di baris yang sama maupun di baris baru.
+- `scanf` di dalam loop membaca angka berikutnya di setiap putaran, baik di baris yang sama maupun di baris baru.
 - `scanf("%d %d", &a, &b);` membaca dua angka sekaligus.
 - Jika jumlah inputnya diketahui, baca jumlahnya dulu, lalu pakai `for`.
-- Jika tidak, baca sampai nilai penanda dengan `while`: sekali sebelum perulangan, dan sekali di akhir setiap putaran.
+- Jika tidak, baca sampai nilai penanda dengan `while`: sekali sebelum loop, dan sekali di akhir setiap putaran.
 - Cara yang sama bisa meminta ulang input yang salah.

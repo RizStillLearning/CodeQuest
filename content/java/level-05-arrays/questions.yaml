@@ -59,7 +59,7 @@
       5
       2
   explanation: >-
-    new int[count] membuat array berisi count elemen, lalu perulangan mengisinya satu per satu dengan nextInt(). Skor pertama ada di indeks 0, dan skor terakhir di indeks scores.length - 1. scores[scores.length] menyebabkan ArrayIndexOutOfBoundsException, karena array berisi 4 elemen hanya punya indeks 0 sampai 3.
+    new int[count] membuat array berisi count elemen, lalu loop mengisinya satu per satu dengan nextInt(). Skor pertama ada di indeks 0, dan skor terakhir di indeks scores.length - 1. scores[scores.length] menyebabkan ArrayIndexOutOfBoundsException, karena array berisi 4 elemen hanya punya indeks 0 sampai 3.
   xp: 15
 
 - id: java-l5-q02
@@ -133,7 +133,7 @@
 
 - id: java-l5-q03
   type: fill_in
-  prompt: Lengkapi kode agar perulangan menampilkan semua elemen array.
+  prompt: Lengkapi kode agar loop menampilkan semua elemen array.
   code: |
     int[] scores = {80, 90, 70};
     for (int i = 0; i < scores.____; i++) {
@@ -493,7 +493,7 @@
   options:
     - "Agar hasilnya tetap benar walaupun semua nilai di array negatif"
     - "Karena variabel int tidak boleh bernilai 0"
-    - "Agar perulangannya berjalan lebih cepat"
+    - "Agar loop-nya berjalan lebih cepat"
     - "Karena scores[0] selalu nilai yang terbesar"
   answer: "Agar hasilnya tetap benar walaupun semua nilai di array negatif"
   explanation: >-
@@ -693,3 +693,167 @@
   explanation: >-
     Parameter int[] scores menerima array. Simpan indeks skor tertinggi, bukan skornya, karena yang ditanya nomor pemainnya. best berpindah hanya jika ada skor yang lebih tinggi (>), jadi 95 yang kedua tidak menggantikan yang pertama. Indeksnya dimulai dari 0, jadi kembalikan best + 1.
   xp: 15
+
+- id: java-l5-q21
+  type: multiple_choice
+  prompt: Berapa banyak baris dan kolom yang dibuat oleh kode ini?
+  code: |
+    int[][] grid = new int[3][5];
+  options:
+    - "3 baris dan 5 kolom"
+    - "5 baris dan 3 kolom"
+    - "15 baris dan 1 kolom"
+    - "3 baris dan 3 kolom"
+  answer: "3 baris dan 5 kolom"
+  explanation: >-
+    Angka pertama adalah banyaknya baris, dan angka kedua adalah banyaknya kolom di setiap baris. Jadi grid punya 3 baris, masing-masing berisi 5 elemen bernilai 0.
+  xp: 5
+
+- id: java-l5-q22
+  type: write_code
+  prompt: Program ini membaca skor 2 pemain, masing-masing untuk 3 kuis, ke array 2D scores. Setiap baris adalah satu pemain. Tampilkan total skor setiap pemain, satu total per baris.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int[][] scores = new int[2][3];
+            for (int r = 0; r < 2; r++) {
+                for (int c = 0; c < 3; c++) {
+                    scores[r][c] = input.nextInt();
+                }
+            }
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    80 90 70
+    60 75 95
+  answer: |-
+    240
+    230
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int[][] scores = new int[2][3];
+            for (int r = 0; r < 2; r++) {
+                for (int c = 0; c < 3; c++) {
+                    scores[r][c] = input.nextInt();
+                }
+            }
+
+            for (int r = 0; r < scores.length; r++) {
+                int total = 0;
+                for (int c = 0; c < scores[r].length; c++) {
+                    total += scores[r][c];
+                }
+                System.out.println(total);
+            }
+        }
+    }
+  check:
+    input: |-
+      10 20 30
+      5 5 5
+    answer: |-
+      60
+      15
+  explanation: >-
+    Loop luar mengambil setiap baris, yaitu skor satu pemain. Mulai total dari 0 di awal setiap baris, lalu loop dalam menjumlahkan ketiga skornya. Tampilkan total setelah loop dalam selesai, agar setiap pemain hanya ditampilkan sekali.
+  xp: 15
+
+- id: java-l5-q23
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    int[][] grid = {{1, 2}, {3, 4}, {5, 6}};
+    System.out.println(grid.length);
+    System.out.println(grid[0].length);
+    System.out.println(grid[2][0] + grid[0][1]);
+  answer: |-
+    3
+    2
+    7
+  explanation: >-
+    grid berisi 3 baris, jadi grid.length adalah 3. Baris pertama, {1, 2}, berisi 2 elemen. grid[2][0] adalah 5 dan grid[0][1] adalah 2, jadi jumlahnya 7.
+  xp: 10
+
+- id: java-l5-q24
+  type: write_code
+  prompt: Program ini membaca skor 2 pemain untuk 3 kuis ke array 2D scores, dengan satu baris untuk setiap pemain. Tampilkan total skor untuk setiap kuis, yaitu jumlah setiap kolom, satu total per baris.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int[][] scores = new int[2][3];
+            for (int r = 0; r < 2; r++) {
+                for (int c = 0; c < 3; c++) {
+                    scores[r][c] = input.nextInt();
+                }
+            }
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    80 90 70
+    60 75 95
+  answer: |-
+    140
+    165
+    165
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int[][] scores = new int[2][3];
+            for (int r = 0; r < 2; r++) {
+                for (int c = 0; c < 3; c++) {
+                    scores[r][c] = input.nextInt();
+                }
+            }
+
+            for (int c = 0; c < scores[0].length; c++) {
+                int total = 0;
+                for (int r = 0; r < scores.length; r++) {
+                    total += scores[r][c];
+                }
+                System.out.println(total);
+            }
+        }
+    }
+  check:
+    input: |-
+      10 20 30
+      5 5 5
+    answer: |-
+      15
+      25
+      35
+  explanation: >-
+    Kali ini loop luarnya kolom: c dari 0 sampai 2. Untuk setiap kolom, loop dalam menjumlahkan nilai di kolom itu dari setiap baris, scores[r][c]. Kuis pertama: 80 + 60 = 140, kuis kedua: 90 + 75 = 165, kuis ketiga: 70 + 95 = 165.
+  xp: 15
+
+- id: java-l5-q25
+  type: fill_in
+  prompt: Lengkapi kode agar loop dalam menelusuri setiap kolom di baris r.
+  code: |
+    int[][] scores = {{80, 90}, {70, 60}};
+    for (int r = 0; r < scores.length; r++) {
+        for (int c = 0; c < scores[r].____; c++) {
+            System.out.println(scores[r][c]);
+        }
+    }
+  answer: "length"
+  explanation: >-
+    scores[r] adalah satu baris, yaitu sebuah array, jadi scores[r].length adalah banyaknya kolom di baris itu. Kode ini menampilkan 80, 90, 70, lalu 60.
+  xp: 10

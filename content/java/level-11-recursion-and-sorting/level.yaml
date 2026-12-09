@@ -1,0 +1,6 @@
+id: java-l11
+title: Rekursi dan Sorting
+order: 11
+description: Buat method yang memanggil dirinya sendiri, urutkan array langkah demi langkah dengan bubble sort, lalu urutkan data dengan Arrays.sort, Collections.sort, dan Comparable.
+unlock:
+  min_score: 70  # sementara: % jawaban benar untuk menyelesaikan jalur belajar Java

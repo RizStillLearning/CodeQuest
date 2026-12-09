@@ -38,7 +38,7 @@ Siti punya 95 XP
 
 ## Class dan object
 
-Java adalah bahasa **berorientasi objek** (OOP, *Object-Oriented Programming*): program disusun dari object-object yang punya data sendiri.
+Java adalah bahasa **OOP** (*Object-Oriented Programming*): program disusun dari object-object yang punya data sendiri.
 
 | Istilah | Artinya | Di contoh |
 |---|---|---|

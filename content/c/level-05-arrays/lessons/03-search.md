@@ -34,7 +34,7 @@ Skor tertinggi: 95
 
 ## Mencari nilai terbesar
 
-Mulai dengan menganggap elemen pertama sebagai yang terbesar. Lalu bandingkan dengan elemen-elemen berikutnya. Jika ada yang lebih besar, ganti `highest` dengan elemen itu. Perulangannya bisa dimulai dari `i = 1`, karena `scores[0]` sudah dipakai sebagai nilai awal.
+Mulai dengan menganggap elemen pertama sebagai yang terbesar. Lalu bandingkan dengan elemen-elemen berikutnya. Jika ada yang lebih besar, ganti `highest` dengan elemen itu. Loop-nya bisa dimulai dari `i = 1`, karena `scores[0]` sudah dipakai sebagai nilai awal.
 
 | `i` | `scores[i]` | `scores[i] > highest`? | `highest` sekarang |
 |---|---|---|---|
@@ -71,7 +71,7 @@ Output:
 Ada skor sempurna!
 ```
 
-`found` dimulai dari 0 (salah), dan berubah menjadi 1 (benar) saat nilainya ditemukan. `break` menghentikan perulangan, karena tidak perlu mencari lagi.
+`found` dimulai dari 0 (salah), dan berubah menjadi 1 (benar) saat nilainya ditemukan. `break` menghentikan loop, karena tidak perlu mencari lagi.
 
 ## Menghitung elemen yang memenuhi syarat
 

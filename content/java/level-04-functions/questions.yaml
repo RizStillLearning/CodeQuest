@@ -8,7 +8,7 @@
     - "Method ini tidak bisa dipanggil"
   answer: "Method ini tidak mengembalikan nilai"
   explanation: >-
-    void adalah tipe hasil yang berarti "tidak ada nilai yang dikembalikan". Tanda kurung kosong () yang menunjukkan bahwa method ini tidak punya parameter.
+    void adalah return type yang berarti "tidak ada nilai yang dikembalikan". Tanda kurung kosong () yang menunjukkan bahwa method ini tidak punya parameter.
   xp: 5
 
 - id: java-l4-q11
@@ -52,7 +52,7 @@
       Level 9 terbuka!
       Level 10 terbuka!
   explanation: >-
-    showLevel menerima satu parameter, int level, lalu menampilkan kalimatnya. Method ini hanya menampilkan, jadi tipe hasilnya void. Panggilan pertama mengirim 3, dan panggilan kedua mengirim level + 1, yaitu 4. Tulis method-nya di dalam class, di luar main.
+    showLevel menerima satu parameter, int level, lalu menampilkan kalimatnya. Method ini hanya menampilkan, jadi return type-nya void. Panggilan pertama mengirim 3, dan panggilan kedua mengirim level + 1, yaitu 4. Tulis method-nya di dalam class, di luar main.
   xp: 15
 
 - id: java-l4-q02
@@ -119,12 +119,12 @@
       4
     answer: "30"
   explanation: >-
-    8 jawaban benar bernilai 80 poin, dan 2 jawaban salah mengurangi 10 poin, jadi skornya 70. Tipe hasilnya int, karena skornya bilangan bulat. Urutan parameternya harus sama dengan urutan argumennya, correct lalu wrong. Jika tertukar, 2 dianggap jawaban benar.
+    8 jawaban benar bernilai 80 poin, dan 2 jawaban salah mengurangi 10 poin, jadi skornya 70. Return type-nya int, karena skornya bilangan bulat. Urutan parameternya harus sama dengan urutan argumennya, correct lalu wrong. Jika tertukar, 2 dianggap jawaban benar.
   xp: 15
 
 - id: java-l4-q03
   type: fill_in
-  prompt: Lengkapi tipe hasil agar method mengembalikan hasil perkalian dua bilangan bulat.
+  prompt: Lengkapi return type agar method mengembalikan hasil perkalian dua bilangan bulat.
   code: |
     static ____ multiply(int a, int b) {
         return a * b;
@@ -135,7 +135,7 @@
     }
   answer: "int"
   explanation: >-
-    a * b dengan dua int menghasilkan int, jadi tipe hasilnya int. Dengan void, method tidak boleh mengembalikan nilai.
+    a * b dengan dua int menghasilkan int, jadi return type-nya int. Dengan void, method tidak boleh mengembalikan nilai.
   xp: 10
 
 - id: java-l4-q13
@@ -181,7 +181,7 @@
     input: "69"
     answer: "Belum lulus"
   explanation: >-
-    Tipe hasilnya boolean. score >= 70 sudah bernilai true atau false, jadi hasilnya bisa langsung dikembalikan dengan return score >= 70;. Pakai >=, bukan >, karena skor 70 sudah lulus. Hasil method-nya lalu dipakai sebagai kondisi if.
+    Return type-nya boolean. score >= 70 sudah bernilai true atau false, jadi hasilnya bisa langsung dikembalikan dengan return score >= 70;. Pakai >=, bukan >, karena skor 70 sudah lulus. Hasil method-nya lalu dipakai sebagai kondisi if.
   xp: 15
 
 - id: java-l4-q04
@@ -276,13 +276,13 @@
     }
     System.out.println(i);
   options:
-    - "Error, karena i hanya ada di dalam perulangan for"
+    - "Error, karena i hanya ada di dalam loop for"
     - "Menampilkan 0, 1, 2, lalu 3"
     - "Menampilkan 0, 1, 2, lalu 2"
     - "Menampilkan 0, 1, 2, lalu 0"
-  answer: "Error, karena i hanya ada di dalam perulangan for"
+  answer: "Error, karena i hanya ada di dalam loop for"
   explanation: >-
-    i dibuat di dalam for, jadi hanya ada di dalam perulangan itu. Baris terakhir memakai i di luar perulangan, sehingga Java menolak menjalankan kode ini.
+    i dibuat di dalam for, jadi hanya ada di dalam loop itu. Baris terakhir memakai i di luar loop, sehingga Java menolak menjalankan kode ini.
   xp: 5
 
 - id: java-l4-q15
@@ -324,7 +324,7 @@
     input: "35"
     answer: "85"
   explanation: >-
-    Parameter xp hanya menerima salinan nilai myXp, jadi mengubah xp tidak mengubah myXp. Ganti tipe hasilnya dari void menjadi int, kembalikan nilai barunya dengan return xp + 50;, lalu simpan hasilnya dengan myXp = addBonus(myXp);.
+    Parameter xp hanya menerima salinan nilai myXp, jadi mengubah xp tidak mengubah myXp. Ganti return type-nya dari void menjadi int, kembalikan nilai barunya dengan return xp + 50;, lalu simpan hasilnya dengan myXp = addBonus(myXp);.
   xp: 15
 
 - id: java-l4-q06
@@ -397,7 +397,7 @@
       1
       Mulai!
   explanation: >-
-    Perulangan di dalam method dimulai dari start, lalu berkurang 1 di setiap putaran selama angkanya masih 1 ke atas. Mulai! ditampilkan sekali setelah perulangan selesai, jadi tulis di luar perulangan. Method ini hanya menampilkan, jadi tipe hasilnya void.
+    Loop di dalam method dimulai dari start, lalu berkurang 1 di setiap putaran selama angkanya masih 1 ke atas. Mulai! ditampilkan sekali setelah loop selesai, jadi tulis di luar loop. Method ini hanya menampilkan, jadi return type-nya void.
   xp: 15
 
 - id: java-l4-q07
@@ -479,7 +479,7 @@
     - "static int add(int a, int b) { a + b; }"
   answer: "static int add(int a, int b) { return a + b; }"
   explanation: >-
-    Method yang mengembalikan int harus punya tipe hasil int, setiap parameter harus ditulis dengan tipenya, dan hasilnya harus dikembalikan dengan return. Ketiga opsi lainnya menyebabkan error saat compile.
+    Method yang mengembalikan int harus punya return type int, setiap parameter harus ditulis dengan tipenya, dan hasilnya harus dikembalikan dengan return. Ketiga opsi lainnya menyebabkan error saat compile.
   xp: 5
 
 - id: java-l4-q18
@@ -586,7 +586,7 @@
     input: "120500"
     answer: "6"
   explanation: >-
-    Setiap number / 10 membuang satu digit terakhir, karena pembagian int membuang desimalnya: 2026, 202, 20, 2, lalu 0. Perulangannya berjalan 4 kali, jadi count menjadi 4. Tulis return count; setelah perulangan selesai, bukan di dalamnya.
+    Setiap number / 10 membuang satu digit terakhir, karena pembagian int membuang desimalnya: 2026, 202, 20, 2, lalu 0. Loop-nya berjalan 4 kali, jadi count menjadi 4. Tulis return count; setelah loop selesai, bukan di dalamnya.
   xp: 15
 
 - id: java-l4-q10
@@ -661,5 +661,285 @@
     input: "5"
     answer: "1500"
   explanation: >-
-    Method boleh memanggil method lain. Perulangan di totalXp berjalan dari 1 sampai level, dan setiap putaran menambahkan xpForLevel(i) ke total, jadi 100 + 200 + 300 = 600. Pakai i <= level agar level terakhirnya ikut dijumlahkan.
+    Method boleh memanggil method lain. Loop di totalXp berjalan dari 1 sampai level, dan setiap putaran menambahkan xpForLevel(i) ke total, jadi 100 + 200 + 300 = 600. Pakai i <= level agar level terakhirnya ikut dijumlahkan.
   xp: 15
+
+- id: java-l4-q21
+  type: multiple_choice
+  prompt: Pasangan method mana yang tidak boleh ditulis bersama di satu class?
+  options:
+    - "static int total(int a) dan static double total(int a)"
+    - "static int total(int a) dan static int total(int a, int b)"
+    - "static int total(int a) dan static double total(double a)"
+    - "static void show(String s) dan static void show(int n)"
+  answer: "static int total(int a) dan static double total(int a)"
+  explanation: >-
+    Method dengan nama yang sama harus berbeda dalam jumlah atau tipe parameternya. Pasangan pertama punya parameter yang sama persis, (int a), dan hanya berbeda return type-nya, jadi Java tidak bisa memilih versi mana yang dipanggil oleh total(5).
+  xp: 5
+
+- id: java-l4-q22
+  type: write_code
+  prompt: Tulis dua method bernama greet. greet(String name) menampilkan Halo, Siti!, dan greet(String name, int level) menampilkan Halo, Siti! Kamu di Level 3.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        // Tulis kedua method greet di sini
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String name = input.nextLine();
+            int level = input.nextInt();
+            greet(name);
+            greet(name, level);
+        }
+    }
+  input: |-
+    Siti
+    3
+  answer: |-
+    Halo, Siti!
+    Halo, Siti! Kamu di Level 3
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        static void greet(String name) {
+            System.out.println("Halo, " + name + "!");
+        }
+
+        static void greet(String name, int level) {
+            System.out.println("Halo, " + name + "! Kamu di Level " + level);
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String name = input.nextLine();
+            int level = input.nextInt();
+            greet(name);
+            greet(name, level);
+        }
+    }
+  check:
+    input: |-
+      Budi
+      7
+    answer: |-
+      Halo, Budi!
+      Halo, Budi! Kamu di Level 7
+  explanation: >-
+    Kedua method bernama greet, tetapi yang pertama menerima satu parameter dan yang kedua menerima dua. greet(name) memakai versi pertama, dan greet(name, level) memakai versi kedua.
+  xp: 15
+
+- id: java-l4-q23
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    static String describe(int n) {
+        return "int " + n;
+    }
+
+    static String describe(double n) {
+        return "double " + n;
+    }
+
+    static String describe(String s) {
+        return "String " + s;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(describe(7));
+        System.out.println(describe(7.0));
+        System.out.println(describe("7"));
+    }
+  answer: |-
+    int 7
+    double 7.0
+    String 7
+  explanation: >-
+    Java memilih versi describe dari tipe argumennya. 7 adalah int, 7.0 adalah double, dan "7" adalah String, jadi setiap pemanggilan memakai versi yang berbeda.
+  xp: 10
+
+- id: java-l4-q24
+  type: write_code
+  prompt: Tulis dua method bernama total. total(int a, int b) mengembalikan jumlah kedua angka, dan total(int a, int b, int c) mengembalikan jumlah ketiga angka.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        // Tulis kedua method total di sini
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int a = input.nextInt();
+            int b = input.nextInt();
+            int c = input.nextInt();
+            System.out.println(total(a, b));
+            System.out.println(total(a, b, c));
+        }
+    }
+  input: "10 20 30"
+  answer: |-
+    30
+    60
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        static int total(int a, int b) {
+            return a + b;
+        }
+
+        static int total(int a, int b, int c) {
+            return a + b + c;
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int a = input.nextInt();
+            int b = input.nextInt();
+            int c = input.nextInt();
+            System.out.println(total(a, b));
+            System.out.println(total(a, b, c));
+        }
+    }
+  check:
+    input: "1 2 4"
+    answer: |-
+      3
+      7
+  explanation: >-
+    Kedua method bernama total, tetapi jumlah parameternya berbeda: dua dan tiga. total(a, b) memakai versi pertama, jadi hasilnya 10 + 20 = 30. total(a, b, c) memakai versi kedua, jadi hasilnya 60. Versi ketiga parameter juga boleh ditulis return total(a, b) + c;.
+  xp: 15
+
+- id: java-l4-q25
+  type: fill_in
+  prompt: Lengkapi kode agar versi kedua method area menghitung luas persegi panjang.
+  code: |
+    static int area(int side) {
+        return side * side;
+    }
+
+    static int area(int width, int ____) {
+        return width * height;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(area(4));
+        System.out.println(area(3, 5));
+    }
+  answer: "height"
+  explanation: >-
+    Isi method memakai height, jadi parameter keduanya harus bernama height. area(4) memakai versi satu parameter dan menghasilkan 16, sedangkan area(3, 5) memakai versi dua parameter dan menghasilkan 15.
+  xp: 10
+
+- id: java-l4-q26
+  type: multiple_choice
+  prompt: Apa hasil dari Math.ceil(23 / 5)?
+  options:
+    - "4.0"
+    - "5.0"
+    - "4.6"
+    - "5"
+  answer: "4.0"
+  explanation: >-
+    23 / 5 adalah pembagian dua int, jadi hasilnya sudah 4 sebelum dibulatkan. Math.ceil(4) menghasilkan 4.0. Untuk mendapat 5.0, tulis Math.ceil(23 / 5.0), agar pembagiannya menghasilkan 4.6.
+  xp: 5
+
+- id: java-l4-q27
+  type: write_code
+  prompt: Satu halaman latihan memuat 5 soal. Program ini membaca banyaknya soal. Tampilkan berapa halaman yang dibutuhkan, memakai Math.ceil.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int total = input.nextInt();
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: "23"
+  answer: "5"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int total = input.nextInt();
+            int pages = (int) Math.ceil(total / 5.0);
+            System.out.println(pages);
+        }
+    }
+  check:
+    input: "40"
+    answer: "8"
+  explanation: >-
+    total / 5.0 menghasilkan 4.6, karena 5.0 adalah double. Math.ceil membulatkannya ke atas menjadi 5.0, lalu (int) mengubahnya menjadi 5. Dengan total / 5, pembagian int sudah membuang desimalnya, jadi hasilnya 4.
+  xp: 15
+
+- id: java-l4-q28
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    System.out.println(Math.max(3, 9));
+    System.out.println(Math.abs(4 - 10));
+    System.out.println(Math.pow(3, 2));
+    System.out.println(Math.round(2.5));
+  answer: |-
+    9
+    6
+    9.0
+    3
+  explanation: >-
+    Math.max(3, 9) adalah 9. 4 - 10 = -6, dan Math.abs membuang tanda minusnya. Math.pow selalu menghasilkan double, jadi 9.0. Math.round membulatkan 2.5 ke atas menjadi 3.
+  xp: 10
+
+- id: java-l4-q29
+  type: write_code
+  prompt: Karakter di sebuah game berjalan a langkah ke kanan, lalu b langkah ke atas. Jarak lurus dari titik awalnya adalah akar dari a × a + b × b. Program ini membaca a dan b. Tampilkan jaraknya dengan 1 angka di belakang koma.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int a = input.nextInt();
+            int b = input.nextInt();
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: "3 4"
+  answer: "5.0"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int a = input.nextInt();
+            int b = input.nextInt();
+            double distance = Math.sqrt(a * a + b * b);
+            System.out.printf("%.1f%n", distance);
+        }
+    }
+  check:
+    input: "2 3"
+    answer: "3.6"
+  explanation: >-
+    3 × 3 + 4 × 4 = 25, dan Math.sqrt(25) adalah 5.0. Hitung dulu a * a + b * b, lalu kirim hasilnya ke Math.sqrt. printf dengan %.1f menampilkan 1 angka di belakang koma.
+  xp: 15
+
+- id: java-l4-q30
+  type: fill_in
+  prompt: Lengkapi kode agar bigger berisi nilai yang lebih besar dari a dan b.
+  code: |
+    int a = 12;
+    int b = 30;
+    int bigger = Math.____(a, b);
+    System.out.println(bigger);
+  answer: "max"
+  explanation: >-
+    Math.max(a, b) mengembalikan nilai yang lebih besar dari keduanya, jadi kode ini menampilkan 30. Math.min mengembalikan yang lebih kecil.
+  xp: 10

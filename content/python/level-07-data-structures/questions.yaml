@@ -446,7 +446,7 @@
       100
     answer: "Belum ada yang naik level"
   explanation: >-
-    Mencapai batas berarti XP-nya sama dengan atau lebih dari batasnya, jadi pakai >=, dan Dewi dengan 100 XP ikut naik level. Hitung berapa nama yang ditampilkan, lalu tampilkan pesannya setelah perulangan selesai, hanya jika tidak ada satu pun.
+    Mencapai batas berarti XP-nya sama dengan atau lebih dari batasnya, jadi pakai >=, dan Dewi dengan 100 XP ikut naik level. Hitung berapa nama yang ditampilkan, lalu tampilkan pesannya setelah loop selesai, hanya jika tidak ada satu pun.
   xp: 15
 
 - id: python-l7-q08
@@ -524,7 +524,7 @@
 
 - id: python-l7-q09
   type: fill_in
-  prompt: Lengkapi kode agar perulangan mendapat key dan value sekaligus.
+  prompt: Lengkapi kode agar loop mendapat key dan value sekaligus.
   code: |
     xp = {"Budi": 120, "Siti": 95}
     for name, value in xp.____():
@@ -613,3 +613,135 @@
   explanation: >-
     Ambil bobot setiap nilai dengan points[grade], lalu jumlahkan semuanya. IPK-nya 13 / 4 = 3.25. {ipk:.2f} menampilkannya dengan 2 angka desimal, jadi 7 / 3 = 2.333... menjadi 2.33.
   xp: 15
+
+- id: python-l7-q21
+  type: multiple_choice
+  prompt: Bagaimana cara membuat set kosong?
+  options:
+    - "set()"
+    - "{}"
+    - "[]"
+    - "()"
+  answer: "set()"
+  explanation: >-
+    {} membuat dictionary kosong, bukan set. [] membuat list kosong, dan () membuat tuple kosong. Set kosong hanya bisa dibuat dengan set().
+  xp: 5
+
+- id: python-l7-q22
+  type: write_code
+  prompt: Program ini membaca nama-nama pemain yang login hari ini. Satu pemain bisa login beberapa kali. Tampilkan banyaknya pemain yang berbeda.
+  code: |
+    count = int(input())
+    logins = []
+    for i in range(count):
+        logins.append(input())
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    5
+    Budi
+    Siti
+    Budi
+    Rina
+    Siti
+  answer: "3"
+  solution: |
+    count = int(input())
+    logins = []
+    for i in range(count):
+        logins.append(input())
+
+    print(len(set(logins)))
+  check:
+    input: |-
+      4
+      Andi
+      Andi
+      Andi
+      Andi
+    answer: "1"
+  explanation: >-
+    set(logins) membuang nama yang muncul lebih dari sekali, jadi isinya Budi, Siti, dan Rina. len() lalu menghitung isinya, yaitu 3.
+  xp: 15
+
+- id: python-l7-q23
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    badges = {"Rajin", "Juara"}
+    badges.add("Rajin")
+    badges.add("Cepat")
+    print(len(badges))
+    print("Cepat" in badges)
+  answer: |-
+    3
+    True
+  explanation: >-
+    Rajin sudah ada di set, jadi add("Rajin") tidak menambah apa-apa. Cepat belum ada, jadi ditambahkan. Isinya menjadi Rajin, Juara, dan Cepat, jadi len(badges) adalah 3.
+  xp: 10
+
+- id: python-l7-q24
+  type: write_code
+  prompt: Program ini membaca nama-nama pemain yang lulus kuis hari Senin, lalu yang lulus hari Selasa. Tampilkan banyaknya pemain yang lulus di kedua hari, lalu banyaknya semua pemain berbeda yang lulus di hari mana pun.
+  code: |
+    monday = set()
+    count = int(input())
+    for i in range(count):
+        monday.add(input())
+
+    tuesday = set()
+    count = int(input())
+    for i in range(count):
+        tuesday.add(input())
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    3
+    Budi
+    Siti
+    Rina
+    2
+    Siti
+    Andi
+  answer: |-
+    1
+    4
+  solution: |
+    monday = set()
+    count = int(input())
+    for i in range(count):
+        monday.add(input())
+
+    tuesday = set()
+    count = int(input())
+    for i in range(count):
+        tuesday.add(input())
+
+    print(len(monday & tuesday))
+    print(len(monday | tuesday))
+  check:
+    input: |-
+      2
+      Ani
+      Bayu
+      2
+      Bayu
+      Ani
+    answer: |-
+      2
+      2
+  explanation: >-
+    monday & tuesday berisi pemain yang ada di kedua set, yaitu Siti saja. monday | tuesday menggabungkan keduanya tanpa duplikat: Budi, Siti, Rina, dan Andi. Siti hanya dihitung sekali.
+  xp: 15
+
+- id: python-l7-q25
+  type: fill_in
+  prompt: Lengkapi kode agar unique berisi pilihan jawaban tanpa duplikat.
+  code: |
+    answers = ["A", "B", "A", "C", "B"]
+    unique = ____(answers)
+    print(len(unique))
+  answer: "set"
+  explanation: >-
+    set(answers) membuat set dari list answers, dan setiap nilai hanya disimpan sekali. Isinya A, B, dan C, jadi kode ini menampilkan 3.
+  xp: 10

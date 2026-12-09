@@ -62,7 +62,7 @@ Rata-rata: 81.7
 
 Pola untuk `String.format` tidak perlu diakhiri `%n`, karena `println` yang menampilkannya sudah pindah baris.
 
-## Menyusun teks di dalam perulangan
+## Menyusun teks di dalam loop
 
 ```java
 String[] badges = {"Pemula", "Rajin", "Juara"};
@@ -88,4 +88,4 @@ Koma hanya ditambahkan jika elemennya **bukan** yang terakhir, jadi tidak ada ko
 
 - `String.format(pola, nilai...)` memakai pola yang sama seperti `printf`, tetapi hasilnya berupa `String` yang bisa disimpan.
 - Pakai `printf` untuk langsung menampilkan teks, dan `String.format` untuk menyimpannya dulu.
-- Teks bisa disusun sedikit demi sedikit dengan `+=` di dalam perulangan.
+- Teks bisa disusun sedikit demi sedikit dengan `+=` di dalam loop.

@@ -91,9 +91,35 @@ Output:
 
 `b` adalah salinan, jadi mengubah `b.xp` tidak mengubah `a.xp`.
 
+## Nama pendek dengan `typedef`
+
+Menulis `struct Player` setiap kali bisa terasa panjang. `typedef` memberi sebuah tipe nama baru, jadi kata `struct` tidak perlu ditulis lagi:
+
+```c
+typedef struct {
+    char name[20];
+    int xp;
+} Player;
+
+int main(void) {
+    Player budi = {"Budi", 120};
+    printf("%s %d\n", budi.name, budi.xp);
+    return 0;
+}
+```
+
+Output:
+
+```
+Budi 120
+```
+
+`Player` sekarang adalah nama tipe, seperti `int`, jadi variabelnya cukup dibuat dengan `Player budi`. Hasilnya sama dengan `struct Player`. Contoh di CodeQuest tetap menulis `struct Player`, tetapi kamu akan sering melihat `typedef` di program C lain.
+
 ## Ingat
 
 - `struct Nama { ... };` mengelompokkan beberapa anggota menjadi satu tipe. Jangan lupa `;`.
 - Ambil atau ubah anggota dengan titik: `budi.xp`.
 - Isi anggota teks dengan `strcpy`.
 - Struct boleh disalin dengan `=`, dan hasilnya adalah salinan yang terpisah.
+- `typedef struct { ... } Player;` membuat nama tipe `Player`, jadi kata `struct` tidak perlu ditulis lagi.

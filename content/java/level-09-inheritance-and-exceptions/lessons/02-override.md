@@ -1,6 +1,6 @@
 ---
 id: java-l9-override
-title: Override dan Polimorfisme
+title: Override dan Polymorphism
 order: 2
 xp: 20
 ---
@@ -57,13 +57,13 @@ Budi (Pemain)
 Siti (Mentor)
 ```
 
-## Override: mengganti method induk
+## Override: mengganti method superclass
 
-`Mentor` menulis ulang method `role()` milik `Player` dengan nama, parameter, dan tipe hasil yang **sama persis**. Ini disebut **override**. Untuk object `Mentor`, yang dipakai adalah versi milik `Mentor`.
+`Mentor` menulis ulang method `role()` milik `Player` dengan nama, parameter, dan return type yang **sama persis**. Ini disebut **override**. Untuk object `Mentor`, yang dipakai adalah versi milik `Mentor`.
 
-`@Override` di atas method meminta Java memeriksa bahwa method itu memang mengganti method induk. Jika kamu salah ketik, misalnya `String rol()`, Java langsung memberi error, daripada diam-diam membuat method baru.
+`@Override` di atas method meminta Java memeriksa bahwa method itu memang mengganti method superclass. Jika kamu salah ketik, misalnya `String rol()`, Java langsung memberi error, daripada diam-diam membuat method baru.
 
-## Polimorfisme
+## Polymorphism
 
 Perhatikan `ArrayList<Player>` pada contoh di atas: isinya boleh `Player` maupun `Mentor`, karena seorang mentor juga seorang pemain. Saat `m.info()` memanggil `role()`, Java memakai versi milik **object yang sebenarnya**:
 
@@ -72,7 +72,7 @@ Perhatikan `ArrayList<Player>` pada contoh di atas: isinya boleh `Player` maupun
 | `new Player("Budi")` | milik `Player` | `Budi (Pemain)` |
 | `new Mentor("Siti")` | milik `Mentor` | `Siti (Mentor)` |
 
-Kemampuan satu perintah yang sama bekerja berbeda sesuai object-nya disebut **polimorfisme**.
+Kemampuan satu perintah yang sama bekerja berbeda sesuai object-nya disebut **polymorphism**.
 
 ## Override `toString`
 
@@ -105,11 +105,11 @@ Output:
 Pemain Rina
 ```
 
-`toString` harus ditulis `public`, karena versi induknya juga `public`.
+`toString` harus ditulis `public`, karena versi di superclass-nya juga `public`.
 
 ## Ingat
 
-- Override: tulis ulang method induk dengan nama, parameter, dan tipe hasil yang sama.
-- Tulis `@Override` agar Java memeriksa bahwa method-nya benar-benar mengganti method induk.
-- Variabel bertipe induk boleh berisi object anak, dan method yang dipakai sesuai object sebenarnya.
+- Override: tulis ulang method superclass dengan nama, parameter, dan return type yang sama.
+- Tulis `@Override` agar Java memeriksa bahwa method-nya benar-benar mengganti method superclass.
+- Variabel bertipe superclass boleh berisi object subclass, dan method yang dipakai sesuai object sebenarnya.
 - Override `public String toString()` agar `println(object)` tampil rapi.

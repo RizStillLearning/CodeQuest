@@ -555,5 +555,5 @@
       Baris rusak: Rina,?
       Total XP: 30
   explanation: >-
-    Data dari file bisa rusak, jadi tulis int(value) di dalam try. Untuk baris yang rusak, Python melompat ke except, dan perulangannya lanjut ke baris berikutnya. Tanpa try, program berhenti di baris Siti,abc, dan baris-baris setelahnya tidak pernah dijumlahkan.
+    Data dari file bisa rusak, jadi tulis int(value) di dalam try. Untuk baris yang rusak, Python melompat ke except, dan loop-nya lanjut ke baris berikutnya. Tanpa try, program berhenti di baris Siti,abc, dan baris-baris setelahnya tidak pernah dijumlahkan.
   xp: 15

@@ -83,7 +83,7 @@ int main(void) {
 }
 ```
 
-Tipe hasilnya `struct Player`, dan hasilnya disimpan lagi ke `budi`. Ada juga cara lain dengan pointer, yang akan kamu pelajari di level selanjutnya.
+Return type-nya `struct Player`, dan hasilnya disimpan lagi ke `budi`. Ada juga cara lain dengan pointer, yang akan kamu pelajari di level selanjutnya.
 
 ## Ingat
 

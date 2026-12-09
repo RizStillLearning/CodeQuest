@@ -250,7 +250,7 @@
     }
   answer: "265"
   explanation: >-
-    Perulangan menjumlahkan xp setiap pemain: 120 + 95 + 50 = 265.
+    Loop menjumlahkan xp setiap pemain: 120 + 95 + 50 = 265.
   xp: 10
 
 - id: c-l7-q14
@@ -422,7 +422,7 @@
       Dewi
     answer: "Dewi tidak ditemukan"
   explanation: >-
-    Teks di C dibandingkan dengan strcmp, bukan ==. strcmp(players[i].name, target) == 0 berarti kedua nama sama. Catat apakah namanya ketemu, lalu tampilkan pesan tidak ditemukan setelah perulangan selesai, hanya jika tidak ada nama yang cocok.
+    Teks di C dibandingkan dengan strcmp, bukan ==. strcmp(players[i].name, target) == 0 berarti kedua nama sama. Catat apakah namanya ketemu, lalu tampilkan pesan tidak ditemukan setelah loop selesai, hanya jika tidak ada nama yang cocok.
   xp: 15
 
 - id: c-l7-q06
@@ -533,7 +533,7 @@
       100
     answer: "Belum ada yang naik level"
   explanation: >-
-    Mencapai batas berarti XP-nya sama dengan atau lebih dari batasnya, jadi pakai >=, dan Dewi dengan 100 XP ikut naik level. Hitung berapa nama yang ditampilkan, lalu tampilkan pesannya setelah perulangan selesai, hanya jika tidak ada satu pun.
+    Mencapai batas berarti XP-nya sama dengan atau lebih dari batasnya, jadi pakai >=, dan Dewi dengan 100 XP ikut naik level. Hitung berapa nama yang ditampilkan, lalu tampilkan pesannya setelah loop selesai, hanya jika tidak ada satu pun.
   xp: 15
 
 - id: c-l7-q07
@@ -727,7 +727,7 @@
       Dewi: 99 XP, Pemula
       Eko: 300 XP, Pro
   explanation: >-
-    Parameter struct Player p menerima satu pemain, jadi anggotanya diambil dengan p.name dan p.xp. Fungsi ini hanya menampilkan, jadi tipe hasilnya void. Minimal 100 berarti 100 juga termasuk, jadi pakai >=, dan Siti mendapat gelar Pro.
+    Parameter struct Player p menerima satu pemain, jadi anggotanya diambil dengan p.name dan p.xp. Fungsi ini hanya menampilkan, jadi return type-nya void. Minimal 100 berarti 100 juga termasuk, jadi pakai >=, dan Siti mendapat gelar Pro.
   xp: 15
 
 - id: c-l7-q09
@@ -822,7 +822,7 @@
       30
     answer: "Siti ada di level 1 dengan 70 XP"
   explanation: >-
-    Fungsi menerima salinan p, jadi ubah salinannya, lalu kembalikan dengan return p;. Tipe hasilnya struct Player, dan kode awal menyimpannya lagi dengan p = add_xp(p, gained);. Jangan lupa memperbarui level, karena Budi dengan 230 XP sudah masuk level 3.
+    Fungsi menerima salinan p, jadi ubah salinannya, lalu kembalikan dengan return p;. Return type-nya struct Player, dan kode awal menyimpannya lagi dengan p = add_xp(p, gained);. Jangan lupa memperbarui level, karena Budi dengan 230 XP sudah masuk level 3.
   xp: 15
 
 - id: c-l7-q10
@@ -939,3 +939,45 @@
   explanation: >-
     Parameter struct Player players[] menerima array, sama seperti int numbers[] di Level 5, dan count memberi tahu banyaknya pemain. Simpan indeks pemain terbaik, lalu kembalikan players[best], yaitu seluruh data pemain itu. best hanya berpindah jika XP-nya lebih tinggi (>), jadi Dewi tidak menggantikan Siti.
   xp: 15
+
+- id: c-l7-q21
+  type: multiple_choice
+  prompt: Struct di bawah ini dibuat dengan typedef. Mana cara membuat variabelnya yang benar?
+  code: |
+    typedef struct {
+        char name[20];
+        int xp;
+    } Player;
+  options:
+    - "Player siti = {\"Siti\", 150};"
+    - "struct Player siti = {\"Siti\", 150};"
+    - "typedef siti = {\"Siti\", 150};"
+    - "Player = {\"Siti\", 150};"
+  answer: "Player siti = {\"Siti\", 150};"
+  explanation: >-
+    typedef memberi struct ini nama tipe Player, jadi variabelnya dibuat seperti variabel biasa: tipe, lalu nama. struct Player tidak dikenal di sini, karena struct-nya sendiri tidak diberi nama setelah kata struct, hanya nama Player dari typedef.
+  xp: 5
+
+- id: c-l7-q22
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    typedef struct {
+        char name[20];
+        int xp;
+    } Player;
+
+    int main(void) {
+        Player a = {"Rina", 90};
+        Player b = a;
+        b.xp += 30;
+        printf("%s %d\n", b.name, b.xp);
+        printf("%d\n", a.xp);
+        return 0;
+    }
+  answer: |-
+    Rina 120
+    90
+  explanation: >-
+    Player b = a; menyalin semua anggota a ke b, termasuk namanya. b.xp lalu ditambah 30 menjadi 120. b adalah salinan yang terpisah, jadi a.xp tetap 90.
+  xp: 10

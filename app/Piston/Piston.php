@@ -71,7 +71,7 @@ class Piston
 
         return match ($stage['status']) {
             null => null,
-            'TO' => 'Programmu dihentikan karena berjalan lebih dari '.self::RUN_SECONDS.' detik. Mungkin ada perulangan yang tidak pernah berhenti.',
+            'TO' => 'Programmu dihentikan karena berjalan lebih dari '.self::RUN_SECONDS.' detik. Mungkin ada loop yang tidak pernah berhenti.',
             'OL', 'EL' => 'Programmu dihentikan karena menampilkan terlalu banyak teks.',
             'SG' => $stderr ?: "Programmu berhenti tiba-tiba ({$stage['signal']}).",
             'XX' => throw new PistonUnavailable("Piston internal error: {$stage['message']}"),

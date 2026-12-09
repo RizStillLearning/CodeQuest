@@ -1,6 +1,6 @@
 ---
 id: python-l4-scope
-title: Cakupan Variabel (Scope)
+title: Scope Variabel
 order: 3
 xp: 20
 ---
@@ -26,7 +26,7 @@ Di luar fungsi: 1
 
 ## Variabel lokal
 
-Variabel yang dibuat di dalam fungsi disebut **variabel lokal**. Variabel ini hanya ada di dalam fungsi tersebut.
+Variabel yang dibuat di dalam fungsi disebut **variabel lokal**. Variabel ini hanya ada di dalam fungsi tersebut. Bagian kode tempat sebuah variabel bisa dipakai disebut **scope** variabel itu.
 
 Pada contoh di atas, `level` di dalam fungsi adalah kotak yang **berbeda** dari `level` di luar fungsi, walaupun namanya sama. Mengubah yang satu tidak mengubah yang lain.
 
@@ -66,7 +66,7 @@ print(my_xp)  # 60
 
 Fungsi mengembalikan nilai baru dengan `return`, lalu hasilnya disimpan lagi ke `my_xp`.
 
-Python juga punya kata kunci `global` untuk mengubah variabel di luar fungsi, tetapi sebaiknya hindari. Kode yang memakai `return` lebih mudah dibaca dan diperiksa.
+Python juga punya keyword `global` untuk mengubah variabel di luar fungsi, tetapi sebaiknya hindari. Kode yang memakai `return` lebih mudah dibaca dan diperiksa.
 
 ## Ingat
 

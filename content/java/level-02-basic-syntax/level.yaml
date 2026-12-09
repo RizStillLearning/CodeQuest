@@ -1,6 +1,6 @@
 id: java-l2
 title: Hitung, Pilih, dan Ulangi
 order: 2
-description: Hitung dengan operator, buat keputusan dengan if, dan ulangi perintah dengan perulangan.
+description: Hitung dengan operator, buat keputusan dengan if dan switch, dan ulangi perintah dengan loop.
 unlock:
   min_score: 70  # sementara: % jawaban benar untuk membuka Level 3

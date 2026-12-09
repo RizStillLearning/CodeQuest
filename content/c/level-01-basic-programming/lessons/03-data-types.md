@@ -44,7 +44,7 @@ Siti
 | `int` | bilangan bulat | `int age = 20;` | `%d` |
 | `double` | bilangan desimal | `double height = 1.75;` | `%f` |
 | `char` | satu karakter, diapit tanda kutip satu | `char grade = 'A';` | `%c` |
-| teks | deretan `char`, diapit tanda kutip dua | `char name[] = "Siti";` | `%s` |
+| string (teks) | deretan `char`, diapit tanda kutip dua | `char name[] = "Siti";` | `%s` |
 | `bool` | benar atau salah (butuh `#include <stdbool.h>`) | `bool is_student = true;` | `%d` (menampilkan `1` atau `0`) |
 
 Di kode, angka desimal ditulis dengan **titik**, bukan koma: `1.75`, bukan `1,75`.
@@ -78,6 +78,6 @@ printf("%.1f\n", (double) total / count); // 3.5
 
 ## Ingat
 
-- `int`, `double`, `char`, dan `bool` adalah tipe data dasar. Teks disimpan sebagai `char name[]`.
+- `int`, `double`, `char`, dan `bool` adalah tipe data dasar. Teks (string) disimpan sebagai `char name[]`.
 - Setiap tipe punya placeholder `printf` sendiri: `%d`, `%f`, `%c`, `%s`.
 - `int / int` menghasilkan `int`: bagian desimalnya dibuang.

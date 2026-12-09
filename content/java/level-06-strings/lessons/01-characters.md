@@ -44,7 +44,7 @@ Quest
 
 Perhatikan bedanya: String memakai `length()` **dengan** tanda kurung, sedangkan array memakai `length` **tanpa** tanda kurung.
 
-## Mengambil potongan teks: `substring`
+## Mengambil potongan string: `substring`
 
 | Kode | Hasil | Keterangan |
 |---|---|---|
@@ -79,5 +79,5 @@ s
 
 - String adalah deretan karakter, dengan indeks yang dimulai dari 0.
 - `charAt(i)` mengambil satu karakter, dan `length()` menghitung jumlah karakter.
-- `substring(awal, akhir)` mengambil potongan teks. Indeks `akhir` tidak ikut.
+- `substring(awal, akhir)` mengambil potongan string. Indeks `akhir` tidak ikut.
 - Bandingkan `char` dengan `==`, dan `String` dengan `.equals()`.

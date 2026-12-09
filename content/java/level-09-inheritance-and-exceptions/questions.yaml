@@ -8,7 +8,7 @@
     - "Mentor menghapus class Player"
   answer: "Mentor mewarisi field dan method milik Player"
   explanation: >-
-    extends membuat Mentor menjadi class anak dari Player. Mentor otomatis punya semua field dan method milik Player, dan boleh menambah miliknya sendiri.
+    extends membuat Mentor menjadi subclass dari Player. Mentor otomatis punya semua field dan method milik Player, dan boleh menambah miliknya sendiri.
   xp: 5
 
 - id: java-l9-q11
@@ -252,7 +252,7 @@
       Andi: 10 nyawa
       Dewi: 10 nyawa
   explanation: >-
-    Override berarti menulis ulang maxHearts() dengan nama, parameter, dan tipe hasil yang sama persis. info() milik Player memanggil maxHearts(), dan Java memakai versi milik object sebenarnya, jadi Siti mendapat 10. @Override membuat Java memberi error jika nama method-nya salah ketik.
+    Override berarti menulis ulang maxHearts() dengan nama, parameter, dan return type yang sama persis. info() milik Player memanggil maxHearts(), dan Java memakai versi milik object sebenarnya, jadi Siti mendapat 10. @Override membuat Java memberi error jika nama method-nya salah ketik.
   xp: 15
 
 - id: java-l9-q03
@@ -445,7 +445,7 @@
     Pemain
     Mentor
   explanation: >-
-    Walaupun b bertipe Player, object sebenarnya adalah Mentor. Java memakai role() milik object sebenarnya, jadi hasilnya Mentor. Inilah polimorfisme.
+    Walaupun b bertipe Player, object sebenarnya adalah Mentor. Java memakai role() milik object sebenarnya, jadi hasilnya Mentor. Inilah polymorphism.
   xp: 10
 
 - id: java-l9-q14
@@ -532,18 +532,18 @@
       Rina (50 XP)
       [Rina (50 XP)]
   explanation: >-
-    println memakai toString() untuk menampilkan object, dan ArrayList juga memakai toString() milik setiap isinya. toString harus ditulis public, karena versi induknya juga public. Tanpa public, Java menolak menjalankan kodenya.
+    println memakai toString() untuk menampilkan object, dan ArrayList juga memakai toString() milik setiap isinya. toString harus ditulis public, karena versi di superclass-nya juga public. Tanpa public, Java menolak menjalankan kodenya.
   xp: 15
 
 - id: java-l9-q05
   type: multiple_choice
   prompt: Apa fungsi @Override di atas sebuah method?
   options:
-    - "Meminta Java memeriksa bahwa method itu benar-benar mengganti method milik class induk"
+    - "Meminta Java memeriksa bahwa method itu benar-benar mengganti method milik superclass"
     - "Membuat method itu menjadi private"
-    - "Menghapus method milik class induk"
-    - "Membuat object baru dari class induk"
-  answer: "Meminta Java memeriksa bahwa method itu benar-benar mengganti method milik class induk"
+    - "Menghapus method milik superclass"
+    - "Membuat object baru dari superclass"
+  answer: "Meminta Java memeriksa bahwa method itu benar-benar mengganti method milik superclass"
   explanation: >-
     Dengan @Override, salah ketik pada nama atau parameter method langsung menjadi error saat compile, daripada diam-diam membuat method baru yang tidak pernah dipakai.
   xp: 5
@@ -920,7 +920,7 @@
       Masukkan angka, ya.
       Membuka Level 10
   explanation: >-
-    Baca setiap jawaban sebagai teks dengan nextLine(), lalu ubah dengan Integer.parseInt di dalam try. Jika gagal, Java melompat ke catch. Jika berhasil tetapi angkanya di luar 1 sampai 10, break dilewati, jadi pesan Level harus 1 sampai 10 yang tampil. level dibuat di luar perulangan, agar masih bisa dipakai setelah break.
+    Baca setiap jawaban sebagai teks dengan nextLine(), lalu ubah dengan Integer.parseInt di dalam try. Jika gagal, Java melompat ke catch. Jika berhasil tetapi angkanya di luar 1 sampai 10, break dilewati, jadi pesan Level harus 1 sampai 10 yang tampil. level dibuat di luar loop, agar masih bisa dipakai setelah break.
   xp: 15
 
 - id: java-l9-q10
@@ -956,7 +956,7 @@
     - "Hapus kata extends Player"
   answer: "Ganti isi constructor Mentor menjadi super(name);"
   explanation: >-
-    Constructor anak selalu memanggil constructor induk lebih dulu. Karena Player hanya punya constructor yang membutuhkan name, Mentor harus memanggil super(name). super() tanpa argumen tidak ada di Player, mengganti baris this.name tidak menyelesaikan masalahnya, dan tanpa extends, Mentor tidak lagi punya field name.
+    Constructor subclass selalu memanggil constructor superclass lebih dulu. Karena Player hanya punya constructor yang membutuhkan name, Mentor harus memanggil super(name). super() tanpa argumen tidak ada di Player, mengganti baris this.name tidak menyelesaikan masalahnya, dan tanpa extends, Mentor tidak lagi punya field name.
   xp: 15
 
 - id: java-l9-q20
@@ -1045,3 +1045,484 @@
   explanation: >-
     Constructor juga boleh melempar exception. Jika dilempar, object-nya tidak jadi dibuat, jadi players.add tidak dijalankan dan Al tidak masuk ke daftar. Kurang dari 3 huruf berarti name.length() < 3, jadi Eko dengan 3 huruf tetap boleh.
   xp: 15
+
+- id: java-l9-q21
+  type: multiple_choice
+  prompt: Task adalah abstract class. Apa yang terjadi pada baris Task t = new Task("Kuis");?
+  options:
+    - "Java menolak kodenya, karena abstract class tidak bisa dibuat object-nya"
+    - "Object Task dibuat seperti biasa"
+    - "Java otomatis membuat object dari salah satu subclass-nya"
+    - "Programnya berjalan, tetapi xp() selalu mengembalikan 0"
+  answer: "Java menolak kodenya, karena abstract class tidak bisa dibuat object-nya"
+  explanation: >-
+    Abstract class belum lengkap, karena abstract method-nya belum punya isi. Java menolaknya dengan error Task is abstract; cannot be instantiated. Buat object dari subclass yang sudah menulis semua abstract method-nya, seperti new Lesson("Kuis").
+  xp: 5
+
+- id: java-l9-q22
+  type: write_code
+  prompt: Tulis class Quiz yang mewarisi abstract class Task. Constructor-nya menerima judul dan banyaknya jawaban benar, dan xp() mengembalikan jawaban benar dikali 10.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String title = input.nextLine();
+            int correct = input.nextInt();
+            Task quiz = new Quiz(title, correct);
+            System.out.println(quiz.info());
+        }
+    }
+
+    abstract class Task {
+        String title;
+
+        Task(String title) {
+            this.title = title;
+        }
+
+        abstract int xp();
+
+        String info() {
+            return title + ": " + xp() + " XP";
+        }
+    }
+
+    // Tulis class Quiz di sini
+  input: |-
+    Loop
+    4
+  answer: "Loop: 40 XP"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String title = input.nextLine();
+            int correct = input.nextInt();
+            Task quiz = new Quiz(title, correct);
+            System.out.println(quiz.info());
+        }
+    }
+
+    abstract class Task {
+        String title;
+
+        Task(String title) {
+            this.title = title;
+        }
+
+        abstract int xp();
+
+        String info() {
+            return title + ": " + xp() + " XP";
+        }
+    }
+
+    class Quiz extends Task {
+        int correct;
+
+        Quiz(String title, int correct) {
+            super(title);
+            this.correct = correct;
+        }
+
+        @Override
+        int xp() {
+            return correct * 10;
+        }
+    }
+  check:
+    input: |-
+      Array
+      7
+    answer: "Array: 70 XP"
+  explanation: >-
+    Quiz harus memanggil super(title), karena constructor Task membutuhkan judul. Simpan correct di field milik Quiz, lalu tulis isi xp() yang wajib dimiliki setiap subclass Task. info() milik Task memanggil xp() milik Quiz, jadi hasilnya Loop: 40 XP.
+  xp: 15
+
+- id: java-l9-q23
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            Shape[] shapes = {new Square(3), new Rect(2, 5)};
+            for (Shape s : shapes) {
+                System.out.println(s.describe());
+            }
+        }
+    }
+
+    abstract class Shape {
+        abstract int area();
+
+        String describe() {
+            return "Luas: " + area();
+        }
+    }
+
+    class Square extends Shape {
+        int side;
+
+        Square(int side) {
+            this.side = side;
+        }
+
+        @Override
+        int area() {
+            return side * side;
+        }
+    }
+
+    class Rect extends Shape {
+        int width;
+        int height;
+
+        Rect(int width, int height) {
+            this.width = width;
+            this.height = height;
+        }
+
+        @Override
+        int area() {
+            return width * height;
+        }
+    }
+  answer: |-
+    Luas: 9
+    Luas: 10
+  explanation: >-
+    describe() ditulis sekali di Shape, tetapi memanggil area() milik object sebenarnya. Untuk Square, area() menghasilkan 3 × 3 = 9. Untuk Rect, area() menghasilkan 2 × 5 = 10.
+  xp: 10
+
+- id: java-l9-q24
+  type: write_code
+  prompt: Tulis class Circle yang mewarisi abstract class Shape. Constructor-nya menerima jari-jari, dan area() mengembalikan Math.PI × jari-jari × jari-jari.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            Shape circle = new Circle(input.nextInt());
+            System.out.printf("%.2f%n", circle.area());
+        }
+    }
+
+    abstract class Shape {
+        abstract double area();
+    }
+
+    // Tulis class Circle di sini
+  input: "2"
+  answer: "12.57"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            Shape circle = new Circle(input.nextInt());
+            System.out.printf("%.2f%n", circle.area());
+        }
+    }
+
+    abstract class Shape {
+        abstract double area();
+    }
+
+    class Circle extends Shape {
+        int radius;
+
+        Circle(int radius) {
+            this.radius = radius;
+        }
+
+        @Override
+        double area() {
+            return Math.PI * radius * radius;
+        }
+    }
+  check:
+    input: "3"
+    answer: "28.27"
+  explanation: >-
+    Circle menyimpan jari-jarinya di field radius, lalu menulis isi area() yang wajib dimiliki setiap subclass Shape. Math.PI × 2 × 2 = 12.566..., dan %.2f membulatkannya menjadi 12.57.
+  xp: 15
+
+- id: java-l9-q25
+  type: fill_in
+  prompt: Lengkapi kode agar Task bisa punya method tanpa isi.
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            Task t = new Lesson();
+            System.out.println(t.xp());
+        }
+    }
+
+    ____ class Task {
+        abstract int xp();
+    }
+
+    class Lesson extends Task {
+        @Override
+        int xp() {
+            return 20;
+        }
+    }
+  answer: "abstract"
+  explanation: >-
+    Class yang punya abstract method, seperti abstract int xp();, harus ditulis abstract class. Lesson menulis isi xp(), jadi object-nya bisa dibuat, dan kode ini menampilkan 20.
+  xp: 10
+
+- id: java-l9-q26
+  type: case_study
+  scenario: >-
+    Raka membuat class Quiz yang memakai interface Scorable, tetapi Java menolak kodenya dengan error score() in Quiz cannot implement score() in Scorable, attempting to assign weaker access privileges; was public.
+  code: |
+    interface Scorable {
+        int score();
+    }
+
+    class Quiz implements Scorable {
+        int score() {
+            return 10;
+        }
+    }
+  prompt: Bagaimana cara memperbaikinya?
+  options:
+    - "Tulis public sebelum int score() di class Quiz"
+    - "Hapus implements Scorable"
+    - "Ganti interface menjadi class"
+    - "Tulis static sebelum int score() di class Quiz"
+  answer: "Tulis public sebelum int score() di class Quiz"
+  explanation: >-
+    Method di dalam interface selalu public, walaupun tidak ditulis. Versi di Quiz tidak boleh lebih tertutup dari itu, jadi harus ditulis public int score(). Menghapus implements Scorable memang menghilangkan error-nya, tetapi Quiz tidak bisa lagi disimpan sebagai Scorable.
+  xp: 15
+
+- id: java-l9-q27
+  type: write_code
+  prompt: Tulis class Speedrun yang memakai interface Scorable. Constructor-nya menerima waktu dalam detik, dan score() mengembalikan 100 dikurangi waktunya, tetapi tidak pernah di bawah 0.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            Scorable run = new Speedrun(input.nextInt());
+            System.out.println(run.score());
+        }
+    }
+
+    interface Scorable {
+        int score();
+    }
+
+    // Tulis class Speedrun di sini
+  input: "30"
+  answer: "70"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            Scorable run = new Speedrun(input.nextInt());
+            System.out.println(run.score());
+        }
+    }
+
+    interface Scorable {
+        int score();
+    }
+
+    class Speedrun implements Scorable {
+        int seconds;
+
+        Speedrun(int seconds) {
+            this.seconds = seconds;
+        }
+
+        public int score() {
+            return Math.max(100 - seconds, 0);
+        }
+    }
+  check:
+    input: "150"
+    answer: "0"
+  explanation: >-
+    class Speedrun implements Scorable berjanji menulis score(), dan method itu harus public. 100 - 30 = 70. Untuk 150 detik, 100 - 150 = -50, jadi Math.max(..., 0) memilih 0. if (seconds > 100) { return 0; } juga benar.
+  xp: 15
+
+- id: java-l9-q28
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            Greeter[] all = {new Mentor(), new Bot()};
+            for (Greeter g : all) {
+                System.out.println(g.greet("Rina"));
+            }
+        }
+    }
+
+    interface Greeter {
+        String greet(String name);
+    }
+
+    class Mentor implements Greeter {
+        public String greet(String name) {
+            return "Halo, " + name + "!";
+        }
+    }
+
+    class Bot implements Greeter {
+        public String greet(String name) {
+            return "[BOT] Selamat datang, " + name;
+        }
+    }
+  answer: |-
+    Halo, Rina!
+    [BOT] Selamat datang, Rina
+  explanation: >-
+    Mentor dan Bot sama-sama memakai interface Greeter, jadi keduanya bisa disimpan di array Greeter[]. Setiap object menjalankan greet() miliknya sendiri.
+  xp: 10
+
+- id: java-l9-q29
+  type: write_code
+  prompt: Program ini membaca beberapa hasil, masing-masing quiz diikuti banyaknya jawaban benar, atau bonus diikuti poinnya. Class Quiz sudah ada. Tulis class Bonus yang memakai interface Scorable, dengan score() yang mengembalikan poin dari constructor-nya.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int total = 0;
+            for (int i = 0; i < count; i++) {
+                String type = input.next();
+                int value = input.nextInt();
+                Scorable item;
+                if (type.equals("quiz")) {
+                    item = new Quiz(value);
+                } else {
+                    item = new Bonus(value);
+                }
+                total += item.score();
+            }
+            System.out.println(total);
+        }
+    }
+
+    interface Scorable {
+        int score();
+    }
+
+    class Quiz implements Scorable {
+        int correct;
+
+        Quiz(int correct) {
+            this.correct = correct;
+        }
+
+        public int score() {
+            return correct * 10;
+        }
+    }
+
+    // Tulis class Bonus di sini
+  input: |-
+    3
+    quiz 8
+    bonus 25
+    quiz 5
+  answer: "155"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int total = 0;
+            for (int i = 0; i < count; i++) {
+                String type = input.next();
+                int value = input.nextInt();
+                Scorable item;
+                if (type.equals("quiz")) {
+                    item = new Quiz(value);
+                } else {
+                    item = new Bonus(value);
+                }
+                total += item.score();
+            }
+            System.out.println(total);
+        }
+    }
+
+    interface Scorable {
+        int score();
+    }
+
+    class Quiz implements Scorable {
+        int correct;
+
+        Quiz(int correct) {
+            this.correct = correct;
+        }
+
+        public int score() {
+            return correct * 10;
+        }
+    }
+
+    class Bonus implements Scorable {
+        int points;
+
+        Bonus(int points) {
+            this.points = points;
+        }
+
+        public int score() {
+            return points;
+        }
+    }
+  check:
+    input: |-
+      2
+      bonus 5
+      bonus 7
+    answer: "12"
+  explanation: >-
+    Bonus menyimpan poinnya di field, lalu score() mengembalikannya apa adanya. Karena Quiz dan Bonus sama-sama Scorable, item.score() bisa dipanggil tanpa perlu tahu jenisnya: 80 + 25 + 50 = 155.
+  xp: 15
+
+- id: java-l9-q30
+  type: fill_in
+  prompt: Lengkapi kode agar Quiz memakai interface Scorable.
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            Scorable s = new Quiz();
+            System.out.println(s.score());
+        }
+    }
+
+    interface Scorable {
+        int score();
+    }
+
+    class Quiz ____ Scorable {
+        public int score() {
+            return 80;
+        }
+    }
+  answer: "implements"
+  explanation: >-
+    Class memakai interface dengan implements, dan mewarisi class dengan extends. Kode ini menampilkan 80.
+  xp: 10

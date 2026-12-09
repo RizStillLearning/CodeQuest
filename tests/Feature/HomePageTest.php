@@ -25,7 +25,7 @@ class HomePageTest extends TestCase
         $response->assertSee('Belajar coding lewat');
         $response->assertSeeInOrder(['id="cq-tab-python"', 'id="cq-tab-java"', 'id="cq-tab-c"'], false);
         // The preview is Level 1's path, ending with Level 2 as a teaser.
-        $response->assertSeeInOrder(['Level 1', 'Dasar Pemrograman', 'Pengenalan Pemrograman', '20 soal latihan', 'Level 2', 'Hitung, Pilih, dan Ulangi']);
+        $response->assertSeeInOrder(['Level 1', 'Dasar Pemrograman', 'Pengenalan Pemrograman', '22 soal latihan', 'Level 2', 'Hitung, Pilih, dan Ulangi']);
         $response->assertSee(count(app(ContentRepository::class)->languages()['python']->levels).' level tersedia');
     }
 

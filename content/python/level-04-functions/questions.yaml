@@ -287,7 +287,7 @@
       1
       Mulai!
   explanation: >-
-    Perulangan di dalam fungsi menampilkan angka dari start, lalu menguranginya 1 di setiap putaran, selama angkanya masih 1 ke atas. Mulai! ditampilkan sekali setelah perulangan selesai, jadi tulis di luar perulangan. Fungsi ini hanya menampilkan, jadi tidak perlu return.
+    Loop di dalam fungsi menampilkan angka dari start, lalu menguranginya 1 di setiap putaran, selama angkanya masih 1 ke atas. Mulai! ditampilkan sekali setelah loop selesai, jadi tulis di luar loop. Fungsi ini hanya menampilkan, jadi tidak perlu return.
   xp: 15
 
 - id: python-l4-q07
@@ -422,7 +422,7 @@
     input: "120500"
     answer: "6"
   explanation: >-
-    Setiap number // 10 membuang satu digit terakhir: 2026, 202, 20, 2, lalu 0. Perulangannya berjalan 4 kali, jadi count menjadi 4. Tulis return count setelah perulangan selesai. Jika return ada di dalam perulangan, fungsinya langsung berhenti di putaran pertama.
+    Setiap number // 10 membuang satu digit terakhir: 2026, 202, 20, 2, lalu 0. Loop-nya berjalan 4 kali, jadi count menjadi 4. Tulis return count setelah loop selesai. Jika return ada di dalam loop, fungsinya langsung berhenti di putaran pertama.
   xp: 15
 
 - id: python-l4-q10
@@ -475,5 +475,202 @@
     input: "5"
     answer: "1500"
   explanation: >-
-    Fungsi boleh memanggil fungsi lain. Perulangan di total_xp berjalan dari 1 sampai level, dan setiap putaran menambahkan xp_for_level(i) ke total, jadi 100 + 200 + 300 = 600. Pakai range(1, level + 1), karena range berhenti sebelum angka keduanya.
+    Fungsi boleh memanggil fungsi lain. Loop di total_xp berjalan dari 1 sampai level, dan setiap putaran menambahkan xp_for_level(i) ke total, jadi 100 + 200 + 300 = 600. Pakai range(1, level + 1), karena range berhenti sebelum angka keduanya.
   xp: 15
+
+- id: python-l4-q21
+  type: multiple_choice
+  prompt: Mana cara membuat fungsi yang benar, jika greeting boleh tidak dikirim dan nilai default-nya "Halo"?
+  options:
+    - "def greet(name, greeting=\"Halo\"):"
+    - "def greet(greeting=\"Halo\", name):"
+    - "def greet(name, \"Halo\"):"
+    - "def greet(name, greeting==\"Halo\"):"
+  answer: "def greet(name, greeting=\"Halo\"):"
+  explanation: >-
+    Nilai default ditulis dengan = setelah nama parameternya. Parameter yang punya nilai default harus ditulis setelah parameter yang wajib diisi, jadi greeting="Halo" sebelum name ditolak dengan SyntaxError. == adalah perbandingan, bukan nilai default.
+  xp: 5
+
+- id: python-l4-q22
+  type: write_code
+  prompt: Tulis fungsi calculate_xp(correct, xp_per_question=10) yang mengembalikan banyaknya jawaban benar dikali XP setiap soal. Program di bawahnya memanggilnya sekali tanpa argumen kedua, dan sekali dengan 15.
+  code: |
+    # Tulis fungsi calculate_xp di sini
+
+    correct = int(input())
+    print(calculate_xp(correct))
+    print(calculate_xp(correct, 15))
+  input: "4"
+  answer: |-
+    40
+    60
+  solution: |
+    def calculate_xp(correct, xp_per_question=10):
+        return correct * xp_per_question
+
+    correct = int(input())
+    print(calculate_xp(correct))
+    print(calculate_xp(correct, 15))
+  check:
+    input: "7"
+    answer: |-
+      70
+      105
+  explanation: >-
+    Panggilan pertama tidak mengirim argumen kedua, jadi xp_per_question memakai nilai default-nya, 10: 4 × 10 = 40. Panggilan kedua mengirim 15, jadi nilai default-nya diganti: 4 × 15 = 60.
+  xp: 15
+
+- id: python-l4-q23
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    def show(name, level=1, xp=0):
+        print(name, level, xp)
+
+    show("Budi")
+    show("Siti", 4)
+    show("Rina", xp=90)
+  answer: |-
+    Budi 1 0
+    Siti 4 0
+    Rina 1 90
+  explanation: >-
+    Budi hanya mengirim name, jadi level dan xp memakai nilai default 1 dan 0. Siti mengirim 4 sebagai argumen kedua, jadi 4 masuk ke level. Rina memakai keyword argument xp=90, jadi level tetap memakai nilai default-nya, 1.
+  xp: 10
+
+- id: python-l4-q24
+  type: write_code
+  prompt: Tulis fungsi make_badge(name, title="Pemula") yang mengembalikan nama dan gelarnya, seperti Siti [Juara]. Program di bawahnya memanggilnya sekali tanpa gelar, dan sekali dengan gelar Juara.
+  code: |
+    # Tulis fungsi make_badge di sini
+
+    name = input()
+    print(make_badge(name))
+    print(make_badge(name, "Juara"))
+  input: "Siti"
+  answer: |-
+    Siti [Pemula]
+    Siti [Juara]
+  solution: |
+    def make_badge(name, title="Pemula"):
+        return f"{name} [{title}]"
+
+    name = input()
+    print(make_badge(name))
+    print(make_badge(name, "Juara"))
+  check:
+    input: "Budi"
+    answer: |-
+      Budi [Pemula]
+      Budi [Juara]
+  explanation: >-
+    title="Pemula" membuat title boleh tidak dikirim. Panggilan pertama hanya mengirim nama, jadi gelarnya Pemula. Panggilan kedua mengirim "Juara", jadi nilai default-nya diganti. f-string menyusun nama dan gelarnya, dengan gelar di dalam tanda kurung siku.
+  xp: 15
+
+- id: python-l4-q25
+  type: fill_in
+  prompt: Lengkapi kode agar Budi mendapat bonus 15, tanpa mengirim skor.
+  code: |
+    def show_score(name, score=0, bonus=0):
+        print(name, score + bonus)
+
+    show_score("Siti", 80, 10)
+    show_score("Budi", ____=15)
+  answer: "bonus"
+  explanation: >-
+    bonus=15 adalah keyword argument: nilainya masuk ke parameter bernama bonus. score tidak dikirim, jadi memakai nilai default-nya, 0. Kode ini menampilkan Siti 90, lalu Budi 15.
+  xp: 10
+
+- id: python-l4-q26
+  type: multiple_choice
+  prompt: Kode apa yang harus ditulis sebelum memakai math.sqrt()?
+  options:
+    - "import math"
+    - "include math"
+    - "using math"
+    - "math import"
+  answer: "import math"
+  explanation: >-
+    import math memuat modul math, sehingga fungsinya bisa dipanggil dengan math.sqrt(). Tanpa itu, Python berhenti dengan NameError karena tidak mengenal nama math.
+  xp: 5
+
+- id: python-l4-q27
+  type: write_code
+  prompt: Satu halaman latihan memuat 5 soal. Program ini membaca banyaknya soal. Tampilkan berapa halaman yang dibutuhkan, memakai math.ceil.
+  code: |
+    import math
+
+    total = int(input())
+    # Tulis kodemu di bawah ini
+  input: "23"
+  answer: "5"
+  solution: |
+    import math
+
+    total = int(input())
+    print(math.ceil(total / 5))
+  check:
+    input: "40"
+    answer: "8"
+  explanation: >-
+    23 / 5 = 4.6. Empat halaman berisi 20 soal, dan 3 soal sisanya tetap butuh satu halaman lagi, jadi hasilnya harus dibulatkan ke atas: math.ceil(4.6) = 5. math.floor akan membulatkan ke bawah menjadi 4, sehingga 3 soal tidak mendapat halaman.
+  xp: 15
+
+- id: python-l4-q28
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    import math
+
+    print(math.floor(9.9))
+    print(math.ceil(9.1))
+    print(math.sqrt(81))
+  answer: |-
+    9
+    10
+    9.0
+  explanation: >-
+    math.floor membulatkan ke bawah, jadi 9.9 menjadi 9. math.ceil membulatkan ke atas, jadi 9.1 menjadi 10. math.sqrt selalu menghasilkan float, jadi akar dari 81 ditampilkan sebagai 9.0.
+  xp: 10
+
+- id: python-l4-q29
+  type: write_code
+  prompt: Karakter di sebuah game berjalan a langkah ke kanan, lalu b langkah ke atas. Jarak lurus dari titik awalnya adalah akar dari a × a + b × b. Program ini membaca a lalu b. Tampilkan jaraknya dengan 1 angka di belakang koma.
+  code: |
+    import math
+
+    a = int(input())
+    b = int(input())
+    # Tulis kodemu di bawah ini
+  input: |-
+    3
+    4
+  answer: "5.0"
+  solution: |
+    import math
+
+    a = int(input())
+    b = int(input())
+    distance = math.sqrt(a * a + b * b)
+    print(f"{distance:.1f}")
+  check:
+    input: |-
+      2
+      3
+    answer: "3.6"
+  explanation: >-
+    3 × 3 + 4 × 4 = 25, dan akar dari 25 adalah 5, jadi jaraknya 5.0. Hitung dulu a * a + b * b, lalu kirim hasilnya ke math.sqrt. :.1f di dalam f-string menampilkan 1 angka di belakang koma.
+  xp: 15
+
+- id: python-l4-q30
+  type: fill_in
+  prompt: Lengkapi kode agar dice berisi angka acak dari 1 sampai 6.
+  code: |
+    import random
+
+    dice = random.____(1, 6)
+    print(dice >= 1 and dice <= 6)
+  answer: "randint"
+  explanation: >-
+    random.randint(1, 6) menghasilkan angka bulat acak dari 1 sampai 6, termasuk 6. Angkanya bisa berbeda setiap kali, tetapi selalu di antara 1 dan 6, jadi kode ini selalu menampilkan True.
+  xp: 10

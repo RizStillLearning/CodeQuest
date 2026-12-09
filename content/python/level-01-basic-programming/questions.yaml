@@ -347,3 +347,32 @@
   explanation: >-
     xp = xp + bonus mengubah xp menjadi 95. name sudah berisi teks, jadi bisa langsung disambung. xp berisi angka, jadi ubah dulu dengan str() sebelum disambung dengan teks.
   xp: 15
+
+- id: python-l1-q21
+  type: multiple_choice
+  prompt: Setiap jawaban benar selalu bernilai 10 XP, dan nilai ini tidak pernah berubah selama program berjalan. Nama apa yang paling tepat untuk menyimpannya?
+  options:
+    - "XP_PER_ANSWER"
+    - "xp per answer"
+    - "10xp"
+    - "xp-per-answer"
+  answer: "XP_PER_ANSWER"
+  explanation: >-
+    Nilai yang tidak pernah berubah disimpan di konstanta, yang namanya ditulis dengan huruf kapital semua dan disambung dengan _. Nama variabel tidak boleh mengandung spasi atau tanda hubung, dan tidak boleh diawali angka.
+  xp: 5
+
+- id: python-l1-q22
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    MAX_HEARTS = 3
+    hearts = MAX_HEARTS
+    hearts = hearts - 2
+    print(hearts)
+    print(MAX_HEARTS)
+  answer: |-
+    1
+    3
+  explanation: >-
+    hearts = MAX_HEARTS menyimpan nilai 3 ke hearts. Setelah itu hearts dikurangi 2 menjadi 1, tetapi MAX_HEARTS tidak ikut berubah, jadi tetap 3.
+  xp: 10

@@ -1,6 +1,6 @@
 id: python-l6
 title: String
 order: 6
-description: Ambil karakter dan potongan string, lalu olah, pecah, dan gabungkan string dengan method bawaan.
+description: Ambil karakter dan potongan string, olah, pecah, dan gabungkan string dengan method bawaan, lalu periksa jenis setiap karakternya.
 unlock:
   min_score: 70  # sementara: % jawaban benar untuk membuka Level 7

@@ -63,7 +63,7 @@ Output:
 true
 ```
 
-`found` dimulai dari `false`, dan berubah menjadi `true` saat nilainya ditemukan. `break` menghentikan perulangan, karena tidak perlu mencari lagi. Ingat, `String` dibandingkan dengan `.equals()`.
+`found` dimulai dari `false`, dan berubah menjadi `true` saat nilainya ditemukan. `break` menghentikan loop, karena tidak perlu mencari lagi. Ingat, `String` dibandingkan dengan `.equals()`.
 
 ## Menghitung elemen yang memenuhi syarat
 

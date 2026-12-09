@@ -133,7 +133,7 @@
 
 - id: c-l5-q03
   type: fill_in
-  prompt: Lengkapi kondisi perulangan agar ketiga elemen ditampilkan tanpa keluar dari array.
+  prompt: Lengkapi kondisi loop agar ketiga elemen ditampilkan tanpa keluar dari array.
   code: |
     int scores[3] = {80, 90, 70};
     for (int i = 0; i ____ 3; i++) {
@@ -489,7 +489,7 @@
       100
       55
   explanation: >-
-    Ubah setiap elemen lewat indeksnya: scores[i] = scores[i] + 5;. Setelah ditambah, skor yang lebih dari 100 diganti menjadi 100, jadi 97 menjadi 100, bukan 102. Tampilkan isinya dengan perulangan kedua, setelah semua elemen diubah.
+    Ubah setiap elemen lewat indeksnya: scores[i] = scores[i] + 5;. Setelah ditambah, skor yang lebih dari 100 diganti menjadi 100, jadi 97 menjadi 100, bukan 102. Tampilkan isinya dengan loop kedua, setelah semua elemen diubah.
   xp: 15
 
 - id: c-l5-q08
@@ -572,7 +572,7 @@
     printf("%d\n", highest);
   answer: "scores[i]"
   explanation: >-
-    Jika elemen di indeks i lebih besar dari highest, highest diganti dengan elemen itu. Setelah perulangan selesai, highest berisi 95.
+    Jika elemen di indeks i lebih besar dari highest, highest diganti dengan elemen itu. Setelah loop selesai, highest berisi 95.
   xp: 10
 
 - id: c-l5-q19
@@ -625,7 +625,7 @@
       50
       60
   explanation: >-
-    Angka terakhir baru diketahui setelah semua angka dibaca, jadi simpan dulu semuanya ke array dengan perulangan dan scanf("%d", &scores[i]). Setelah itu, telusuri array-nya dan tampilkan angka yang lebih besar dari scores[count - 1], yaitu 90 dan 85.
+    Angka terakhir baru diketahui setelah semua angka dibaca, jadi simpan dulu semuanya ke array dengan loop dan scanf("%d", &scores[i]). Setelah itu, telusuri array-nya dan tampilkan angka yang lebih besar dari scores[count - 1], yaitu 90 dan 85.
   xp: 15
 
 - id: c-l5-q10
@@ -647,7 +647,7 @@
     - "Ganti total += scores[i]; menjadi total = scores[i];"
   answer: "Ganti i <= 5 menjadi i < 5"
   explanation: >-
-    Indeksnya 0 sampai 4. Dengan i <= 5, perulangan juga membaca scores[5], yang berada di luar array, dan C menambahkan nilai acak itu ke total. Dengan i < 5, hasilnya 400. Mulai dari i = 1 melewatkan skor pertama dan tetap membaca scores[5], tanpa nilai awal total berisi nilai acak, dan total = scores[i] hanya menyimpan satu skor.
+    Indeksnya 0 sampai 4. Dengan i <= 5, loop juga membaca scores[5], yang berada di luar array, dan C menambahkan nilai acak itu ke total. Dengan i < 5, hasilnya 400. Mulai dari i = 1 melewatkan skor pertama dan tetap membaca scores[5], tanpa nilai awal total berisi nilai acak, dan total = scores[i] hanya menyimpan satu skor.
   xp: 15
 
 - id: c-l5-q20
@@ -707,3 +707,160 @@
   explanation: >-
     Simpan indeks skor tertinggi, bukan skornya, karena yang ditanya nomor pemainnya. best berpindah hanya jika ada skor yang lebih tinggi (>), jadi 95 yang kedua tidak menggantikan yang pertama. Indeksnya dimulai dari 0, jadi kembalikan best + 1. count dikirim sebagai parameter, karena fungsinya tidak bisa menghitung jumlah elemen array sendiri.
   xp: 15
+
+- id: c-l5-q21
+  type: multiple_choice
+  prompt: Berapa banyak baris dan kolom yang dibuat oleh kode ini?
+  code: |
+    int grid[3][5] = {0};
+  options:
+    - "3 baris dan 5 kolom"
+    - "5 baris dan 3 kolom"
+    - "15 baris dan 1 kolom"
+    - "3 baris dan 3 kolom"
+  answer: "3 baris dan 5 kolom"
+  explanation: >-
+    Angka pertama adalah banyaknya baris, dan angka kedua adalah banyaknya kolom di setiap baris. Jadi grid punya 3 baris, masing-masing berisi 5 elemen bernilai 0.
+  xp: 5
+
+- id: c-l5-q22
+  type: write_code
+  prompt: Program ini membaca skor 2 pemain, masing-masing untuk 3 kuis, ke array 2D scores. Setiap baris adalah satu pemain. Tampilkan total skor setiap pemain, satu total per baris.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int scores[2][3] = {0};
+        for (int r = 0; r < 2; r++) {
+            for (int c = 0; c < 3; c++) {
+                scanf("%d", &scores[r][c]);
+            }
+        }
+
+        return 0;
+    }
+  input: |-
+    80 90 70
+    60 75 95
+  answer: |-
+    240
+    230
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int scores[2][3] = {0};
+        for (int r = 0; r < 2; r++) {
+            for (int c = 0; c < 3; c++) {
+                scanf("%d", &scores[r][c]);
+            }
+        }
+
+        for (int r = 0; r < 2; r++) {
+            int total = 0;
+            for (int c = 0; c < 3; c++) {
+                total += scores[r][c];
+            }
+            printf("%d\n", total);
+        }
+
+        return 0;
+    }
+  check:
+    input: |-
+      10 20 30
+      5 5 5
+    answer: |-
+      60
+      15
+  explanation: >-
+    Loop luar mengambil setiap baris, yaitu skor satu pemain. Mulai total dari 0 di awal setiap baris, lalu loop dalam menjumlahkan ketiga skornya. Tampilkan total setelah loop dalam selesai, agar setiap pemain hanya ditampilkan sekali.
+  xp: 15
+
+- id: c-l5-q23
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    int grid[3][2] = {{1, 2}, {3, 4}, {5, 6}};
+    printf("%d\n", grid[1][0]);
+    printf("%d\n", grid[2][0] + grid[0][1]);
+    grid[1][1] = grid[0][0] * 10;
+    printf("%d\n", grid[1][1]);
+  answer: |-
+    3
+    7
+    10
+  explanation: >-
+    grid[1][0] adalah baris 1, kolom 0, yaitu 3. grid[2][0] adalah 5 dan grid[0][1] adalah 2, jadi jumlahnya 7. grid[0][0] adalah 1, jadi grid[1][1] diubah menjadi 10.
+  xp: 10
+
+- id: c-l5-q24
+  type: write_code
+  prompt: Program ini membaca skor 2 pemain untuk 3 kuis ke array 2D scores, dengan satu baris untuk setiap pemain. Tampilkan total skor untuk setiap kuis, yaitu jumlah setiap kolom, satu total per baris.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int scores[2][3] = {0};
+        for (int r = 0; r < 2; r++) {
+            for (int c = 0; c < 3; c++) {
+                scanf("%d", &scores[r][c]);
+            }
+        }
+
+        return 0;
+    }
+  input: |-
+    80 90 70
+    60 75 95
+  answer: |-
+    140
+    165
+    165
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int scores[2][3] = {0};
+        for (int r = 0; r < 2; r++) {
+            for (int c = 0; c < 3; c++) {
+                scanf("%d", &scores[r][c]);
+            }
+        }
+
+        for (int c = 0; c < 3; c++) {
+            int total = 0;
+            for (int r = 0; r < 2; r++) {
+                total += scores[r][c];
+            }
+            printf("%d\n", total);
+        }
+
+        return 0;
+    }
+  check:
+    input: |-
+      10 20 30
+      5 5 5
+    answer: |-
+      15
+      25
+      35
+  explanation: >-
+    Kali ini loop luarnya kolom: c dari 0 sampai 2. Untuk setiap kolom, loop dalam menjumlahkan nilai di kolom itu dari setiap baris, scores[r][c]. Kuis pertama: 80 + 60 = 140, kuis kedua: 90 + 75 = 165, kuis ketiga: 70 + 95 = 165.
+  xp: 15
+
+- id: c-l5-q25
+  type: fill_in
+  prompt: Lengkapi kode agar loop dalam menelusuri setiap kolom di baris r.
+  code: |
+    int scores[2][4] = {{80, 90, 70, 60}, {50, 75, 95, 85}};
+    for (int r = 0; r < 2; r++) {
+        for (int c = 0; c < ____; c++) {
+            printf("%d\n", scores[r][c]);
+        }
+    }
+  answer: "4"
+  explanation: >-
+    scores dibuat dengan 4 kolom, jadi c harus berjalan dari 0 sampai 3. C tidak punya .length, jadi batas loop-nya ditulis sesuai ukuran kolom saat array dibuat. Kode ini menampilkan kedelapan skornya, baris demi baris.
+  xp: 10

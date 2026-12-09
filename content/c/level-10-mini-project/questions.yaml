@@ -655,7 +655,7 @@
       Benar!
       Skor: 2/3, XP didapat: 20
   explanation: >-
-    Array dikirim ke fungsi bersama banyaknya, count, karena fungsi tidak bisa mengetahui panjang array sendiri. Baca jawaban dengan scanf("%19s", answer) agar tidak melebihi array-nya, dan kembalikan score setelah perulangan selesai.
+    Array dikirim ke fungsi bersama banyaknya, count, karena fungsi tidak bisa mengetahui panjang array sendiri. Baca jawaban dengan scanf("%19s", answer) agar tidak melebihi array-nya, dan kembalikan score setelah loop selesai.
   xp: 15
 
 - id: c-l10-q07

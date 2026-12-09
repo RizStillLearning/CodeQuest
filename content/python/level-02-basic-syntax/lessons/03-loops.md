@@ -1,6 +1,6 @@
 ---
 id: python-l2-loops
-title: "Perulangan: for dan while"
+title: "Loop: for dan while"
 order: 3
 xp: 20
 ---
@@ -20,9 +20,9 @@ Soal 2
 Soal 3
 ```
 
-## Perulangan `for`
+## Loop `for`
 
-**Perulangan** menjalankan kode yang sama berkali-kali. `for` mengulang kode untuk setiap angka dari `range()`. Di setiap putaran, `i` berisi angka berikutnya.
+**Loop** (perulangan) menjalankan kode yang sama berkali-kali. `for` mengulang kode untuk setiap angka dari `range()`. Di setiap putaran, `i` berisi angka berikutnya.
 
 Seperti `if`, baris yang ingin diulang ditulis dengan 4 spasi di awal barisnya.
 
@@ -36,7 +36,7 @@ Seperti `if`, baris yang ingin diulang ditulis dengan 4 spasi di awal barisnya.
 
 Angka terakhir **tidak ikut**: `range(1, 6)` berhenti di 5, bukan 6. `range(5)` dimulai dari 0 dan menghasilkan 5 angka.
 
-## Menjumlahkan dengan perulangan
+## Menjumlahkan dengan loop
 
 ```python
 total_xp = 0
@@ -47,7 +47,7 @@ print(total_xp)  # 50
 
 Kodenya diulang 5 kali, dan setiap putaran menambah 10.
 
-## Perulangan `while`
+## Loop `while`
 
 `while` terus mengulang **selama** kondisinya `True`:
 
@@ -66,21 +66,21 @@ Output:
 30
 ```
 
-Setelah `xp` menjadi 30, kondisi `xp < 30` bernilai `False`, jadi perulangan berhenti.
+Setelah `xp` menjadi 30, kondisi `xp < 30` bernilai `False`, jadi loop berhenti.
 
 Pakai `for` jika kamu tahu berapa kali harus mengulang. Pakai `while` jika kamu mengulang sampai sesuatu terjadi.
 
-## Hati-hati: perulangan tanpa akhir
+## Hati-hati: infinite loop
 
-Jika nilai di dalam kondisi tidak pernah berubah, `while` tidak akan pernah berhenti:
+Jika nilai di dalam kondisi tidak pernah berubah, `while` tidak akan pernah berhenti (**infinite loop**):
 
 ```python
 xp = 0
 while xp < 30:
-    print(xp)  # lupa menambah xp: perulangan ini tidak pernah berhenti!
+    print(xp)  # lupa menambah xp: loop ini tidak pernah berhenti!
 ```
 
-Pastikan ada baris di dalam perulangan yang membuat kondisinya suatu saat menjadi `False`.
+Pastikan ada baris di dalam loop yang membuat kondisinya suatu saat menjadi `False`.
 
 ## Ingat
 

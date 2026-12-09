@@ -1,0 +1,408 @@
+- id: python-l11-q01
+  type: multiple_choice
+  prompt: Apa yang terjadi jika sebuah fungsi rekursif tidak punya base case?
+  options:
+    - "Fungsinya terus memanggil dirinya sendiri sampai Python menghentikannya dengan RecursionError"
+    - "Fungsinya berhenti setelah dipanggil sekali"
+    - "Python otomatis menambahkan base case"
+    - "Fungsinya mengembalikan None tanpa menjalankan apa pun"
+  answer: "Fungsinya terus memanggil dirinya sendiri sampai Python menghentikannya dengan RecursionError"
+  explanation: >-
+    Base case adalah satu-satunya jalan bagi fungsi rekursif untuk berhenti. Tanpa base case, setiap panggilan memanggil dirinya lagi, sampai Python menghentikannya setelah sekitar 1000 panggilan dengan RecursionError.
+  xp: 5
+
+- id: python-l11-q09
+  type: write_code
+  prompt: Tulis fungsi rekursif power(base, exp) yang mengembalikan base pangkat exp, tanpa memakai ** dan tanpa loop. Ingat bahwa bilangan apa pun pangkat 0 adalah 1.
+  code: |
+    # Tulis fungsi power di sini
+
+    base = int(input())
+    exp = int(input())
+    print(power(base, exp))
+  input: |-
+    2
+    5
+  answer: "32"
+  solution: |
+    def power(base, exp):
+        if exp == 0:
+            return 1
+        return base * power(base, exp - 1)
+
+    base = int(input())
+    exp = int(input())
+    print(power(base, exp))
+  check:
+    input: |-
+      3
+      4
+    answer: "81"
+  explanation: >-
+    Base case-nya exp == 0, yang mengembalikan 1. Selain itu, base pangkat exp sama dengan base dikali base pangkat (exp - 1), jadi panggil power(base, exp - 1). exp berkurang 1 di setiap panggilan sampai menjadi 0: 2 × 2 × 2 × 2 × 2 × 1 = 32.
+  xp: 15
+
+- id: python-l11-q02
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    def show(n):
+        if n > 3:
+            return
+        print(n)
+        show(n + 1)
+
+    show(1)
+  answer: |-
+    1
+    2
+    3
+  explanation: >-
+    show(1) menampilkan 1, lalu memanggil show(2), yang menampilkan 2 dan memanggil show(3). show(3) menampilkan 3 dan memanggil show(4). Karena 4 > 3, show(4) langsung berhenti di base case tanpa menampilkan apa pun.
+  xp: 10
+
+- id: python-l11-q10
+  type: write_code
+  prompt: Tulis fungsi rekursif count_digits(n) yang mengembalikan banyaknya digit angka n, tanpa loop dan tanpa mengubahnya ke string. Angka di bawah 10 punya 1 digit.
+  code: |
+    # Tulis fungsi count_digits di sini
+
+    n = int(input())
+    print(count_digits(n))
+  input: "2026"
+  answer: "4"
+  solution: |
+    def count_digits(n):
+        if n < 10:
+            return 1
+        return 1 + count_digits(n // 10)
+
+    n = int(input())
+    print(count_digits(n))
+  check:
+    input: "7"
+    answer: "1"
+  explanation: >-
+    n // 10 membuang digit terakhir: 2026 // 10 = 202. Jadi banyaknya digit 2026 adalah 1 ditambah banyaknya digit 202. Base case-nya n < 10, yang hanya punya 1 digit. 2026 → 202 → 20 → 2, jadi hasilnya 1 + 1 + 1 + 1 = 4.
+  xp: 15
+
+- id: python-l11-q03
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    def total(n):
+        if n == 0:
+            return 0
+        return n + total(n - 1)
+
+    print(total(5))
+  answer: "15"
+  explanation: >-
+    total(5) = 5 + total(4) = 5 + 4 + total(3), dan seterusnya sampai total(0), yang mengembalikan 0. Jadi hasilnya 5 + 4 + 3 + 2 + 1 + 0 = 15.
+  xp: 10
+
+- id: python-l11-q11
+  type: write_code
+  prompt: Program ini membaca skor-skor ke list scores. Urutkan list-nya dari kecil ke besar dengan bubble sort, tanpa memakai sort() atau sorted(), lalu tampilkan list-nya.
+  code: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    5
+    70
+    95
+    60
+    85
+    75
+  answer: "[60, 70, 75, 85, 95]"
+  solution: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    for i in range(len(scores) - 1):
+        for j in range(len(scores) - 1 - i):
+            if scores[j] > scores[j + 1]:
+                scores[j], scores[j + 1] = scores[j + 1], scores[j]
+
+    print(scores)
+  check:
+    input: |-
+      3
+      3
+      2
+      1
+    answer: "[1, 2, 3]"
+  explanation: >-
+    Loop luar menghitung putarannya, dan loop dalam membandingkan setiap pasangan yang bersebelahan. Jika scores[j] lebih besar dari scores[j + 1], tukar keduanya dengan scores[j], scores[j + 1] = scores[j + 1], scores[j]. len(scores) - 1 - i membuat j + 1 tidak pernah keluar dari list.
+  xp: 15
+
+- id: python-l11-q04
+  type: multiple_choice
+  prompt: Saat bubble sort mengurutkan dari kecil ke besar, di mana posisi nilai terbesar setelah putaran pertama selesai?
+  options:
+    - "Di posisi paling akhir"
+    - "Di posisi paling awal"
+    - "Di tengah list"
+    - "Belum tentu berpindah"
+  answer: "Di posisi paling akhir"
+  explanation: >-
+    Setiap kali nilai terbesar dibandingkan dengan tetangga kanannya, nilai itu selalu ditukar ke kanan. Jadi di akhir putaran pertama, nilai terbesar pasti sudah sampai di posisi paling akhir, dan tidak perlu diperiksa lagi.
+  xp: 5
+
+- id: python-l11-q12
+  type: write_code
+  prompt: Program ini membaca skor-skor ke list scores. Urutkan dari besar ke kecil dengan bubble sort, tanpa sort() atau sorted(), lalu tampilkan 3 skor tertinggi, satu per baris.
+  code: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    5
+    70
+    95
+    60
+    85
+    75
+  answer: |-
+    95
+    85
+    75
+  solution: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    for i in range(len(scores) - 1):
+        for j in range(len(scores) - 1 - i):
+            if scores[j] < scores[j + 1]:
+                scores[j], scores[j + 1] = scores[j + 1], scores[j]
+
+    for i in range(3):
+        print(scores[i])
+  check:
+    input: |-
+      4
+      1
+      4
+      2
+      3
+    answer: |-
+      4
+      3
+      2
+  explanation: >-
+    Untuk urutan dari besar ke kecil, tukar jika yang kiri lebih kecil: scores[j] < scores[j + 1]. Setelah itu, 3 skor tertinggi ada di indeks 0, 1, dan 2.
+  xp: 15
+
+- id: python-l11-q05
+  type: fill_in
+  prompt: Lengkapi kode agar dua elemen yang bersebelahan ditukar.
+  code: |
+    scores = [30, 10, 20]
+    for i in range(len(scores) - 1):
+        for j in range(len(scores) - 1 - i):
+            if scores[j] > scores[j + 1]:
+                scores[j], scores[j + 1] = ____
+    print(scores)
+  answer: "scores[j + 1], scores[j]"
+  also_accept:
+    - "scores[j+1], scores[j]"
+    - "scores[j+1],scores[j]"
+    - "scores[j + 1],scores[j]"
+  explanation: >-
+    a, b = b, a menukar isi dua variabel, jadi scores[j], scores[j + 1] diisi dengan scores[j + 1], scores[j], yaitu kedua nilai dalam urutan terbalik. Kode ini menampilkan [10, 20, 30].
+  xp: 10
+
+- id: python-l11-q06
+  type: case_study
+  scenario: >-
+    Dina menulis bubble sort, tetapi programnya berhenti dengan IndexError: list index out of range.
+  code: |
+    scores = [40, 10, 30, 20]
+    for i in range(len(scores) - 1):
+        for j in range(len(scores) - i):
+            if scores[j] > scores[j + 1]:
+                scores[j], scores[j + 1] = scores[j + 1], scores[j]
+    print(scores)
+  prompt: Bagaimana cara memperbaikinya?
+  options:
+    - "Ganti range(len(scores) - i) menjadi range(len(scores) - 1 - i)"
+    - "Ganti scores[j + 1] menjadi scores[j - 1]"
+    - "Ganti > menjadi <"
+    - "Hapus loop luar"
+  answer: "Ganti range(len(scores) - i) menjadi range(len(scores) - 1 - i)"
+  explanation: >-
+    Di putaran pertama, i bernilai 0, jadi j berjalan sampai 3, indeks terakhir list. Saat itu scores[j + 1] adalah scores[4], yang berada di luar list. Dengan len(scores) - 1 - i, j berhenti satu sebelum indeks terakhir. Mengganti > menjadi < hanya membalik urutannya, dan errornya tetap terjadi.
+  xp: 15
+
+- id: python-l11-q13
+  type: write_code
+  prompt: Program ini membaca nama-nama pemain ke list names. Tampilkan nama-namanya sesuai urutan abjad, satu nama per baris.
+  code: |
+    count = int(input())
+    names = []
+    for i in range(count):
+        names.append(input())
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    3
+    Siti
+    Budi
+    Rina
+  answer: |-
+    Budi
+    Rina
+    Siti
+  solution: |
+    count = int(input())
+    names = []
+    for i in range(count):
+        names.append(input())
+
+    for name in sorted(names):
+        print(name)
+  check:
+    input: |-
+      2
+      Zaki
+      Ani
+    answer: |-
+      Ani
+      Zaki
+  explanation: >-
+    sorted(names) menghasilkan list baru berisi nama-nama yang sudah urut sesuai abjad, lalu for menampilkannya satu per satu. names.sort() sebelum loop juga benar.
+  xp: 15
+
+- id: python-l11-q07
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    scores = [50, 20, 40]
+    result = scores.sort()
+    print(result)
+    print(scores)
+    print(sorted([3, 1, 2], reverse=True))
+  answer: |-
+    None
+    [20, 40, 50]
+    [3, 2, 1]
+  explanation: >-
+    sort() mengurutkan scores secara langsung dan mengembalikan None, jadi result berisi None. scores sendiri sudah urut. sorted(..., reverse=True) menghasilkan list baru yang urut dari besar ke kecil.
+  xp: 10
+
+- id: python-l11-q14
+  type: write_code
+  prompt: Program ini membaca data pemain ke list players, masing-masing dictionary berisi name dan xp. Tampilkan papan peringkatnya dari XP terbesar, dengan format seperti 1. Siti - 250 XP.
+  code: |
+    count = int(input())
+    players = []
+    for i in range(count):
+        name = input()
+        xp = int(input())
+        players.append({"name": name, "xp": xp})
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    3
+    Budi
+    120
+    Siti
+    250
+    Rina
+    180
+  answer: |-
+    1. Siti - 250 XP
+    2. Rina - 180 XP
+    3. Budi - 120 XP
+  solution: |
+    count = int(input())
+    players = []
+    for i in range(count):
+        name = input()
+        xp = int(input())
+        players.append({"name": name, "xp": xp})
+
+    def get_xp(player):
+        return player["xp"]
+
+    ranking = sorted(players, key=get_xp, reverse=True)
+    for i in range(len(ranking)):
+        player = ranking[i]
+        print(f"{i + 1}. {player['name']} - {player['xp']} XP")
+  check:
+    input: |-
+      2
+      Ani
+      10
+      Zaki
+      90
+    answer: |-
+      1. Zaki - 90 XP
+      2. Ani - 10 XP
+  explanation: >-
+    get_xp mengembalikan XP seorang pemain, dan key=get_xp membuat sorted membandingkan pemain berdasarkan XP-nya. reverse=True menaruh XP terbesar di depan. Peringkatnya adalah indeks ditambah 1, karena indeks dimulai dari 0.
+  xp: 15
+
+- id: python-l11-q08
+  type: fill_in
+  prompt: Lengkapi kode agar pemain diurutkan berdasarkan XP-nya.
+  code: |
+    players = [{"name": "Budi", "xp": 90}, {"name": "Siti", "xp": 150}]
+
+    def get_xp(player):
+        return player["xp"]
+
+    ranking = sorted(players, ____=get_xp, reverse=True)
+    print(ranking[0]["name"])
+  answer: "key"
+  explanation: >-
+    key=get_xp memberi tahu sorted nilai mana yang dibandingkan dari setiap pemain, yaitu XP-nya. Siti punya XP terbesar, jadi kode ini menampilkan Siti.
+  xp: 10
+
+- id: python-l11-q15
+  type: write_code
+  prompt: Program ini membaca skor-skor ke list scores. Banyaknya skor selalu ganjil. Tampilkan nilai tengahnya, yaitu skor yang berada di tengah setelah semua skor diurutkan.
+  code: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    5
+    70
+    95
+    60
+    85
+    75
+  answer: "75"
+  solution: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    scores.sort()
+    print(scores[len(scores) // 2])
+  check:
+    input: |-
+      3
+      9
+      1
+      5
+    answer: "5"
+  explanation: >-
+    Setelah diurutkan, skornya menjadi [60, 70, 75, 85, 95]. Untuk 5 skor, posisi tengahnya adalah indeks 5 // 2 = 2, yaitu 75. Tanpa diurutkan, scores[2] adalah 60, yang bukan nilai tengahnya.
+  xp: 15

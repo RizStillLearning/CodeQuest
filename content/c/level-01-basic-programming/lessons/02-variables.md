@@ -82,8 +82,36 @@ Variabel C tanpa nilai awal berisi sisa data apa pun yang ada di memori. Selalu 
 
 Nama variabel **membedakan huruf besar dan kecil**: `Age` dan `age` adalah dua variabel yang berbeda. Gaya penulisan C biasanya memakai huruf kecil yang disambung dengan `_`, seperti `total_xp`.
 
+## Konstanta: `const`
+
+Beberapa nilai tidak pernah berubah selama program berjalan, seperti jumlah nyawa maksimal di sebuah kuis. Nilai seperti ini disimpan di **konstanta**, dengan kata `const` di depannya:
+
+```c
+const int MAX_HEARTS = 3;
+int hearts = MAX_HEARTS;
+hearts = hearts - 1;
+printf("%d\n", hearts);
+printf("%d\n", MAX_HEARTS);
+```
+
+Output:
+
+```
+2
+3
+```
+
+`const` membuat nilainya tidak bisa diubah lagi. Jika kamu menulis `MAX_HEARTS = 5;` setelahnya, C menolak menjalankan kodenya dengan error `assignment of read-only variable 'MAX_HEARTS'`. Nama konstanta ditulis dengan huruf kapital semua, dan setiap kata dipisahkan `_`.
+
+Di banyak program C, kamu juga akan melihat konstanta ditulis di atas `main` dengan `#define`, tanpa tipe, tanpa `=`, dan tanpa titik koma:
+
+```c
+#define MAX_HEARTS 3
+```
+
 ## Ingat
 
 - Buat variabel dengan `tipe nama = nilai;`.
 - Tampilkan `int` dengan `printf("%d\n", nama);`.
 - Selalu beri variabel nilai awal.
+- `const int MAX_HEARTS = 3;` membuat konstanta, yang nilainya tidak bisa diubah.

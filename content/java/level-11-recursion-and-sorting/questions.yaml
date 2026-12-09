@@ -1,0 +1,549 @@
+- id: java-l11-q01
+  type: multiple_choice
+  prompt: Apa yang terjadi jika sebuah method rekursif tidak punya base case?
+  options:
+    - "Method-nya terus memanggil dirinya sendiri sampai program berhenti dengan StackOverflowError"
+    - "Method-nya berhenti setelah dipanggil sekali"
+    - "Java otomatis menambahkan base case"
+    - "Java menolak kodenya sebelum dijalankan"
+  answer: "Method-nya terus memanggil dirinya sendiri sampai program berhenti dengan StackOverflowError"
+  explanation: >-
+    Base case adalah satu-satunya jalan bagi method rekursif untuk berhenti. Tanpa base case, setiap panggilan memanggil dirinya lagi dan memakai sedikit memori, sampai memorinya habis dan program berhenti dengan StackOverflowError. Java tidak memeriksa ini sebelum programnya dijalankan.
+  xp: 5
+
+- id: java-l11-q09
+  type: write_code
+  prompt: Tulis method rekursif power(base, exp) yang mengembalikan base pangkat exp, tanpa Math.pow dan tanpa loop. Ingat bahwa bilangan apa pun pangkat 0 adalah 1.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        // Tulis method power di sini
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int base = input.nextInt();
+            int exp = input.nextInt();
+            System.out.println(power(base, exp));
+        }
+    }
+  input: "2 5"
+  answer: "32"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        static int power(int base, int exp) {
+            if (exp == 0) {
+                return 1;
+            }
+            return base * power(base, exp - 1);
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int base = input.nextInt();
+            int exp = input.nextInt();
+            System.out.println(power(base, exp));
+        }
+    }
+  check:
+    input: "3 4"
+    answer: "81"
+  explanation: >-
+    Base case-nya exp == 0, yang mengembalikan 1. Selain itu, base pangkat exp sama dengan base dikali base pangkat (exp - 1), jadi panggil power(base, exp - 1). exp berkurang 1 di setiap panggilan sampai menjadi 0: 2 × 2 × 2 × 2 × 2 × 1 = 32.
+  xp: 15
+
+- id: java-l11-q02
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    static void show(int n) {
+        if (n > 3) {
+            return;
+        }
+        System.out.println(n);
+        show(n + 1);
+    }
+
+    public static void main(String[] args) {
+        show(1);
+    }
+  answer: |-
+    1
+    2
+    3
+  explanation: >-
+    show(1) menampilkan 1, lalu memanggil show(2), yang menampilkan 2 dan memanggil show(3). show(3) menampilkan 3 dan memanggil show(4). Karena 4 > 3, show(4) langsung berhenti di base case tanpa menampilkan apa pun.
+  xp: 10
+
+- id: java-l11-q10
+  type: write_code
+  prompt: Tulis method rekursif countDigits(n) yang mengembalikan banyaknya digit angka n, tanpa loop dan tanpa mengubahnya ke String. Angka di bawah 10 punya 1 digit.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        // Tulis method countDigits di sini
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int n = input.nextInt();
+            System.out.println(countDigits(n));
+        }
+    }
+  input: "2026"
+  answer: "4"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        static int countDigits(int n) {
+            if (n < 10) {
+                return 1;
+            }
+            return 1 + countDigits(n / 10);
+        }
+
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int n = input.nextInt();
+            System.out.println(countDigits(n));
+        }
+    }
+  check:
+    input: "7"
+    answer: "1"
+  explanation: >-
+    n / 10 dengan dua int membuang digit terakhir: 2026 / 10 = 202. Jadi banyaknya digit 2026 adalah 1 ditambah banyaknya digit 202. Base case-nya n < 10, yang hanya punya 1 digit. 2026 → 202 → 20 → 2, jadi hasilnya 1 + 1 + 1 + 1 = 4.
+  xp: 15
+
+- id: java-l11-q03
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    static int total(int n) {
+        if (n == 0) {
+            return 0;
+        }
+        return n + total(n - 1);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(total(5));
+    }
+  answer: "15"
+  explanation: >-
+    total(5) = 5 + total(4) = 5 + 4 + total(3), dan seterusnya sampai total(0), yang mengembalikan 0. Jadi hasilnya 5 + 4 + 3 + 2 + 1 + 0 = 15.
+  xp: 10
+
+- id: java-l11-q11
+  type: write_code
+  prompt: Program ini membaca skor-skor ke array scores. Urutkan array-nya dari kecil ke besar dengan bubble sort, tanpa Arrays.sort, lalu tampilkan dengan Arrays.toString.
+  code: |
+    import java.util.Arrays;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int[] scores = new int[count];
+            for (int i = 0; i < count; i++) {
+                scores[i] = input.nextInt();
+            }
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    5
+    70 95 60 85 75
+  answer: "[60, 70, 75, 85, 95]"
+  solution: |
+    import java.util.Arrays;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int[] scores = new int[count];
+            for (int i = 0; i < count; i++) {
+                scores[i] = input.nextInt();
+            }
+
+            for (int i = 0; i < scores.length - 1; i++) {
+                for (int j = 0; j < scores.length - 1 - i; j++) {
+                    if (scores[j] > scores[j + 1]) {
+                        int temp = scores[j];
+                        scores[j] = scores[j + 1];
+                        scores[j + 1] = temp;
+                    }
+                }
+            }
+            System.out.println(Arrays.toString(scores));
+        }
+    }
+  check:
+    input: |-
+      3
+      3 2 1
+    answer: "[1, 2, 3]"
+  explanation: >-
+    Loop luar menghitung putarannya, dan loop dalam membandingkan setiap pasangan yang bersebelahan. Jika scores[j] lebih besar dari scores[j + 1], tukar keduanya lewat variabel temp. scores.length - 1 - i membuat j + 1 tidak pernah keluar dari array.
+  xp: 15
+
+- id: java-l11-q04
+  type: multiple_choice
+  prompt: Saat bubble sort mengurutkan dari kecil ke besar, di mana posisi nilai terbesar setelah putaran pertama selesai?
+  options:
+    - "Di posisi paling akhir"
+    - "Di posisi paling awal"
+    - "Di tengah array"
+    - "Belum tentu berpindah"
+  answer: "Di posisi paling akhir"
+  explanation: >-
+    Setiap kali nilai terbesar dibandingkan dengan tetangga kanannya, nilai itu selalu ditukar ke kanan. Jadi di akhir putaran pertama, nilai terbesar pasti sudah sampai di posisi paling akhir, dan tidak perlu diperiksa lagi.
+  xp: 5
+
+- id: java-l11-q12
+  type: write_code
+  prompt: Program ini membaca skor-skor ke array scores. Urutkan dari besar ke kecil dengan bubble sort, tanpa Arrays.sort, lalu tampilkan 3 skor tertinggi, satu per baris.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int[] scores = new int[count];
+            for (int i = 0; i < count; i++) {
+                scores[i] = input.nextInt();
+            }
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    5
+    70 95 60 85 75
+  answer: |-
+    95
+    85
+    75
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int[] scores = new int[count];
+            for (int i = 0; i < count; i++) {
+                scores[i] = input.nextInt();
+            }
+
+            for (int i = 0; i < scores.length - 1; i++) {
+                for (int j = 0; j < scores.length - 1 - i; j++) {
+                    if (scores[j] < scores[j + 1]) {
+                        int temp = scores[j];
+                        scores[j] = scores[j + 1];
+                        scores[j + 1] = temp;
+                    }
+                }
+            }
+            for (int i = 0; i < 3; i++) {
+                System.out.println(scores[i]);
+            }
+        }
+    }
+  check:
+    input: |-
+      4
+      1 4 2 3
+    answer: |-
+      4
+      3
+      2
+  explanation: >-
+    Untuk urutan dari besar ke kecil, tukar jika yang kiri lebih kecil: scores[j] < scores[j + 1]. Setelah itu, 3 skor tertinggi ada di indeks 0, 1, dan 2.
+  xp: 15
+
+- id: java-l11-q05
+  type: fill_in
+  prompt: Lengkapi kode agar dua elemen yang bersebelahan ditukar.
+  code: |
+    int[] scores = {30, 10, 20};
+    for (int i = 0; i < scores.length - 1; i++) {
+        for (int j = 0; j < scores.length - 1 - i; j++) {
+            if (scores[j] > scores[j + 1]) {
+                int temp = scores[j];
+                scores[j] = scores[j + 1];
+                scores[j + 1] = ____;
+            }
+        }
+    }
+    System.out.println(Arrays.toString(scores));
+  answer: "temp"
+  explanation: >-
+    temp menyimpan nilai lama scores[j] sebelum diganti. Setelah scores[j] diisi scores[j + 1], nilai lama itu dimasukkan ke scores[j + 1]. Kode ini menampilkan [10, 20, 30].
+  xp: 10
+
+- id: java-l11-q06
+  type: case_study
+  scenario: >-
+    Dina menulis bubble sort, tetapi programnya berhenti dengan ArrayIndexOutOfBoundsException: Index 4 out of bounds for length 4.
+  code: |
+    int[] scores = {40, 10, 30, 20};
+    for (int i = 0; i < scores.length - 1; i++) {
+        for (int j = 0; j < scores.length - i; j++) {
+            if (scores[j] > scores[j + 1]) {
+                int temp = scores[j];
+                scores[j] = scores[j + 1];
+                scores[j + 1] = temp;
+            }
+        }
+    }
+  prompt: Bagaimana cara memperbaikinya?
+  options:
+    - "Ganti j < scores.length - i menjadi j < scores.length - 1 - i"
+    - "Ganti scores[j + 1] menjadi scores[j - 1]"
+    - "Ganti > menjadi <"
+    - "Hapus variabel temp"
+  answer: "Ganti j < scores.length - i menjadi j < scores.length - 1 - i"
+  explanation: >-
+    Di putaran pertama, i bernilai 0, jadi j berjalan sampai 3, indeks terakhir array. Saat itu scores[j + 1] adalah scores[4], yang berada di luar array. Dengan scores.length - 1 - i, j berhenti satu sebelum indeks terakhir. Mengganti > menjadi < hanya membalik urutannya, dan errornya tetap terjadi.
+  xp: 15
+
+- id: java-l11-q13
+  type: write_code
+  prompt: Program ini membaca nama-nama pemain ke ArrayList names. Urutkan sesuai abjad dengan Collections.sort, lalu tampilkan satu nama per baris.
+  code: |
+    import java.util.ArrayList;
+    import java.util.Collections;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            ArrayList<String> names = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                names.add(input.next());
+            }
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    3
+    Siti Budi Rina
+  answer: |-
+    Budi
+    Rina
+    Siti
+  solution: |
+    import java.util.ArrayList;
+    import java.util.Collections;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            ArrayList<String> names = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                names.add(input.next());
+            }
+
+            Collections.sort(names);
+            for (String name : names) {
+                System.out.println(name);
+            }
+        }
+    }
+  check:
+    input: |-
+      2
+      Zaki Ani
+    answer: |-
+      Ani
+      Zaki
+  explanation: >-
+    Collections.sort(names) mengurutkan isi ArrayList secara langsung, dan String diurutkan sesuai abjad. Setelah itu, for-each menampilkan nama-namanya satu per satu.
+  xp: 15
+
+- id: java-l11-q07
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    String[] names = {"Rina", "Budi", "Siti"};
+    Arrays.sort(names);
+    System.out.println(Arrays.toString(names));
+
+    ArrayList<Integer> xp = new ArrayList<>();
+    xp.add(40);
+    xp.add(90);
+    xp.add(10);
+    Collections.sort(xp, Collections.reverseOrder());
+    System.out.println(xp);
+  answer: |-
+    [Budi, Rina, Siti]
+    [90, 40, 10]
+  explanation: >-
+    Arrays.sort mengurutkan String sesuai abjad. Collections.reverseOrder() membuat Collections.sort mengurutkan dari besar ke kecil.
+  xp: 10
+
+- id: java-l11-q14
+  type: write_code
+  prompt: Program ini membaca data pemain dan mengurutkannya dengan Collections.sort untuk papan peringkat. Tulis method compareTo di class Player, agar pemain dengan XP terbesar ada di urutan pertama.
+  code: |
+    import java.util.ArrayList;
+    import java.util.Collections;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            ArrayList<Player> players = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                players.add(new Player(input.next(), input.nextInt()));
+            }
+
+            Collections.sort(players);
+            for (int i = 0; i < players.size(); i++) {
+                Player p = players.get(i);
+                System.out.println((i + 1) + ". " + p.name + " - " + p.xp + " XP");
+            }
+        }
+    }
+
+    class Player implements Comparable<Player> {
+        String name;
+        int xp;
+
+        Player(String name, int xp) {
+            this.name = name;
+            this.xp = xp;
+        }
+
+        // Tulis method compareTo di sini
+    }
+  input: |-
+    3
+    Budi 120
+    Siti 250
+    Rina 180
+  answer: |-
+    1. Siti - 250 XP
+    2. Rina - 180 XP
+    3. Budi - 120 XP
+  solution: |
+    import java.util.ArrayList;
+    import java.util.Collections;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            ArrayList<Player> players = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                players.add(new Player(input.next(), input.nextInt()));
+            }
+
+            Collections.sort(players);
+            for (int i = 0; i < players.size(); i++) {
+                Player p = players.get(i);
+                System.out.println((i + 1) + ". " + p.name + " - " + p.xp + " XP");
+            }
+        }
+    }
+
+    class Player implements Comparable<Player> {
+        String name;
+        int xp;
+
+        Player(String name, int xp) {
+            this.name = name;
+            this.xp = xp;
+        }
+
+        public int compareTo(Player other) {
+            return other.xp - xp;
+        }
+    }
+  check:
+    input: |-
+      2
+      Ani 10
+      Zaki 90
+    answer: |-
+      1. Zaki - 90 XP
+      2. Ani - 10 XP
+  explanation: >-
+    compareTo yang negatif menaruh object ini sebelum other. other.xp - xp bernilai negatif jika XP object ini lebih besar, jadi XP terbesar ada di depan. Method dari interface harus ditulis public. xp - other.xp justru mengurutkan dari XP terkecil.
+  xp: 15
+
+- id: java-l11-q08
+  type: fill_in
+  prompt: Lengkapi kode agar array scores diurutkan dari kecil ke besar.
+  code: |
+    int[] scores = {70, 95, 60};
+    Arrays.____(scores);
+    System.out.println(Arrays.toString(scores));
+  answer: "sort"
+  explanation: >-
+    Arrays.sort(scores) mengurutkan isi array secara langsung, jadi kode ini menampilkan [60, 70, 95].
+  xp: 10
+
+- id: java-l11-q15
+  type: write_code
+  prompt: Program ini membaca skor-skor ke array scores. Banyaknya skor selalu ganjil. Tampilkan nilai tengahnya, yaitu skor yang berada di tengah setelah semua skor diurutkan.
+  code: |
+    import java.util.Arrays;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int[] scores = new int[count];
+            for (int i = 0; i < count; i++) {
+                scores[i] = input.nextInt();
+            }
+
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: |-
+    5
+    70 95 60 85 75
+  answer: "75"
+  solution: |
+    import java.util.Arrays;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int count = input.nextInt();
+            int[] scores = new int[count];
+            for (int i = 0; i < count; i++) {
+                scores[i] = input.nextInt();
+            }
+
+            Arrays.sort(scores);
+            System.out.println(scores[scores.length / 2]);
+        }
+    }
+  check:
+    input: |-
+      3
+      9 1 5
+    answer: "5"
+  explanation: >-
+    Setelah diurutkan, skornya menjadi [60, 70, 75, 85, 95]. Untuk 5 skor, posisi tengahnya adalah indeks 5 / 2 = 2, yaitu 75. Tanpa diurutkan, scores[2] adalah 60, yang bukan nilai tengahnya.
+  xp: 15

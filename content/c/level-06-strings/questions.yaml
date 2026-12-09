@@ -8,7 +8,7 @@
     - "6"
   answer: "5"
   explanation: >-
-    Halo terdiri dari 4 huruf, dan C menambahkan penanda akhir teks '\0' di belakangnya. Jadi ukuran array-nya 5.
+    Halo terdiri dari 4 huruf, dan C menambahkan null character '\0' di belakangnya. Jadi ukuran array-nya 5.
   xp: 5
 
 - id: c-l6-q11
@@ -52,7 +52,7 @@
       a
       4
   explanation: >-
-    Huruf pertama ada di indeks 0, dan huruf terakhir di indeks strlen(word) - 1. Indeks strlen(word) berisi penanda akhir teks, bukan huruf terakhir. strlen menghitung jumlah hurufnya tanpa penanda itu.
+    Huruf pertama ada di indeks 0, dan huruf terakhir di indeks strlen(word) - 1. Indeks strlen(word) berisi null character, bukan huruf terakhir. strlen menghitung jumlah hurufnya tanpa penanda itu.
   xp: 15
 
 - id: c-l6-q02
@@ -106,12 +106,12 @@
     input: "aNDINI"
     answer: "Andini"
   explanation: >-
-    Teks di C adalah array char, jadi hurufnya boleh diganti satu per satu. Ubah huruf pertama dengan toupper, lalu telusuri sisanya mulai dari indeks 1 sampai penanda akhir teks, dan ubah setiap hurufnya dengan tolower.
+    String di C adalah array char, jadi hurufnya boleh diganti satu per satu. Ubah huruf pertama dengan toupper, lalu telusuri sisanya mulai dari indeks 1 sampai null character, dan ubah setiap hurufnya dengan tolower.
   xp: 15
 
 - id: c-l6-q03
   type: fill_in
-  prompt: Lengkapi kode agar menampilkan Benar! jika kedua teks sama persis.
+  prompt: Lengkapi kode agar menampilkan Benar! jika kedua string sama persis.
   code: |
     char answer[] = "java";
     if (strcmp(answer, "java") ____ 0) {
@@ -119,7 +119,7 @@
     }
   answer: "=="
   explanation: >-
-    strcmp menghasilkan 0 jika kedua teks sama persis, jadi kondisinya strcmp(...) == 0.
+    strcmp menghasilkan 0 jika kedua string sama persis, jadi kondisinya strcmp(...) == 0.
   xp: 10
 
 - id: c-l6-q13
@@ -161,7 +161,7 @@
     input: "AyoBelajar"
     answer: "5"
   explanation: >-
-    Telusuri setiap hurufnya sampai penanda akhir teks. Ubah setiap huruf dengan tolower sebelum dibandingkan, agar A kapital juga terhitung. Bandingkan char dengan tanda kutip satu, misalnya ch == 'a'.
+    Telusuri setiap hurufnya sampai null character. Ubah setiap huruf dengan tolower sebelum dibandingkan, agar A kapital juga terhitung. Bandingkan char dengan tanda kutip satu, misalnya ch == 'a'.
   xp: 15
 
 - id: c-l6-q04
@@ -214,20 +214,20 @@
     input: "CodeQuest"
     answer: "C-o-d-e-Q-u-e-s-t"
   explanation: >-
-    Tampilkan hurufnya satu per satu dengan %c, tanpa \n, agar tetap di baris yang sama. Tanda - hanya ditampilkan jika huruf berikutnya, word[i + 1], bukan penanda akhir teks, jadi tidak ada tanda - di akhir. Tampilkan \n sekali setelah perulangan.
+    Tampilkan hurufnya satu per satu dengan %c, tanpa \n, agar tetap di baris yang sama. Tanda - hanya ditampilkan jika huruf berikutnya, word[i + 1], bukan null character, jadi tidak ada tanda - di akhir. Tampilkan \n sekali setelah loop.
   xp: 15
 
 - id: c-l6-q05
   type: multiple_choice
   prompt: Apa artinya jika strcmp(a, b) menghasilkan 0?
   options:
-    - "Kedua teks sama persis"
-    - "Kedua teks berbeda"
-    - "Teks a kosong"
+    - "Kedua string sama persis"
+    - "Kedua string berbeda"
+    - "String a kosong"
     - "Terjadi error"
-  answer: "Kedua teks sama persis"
+  answer: "Kedua string sama persis"
   explanation: >-
-    strcmp menghasilkan 0 jika kedua teks sama persis, dan angka selain 0 jika berbeda. Karena itu kondisinya ditulis strcmp(a, b) == 0.
+    strcmp menghasilkan 0 jika kedua string sama persis, dan angka selain 0 jika berbeda. Karena itu kondisinya ditulis strcmp(a, b) == 0.
   xp: 5
 
 - id: c-l6-q15
@@ -280,7 +280,7 @@
       Siti Aisyah
       11
   explanation: >-
-    Teks di C tidak bisa disambung dengan +. Salin nama depan ke full dengan strcpy, lalu tambahkan spasi dan nama belakang dengan strcat. full dibuat berukuran 100 agar cukup untuk kedua nama, spasi, dan penanda akhir teks. strlen juga menghitung spasinya, jadi hasilnya 12.
+    String di C tidak bisa disambung dengan +. Salin nama depan ke full dengan strcpy, lalu tambahkan spasi dan nama belakang dengan strcat. full dibuat berukuran 100 agar cukup untuk kedua nama, spasi, dan null character. strlen juga menghitung spasinya, jadi hasilnya 12.
   xp: 15
 
 - id: c-l6-q06
@@ -294,7 +294,7 @@
     printf("%s\n", word);
   answer: "KUIS"
   explanation: >-
-    Perulangan mengubah setiap karakter menjadi huruf kapital dengan toupper, sampai bertemu penanda akhir teks '\0'.
+    Loop mengubah setiap karakter menjadi huruf kapital dengan toupper, sampai bertemu null character '\0'.
   xp: 10
 
 - id: c-l6-q16
@@ -400,7 +400,7 @@
     input: "siti"
     answer: "s**i"
   explanation: >-
-    Huruf di antara yang pertama dan terakhir ada di indeks 1 sampai strlen(username) - 2, jadi perulangannya dimulai dari 1 dan berhenti sebelum length - 1. Teks di C adalah array char, jadi hurufnya bisa langsung diganti: username[i] = '*';.
+    Huruf di antara yang pertama dan terakhir ada di indeks 1 sampai strlen(username) - 2, jadi loop-nya dimulai dari 1 dan berhenti sebelum length - 1. String di C adalah array char, jadi hurufnya bisa langsung diganti: username[i] = '*';.
   xp: 15
 
 - id: c-l6-q08
@@ -413,7 +413,7 @@
     - 'strcmp(name, "Budi");'
   answer: 'strcpy(name, "Budi");'
   explanation: >-
-    Array tidak bisa diisi dengan =. strcpy menyalin teks "Budi" ke dalam array name. strcmp hanya membandingkan, dan dua opsi lainnya tetap memakai = pada array.
+    Array tidak bisa diisi dengan =. strcpy menyalin string "Budi" ke dalam array name. strcmp hanya membandingkan, dan dua opsi lainnya tetap memakai = pada array.
   xp: 5
 
 - id: c-l6-q18
@@ -462,14 +462,14 @@
 
 - id: c-l6-q09
   type: fill_in
-  prompt: Lengkapi kode agar teks Siti disalin ke dalam name.
+  prompt: Lengkapi kode agar string Siti disalin ke dalam name.
   code: |
     char name[20] = "";
     ____(name, "Siti");
     printf("Halo, %s!\n", name);
   answer: "strcpy"
   explanation: >-
-    strcpy(a, b) menyalin teks b ke dalam array a. Kode ini menampilkan Halo, Siti!
+    strcpy(a, b) menyalin string b ke dalam array a. Kode ini menampilkan Halo, Siti!
   xp: 10
 
 - id: c-l6-q19
@@ -511,7 +511,7 @@
     input: "print"
     answer: "Salah"
   explanation: >-
-    scanf dengan %49s sudah melewati spasi di awal dan berhenti di spasi berikutnya, jadi spasinya tidak ikut terbaca. Ubah setiap hurufnya dengan tolower, lalu bandingkan dengan strcmp(answer, "printf") == 0. Jangan pakai ==, karena == tidak membandingkan isi teks.
+    scanf dengan %49s sudah melewati spasi di awal dan berhenti di spasi berikutnya, jadi spasinya tidak ikut terbaca. Ubah setiap hurufnya dengan tolower, lalu bandingkan dengan strcmp(answer, "printf") == 0. Jangan pakai ==, karena == tidak membandingkan isi string.
   xp: 15
 
 - id: c-l6-q10
@@ -535,7 +535,7 @@
     - "Ganti %19s menjadi %s di scanf"
   answer: 'Ganti kondisinya menjadi strcmp(answer, "java") == 0'
   explanation: >-
-    == pada teks membandingkan alamat memorinya, bukan isinya, jadi hasilnya selalu salah. strcmp membandingkan isi teks dan menghasilkan 0 jika sama. Tanpa == 0, kondisinya justru benar saat teksnya berbeda. answer = "java" menyebabkan error, dan mengganti %19s tidak mengubah cara membandingkan.
+    == pada string membandingkan alamat memorinya, bukan isinya, jadi hasilnya selalu salah. strcmp membandingkan isi string dan menghasilkan 0 jika sama. Tanpa == 0, kondisinya justru benar saat string-nya berbeda. answer = "java" menyebabkan error, dan mengganti %19s tidak mengubah cara membandingkan.
   xp: 15
 
 - id: c-l6-q20

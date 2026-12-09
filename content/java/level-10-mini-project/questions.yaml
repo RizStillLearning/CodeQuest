@@ -689,7 +689,7 @@
       Benar!
       Skor: 2/3, XP didapat: 20
   explanation: >-
-    runQuiz menerima Scanner dari main sebagai parameter, agar seluruh program memakai satu Scanner yang sama. score bertambah 1 setiap jawaban benar, dan return score ditulis setelah perulangan, agar semua soal ditanyakan dulu.
+    runQuiz menerima Scanner dari main sebagai parameter, agar seluruh program memakai satu Scanner yang sama. score bertambah 1 setiap jawaban benar, dan return score ditulis setelah loop, agar semua soal ditanyakan dulu.
   xp: 15
 
 - id: java-l10-q07
@@ -1092,7 +1092,7 @@
       Benar!
       Skor: 2/3
   explanation: >-
-    Pilihan nomor 2 ada di options[1], karena indeks array dimulai dari 0. Integer.parseInt melempar NumberFormatException jika yang diketik bukan angka, dan nomor di luar 1 sampai options.length menyebabkan ArrayIndexOutOfBoundsException, jadi keduanya menghasilkan false lebih dulu. Di perulangan main, Java memakai check milik MultipleChoiceQuestion untuk soal pilihan ganda, dan check milik Question untuk soal biasa.
+    Pilihan nomor 2 ada di options[1], karena indeks array dimulai dari 0. Integer.parseInt melempar NumberFormatException jika yang diketik bukan angka, dan nomor di luar 1 sampai options.length menyebabkan ArrayIndexOutOfBoundsException, jadi keduanya menghasilkan false lebih dulu. Di loop main, Java memakai check milik MultipleChoiceQuestion untuk soal pilihan ganda, dan check milik Question untuk soal biasa.
   xp: 15
 
 - id: java-l10-q10

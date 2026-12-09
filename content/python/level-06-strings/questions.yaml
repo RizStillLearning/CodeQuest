@@ -230,7 +230,7 @@
     print(count)
   answer: "3"
   explanation: >-
-    Perulangan memeriksa setiap karakter di banana. Huruf a muncul 3 kali, jadi count menjadi 3. Hasil yang sama bisa didapat dengan word.count("a").
+    Loop memeriksa setiap karakter di banana. Huruf a muncul 3 kali, jadi count menjadi 3. Hasil yang sama bisa didapat dengan word.count("a").
   xp: 10
 
 - id: python-l6-q20
@@ -251,7 +251,7 @@
     input: "siti"
     answer: "s**i"
   explanation: >-
-    Huruf di antara yang pertama dan terakhir ada di indeks 1 sampai len(username) - 2, jadi perulangannya memakai range(1, len(username) - 1). Isi string tidak bisa diubah, jadi susun string baru dari huruf pertama, tanda * sebanyak itu, dan huruf terakhir.
+    Huruf di antara yang pertama dan terakhir ada di indeks 1 sampai len(username) - 2, jadi loop-nya memakai range(1, len(username) - 1). Isi string tidak bisa diubah, jadi susun string baru dari huruf pertama, tanda * sebanyak itu, dan huruf terakhir.
   xp: 15
 
 - id: python-l6-q12
@@ -359,3 +359,105 @@
   explanation: >-
     Ubah katanya menjadi huruf kecil dulu, karena K dan k dianggap berbeda. ch + reversed_word menaruh setiap huruf di depan hasil sebelumnya, jadi katak menjadi katak lagi saat dibalik. Bandingkan seluruh kata, bukan hanya huruf pertama dan terakhir. Kotak diawali dan diakhiri k, tetapi dibalik menjadi katok.
   xp: 15
+
+- id: python-l6-q24
+  type: multiple_choice
+  prompt: Apa hasil dari "-5".isdigit()?
+  options:
+    - "False"
+    - "True"
+    - "-5"
+    - "ValueError"
+  answer: "False"
+  explanation: >-
+    isdigit() bernilai True hanya jika setiap karakternya angka 0 sampai 9. Tanda - bukan angka, jadi hasilnya False, walaupun int("-5") berhasil diubah menjadi angka.
+  xp: 5
+
+- id: python-l6-q25
+  type: write_code
+  prompt: Program ini membaca sebuah password. Tampilkan banyaknya huruf, banyaknya angka, dan banyaknya karakter lainnya, dipisahkan spasi.
+  code: |
+    password = input()
+    # Tulis kodemu di bawah ini
+  input: "Kode123!"
+  answer: "4 3 1"
+  solution: |
+    password = input()
+    letters = 0
+    digits = 0
+    others = 0
+    for char in password:
+        if char.isalpha():
+            letters += 1
+        elif char.isdigit():
+            digits += 1
+        else:
+            others += 1
+    print(letters, digits, others)
+  check:
+    input: "a1-b2_c3??"
+    answer: "3 3 4"
+  explanation: >-
+    Telusuri setiap karakter, lalu tambahkan ke penghitung yang sesuai: isalpha() untuk huruf, isdigit() untuk angka, dan else untuk sisanya. Kode123! berisi 4 huruf (K, o, d, e), 3 angka, dan 1 tanda seru.
+  xp: 15
+
+- id: python-l6-q26
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    word = "CodeQuest99"
+    upper = 0
+    for char in word:
+        if char.isupper():
+            upper += 1
+    print(upper)
+    print(word.isalnum())
+  answer: |-
+    2
+    True
+  explanation: >-
+    Hanya C dan Q yang berupa huruf kapital, jadi upper bernilai 2. Semua karakter di CodeQuest99 adalah huruf atau angka, jadi isalnum() bernilai True.
+  xp: 10
+
+- id: python-l6-q27
+  type: write_code
+  prompt: Sebuah password disebut kuat jika panjangnya minimal 8 karakter, punya setidaknya satu huruf kapital, dan punya setidaknya satu angka. Program ini membaca sebuah password. Tampilkan Kuat atau Lemah.
+  code: |
+    password = input()
+    # Tulis kodemu di bawah ini
+  input: "Kode1234"
+  answer: "Kuat"
+  solution: |
+    password = input()
+    has_upper = False
+    has_digit = False
+    for char in password:
+        if char.isupper():
+            has_upper = True
+        if char.isdigit():
+            has_digit = True
+
+    if len(password) >= 8 and has_upper and has_digit:
+        print("Kuat")
+    else:
+        print("Lemah")
+  check:
+    input: "kode1234"
+    answer: "Lemah"
+  explanation: >-
+    Mulai dengan has_upper dan has_digit bernilai False, lalu ubah menjadi True jika ditemukan karakter yang sesuai. Setelah loop selesai, ketiga syarat harus terpenuhi sekaligus, jadi gabungkan dengan and. kode1234 tidak punya huruf kapital, jadi Lemah.
+  xp: 15
+
+- id: python-l6-q28
+  type: fill_in
+  prompt: Lengkapi kode agar answer hanya diubah ke angka jika semua karakternya angka.
+  code: |
+    answer = "42"
+    if answer.____():
+        print(int(answer) * 2)
+    else:
+        print("Bukan angka")
+  answer: "isdigit"
+  explanation: >-
+    isdigit() memeriksa apakah setiap karakternya angka. 42 lolos pemeriksaan, jadi kode ini menampilkan 84. Untuk input seperti 4a, kode menampilkan Bukan angka, bukan berhenti dengan error.
+  xp: 10

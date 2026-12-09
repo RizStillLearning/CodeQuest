@@ -489,7 +489,7 @@
       50 90 59 60
     answer: "[90, 60]"
   explanation: >-
-    Setelah remove(i), elemen berikutnya bergeser maju ke indeks i. Jika perulangannya berjalan maju, elemen yang bergeser itu terlewat, jadi 30 setelah 40 tidak terhapus. Telusuri dari indeks terakhir ke indeks 0, karena elemen yang bergeser sudah diperiksa. Skor 60 tidak di bawah 60, jadi tidak dihapus.
+    Setelah remove(i), elemen berikutnya bergeser maju ke indeks i. Jika loop-nya berjalan maju, elemen yang bergeser itu terlewat, jadi 30 setelah 40 tidak terhapus. Telusuri dari indeks terakhir ke indeks 0, karena elemen yang bergeser sudah diperiksa. Skor 60 tidak di bawah 60, jadi tidak dihapus.
   xp: 15
 
 - id: java-l7-q07
@@ -643,7 +643,7 @@
       30
     answer: "[]"
   explanation: >-
-    Tipe hasilnya ArrayList<Integer>, jadi method ini mengembalikan sebuah ArrayList. Buat ArrayList baru yang kosong, tambahkan setiap skor yang lebih besar dari limit, lalu kembalikan. Skor 30 tidak lebih besar dari 30, jadi hasil input kedua adalah ArrayList kosong, yang ditampilkan sebagai [].
+    Return type-nya ArrayList<Integer>, jadi method ini mengembalikan sebuah ArrayList. Buat ArrayList baru yang kosong, tambahkan setiap skor yang lebih besar dari limit, lalu kembalikan. Skor 30 tidak lebih besar dari 30, jadi hasil input kedua adalah ArrayList kosong, yang ditampilkan sebagai [].
   xp: 15
 
 - id: java-l7-q09

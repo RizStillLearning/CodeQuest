@@ -72,8 +72,30 @@ int age = "20"; // Error: "20" adalah teks, bukan int
 
 Nama variabel **membedakan huruf besar dan kecil**: `Age` dan `age` adalah dua variabel yang berbeda. Gaya penulisan Java adalah **camelCase**: diawali huruf kecil, dan setiap kata baru diawali huruf besar, seperti `totalXp`.
 
+## Konstanta: `final`
+
+Beberapa nilai tidak pernah berubah selama program berjalan, seperti jumlah nyawa maksimal di sebuah kuis. Nilai seperti ini disimpan di **konstanta**, dengan kata `final` di depannya:
+
+```java
+final int MAX_HEARTS = 3;
+int hearts = MAX_HEARTS;
+hearts = hearts - 1;
+System.out.println(hearts);
+System.out.println(MAX_HEARTS);
+```
+
+Output:
+
+```
+2
+3
+```
+
+`final` membuat nilainya tidak bisa diubah lagi. Jika kamu menulis `MAX_HEARTS = 5;` setelahnya, Java menolak menjalankan kodenya dengan error `cannot assign a value to final variable MAX_HEARTS`. Nama konstanta ditulis dengan huruf kapital semua, dan setiap kata dipisahkan `_`.
+
 ## Ingat
 
 - Buat variabel dengan `tipe nama = nilai;`.
 - Setelah itu, ubah nilainya dengan `nama = nilaiBaru;`.
 - Variabel hanya bisa menyimpan nilai sesuai tipenya.
+- `final int MAX_HEARTS = 3;` membuat konstanta, yang nilainya tidak bisa diubah.

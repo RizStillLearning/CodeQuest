@@ -48,7 +48,7 @@ Rata-rata: 80.0
 
 Python juga punya fungsi bawaan `sum()`: `sum(scores)` langsung menghasilkan 240.
 
-## Perulangan dengan indeks
+## Loop dengan indeks
 
 Jika kamu juga butuh posisi elemennya, telusuri indeksnya dengan `range(len(...))`:
 
@@ -76,6 +76,6 @@ Soal 3 skornya 70
 ## Ingat
 
 - `for item in list` mengambil elemen satu per satu.
-- Jumlahkan elemen dengan perulangan, atau dengan `sum(list)`.
+- Jumlahkan elemen dengan loop, atau dengan `sum(list)`.
 - Rata-rata = total dibagi `len(list)`.
 - Pakai `range(len(list))` jika kamu butuh indeksnya.

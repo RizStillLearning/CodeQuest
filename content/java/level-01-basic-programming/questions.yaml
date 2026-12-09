@@ -432,3 +432,36 @@
   explanation: >-
     xp = xp + bonus; mengubah xp menjadi 95. Setelah itu, + dengan teks menyambung nama dan angkanya ke dalam kalimat, tanpa perlu mengubah tipenya dulu.
   xp: 15
+
+- id: java-l1-q21
+  type: multiple_choice
+  prompt: Apa yang terjadi saat kode ini dijalankan?
+  code: |
+    final int MAX_HEARTS = 3;
+    MAX_HEARTS = 5;
+    System.out.println(MAX_HEARTS);
+  options:
+    - "Java menolak menjalankannya dengan error"
+    - "Menampilkan 5"
+    - "Menampilkan 3"
+    - "Menampilkan 8"
+  answer: "Java menolak menjalankannya dengan error"
+  explanation: >-
+    final membuat MAX_HEARTS menjadi konstanta, yang nilainya tidak bisa diubah setelah diberi nilai pertama. Baris MAX_HEARTS = 5; ditolak dengan error cannot assign a value to final variable MAX_HEARTS, jadi programnya tidak berjalan sama sekali.
+  xp: 5
+
+- id: java-l1-q22
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    final int MAX_HEARTS = 3;
+    int hearts = MAX_HEARTS;
+    hearts = hearts - 2;
+    System.out.println(hearts);
+    System.out.println(MAX_HEARTS);
+  answer: |-
+    1
+    3
+  explanation: >-
+    int hearts = MAX_HEARTS; menyimpan nilai 3 ke hearts. Setelah itu hearts dikurangi 2 menjadi 1, tetapi MAX_HEARTS tidak ikut berubah, jadi tetap 3.
+  xp: 10

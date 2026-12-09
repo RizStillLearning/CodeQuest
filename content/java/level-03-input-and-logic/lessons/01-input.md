@@ -43,9 +43,9 @@ Jumlah skor: 245
 
 Contoh berikutnya hanya menampilkan kode di dalam `main`. Jangan lupa menulis `import java.util.Scanner;` di paling atas.
 
-## Membaca input di dalam perulangan
+## Membaca input di dalam loop
 
-`input.nextInt()` di dalam perulangan dijalankan sekali di setiap putaran, dan setiap kali membaca **angka berikutnya**. Angka pertama (`3`) dibaca sebelum perulangan, dan menentukan berapa kali perulangannya berjalan:
+`input.nextInt()` di dalam loop dijalankan sekali di setiap putaran, dan setiap kali membaca **angka berikutnya**. Angka pertama (`3`) dibaca sebelum loop, dan menentukan berapa kali loop-nya berjalan:
 
 | Putaran | `nextInt()` membaca | `total` |
 |---|---|---|
@@ -106,7 +106,7 @@ Jumlah skor: 245
 | Baris | Fungsinya |
 |---|---|
 | `int score = input.nextInt();` sebelum `while` | Membaca skor pertama, agar kondisi `while` bisa diperiksa. |
-| `score = input.nextInt();` di akhir perulangan | Membaca skor berikutnya. Tanpa baris ini, `score` tidak pernah berubah dan perulangannya tidak pernah berhenti. |
+| `score = input.nextInt();` di akhir loop | Membaca skor berikutnya. Tanpa baris ini, `score` tidak pernah berubah dan loop-nya tidak pernah berhenti. |
 
 Pilih penanda yang tidak mungkin menjadi data asli. Skor bisa bernilai 0, jadi penandanya `-1`, bukan `0`.
 
@@ -142,7 +142,7 @@ Skor harus 0 sampai 100. Coba lagi.
 Skormu 85
 ```
 
-Selama skornya di luar 0 sampai 100, perulangan menampilkan pesan lalu membaca skor baru. Jika skor pertama sudah benar, isi perulangannya tidak dijalankan sama sekali.
+Selama skornya di luar 0 sampai 100, loop menampilkan pesan lalu membaca skor baru. Jika skor pertama sudah benar, isi loop-nya tidak dijalankan sama sekali.
 
 ## Jika inputnya tidak sesuai
 
@@ -155,7 +155,7 @@ Di soal Tulis Kode, error pertama muncul jika kotak **Input** berisi lebih sedik
 
 ## Ingat
 
-- `nextInt()` di dalam perulangan membaca angka berikutnya di setiap putaran, baik di baris yang sama maupun di baris baru.
+- `nextInt()` di dalam loop membaca angka berikutnya di setiap putaran, baik di baris yang sama maupun di baris baru.
 - Jika jumlah inputnya diketahui, baca jumlahnya dulu, lalu pakai `for`.
-- Jika tidak, baca sampai nilai penanda dengan `while`: sekali sebelum perulangan, dan sekali di akhir setiap putaran.
+- Jika tidak, baca sampai nilai penanda dengan `while`: sekali sebelum loop, dan sekali di akhir setiap putaran.
 - Cara yang sama bisa meminta ulang input yang salah.

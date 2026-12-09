@@ -284,7 +284,7 @@
     print(total)
   answer: "60"
   explanation: >-
-    Perulangan mengambil 10, 20, lalu 30, dan menambahkannya ke total satu per satu. 10 + 20 + 30 = 60.
+    Loop mengambil 10, 20, lalu 30, dan menambahkannya ke total satu per satu. 10 + 20 + 30 = 60.
   xp: 10
 
 - id: python-l5-q16
@@ -398,7 +398,7 @@
   options:
     - "Agar hasilnya tetap benar walaupun semua nilai di list negatif"
     - "Karena variabel tidak boleh bernilai 0"
-    - "Agar perulangannya berjalan lebih cepat"
+    - "Agar loop-nya berjalan lebih cepat"
     - "Karena scores[0] selalu nilai yang terbesar"
   answer: "Agar hasilnya tetap benar walaupun semua nilai di list negatif"
   explanation: >-
@@ -444,7 +444,7 @@
       21
     answer: "15"
   explanation: >-
-    Kenaikan setiap hari adalah scores[i + 1] - scores[i], yaitu 20, 15, 35, dan 10. Ada 5 hari, tetapi hanya 4 kenaikan, jadi perulangannya memakai range(len(scores) - 1). Dengan range(len(scores)), scores[i + 1] di putaran terakhir menyebabkan IndexError.
+    Kenaikan setiap hari adalah scores[i + 1] - scores[i], yaitu 20, 15, 35, dan 10. Ada 5 hari, tetapi hanya 4 kenaikan, jadi loop-nya memakai range(len(scores) - 1). Dengan range(len(scores)), scores[i + 1] di putaran terakhir menyebabkan IndexError.
   xp: 15
 
 - id: python-l5-q09
@@ -561,3 +561,266 @@
   explanation: >-
     Simpan indeks skor tertinggi, bukan skornya, karena yang ditanya nomor pemainnya. best berpindah hanya jika ada skor yang lebih tinggi (>), jadi 95 yang kedua tidak menggantikan yang pertama. Indeksnya dimulai dari 0, jadi kembalikan best + 1.
   xp: 15
+
+- id: python-l5-q21
+  type: multiple_choice
+  prompt: Bagaimana cara mengambil angka 6 dari list ini?
+  code: |
+    grid = [[1, 2, 3], [4, 5, 6]]
+  options:
+    - "grid[1][2]"
+    - "grid[2][1]"
+    - "grid[1][3]"
+    - "grid[6]"
+  answer: "grid[1][2]"
+  explanation: >-
+    6 ada di baris kedua, yaitu indeks 1, dan di kolom ketiga baris itu, yaitu indeks 2. Jadi ambil barisnya dulu dengan grid[1], lalu kolomnya dengan [2].
+  xp: 5
+
+- id: python-l5-q22
+  type: write_code
+  prompt: Program ini membaca skor 2 pemain, masing-masing untuk 3 kuis, ke list 2D scores. Setiap baris adalah satu pemain. Tampilkan total skor setiap pemain, satu total per baris.
+  code: |
+    scores = []
+    for i in range(2):
+        row = []
+        for j in range(3):
+            row.append(int(input()))
+        scores.append(row)
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    80
+    90
+    70
+    60
+    75
+    95
+  answer: |-
+    240
+    230
+  solution: |
+    scores = []
+    for i in range(2):
+        row = []
+        for j in range(3):
+            row.append(int(input()))
+        scores.append(row)
+
+    for row in scores:
+        total = 0
+        for score in row:
+            total += score
+        print(total)
+  check:
+    input: |-
+      10
+      20
+      30
+      5
+      5
+      5
+    answer: |-
+      60
+      15
+  explanation: >-
+    Loop luar mengambil setiap baris, yaitu skor satu pemain. Mulai total dari 0 di awal setiap baris, lalu loop dalam menjumlahkan ketiga skornya. Tampilkan total setelah loop dalam selesai, agar setiap pemain hanya ditampilkan sekali. sum(row) juga bisa dipakai.
+  xp: 15
+
+- id: python-l5-q23
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    grid = [[1, 2], [3, 4], [5, 6]]
+    print(len(grid))
+    print(len(grid[0]))
+    print(grid[2][0] + grid[0][1])
+  answer: |-
+    3
+    2
+    7
+  explanation: >-
+    grid berisi 3 baris, jadi len(grid) adalah 3. Baris pertama, [1, 2], berisi 2 elemen. grid[2][0] adalah 5 dan grid[0][1] adalah 2, jadi jumlahnya 7.
+  xp: 10
+
+- id: python-l5-q24
+  type: write_code
+  prompt: Program ini membaca skor 2 pemain untuk 3 kuis ke list 2D scores, dengan satu baris untuk setiap pemain. Tampilkan total skor untuk setiap kuis, yaitu jumlah setiap kolom, satu total per baris.
+  code: |
+    scores = []
+    for i in range(2):
+        row = []
+        for j in range(3):
+            row.append(int(input()))
+        scores.append(row)
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    80
+    90
+    70
+    60
+    75
+    95
+  answer: |-
+    140
+    165
+    165
+  solution: |
+    scores = []
+    for i in range(2):
+        row = []
+        for j in range(3):
+            row.append(int(input()))
+        scores.append(row)
+
+    for c in range(len(scores[0])):
+        total = 0
+        for r in range(len(scores)):
+            total += scores[r][c]
+        print(total)
+  check:
+    input: |-
+      10
+      20
+      30
+      5
+      5
+      5
+    answer: |-
+      15
+      25
+      35
+  explanation: >-
+    Kali ini loop luarnya kolom: c dari 0 sampai 2. Untuk setiap kolom, loop dalam menjumlahkan nilai di kolom itu dari setiap baris, scores[r][c]. Kuis pertama: 80 + 60 = 140, kuis kedua: 90 + 75 = 165, kuis ketiga: 70 + 95 = 165.
+  xp: 15
+
+- id: python-l5-q25
+  type: fill_in
+  prompt: Lengkapi kode agar semua skor ditampilkan satu per satu.
+  code: |
+    scores = [[80, 90], [70, 60]]
+    for row in scores:
+        for score in ____:
+            print(score)
+  answer: "row"
+  explanation: >-
+    Loop luar mengambil setiap baris ke row, jadi loop dalam menelusuri row untuk mengambil setiap skornya. Kode ini menampilkan 80, 90, 70, lalu 60.
+  xp: 10
+
+- id: python-l5-q26
+  type: multiple_choice
+  prompt: List comprehension mana yang menghasilkan list yang sama dengan kode ini?
+  code: |
+    low = []
+    for x in scores:
+        if x < 60:
+            low.append(x)
+  options:
+    - "[x for x in scores if x < 60]"
+    - "[x if x < 60 for x in scores]"
+    - "[for x in scores if x < 60]"
+    - "[x < 60 for x in scores]"
+  answer: "[x for x in scores if x < 60]"
+  explanation: >-
+    Nilai yang dimasukkan, x, ditulis paling depan, lalu for, lalu if untuk menyaring di paling akhir. [x < 60 for x in scores] tidak menyaring, tetapi membuat list berisi True dan False untuk setiap skor.
+  xp: 5
+
+- id: python-l5-q27
+  type: write_code
+  prompt: Program ini membaca skor-skor ke list scores. Buat list baru berisi setiap skor ditambah bonus 10 dengan list comprehension, lalu tampilkan list barunya.
+  code: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    3
+    70
+    85
+    50
+  answer: "[80, 95, 60]"
+  solution: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    bonus = [score + 10 for score in scores]
+    print(bonus)
+  check:
+    input: |-
+      2
+      1
+      2
+    answer: "[11, 12]"
+  explanation: >-
+    [score + 10 for score in scores] mengambil setiap skor, menambahkan 10, lalu memasukkan hasilnya ke list baru. print menampilkan list lengkap dengan tanda kurung siku dan komanya.
+  xp: 15
+
+- id: python-l5-q28
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    numbers = [3, 8, 5, 12]
+    print([n * 2 for n in numbers if n > 4])
+  answer: "[16, 10, 24]"
+  explanation: >-
+    if n > 4 hanya mengambil 8, 5, dan 12. Setiap angka itu lalu dikali 2, jadi hasilnya [16, 10, 24]. Angka 3 tidak ikut, karena tidak lebih besar dari 4.
+  xp: 10
+
+- id: python-l5-q29
+  type: write_code
+  prompt: Program ini membaca skor-skor ke list scores. Buat list passed yang hanya berisi skor 75 ke atas dengan list comprehension. Tampilkan list passed, lalu banyaknya skor di dalamnya.
+  code: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    # Tulis kodemu di bawah ini
+  input: |-
+    5
+    80
+    60
+    75
+    90
+    74
+  answer: |-
+    [80, 75, 90]
+    3
+  solution: |
+    count = int(input())
+    scores = []
+    for i in range(count):
+        scores.append(int(input()))
+
+    passed = [score for score in scores if score >= 75]
+    print(passed)
+    print(len(passed))
+  check:
+    input: |-
+      3
+      10
+      100
+      75
+    answer: |-
+      [100, 75]
+      2
+  explanation: >-
+    if score >= 75 di akhir list comprehension menyaring skornya, dan urutannya tetap sama seperti di scores. Pakai >=, karena 75 juga termasuk. len(passed) menghitung banyaknya skor yang lolos.
+  xp: 15
+
+- id: python-l5-q30
+  type: fill_in
+  prompt: Lengkapi list comprehension agar setiap XP dikali 2.
+  code: |
+    xp = [10, 20, 30]
+    doubled = [x * 2 ____ x in xp]
+    print(doubled)
+  answer: "for"
+  explanation: >-
+    Bentuk list comprehension adalah [hasil for elemen in list]. Kode ini menampilkan [20, 40, 60].
+  xp: 10

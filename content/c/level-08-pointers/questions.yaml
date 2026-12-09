@@ -471,7 +471,7 @@
       1 2 3 4
     answer: "4 3 2 1"
   explanation: >-
-    Fungsi menerima alamat array, jadi menukar elemennya langsung mengubah array milik main. Tukar elemen pertama dengan terakhir, kedua dengan kedua dari akhir, dan seterusnya, sampai tengah array. Jika perulangannya sampai count, setiap pasangan ditukar dua kali, dan urutannya kembali seperti semula.
+    Fungsi menerima alamat array, jadi menukar elemennya langsung mengubah array milik main. Tukar elemen pertama dengan terakhir, kedua dengan kedua dari akhir, dan seterusnya, sampai tengah array. Jika loop-nya sampai count, setiap pasangan ditukar dua kali, dan urutannya kembali seperti semula.
   xp: 15
 
 - id: c-l8-q07

@@ -32,7 +32,7 @@
     15
     35
   explanation: >-
-    Angka pertama, 3, dibaca sebelum perulangan, jadi perulangannya berjalan 3 kali. %d melewati spasi, jadi di setiap putaran scanf membaca angka berikutnya walaupun ketiganya ada di satu baris. printf ada di dalam perulangan, jadi total ditampilkan di setiap putaran: 10, lalu 10 + 5 = 15, lalu 15 + 20 = 35.
+    Angka pertama, 3, dibaca sebelum loop, jadi loop-nya berjalan 3 kali. %d melewati spasi, jadi di setiap putaran scanf membaca angka berikutnya walaupun ketiganya ada di satu baris. printf ada di dalam loop, jadi total ditampilkan di setiap putaran: 10, lalu 10 + 5 = 15, lalu 15 + 20 = 35.
   xp: 10
 
 - id: c-l3-q02
@@ -50,7 +50,7 @@
 
 - id: c-l3-q12
   type: multiple_choice
-  prompt: Kode ini menjumlahkan skor sampai pengguna mengetik -1. Apa yang terjadi jika baris terakhir di dalam perulangan dihapus, lalu pengguna mengetik 80?
+  prompt: Kode ini menjumlahkan skor sampai pengguna mengetik -1. Apa yang terjadi jika baris terakhir di dalam loop dihapus, lalu pengguna mengetik 80?
   code: |
     int total = 0;
     int score = 0;
@@ -61,13 +61,13 @@
     }
     printf("%d\n", total);
   options:
-    - "Perulangannya tidak pernah berhenti"
-    - "Perulangannya berjalan satu kali, lalu menampilkan 80"
+    - "Loop-nya tidak pernah berhenti"
+    - "Loop-nya berjalan satu kali, lalu menampilkan 80"
     - "Program tetap membaca skor berikutnya di setiap putaran"
     - "Program langsung menampilkan 0"
-  answer: "Perulangannya tidak pernah berhenti"
+  answer: "Loop-nya tidak pernah berhenti"
   explanation: >-
-    Tanpa baris itu, tidak ada scanf di dalam perulangan, jadi score tetap 80 selamanya. Kondisi score != -1 selalu benar, dan perulangannya tidak pernah berhenti. scanf di akhir perulangan itulah yang membaca skor berikutnya.
+    Tanpa baris itu, tidak ada scanf di dalam loop, jadi score tetap 80 selamanya. Kondisi score != -1 selalu benar, dan loop-nya tidak pernah berhenti. scanf di akhir loop itulah yang membaca skor berikutnya.
   xp: 5
 
 - id: c-l3-q03
@@ -84,7 +84,7 @@
 
 - id: c-l3-q13
   type: fill_in
-  prompt: Program ini membaca banyaknya skor, lalu skor-skornya. Lengkapi kode agar perulangan membaca skor sebanyak itu.
+  prompt: Program ini membaca banyaknya skor, lalu skor-skornya. Lengkapi kode agar loop membaca skor sebanyak itu.
   code: |
     int count = 0;
     int total = 0;
@@ -97,7 +97,7 @@
     printf("%d\n", total);
   answer: "count"
   explanation: >-
-    i < count membuat perulangan berjalan sebanyak angka yang dibaca pertama kali. Jika pengguna mengetik 3, perulangannya membaca 3 skor. Angka tetap seperti i < 3 hanya benar jika banyaknya skor selalu 3.
+    i < count membuat loop berjalan sebanyak angka yang dibaca pertama kali. Jika pengguna mengetik 3, loop-nya membaca 3 skor. Angka tetap seperti i < 3 hanya benar jika banyaknya skor selalu 3.
   xp: 10
 
 - id: c-l3-q04
@@ -135,17 +135,17 @@
   prompt: Apa penyebabnya?
   options:
     - "-1 ikut dijumlahkan, karena skor ditambahkan sebelum kondisi while diperiksa"
-    - "Perulangannya berhenti sebelum membaca 90"
+    - "Loop-nya berhenti sebelum membaca 90"
     - "score seharusnya diberi nilai awal -1"
     - "Seharusnya memakai for, bukan while"
   answer: "-1 ikut dijumlahkan, karena skor ditambahkan sebelum kondisi while diperiksa"
   explanation: >-
-    Di putaran terakhir, scanf membaca -1, lalu total += score langsung menambahkannya, sehingga 245 + (-1) = 244. Kondisi while baru diperiksa setelah itu. Perbaiki dengan membaca skor pertama sebelum perulangan dan skor berikutnya di akhir perulangan, agar -1 diperiksa dulu sebelum dijumlahkan. Nilai awal -1 justru membuat perulangannya tidak berjalan sama sekali, dan for butuh banyaknya skor, yang di sini tidak diketahui.
+    Di putaran terakhir, scanf membaca -1, lalu total += score langsung menambahkannya, sehingga 245 + (-1) = 244. Kondisi while baru diperiksa setelah itu. Perbaiki dengan membaca skor pertama sebelum loop dan skor berikutnya di akhir loop, agar -1 diperiksa dulu sebelum dijumlahkan. Nilai awal -1 justru membuat loop-nya tidak berjalan sama sekali, dan for butuh banyaknya skor, yang di sini tidak diketahui.
   xp: 15
 
 - id: c-l3-q05
   type: multiple_choice
-  prompt: Berapa kali printf di dalam perulangan ini dijalankan?
+  prompt: Berapa kali printf di dalam loop ini dijalankan?
   code: |
     for (int i = 0; i < 3; i++) {
         for (int j = 0; j < 4; j++) {
@@ -159,7 +159,7 @@
     - "12 kali"
   answer: "12 kali"
   explanation: >-
-    Perulangan luar berjalan 3 kali. Di setiap putarannya, perulangan dalam berjalan 4 kali. Jadi totalnya 3 × 4 = 12 kali.
+    Loop luar berjalan 3 kali. Di setiap putarannya, loop dalam berjalan 4 kali. Jadi totalnya 3 × 4 = 12 kali.
   xp: 5
 
 - id: c-l3-q15
@@ -182,7 +182,7 @@
     PIN salah
     Masuk!
   explanation: >-
-    1111 bukan 1234, jadi perulangannya menampilkan PIN salah lalu membaca PIN berikutnya, 4321. PIN itu juga salah, jadi PIN salah tampil sekali lagi. PIN ketiga, 1234, membuat kondisi while bernilai salah, jadi perulangannya berhenti dan Masuk! ditampilkan.
+    1111 bukan 1234, jadi loop-nya menampilkan PIN salah lalu membaca PIN berikutnya, 4321. PIN itu juga salah, jadi PIN salah tampil sekali lagi. PIN ketiga, 1234, membuat kondisi while bernilai salah, jadi loop-nya berhenti dan Masuk! ditampilkan.
   xp: 10
 
 - id: c-l3-q06
@@ -202,7 +202,7 @@
     2
     3
   explanation: >-
-    while (1) berulang terus. Setiap putaran menampilkan i lalu menambahnya. Saat i menjadi 4, kondisi i > 3 benar dan break menghentikan perulangan.
+    while (1) berulang terus. Setiap putaran menampilkan i lalu menambahnya. Saat i menjadi 4, kondisi i > 3 benar dan break menghentikan loop.
   xp: 10
 
 - id: c-l3-q16
@@ -243,7 +243,7 @@
       100 7 3 1 9
     answer: "120"
   explanation: >-
-    Banyaknya misi menentukan berapa kali perulangan berjalan, jadi pakai i < count. Di setiap putaran, scanf membaca XP satu misi, walaupun semuanya ada di satu baris, lalu tambahkan ke total. Tampilkan total setelah perulangannya selesai, bukan di dalamnya, agar yang tampil hanya hasil akhirnya.
+    Banyaknya misi menentukan berapa kali loop berjalan, jadi pakai i < count. Di setiap putaran, scanf membaca XP satu misi, walaupun semuanya ada di satu baris, lalu tambahkan ke total. Tampilkan total setelah loop-nya selesai, bukan di dalamnya, agar yang tampil hanya hasil akhirnya.
   xp: 15
 
 - id: c-l3-q07
@@ -318,15 +318,15 @@
 
 - id: c-l3-q08
   type: multiple_choice
-  prompt: Apa yang dilakukan continue di dalam perulangan?
+  prompt: Apa yang dilakukan continue di dalam loop?
   options:
     - "Melompati sisa putaran ini, lalu lanjut ke putaran berikutnya"
-    - "Menghentikan perulangan sepenuhnya"
+    - "Menghentikan loop sepenuhnya"
     - "Mengulang putaran yang sama sekali lagi"
     - "Menghentikan seluruh program"
   answer: "Melompati sisa putaran ini, lalu lanjut ke putaran berikutnya"
   explanation: >-
-    continue tidak menghentikan perulangan. Ia hanya melewati sisa kode di putaran ini. Yang menghentikan perulangan adalah break.
+    continue tidak menghentikan loop. Ia hanya melewati sisa kode di putaran ini. Yang menghentikan loop adalah break.
   xp: 5
 
 - id: c-l3-q18
@@ -376,7 +376,7 @@
       2
       15
   explanation: >-
-    -1 adalah nilai penanda, jadi perulangannya berjalan selama coins bukan -1. Di setiap putaran, tambahkan 1 ke days dan coins ke total, lalu baca koin hari berikutnya di akhir perulangan. Hari dengan 0 koin tetap dihitung, jadi ada 3 hari, bukan 2.
+    -1 adalah nilai penanda, jadi loop-nya berjalan selama coins bukan -1. Di setiap putaran, tambahkan 1 ke days dan coins ke total, lalu baca koin hari berikutnya di akhir loop. Hari dengan 0 koin tetap dihitung, jadi ada 3 hari, bukan 2.
   xp: 15
 
 - id: c-l3-q09
@@ -393,7 +393,7 @@
     }
   answer: "break"
   explanation: >-
-    while (1) berulang terus. break; menghentikan perulangan setelah jawabannya benar.
+    while (1) berulang terus. break; menghentikan loop setelah jawabannya benar.
   xp: 10
 
 - id: c-l3-q19
@@ -438,7 +438,7 @@
       Pilih 1 sampai 5
       Level dipilih: 5
   explanation: >-
-    Pilihan di luar 1 sampai 5 berarti level < 1 atau level > 5, jadi gabungkan keduanya dengan ||. Selama kondisinya benar, tampilkan pesannya lalu baca pilihan baru di akhir perulangan. Jika pilihan pertama sudah benar, pesannya tidak tampil sama sekali.
+    Pilihan di luar 1 sampai 5 berarti level < 1 atau level > 5, jadi gabungkan keduanya dengan ||. Selama kondisinya benar, tampilkan pesannya lalu baca pilihan baru di akhir loop. Jika pilihan pertama sudah benar, pesannya tidak tampil sama sekali.
   xp: 15
 
 - id: c-l3-q10

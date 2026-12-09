@@ -578,7 +578,7 @@
       30
     answer: "Dewi tidak ditemukan"
   explanation: >-
-    Kembalikan object-nya begitu namanya cocok. return None ditulis setelah perulangan, jadi hanya dijalankan jika tidak ada nama yang cocok. Jika ditulis di dalam else, pencariannya berhenti di pemain pertama. found is None memeriksa apakah hasilnya None. Object yang dikembalikan adalah object yang sama dengan yang ada di list, jadi add_xp mengubah pemain itu.
+    Kembalikan object-nya begitu namanya cocok. return None ditulis setelah loop, jadi hanya dijalankan jika tidak ada nama yang cocok. Jika ditulis di dalam else, pencariannya berhenti di pemain pertama. found is None memeriksa apakah hasilnya None. Object yang dikembalikan adalah object yang sama dengan yang ada di list, jadi add_xp mengubah pemain itu.
   xp: 15
 
 - id: python-l9-q09
@@ -762,3 +762,166 @@
   explanation: >-
     Di dalam unlocked_by, self adalah lencananya dan player adalah pemain yang dikirim, jadi bandingkan player.xp dengan self.min_xp. Mencapai berarti sama dengan atau lebih, jadi pakai >=, dan Budi dengan 250 XP mendapat lencana Juara.
   xp: 15
+
+- id: python-l9-q21
+  type: multiple_choice
+  prompt: Bagaimana cara membuat class Mentor yang mewarisi class Player?
+  options:
+    - "class Mentor(Player):"
+    - "class Mentor extends Player:"
+    - "class Player(Mentor):"
+    - "class Mentor = Player:"
+  answer: "class Mentor(Player):"
+  explanation: >-
+    Di Python, superclass ditulis di dalam tanda kurung setelah nama subclass. class Player(Mentor) justru membuat Player mewarisi Mentor. extends dipakai di Java, bukan di Python.
+  xp: 5
+
+- id: python-l9-q22
+  type: write_code
+  prompt: Tulis class Mentor yang mewarisi Player dan punya method help(). Setiap kali help() dipanggil, mentor itu mendapat 5 XP.
+  code: |
+    class Player:
+        def __init__(self, name):
+            self.name = name
+            self.xp = 0
+
+        def add_xp(self, amount):
+            self.xp += amount
+
+    # Tulis class Mentor di sini
+
+    name = input()
+    times = int(input())
+    mentor = Mentor(name)
+    for i in range(times):
+        mentor.help()
+    print(mentor.name, mentor.xp)
+  input: |-
+    Siti
+    3
+  answer: "Siti 15"
+  solution: |
+    class Player:
+        def __init__(self, name):
+            self.name = name
+            self.xp = 0
+
+        def add_xp(self, amount):
+            self.xp += amount
+
+    class Mentor(Player):
+        def help(self):
+            self.add_xp(5)
+
+    name = input()
+    times = int(input())
+    mentor = Mentor(name)
+    for i in range(times):
+        mentor.help()
+    print(mentor.name, mentor.xp)
+  check:
+    input: |-
+      Budi
+      7
+    answer: "Budi 35"
+  explanation: >-
+    class Mentor(Player) mewarisi __init__ dan add_xp milik Player, jadi Mentor tidak perlu menulis __init__ sendiri. help() cukup memanggil self.add_xp(5). Siti membantu 3 kali, jadi XP-nya 15.
+  xp: 15
+
+- id: python-l9-q23
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    class Player:
+        def __init__(self, name):
+            self.name = name
+
+        def greet(self):
+            return f"Halo, {self.name}"
+
+    class Mentor(Player):
+        def greet(self):
+            return f"Halo, saya mentor {self.name}"
+
+    print(Player("Budi").greet())
+    print(Mentor("Siti").greet())
+  answer: |-
+    Halo, Budi
+    Halo, saya mentor Siti
+  explanation: >-
+    Mentor menulis ulang greet(), jadi object Mentor memakai versinya sendiri. Object Player tetap memakai greet() milik Player. Mentor tidak punya __init__, jadi name diisi oleh __init__ milik Player.
+  xp: 10
+
+- id: python-l9-q24
+  type: write_code
+  prompt: Tulis class VipPlayer yang mewarisi Player dan menulis ulang add_xp, agar XP yang ditambahkan selalu dua kali lipat.
+  code: |
+    class Player:
+        def __init__(self, name):
+            self.name = name
+            self.xp = 0
+
+        def add_xp(self, amount):
+            self.xp += amount
+
+    # Tulis class VipPlayer di sini
+
+    vip = VipPlayer(input())
+    count = int(input())
+    for i in range(count):
+        vip.add_xp(int(input()))
+    print(vip.name, vip.xp)
+  input: |-
+    Rina
+    2
+    10
+    15
+  answer: "Rina 50"
+  solution: |
+    class Player:
+        def __init__(self, name):
+            self.name = name
+            self.xp = 0
+
+        def add_xp(self, amount):
+            self.xp += amount
+
+    class VipPlayer(Player):
+        def add_xp(self, amount):
+            super().add_xp(amount * 2)
+
+    vip = VipPlayer(input())
+    count = int(input())
+    for i in range(count):
+        vip.add_xp(int(input()))
+    print(vip.name, vip.xp)
+  check:
+    input: |-
+      Andi
+      1
+      7
+    answer: "Andi 14"
+  explanation: >-
+    VipPlayer menulis ulang add_xp, jadi vip.add_xp() memakai versi milik VipPlayer. super().add_xp(amount * 2) menjalankan add_xp milik Player dengan jumlah yang sudah dikali dua. self.xp += amount * 2 juga benar. Rina mendapat 20 + 30 = 50 XP.
+  xp: 15
+
+- id: python-l9-q25
+  type: fill_in
+  prompt: Lengkapi kode agar name dan xp milik Player ikut dibuat untuk Mentor.
+  code: |
+    class Player:
+        def __init__(self, name):
+            self.name = name
+            self.xp = 0
+
+    class Mentor(Player):
+        def __init__(self, name):
+            ____.__init__(name)
+            self.helped = 0
+
+    siti = Mentor("Siti")
+    print(siti.name, siti.xp, siti.helped)
+  answer: "super()"
+  explanation: >-
+    __init__ milik Mentor menggantikan milik Player, jadi super().__init__(name) dibutuhkan untuk menjalankan __init__ milik Player. Tanpa itu, siti tidak punya name dan xp. Kode ini menampilkan Siti 0 0.
+  xp: 10

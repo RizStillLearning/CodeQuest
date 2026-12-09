@@ -445,7 +445,7 @@
       Benar!
       Skor: 2/3, XP didapat: 20
   explanation: >-
-    score dimulai dari 0 di dalam fungsi dan bertambah 1 setiap jawaban benar. Tulis return score setelah perulangan, bukan di dalamnya, agar semua soal ditanyakan dulu. Kode di bawahnya memakai skor itu untuk menghitung XP.
+    score dimulai dari 0 di dalam fungsi dan bertambah 1 setiap jawaban benar. Tulis return score setelah loop, bukan di dalamnya, agar semua soal ditanyakan dulu. Kode di bawahnya memakai skor itu untuk menghitung XP.
   xp: 15
 
 - id: python-l10-q07

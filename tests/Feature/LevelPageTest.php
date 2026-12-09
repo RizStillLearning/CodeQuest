@@ -43,7 +43,7 @@ class LevelPageTest extends TestCase
                     'is-lesson is-locked',
                     '(terkunci)',
                     'is-practice is-locked',
-                    '20 soal latihan',
+                    '22 soal latihan',
                     'is-level is-locked',
                     'Hitung, Pilih, dan Ulangi',
                 ], false)
@@ -59,7 +59,7 @@ class LevelPageTest extends TestCase
         $this->get('/belajar/python/1')
             ->assertSee('1 dari 6 langkah selesai')
             ->assertSeeInOrder(['href="'.url('/belajar/python/1/pelajaran/2').'" class="btn w-100 btn-primary"', 'Lanjutkan Level 1'], false)
-            ->assertSee('Jawab benar minimal 14 dari 20 soal latihan untuk menyelesaikan level ini.');
+            ->assertSee('Jawab benar minimal 16 dari 22 soal latihan untuk menyelesaikan level ini.');
     }
 
     public function test_a_locked_level_sends_the_learner_back_to_the_path(): void

@@ -1,6 +1,6 @@
 id: java-l6
 title: String
 order: 6
-description: Ambil karakter dan potongan teks, olah teks dengan method bawaan, dan susun teks yang rapi.
+description: Ambil karakter dan potongan string, olah string dengan method bawaan, susun teks yang rapi, dan susun teks panjang dengan StringBuilder.
 unlock:
   min_score: 70  # sementara: % jawaban benar untuk membuka Level 7

@@ -272,7 +272,7 @@
 
 - id: c-l2-q06
   type: multiple_choice
-  prompt: Berapa kali printf di dalam perulangan ini dijalankan?
+  prompt: Berapa kali printf di dalam loop ini dijalankan?
   code: |
     for (int i = 0; i < 4; i++) {
         printf("Hai\n");
@@ -284,7 +284,7 @@
     - "Tidak pernah"
   answer: "4 kali"
   explanation: >-
-    i bernilai 0, 1, 2, dan 3. Saat i menjadi 4, kondisi i < 4 salah dan perulangan berhenti, jadi totalnya 4 kali.
+    i bernilai 0, 1, 2, dan 3. Saat i menjadi 4, kondisi i < 4 salah dan loop berhenti, jadi totalnya 4 kali.
   xp: 5
 
 - id: c-l2-q16
@@ -342,7 +342,7 @@
 
 - id: c-l2-q17
   type: write_code
-  prompt: Dengan perulangan, tampilkan kelipatan number sebanyak count angka, mulai dari number itu sendiri.
+  prompt: Dengan loop, tampilkan kelipatan number sebanyak count angka, mulai dari number itu sendiri.
   code: |
     #include <stdio.h>
 
@@ -403,7 +403,7 @@
 
 - id: c-l2-q18
   type: write_code
-  prompt: Hari ke-1 kamu mendapat 1 XP, hari ke-2 mendapat 2 XP, dan seterusnya. Dengan perulangan, tampilkan total XP setelah days hari.
+  prompt: Hari ke-1 kamu mendapat 1 XP, hari ke-2 mendapat 2 XP, dan seterusnya. Dengan loop, tampilkan total XP setelah days hari.
   code: |
     #include <stdio.h>
 
@@ -433,7 +433,7 @@
     input: "6"
     answer: "21"
   explanation: >-
-    Mulai dari total = 0, lalu tambahkan nomor harinya di setiap putaran: 1 + 2 + ... + 10 = 55. Tulis printf setelah tanda } yang menutup perulangan, agar total ditampilkan sekali saja. Dengan day < days, hari terakhir tidak ikut dihitung, jadi hasilnya 45.
+    Mulai dari total = 0, lalu tambahkan nomor harinya di setiap putaran: 1 + 2 + ... + 10 = 55. Tulis printf setelah tanda } yang menutup loop, agar total ditampilkan sekali saja. Dengan day < days, hari terakhir tidak ikut dihitung, jadi hasilnya 45.
   xp: 15
 
 - id: c-l2-q09
@@ -494,7 +494,7 @@
       32
       64
   explanation: >-
-    Kamu tidak tahu berapa kali harus mengulang, jadi pakai while. Perulangannya berhenti saat number sudah lebih dari limit. Tampilkan number dulu, baru kalikan 2, agar angka 1 ikut tampil. Pakai <=, bukan <, karena angka yang sama dengan limit tidak lebih dari limit.
+    Kamu tidak tahu berapa kali harus mengulang, jadi pakai while. Loop-nya berhenti saat number sudah lebih dari limit. Tampilkan number dulu, baru kalikan 2, agar angka 1 ikut tampil. Pakai <=, bukan <, karena angka yang sama dengan limit tidak lebih dari limit.
   xp: 15
 
 - id: c-l2-q10
@@ -562,5 +562,204 @@
       150
     answer: "Target tercapai dalam 5 hari"
   explanation: >-
-    Setiap putaran adalah satu hari: coins bertambah daily, dan days bertambah 1. Perulangannya berhenti saat coins sudah mencapai target. Setelah 6 hari, coins baru 90, jadi Rina butuh 7 hari. %d di dalam teks diganti dengan nilai days.
+    Setiap putaran adalah satu hari: coins bertambah daily, dan days bertambah 1. Loop-nya berhenti saat coins sudah mencapai target. Setelah 6 hari, coins baru 90, jadi Rina butuh 7 hari. %d di dalam teks diganti dengan nilai days.
   xp: 15
+
+- id: c-l2-q21
+  type: multiple_choice
+  prompt: Kondisi do-while di bawah ini sudah salah sejak awal. Berapa kali isinya dijalankan?
+  code: |
+    int xp = 100;
+    do {
+        printf("%d\n", xp);
+    } while (xp < 50);
+  options:
+    - "1 kali"
+    - "0 kali"
+    - "50 kali"
+    - "Tidak pernah berhenti"
+  answer: "1 kali"
+  explanation: >-
+    do-while menjalankan isinya dulu, baru memeriksa kondisinya. Jadi 100 ditampilkan sekali, lalu xp < 50 bernilai salah dan loop berhenti. Dengan while biasa, isinya tidak pernah dijalankan.
+  xp: 5
+
+- id: c-l2-q22
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    int n = 5;
+    do {
+        printf("%d\n", n);
+        n += 5;
+    } while (n < 12);
+  answer: |-
+    5
+    10
+  explanation: >-
+    Putaran pertama menampilkan 5, lalu n menjadi 10. 10 < 12 bernilai benar, jadi putaran kedua menampilkan 10, lalu n menjadi 15. 15 < 12 bernilai salah, jadi loop berhenti.
+  xp: 10
+
+- id: c-l2-q23
+  type: multiple_choice
+  prompt: Mana yang bisa ditulis setelah case di dalam switch di C?
+  options:
+    - "'A'"
+    - "score >= 80"
+    - "\"Senin\""
+    - "2.5"
+  answer: "'A'"
+  explanation: >-
+    Di C, case hanya bisa berisi nilai bulat yang tepat, seperti 3, atau satu karakter seperti 'A'. Rentang seperti score >= 80, teks seperti "Senin", dan double seperti 2.5 harus diperiksa dengan if.
+  xp: 5
+
+- id: c-l2-q24
+  type: write_code
+  prompt: Program ini membaca nomor hari, dari 1 untuk Senin sampai 7 untuk Minggu. Tampilkan nama harinya dengan switch. Untuk nomor lainnya, tampilkan Tidak valid.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int day = 0;
+        scanf("%d", &day);
+
+        return 0;
+    }
+  input: "5"
+  answer: "Jumat"
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int day = 0;
+        scanf("%d", &day);
+        switch (day) {
+            case 1:
+                printf("Senin\n");
+                break;
+            case 2:
+                printf("Selasa\n");
+                break;
+            case 3:
+                printf("Rabu\n");
+                break;
+            case 4:
+                printf("Kamis\n");
+                break;
+            case 5:
+                printf("Jumat\n");
+                break;
+            case 6:
+                printf("Sabtu\n");
+                break;
+            case 7:
+                printf("Minggu\n");
+                break;
+            default:
+                printf("Tidak valid\n");
+        }
+
+        return 0;
+    }
+  check:
+    input: "9"
+    answer: "Tidak valid"
+  explanation: >-
+    Tulis satu case untuk setiap nomor hari, dan akhiri masing-masing dengan break agar case berikutnya tidak ikut dijalankan. default menangkap semua nomor selain 1 sampai 7, seperti 9.
+  xp: 15
+
+- id: c-l2-q25
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    int stars = 2;
+    switch (stars) {
+        case 3:
+            printf("Sempurna\n");
+        case 2:
+            printf("Bagus\n");
+        case 1:
+            printf("Lulus\n");
+            break;
+        default:
+            printf("Coba lagi\n");
+    }
+  answer: |-
+    Bagus
+    Lulus
+  explanation: >-
+    stars bernilai 2, jadi C mulai dari case 2 dan menampilkan Bagus. case 2 tidak punya break, jadi C terus menjalankan case 1 dan menampilkan Lulus, lalu berhenti di break. Sempurna tidak ditampilkan, karena case 3 berada sebelum case yang cocok.
+  xp: 10
+
+- id: c-l2-q26
+  type: write_code
+  prompt: Program ini membaca sebuah perhitungan, seperti 8 * 5. Tampilkan hasilnya dengan switch untuk operator +, -, *, dan /. Pembagiannya adalah pembagian int. Untuk operator lainnya, tampilkan Operator tidak dikenal.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int a = 0;
+        char op = ' ';
+        int b = 0;
+        scanf("%d", &a);
+        scanf(" %c", &op);
+        scanf("%d", &b);
+
+        return 0;
+    }
+  input: "8 * 5"
+  answer: "40"
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int a = 0;
+        char op = ' ';
+        int b = 0;
+        scanf("%d", &a);
+        scanf(" %c", &op);
+        scanf("%d", &b);
+        switch (op) {
+            case '+':
+                printf("%d\n", a + b);
+                break;
+            case '-':
+                printf("%d\n", a - b);
+                break;
+            case '*':
+                printf("%d\n", a * b);
+                break;
+            case '/':
+                printf("%d\n", a / b);
+                break;
+            default:
+                printf("Operator tidak dikenal\n");
+        }
+
+        return 0;
+    }
+  check:
+    input: "9 - 12"
+    answer: "-3"
+  explanation: >-
+    Operator dibaca sebagai char, jadi setiap operator menjadi satu case dengan tanda kutip satu, seperti case '*':. Tanpa break, case '*' ikut menjalankan case '/' dan menampilkan dua hasil. 8 * 5 = 40.
+  xp: 15
+
+- id: c-l2-q27
+  type: fill_in
+  prompt: Lengkapi kode agar hanya Pengaturan yang ditampilkan.
+  code: |
+    int menu = 2;
+    switch (menu) {
+        case 1:
+            printf("Mulai\n");
+            break;
+        case 2:
+            printf("Pengaturan\n");
+            ____;
+        case 3:
+            printf("Keluar\n");
+    }
+  answer: "break"
+  explanation: >-
+    break menghentikan switch setelah case 2 selesai. Tanpa break, C ikut menjalankan case 3, sehingga Keluar juga ditampilkan.
+  xp: 10

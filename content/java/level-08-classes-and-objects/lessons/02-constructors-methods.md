@@ -46,7 +46,7 @@ Budi punya 150 XP
 **Constructor** dijalankan otomatis saat object dibuat dengan `new`. Biasanya dipakai untuk mengisi field-fieldnya, jadi `new Player("Budi", 120)` langsung membuat pemain yang lengkap.
 
 - Nama constructor **sama persis** dengan nama class.
-- Constructor tidak punya tipe hasil, bahkan `void` pun tidak.
+- Constructor tidak punya return type, bahkan `void` pun tidak.
 
 ## `this`
 
@@ -76,6 +76,6 @@ Sekarang kamu tahu arti `static` dari Level 4: method `static` milik class, dan 
 
 ## Ingat
 
-- Constructor bernama sama dengan class, tanpa tipe hasil, dan dijalankan saat `new`.
+- Constructor bernama sama dengan class, tanpa return type, dan dijalankan saat `new`.
 - `this.field = parameter;` mengisi field dari parameter yang namanya sama.
 - Method tanpa `static` dipanggil lewat object: `budi.addXp(30)`.

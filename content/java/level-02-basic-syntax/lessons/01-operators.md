@@ -99,7 +99,7 @@ String name = "Budi";
 System.out.println(name.equals("Budi")); // true
 ```
 
-`==` memeriksa apakah dua `String` adalah objek yang sama, bukan apakah isinya sama, jadi hasilnya bisa salah.
+`==` memeriksa apakah dua `String` adalah object yang sama, bukan apakah isinya sama, jadi hasilnya bisa salah.
 
 ## Ingat
 

@@ -55,8 +55,30 @@ print(xp)  # 60
 
 Nama variabel **membedakan huruf besar dan kecil**: `Age` dan `age` adalah dua variabel yang berbeda. Gaya penulisan Python memakai huruf kecil yang disambung dengan `_`, seperti `total_xp`.
 
+## Konstanta
+
+Beberapa nilai tidak pernah berubah selama program berjalan, seperti jumlah nyawa maksimal di sebuah kuis. Nilai seperti ini disimpan di **konstanta**, yang namanya ditulis dengan huruf kapital semua:
+
+```python
+MAX_HEARTS = 3
+hearts = MAX_HEARTS
+hearts = hearts - 1
+print(hearts)
+print(MAX_HEARTS)
+```
+
+Output:
+
+```
+2
+3
+```
+
+`hearts` berkurang, tetapi `MAX_HEARTS` tetap 3. Python sebenarnya tetap mengizinkan konstanta diubah, tetapi nama berhuruf kapital memberi tahu siapa pun yang membaca kodenya: nilai ini jangan diubah. Jika aturannya berubah, misalnya nyawa maksimal menjadi 5, cukup ganti satu baris itu.
+
 ## Ingat
 
 - `=` menyimpan nilai ke dalam variabel.
 - Nilai baru menggantikan nilai lama.
 - Nama variabel tidak boleh mengandung spasi atau diawali angka.
+- Nilai yang tidak boleh berubah disimpan di konstanta, dengan nama berhuruf kapital: `MAX_HEARTS = 3`.

@@ -1,6 +1,6 @@
 id: python-l5
 title: List
 order: 5
-description: Simpan banyak nilai dalam satu variabel, telusuri isinya dengan perulangan, dan cari nilai di dalamnya.
+description: Simpan banyak nilai dalam satu variabel, telusuri isinya dengan loop, cari nilai di dalamnya, susun data seperti tabel, dan buat list baru dengan list comprehension.
 unlock:
   min_score: 70  # sementara: % jawaban benar untuk membuka Level 6

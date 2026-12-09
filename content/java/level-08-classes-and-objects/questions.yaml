@@ -143,7 +143,7 @@
       95
     answer: "Siti (95 XP)"
   explanation: >-
-    Constructor bernama sama dengan class dan tidak punya tipe hasil. this.name = name; mengisi field name dengan parameter name. Tanpa this, kedua sisi = adalah parameter, jadi field-nya tetap null dan 0. info() mengembalikan String, jadi tipe hasilnya String.
+    Constructor bernama sama dengan class dan tidak punya return type. this.name = name; mengisi field name dengan parameter name. Tanpa this, kedua sisi = adalah parameter, jadi field-nya tetap null dan 0. info() mengembalikan String, jadi return type-nya String.
   xp: 15
 
 - id: java-l8-q03
@@ -248,7 +248,7 @@
       40 30
     answer: "Siti: 70 XP, level 1"
   explanation: >-
-    Method tanpa static milik setiap object, jadi di dalamnya field xp bisa dipakai langsung. addXp tidak mengembalikan apa pun, jadi tipe hasilnya void. level() mengembalikan int: pembagian int membuang desimalnya, jadi 230 / 100 = 2, ditambah 1 menjadi level 3.
+    Method tanpa static milik setiap object, jadi di dalamnya field xp bisa dipakai langsung. addXp tidak mengembalikan apa pun, jadi return type-nya void. level() mengembalikan int: pembagian int membuang desimalnya, jadi 230 / 100 = 2, ditambah 1 menjadi level 3.
   xp: 15
 
 - id: java-l8-q04
@@ -948,7 +948,7 @@
       30
     answer: "Dewi tidak ditemukan"
   explanation: >-
-    Telusuri players, dan kembalikan object-nya begitu namanya cocok. Bandingkan String dengan equals(), bukan ==. return null; ditulis setelah perulangan, jadi hanya dijalankan jika tidak ada nama yang cocok. main memeriksa found == null sebelum memakai object-nya.
+    Telusuri players, dan kembalikan object-nya begitu namanya cocok. Bandingkan String dengan equals(), bukan ==. return null; ditulis setelah loop, jadi hanya dijalankan jika tidak ada nama yang cocok. main memeriksa found == null sebelum memakai object-nya.
   xp: 15
 
 - id: java-l8-q10

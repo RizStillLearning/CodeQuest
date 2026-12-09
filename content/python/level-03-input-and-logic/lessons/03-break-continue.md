@@ -24,9 +24,9 @@ Output:
 Selesai
 ```
 
-## `break`: hentikan perulangan
+## `break`: hentikan loop
 
-`break` langsung menghentikan perulangan, walaupun masih ada putaran yang tersisa. Program lalu lanjut ke kode setelah perulangan.
+`break` langsung menghentikan loop, walaupun masih ada putaran yang tersisa. Program lalu lanjut ke kode setelah loop.
 
 Pada contoh di atas, saat `i` menjadi 4, `break` dijalankan. Angka 4 dan 5 tidak pernah ditampilkan, tetapi `print("Selesai")` tetap dijalankan.
 
@@ -52,8 +52,8 @@ Output:
 
 | | `break` | `continue` |
 |---|---|---|
-| Apa yang terjadi | perulangan berhenti | sisa putaran ini dilewati |
-| Perulangannya lanjut? | tidak | ya, ke putaran berikutnya |
+| Apa yang terjadi | loop berhenti | sisa putaran ini dilewati |
+| Loop-nya lanjut? | tidak | ya, ke putaran berikutnya |
 
 ## Ulangi sampai benar: `while True`
 
@@ -75,12 +75,12 @@ Berapa 2 + 2? 4
 Benar!
 ```
 
-Kondisi `while True` selalu `True`, jadi perulangan ini hanya bisa berhenti dengan `break`. Pola ini cocok untuk mengulang pertanyaan sampai jawabannya benar.
+Kondisi `while True` selalu `True`, jadi loop ini hanya bisa berhenti dengan `break`. Pola ini cocok untuk mengulang pertanyaan sampai jawabannya benar.
 
 `answer` dibandingkan dengan `"4"` (teks), karena hasil `input()` adalah teks.
 
 ## Ingat
 
-- `break` menghentikan perulangan.
+- `break` menghentikan loop.
 - `continue` melompati sisa putaran ini, lalu lanjut ke putaran berikutnya.
 - `while True` berulang terus sampai bertemu `break`.

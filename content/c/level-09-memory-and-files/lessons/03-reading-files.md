@@ -95,7 +95,7 @@ while (!feof(f)) {
 }
 ```
 
-`feof` baru bernilai benar **setelah** pembacaan gagal. Akibatnya, perulangan berjalan sekali lagi setelah data terakhir, `fscanf` gagal, dan nilai terakhir **dihitung dua kali**. Periksa hasil `fscanf` atau `fgets` secara langsung, seperti pada contoh-contoh di atas.
+`feof` baru bernilai benar **setelah** pembacaan gagal. Akibatnya, loop berjalan sekali lagi setelah data terakhir, `fscanf` gagal, dan nilai terakhir **dihitung dua kali**. Periksa hasil `fscanf` atau `fgets` secara langsung, seperti pada contoh-contoh di atas.
 
 ## Ingat
 

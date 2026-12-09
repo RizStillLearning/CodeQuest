@@ -41,7 +41,7 @@ KUIS
 | `isalpha(c)` | apakah `c` huruf | `isalpha('7')` | salah (0) |
 | `isspace(c)` | apakah `c` spasi | `isspace(' ')` | benar (bukan 0) |
 
-Fungsi ini hanya bekerja pada **satu karakter**. Untuk mengubah seluruh teks, pakai perulangan seperti pada contoh di atas.
+Fungsi ini hanya bekerja pada **satu karakter**. Untuk mengubah seluruh string, pakai loop seperti pada contoh di atas.
 
 ## Menghitung jenis karakter
 
@@ -94,4 +94,4 @@ Benar!
 
 - `toupper` dan `tolower` mengubah satu karakter. Butuh `#include <ctype.h>`.
 - `isdigit`, `isalpha`, dan `isspace` memeriksa jenis karakter.
-- Untuk mengolah seluruh teks, telusuri karakternya sampai bertemu `'\0'`.
+- Untuk mengolah seluruh string, telusuri karakternya sampai bertemu `'\0'`.

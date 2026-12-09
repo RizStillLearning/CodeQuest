@@ -1,0 +1,6 @@
+id: python-l11
+title: Rekursi dan Sorting
+order: 11
+description: Buat fungsi yang memanggil dirinya sendiri, urutkan list langkah demi langkah dengan bubble sort, lalu urutkan data pemain dengan sort dan sorted.
+unlock:
+  min_score: 70  # sementara: % jawaban benar untuk menyelesaikan jalur belajar Python

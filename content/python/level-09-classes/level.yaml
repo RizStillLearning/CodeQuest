@@ -1,6 +1,6 @@
 id: python-l9
 title: Class dan Object
 order: 9
-description: Buat cetakan sendiri dengan class, beri object kemampuan lewat method, dan buat beberapa object bekerja sama.
+description: Buat cetakan sendiri dengan class, beri object kemampuan lewat method, buat beberapa object bekerja sama, dan buat class baru dari class yang sudah ada.
 unlock:
   min_score: 70  # sementara: % jawaban benar untuk membuka Level 10

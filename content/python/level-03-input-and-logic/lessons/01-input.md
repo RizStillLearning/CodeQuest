@@ -33,9 +33,9 @@ Output:
 Jumlah skor: 245
 ```
 
-## Membaca input di dalam perulangan
+## Membaca input di dalam loop
 
-`input()` di dalam perulangan dijalankan sekali di setiap putaran, dan setiap kali membaca **baris berikutnya**. Baris pertama (`3`) dibaca sebelum perulangan, dan menentukan berapa kali perulangannya berjalan:
+`input()` di dalam loop dijalankan sekali di setiap putaran, dan setiap kali membaca **baris berikutnya**. Baris pertama (`3`) dibaca sebelum loop, dan menentukan berapa kali loop-nya berjalan:
 
 | Putaran | `input()` membaca | `total` |
 |---|---|---|
@@ -80,7 +80,7 @@ Jumlah skor: 245
 | Baris | Fungsinya |
 |---|---|
 | `score = int(input())` sebelum `while` | Membaca skor pertama, agar kondisi `while` bisa diperiksa. |
-| `score = int(input())` di akhir perulangan | Membaca skor berikutnya. Tanpa baris ini, `score` tidak pernah berubah dan perulangannya tidak pernah berhenti. |
+| `score = int(input())` di akhir loop | Membaca skor berikutnya. Tanpa baris ini, `score` tidak pernah berubah dan loop-nya tidak pernah berhenti. |
 
 Pilih penanda yang tidak mungkin menjadi data asli. Skor bisa bernilai 0, jadi penandanya `-1`, bukan `0`.
 
@@ -114,7 +114,7 @@ Skor harus 0 sampai 100. Coba lagi.
 Skormu 85
 ```
 
-Selama skornya di luar 0 sampai 100, perulangan menampilkan pesan lalu membaca skor baru. Jika skor pertama sudah benar, isi perulangannya tidak dijalankan sama sekali.
+Selama skornya di luar 0 sampai 100, loop menampilkan pesan lalu membaca skor baru. Jika skor pertama sudah benar, isi loop-nya tidak dijalankan sama sekali.
 
 ## Satu `input()`, satu baris
 
@@ -124,7 +124,7 @@ Jika programmu membaca lebih banyak baris daripada yang diketik, misalnya kotak 
 
 ## Ingat
 
-- `input()` di dalam perulangan membaca baris berikutnya di setiap putaran.
+- `input()` di dalam loop membaca baris berikutnya di setiap putaran.
 - Jika jumlah inputnya diketahui, baca jumlahnya dulu, lalu pakai `for`.
-- Jika tidak, baca sampai nilai penanda dengan `while`: sekali sebelum perulangan, dan sekali di akhir setiap putaran.
+- Jika tidak, baca sampai nilai penanda dengan `while`: sekali sebelum loop, dan sekali di akhir setiap putaran.
 - Cara yang sama bisa meminta ulang input yang salah.

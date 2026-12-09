@@ -85,7 +85,7 @@
     free(scores);
   answer: "40"
   explanation: >-
-    Perulangan mengisi scores dengan 10, 20, dan 30. scores[0] + scores[2] = 10 + 30 = 40.
+    Loop mengisi scores dengan 10, 20, dan 30. scores[0] + scores[2] = 10 + 30 = 40.
   xp: 10
 
 - id: c-l9-q12
@@ -623,7 +623,7 @@
     - "Isi memorinya berubah menjadi 0"
   answer: "Memorinya tetap terpakai sampai program selesai (memory leak)"
   explanation: >-
-    C tidak mengembalikan memori dari malloc secara otomatis. Jika terus terjadi, misalnya di dalam perulangan, program bisa memakai memori semakin banyak.
+    C tidak mengembalikan memori dari malloc secara otomatis. Jika terus terjadi, misalnya di dalam loop, program bisa memakai memori semakin banyak.
   xp: 5
 
 - id: c-l9-q18
@@ -780,7 +780,7 @@
       Banyak skor: 2
       Rata-rata: 77.5
   explanation: >-
-    Ulangi selama fscanf berhasil membaca satu angka, yaitu selama hasilnya 1. Dengan while (!feof(f)), perulangannya berjalan sekali lagi setelah angka terakhir, fscanf gagal, dan skor terakhir dihitung dua kali. Ubah total dengan (double) sebelum dibagi, agar desimalnya tidak hilang.
+    Ulangi selama fscanf berhasil membaca satu angka, yaitu selama hasilnya 1. Dengan while (!feof(f)), loop-nya berjalan sekali lagi setelah angka terakhir, fscanf gagal, dan skor terakhir dihitung dua kali. Ubah total dengan (double) sebelum dibagi, agar desimalnya tidak hilang.
   xp: 15
 
 - id: c-l9-q10
@@ -799,13 +799,13 @@
     printf("%d\n", total);
   prompt: Bagaimana cara memperbaikinya?
   options:
-    - "Ganti perulangannya menjadi while (fscanf(f, \"%d\", &score) == 1) { total += score; }"
+    - "Ganti loop-nya menjadi while (fscanf(f, \"%d\", &score) == 1) { total += score; }"
     - "Ganti while (!feof(f)) menjadi while (feof(f))"
     - "Ganti total += score; menjadi total = score;"
     - "Tambahkan if (score > 0) sebelum total += score;"
-  answer: "Ganti perulangannya menjadi while (fscanf(f, \"%d\", &score) == 1) { total += score; }"
+  answer: "Ganti loop-nya menjadi while (fscanf(f, \"%d\", &score) == 1) { total += score; }"
   explanation: >-
-    feof baru bernilai benar setelah pembacaan gagal. Setelah 70 dibaca, perulangan berjalan sekali lagi, fscanf gagal, score masih 70, dan 70 ditambahkan lagi: 245 + 70 = 315. Memeriksa hasil fscanf secara langsung membuat perulangan berhenti tepat setelah data terakhir. while (feof(f)) tidak pernah berjalan, total = score hanya menyimpan satu skor, dan score masih 70 saat fscanf gagal, jadi if (score > 0) tidak membantu.
+    feof baru bernilai benar setelah pembacaan gagal. Setelah 70 dibaca, loop berjalan sekali lagi, fscanf gagal, score masih 70, dan 70 ditambahkan lagi: 245 + 70 = 315. Memeriksa hasil fscanf secara langsung membuat loop berhenti tepat setelah data terakhir. while (feof(f)) tidak pernah berjalan, total = score hanya menyimpan satu skor, dan score masih 70 saat fscanf gagal, jadi if (score > 0) tidak membantu.
   xp: 15
 
 - id: c-l9-q20

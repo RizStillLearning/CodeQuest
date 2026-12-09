@@ -1,6 +1,6 @@
 ---
 id: c-l3-nested
-title: Kondisi dan Perulangan Bersarang
+title: Nested If dan Nested Loop
 order: 2
 xp: 20
 ---
@@ -35,7 +35,7 @@ Lulus dengan nilai A
 
 ## `if` di dalam `if`
 
-`if` bisa ditulis di dalam `if` lain, seperti kotak di dalam kotak. Ini disebut **kondisi bersarang** (nested). `if` yang di dalam hanya diperiksa jika `if` yang di luar bernilai benar.
+`if` bisa ditulis di dalam `if` lain, seperti kotak di dalam kotak. Ini disebut **nested if** (`if` bersarang). `if` yang di dalam hanya diperiksa jika `if` yang di luar bernilai benar.
 
 `if (finished)` artinya "jika `finished` bukan 0". Di sini `finished` bernilai 1, jadi benar.
 
@@ -47,7 +47,7 @@ Lulus dengan nilai A
 
 Pastikan setiap `{` punya pasangan `}`. Tulis isi setiap `{ }` agak masuk ke kanan, supaya mudah terlihat `}` mana yang menutup `if` mana.
 
-Kadang `if` bersarang bisa diganti dengan `&&`:
+Kadang nested `if` bisa diganti dengan `&&`:
 
 ```c
 int score = 85;
@@ -58,9 +58,9 @@ if (finished && score >= 80) {
 }
 ```
 
-Pakai `&&` jika kamu hanya butuh satu pilihan. Pakai `if` bersarang jika setiap kondisi punya pilihan `else` sendiri, seperti pada contoh pertama.
+Pakai `&&` jika kamu hanya butuh satu pilihan. Pakai nested `if` jika setiap kondisi punya pilihan `else` sendiri, seperti pada contoh pertama.
 
-## Perulangan di dalam perulangan
+## Loop di dalam loop (nested loop)
 
 ```c
 for (int level = 1; level <= 2; level++) {
@@ -81,11 +81,11 @@ Level 2 - Soal 2
 Level 2 - Soal 3
 ```
 
-Untuk setiap putaran perulangan luar, perulangan dalam berjalan **sampai selesai**. Perulangan luar berjalan 2 kali dan perulangan dalam 3 kali, jadi `printf` dijalankan 2 × 3 = 6 kali.
+Untuk setiap putaran loop luar, loop dalam berjalan **sampai selesai**. Loop luar berjalan 2 kali dan loop dalam 3 kali, jadi `printf` dijalankan 2 × 3 = 6 kali.
 
 ## Ingat
 
 - `if` di dalam `if` hanya diperiksa jika `if` luarnya benar.
 - Setiap `{` harus punya pasangan `}`.
-- Jika ada perulangan di dalam perulangan, perulangan dalam berjalan sampai selesai di setiap putaran perulangan luar.
+- Jika ada loop di dalam loop, loop dalam berjalan sampai selesai di setiap putaran loop luar.
 - Jumlah putaran total = putaran luar × putaran dalam.

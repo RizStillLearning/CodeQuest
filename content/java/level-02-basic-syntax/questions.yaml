@@ -271,7 +271,7 @@
     - 'name.equals(Budi)'
   answer: 'name.equals("Budi")'
   explanation: >-
-    .equals() membandingkan isi String. == hanya memeriksa apakah keduanya objek yang sama, jadi hasilnya bisa salah. = menyimpan nilai, dan Budi tanpa tanda kutip dianggap nama variabel.
+    .equals() membandingkan isi String. == hanya memeriksa apakah keduanya object yang sama, jadi hasilnya bisa salah. = menyimpan nilai, dan Budi tanpa tanda kutip dianggap nama variabel.
   xp: 5
 
 - id: java-l2-q16
@@ -325,12 +325,12 @@
     1
     2
   explanation: >-
-    i dimulai dari 0 dan bertambah 1 setiap putaran. Saat i menjadi 3, kondisi i < 3 bernilai false dan perulangan berhenti, jadi yang ditampilkan 0, 1, dan 2.
+    i dimulai dari 0 dan bertambah 1 setiap putaran. Saat i menjadi 3, kondisi i < 3 bernilai false dan loop berhenti, jadi yang ditampilkan 0, 1, dan 2.
   xp: 10
 
 - id: java-l2-q17
   type: write_code
-  prompt: Dengan perulangan, tampilkan kelipatan number sebanyak count angka, mulai dari number itu sendiri.
+  prompt: Dengan loop, tampilkan kelipatan number sebanyak count angka, mulai dari number itu sendiri.
   code: |
     import java.util.Scanner;
 
@@ -376,7 +376,7 @@
 
 - id: java-l2-q08
   type: multiple_choice
-  prompt: Berapa kali perulangan ini dijalankan?
+  prompt: Berapa kali loop ini dijalankan?
   code: |
     for (int i = 1; i <= 5; i++) {
         System.out.println("Hai");
@@ -393,7 +393,7 @@
 
 - id: java-l2-q18
   type: write_code
-  prompt: Hari ke-1 kamu mendapat 1 XP, hari ke-2 mendapat 2 XP, dan seterusnya. Dengan perulangan, tampilkan total XP setelah days hari.
+  prompt: Hari ke-1 kamu mendapat 1 XP, hari ke-2 mendapat 2 XP, dan seterusnya. Dengan loop, tampilkan total XP setelah days hari.
   code: |
     import java.util.Scanner;
 
@@ -423,7 +423,7 @@
     input: "6"
     answer: "21"
   explanation: >-
-    Mulai dari total = 0, lalu tambahkan nomor harinya di setiap putaran: 1 + 2 + ... + 10 = 55. Tulis println setelah tanda } yang menutup perulangan, agar total ditampilkan sekali saja. Dengan day < days, hari terakhir tidak ikut dihitung, jadi hasilnya 45.
+    Mulai dari total = 0, lalu tambahkan nomor harinya di setiap putaran: 1 + 2 + ... + 10 = 55. Tulis println setelah tanda } yang menutup loop, agar total ditampilkan sekali saja. Dengan day < days, hari terakhir tidak ikut dihitung, jadi hasilnya 45.
   xp: 15
 
 - id: java-l2-q09
@@ -435,7 +435,7 @@
     }
   answer: "<="
   explanation: >-
-    <= berarti lebih kecil atau sama dengan, jadi angka 5 ikut ditampilkan. Dengan <, perulangan berhenti di 4.
+    <= berarti lebih kecil atau sama dengan, jadi angka 5 ikut ditampilkan. Dengan <, loop berhenti di 4.
   xp: 10
 
 - id: java-l2-q19
@@ -482,7 +482,7 @@
       32
       64
   explanation: >-
-    Kamu tidak tahu berapa kali harus mengulang, jadi pakai while. Perulangannya berhenti saat number sudah lebih dari limit. Tampilkan number dulu, baru kalikan 2, agar angka 1 ikut tampil. Pakai <=, bukan <, karena angka yang sama dengan limit tidak lebih dari limit.
+    Kamu tidak tahu berapa kali harus mengulang, jadi pakai while. Loop-nya berhenti saat number sudah lebih dari limit. Tampilkan number dulu, baru kalikan 2, agar angka 1 ikut tampil. Pakai <=, bukan <, karena angka yang sama dengan limit tidak lebih dari limit.
   xp: 15
 
 - id: java-l2-q10
@@ -494,7 +494,7 @@
     while (count > 0) {
         System.out.println(count);
     }
-  prompt: Baris apa yang perlu ditambahkan di dalam perulangan, setelah println?
+  prompt: Baris apa yang perlu ditambahkan di dalam loop, setelah println?
   options:
     - "count--;"
     - "count++;"
@@ -502,7 +502,7 @@
     - "break;"
   answer: "count--;"
   explanation: >-
-    count tidak pernah berubah, jadi count > 0 selalu true. count--; mengurangi count sebanyak 1 setiap putaran: 3, 2, 1, lalu 0 membuat perulangan berhenti. count++; dan count = 3; membuat count tidak pernah mencapai 0, sedangkan break; menghentikan perulangan setelah menampilkan 3 saja.
+    count tidak pernah berubah, jadi count > 0 selalu true. count--; mengurangi count sebanyak 1 setiap putaran: 3, 2, 1, lalu 0 membuat loop berhenti. count++; dan count = 3; membuat count tidak pernah mencapai 0, sedangkan break; menghentikan loop setelah menampilkan 3 saja.
   xp: 15
 
 - id: java-l2-q20
@@ -548,5 +548,202 @@
       150
     answer: "Target tercapai dalam 5 hari"
   explanation: >-
-    Setiap putaran adalah satu hari: coins bertambah daily, dan days bertambah 1. Perulangannya berhenti saat coins sudah mencapai target. Setelah 6 hari, coins baru 90, jadi Siti butuh 7 hari. + dengan teks menyambung angka days ke dalam kalimatnya.
+    Setiap putaran adalah satu hari: coins bertambah daily, dan days bertambah 1. Loop-nya berhenti saat coins sudah mencapai target. Setelah 6 hari, coins baru 90, jadi Siti butuh 7 hari. + dengan teks menyambung angka days ke dalam kalimatnya.
   xp: 15
+
+- id: java-l2-q21
+  type: multiple_choice
+  prompt: Kondisi do-while di bawah ini sudah false sejak awal. Berapa kali isinya dijalankan?
+  code: |
+    int xp = 100;
+    do {
+        System.out.println(xp);
+    } while (xp < 50);
+  options:
+    - "1 kali"
+    - "0 kali"
+    - "50 kali"
+    - "Tidak pernah berhenti"
+  answer: "1 kali"
+  explanation: >-
+    do-while menjalankan isinya dulu, baru memeriksa kondisinya. Jadi 100 ditampilkan sekali, lalu xp < 50 bernilai false dan loop berhenti. Dengan while biasa, isinya tidak pernah dijalankan.
+  xp: 5
+
+- id: java-l2-q22
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    int n = 5;
+    do {
+        System.out.println(n);
+        n += 5;
+    } while (n < 12);
+  answer: |-
+    5
+    10
+  explanation: >-
+    Putaran pertama menampilkan 5, lalu n menjadi 10. 10 < 12 bernilai true, jadi putaran kedua menampilkan 10, lalu n menjadi 15. 15 < 12 bernilai false, jadi loop berhenti.
+  xp: 10
+
+- id: java-l2-q23
+  type: multiple_choice
+  prompt: Mana yang tidak bisa ditulis setelah case di dalam switch?
+  options:
+    - "score >= 80"
+    - "3"
+    - "'A'"
+    - "\"Senin\""
+  answer: "score >= 80"
+  explanation: >-
+    case hanya bisa berisi nilai yang tepat, seperti angka, karakter, atau String. Untuk memeriksa rentang nilai seperti score >= 80, pakai if.
+  xp: 5
+
+- id: java-l2-q24
+  type: write_code
+  prompt: Program ini membaca nomor hari, dari 1 untuk Senin sampai 7 untuk Minggu. Tampilkan nama harinya dengan switch. Untuk nomor lainnya, tampilkan Tidak valid.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int day = input.nextInt();
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: "5"
+  answer: "Jumat"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int day = input.nextInt();
+            switch (day) {
+                case 1:
+                    System.out.println("Senin");
+                    break;
+                case 2:
+                    System.out.println("Selasa");
+                    break;
+                case 3:
+                    System.out.println("Rabu");
+                    break;
+                case 4:
+                    System.out.println("Kamis");
+                    break;
+                case 5:
+                    System.out.println("Jumat");
+                    break;
+                case 6:
+                    System.out.println("Sabtu");
+                    break;
+                case 7:
+                    System.out.println("Minggu");
+                    break;
+                default:
+                    System.out.println("Tidak valid");
+            }
+        }
+    }
+  check:
+    input: "9"
+    answer: "Tidak valid"
+  explanation: >-
+    Tulis satu case untuk setiap nomor hari, dan akhiri masing-masing dengan break agar case berikutnya tidak ikut dijalankan. default menangkap semua nomor selain 1 sampai 7, seperti 9.
+  xp: 15
+
+- id: java-l2-q25
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    int stars = 2;
+    switch (stars) {
+        case 3:
+            System.out.println("Sempurna");
+        case 2:
+            System.out.println("Bagus");
+        case 1:
+            System.out.println("Lulus");
+            break;
+        default:
+            System.out.println("Coba lagi");
+    }
+  answer: |-
+    Bagus
+    Lulus
+  explanation: >-
+    stars bernilai 2, jadi Java mulai dari case 2 dan menampilkan Bagus. case 2 tidak punya break, jadi Java terus menjalankan case 1 dan menampilkan Lulus, lalu berhenti di break. Sempurna tidak ditampilkan, karena case 3 berada sebelum case yang cocok.
+  xp: 10
+
+- id: java-l2-q26
+  type: write_code
+  prompt: Program ini membaca sebuah perhitungan, seperti 8 * 5. Tampilkan hasilnya dengan switch untuk operator +, -, *, dan /. Pembagiannya adalah pembagian int. Untuk operator lainnya, tampilkan Operator tidak dikenal.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int a = input.nextInt();
+            String op = input.next();
+            int b = input.nextInt();
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: "8 * 5"
+  answer: "40"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int a = input.nextInt();
+            String op = input.next();
+            int b = input.nextInt();
+            switch (op) {
+                case "+":
+                    System.out.println(a + b);
+                    break;
+                case "-":
+                    System.out.println(a - b);
+                    break;
+                case "*":
+                    System.out.println(a * b);
+                    break;
+                case "/":
+                    System.out.println(a / b);
+                    break;
+                default:
+                    System.out.println("Operator tidak dikenal");
+            }
+        }
+    }
+  check:
+    input: "9 - 12"
+    answer: "-3"
+  explanation: >-
+    switch bisa memeriksa String, jadi setiap operator menjadi satu case, seperti case "*":. Tanpa break, case "*" ikut menjalankan case "/" dan menampilkan dua hasil. 8 * 5 = 40.
+  xp: 15
+
+- id: java-l2-q27
+  type: fill_in
+  prompt: Lengkapi kode agar hanya Pengaturan yang ditampilkan.
+  code: |
+    int menu = 2;
+    switch (menu) {
+        case 1:
+            System.out.println("Mulai");
+            break;
+        case 2:
+            System.out.println("Pengaturan");
+            ____;
+        case 3:
+            System.out.println("Keluar");
+    }
+  answer: "break"
+  explanation: >-
+    break menghentikan switch setelah case 2 selesai. Tanpa break, Java ikut menjalankan case 3, sehingga Keluar juga ditampilkan.
+  xp: 10

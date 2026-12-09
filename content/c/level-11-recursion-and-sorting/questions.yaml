@@ -1,0 +1,604 @@
+- id: c-l11-q01
+  type: multiple_choice
+  prompt: Apa yang terjadi jika sebuah fungsi rekursif tidak punya base case?
+  options:
+    - "Fungsinya terus memanggil dirinya sendiri sampai memorinya habis dan program berhenti tiba-tiba"
+    - "Fungsinya berhenti setelah dipanggil sekali"
+    - "C otomatis menambahkan base case"
+    - "C menolak kodenya sebelum dijalankan"
+  answer: "Fungsinya terus memanggil dirinya sendiri sampai memorinya habis dan program berhenti tiba-tiba"
+  explanation: >-
+    Base case adalah satu-satunya jalan bagi fungsi rekursif untuk berhenti. Tanpa base case, setiap panggilan memanggil dirinya lagi dan memakai sedikit memori, sampai memorinya habis dan program berhenti tiba-tiba. C tidak memeriksa ini sebelum programnya dijalankan.
+  xp: 5
+
+- id: c-l11-q09
+  type: write_code
+  prompt: Tulis fungsi rekursif power(base, exponent) yang mengembalikan base pangkat exponent, tanpa pow dan tanpa loop. Ingat bahwa bilangan apa pun pangkat 0 adalah 1.
+  code: |
+    #include <stdio.h>
+
+    // Tulis fungsi power di sini
+
+    int main(void) {
+        int base = 0;
+        int exponent = 0;
+        scanf("%d", &base);
+        scanf("%d", &exponent);
+        printf("%d\n", power(base, exponent));
+
+        return 0;
+    }
+  input: "2 5"
+  answer: "32"
+  solution: |
+    #include <stdio.h>
+
+    int power(int base, int exponent) {
+        if (exponent == 0) {
+            return 1;
+        }
+        return base * power(base, exponent - 1);
+    }
+
+    int main(void) {
+        int base = 0;
+        int exponent = 0;
+        scanf("%d", &base);
+        scanf("%d", &exponent);
+        printf("%d\n", power(base, exponent));
+
+        return 0;
+    }
+  check:
+    input: "3 4"
+    answer: "81"
+  explanation: >-
+    Base case-nya exponent == 0, yang mengembalikan 1. Selain itu, base pangkat exponent sama dengan base dikali base pangkat (exponent - 1), jadi panggil power(base, exponent - 1). exponent berkurang 1 di setiap panggilan sampai menjadi 0: 2 × 2 × 2 × 2 × 2 × 1 = 32.
+  xp: 15
+
+- id: c-l11-q02
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    void show(int n) {
+        if (n > 3) {
+            return;
+        }
+        printf("%d\n", n);
+        show(n + 1);
+    }
+
+    int main(void) {
+        show(1);
+        return 0;
+    }
+  answer: |-
+    1
+    2
+    3
+  explanation: >-
+    show(1) menampilkan 1, lalu memanggil show(2), yang menampilkan 2 dan memanggil show(3). show(3) menampilkan 3 dan memanggil show(4). Karena 4 > 3, show(4) langsung berhenti di base case tanpa menampilkan apa pun.
+  xp: 10
+
+- id: c-l11-q10
+  type: write_code
+  prompt: Tulis fungsi rekursif count_digits(n) yang mengembalikan banyaknya digit angka n, tanpa loop. Angka di bawah 10 punya 1 digit.
+  code: |
+    #include <stdio.h>
+
+    // Tulis fungsi count_digits di sini
+
+    int main(void) {
+        int n = 0;
+        scanf("%d", &n);
+        printf("%d\n", count_digits(n));
+
+        return 0;
+    }
+  input: "2026"
+  answer: "4"
+  solution: |
+    #include <stdio.h>
+
+    int count_digits(int n) {
+        if (n < 10) {
+            return 1;
+        }
+        return 1 + count_digits(n / 10);
+    }
+
+    int main(void) {
+        int n = 0;
+        scanf("%d", &n);
+        printf("%d\n", count_digits(n));
+
+        return 0;
+    }
+  check:
+    input: "7"
+    answer: "1"
+  explanation: >-
+    n / 10 dengan dua int membuang digit terakhir: 2026 / 10 = 202. Jadi banyaknya digit 2026 adalah 1 ditambah banyaknya digit 202. Base case-nya n < 10, yang hanya punya 1 digit. 2026 → 202 → 20 → 2, jadi hasilnya 1 + 1 + 1 + 1 = 4.
+  xp: 15
+
+- id: c-l11-q03
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    int total(int n) {
+        if (n == 0) {
+            return 0;
+        }
+        return n + total(n - 1);
+    }
+
+    int main(void) {
+        printf("%d\n", total(5));
+        return 0;
+    }
+  answer: "15"
+  explanation: >-
+    total(5) = 5 + total(4) = 5 + 4 + total(3), dan seterusnya sampai total(0), yang mengembalikan 0. Jadi hasilnya 5 + 4 + 3 + 2 + 1 + 0 = 15.
+  xp: 10
+
+- id: c-l11-q11
+  type: write_code
+  prompt: Program ini membaca skor-skor ke array scores. Urutkan array-nya dari kecil ke besar dengan bubble sort, sebelum skornya ditampilkan.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        int scores[100] = {0};
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        for (int i = 0; i < count; i++) {
+            printf("%d ", scores[i]);
+        }
+        printf("\n");
+
+        return 0;
+    }
+  input: |-
+    5
+    70 95 60 85 75
+  answer: "60 70 75 85 95"
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        int scores[100] = {0};
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        for (int i = 0; i < count - 1; i++) {
+            for (int j = 0; j < count - 1 - i; j++) {
+                if (scores[j] > scores[j + 1]) {
+                    int temp = scores[j];
+                    scores[j] = scores[j + 1];
+                    scores[j + 1] = temp;
+                }
+            }
+        }
+
+        for (int i = 0; i < count; i++) {
+            printf("%d ", scores[i]);
+        }
+        printf("\n");
+
+        return 0;
+    }
+  check:
+    input: |-
+      3
+      3 2 1
+    answer: "1 2 3"
+  explanation: >-
+    Loop luar menghitung putarannya, dan loop dalam membandingkan setiap pasangan yang bersebelahan. Jika scores[j] lebih besar dari scores[j + 1], tukar keduanya lewat variabel temp. count - 1 - i membuat j + 1 tidak pernah keluar dari bagian array yang berisi skor.
+  xp: 15
+
+- id: c-l11-q04
+  type: multiple_choice
+  prompt: Saat bubble sort mengurutkan dari kecil ke besar, di mana posisi nilai terbesar setelah putaran pertama selesai?
+  options:
+    - "Di posisi paling akhir"
+    - "Di posisi paling awal"
+    - "Di tengah array"
+    - "Belum tentu berpindah"
+  answer: "Di posisi paling akhir"
+  explanation: >-
+    Setiap kali nilai terbesar dibandingkan dengan tetangga kanannya, nilai itu selalu ditukar ke kanan. Jadi di akhir putaran pertama, nilai terbesar pasti sudah sampai di posisi paling akhir, dan tidak perlu diperiksa lagi.
+  xp: 5
+
+- id: c-l11-q12
+  type: write_code
+  prompt: Program ini membaca skor-skor ke array scores. Urutkan dari besar ke kecil dengan bubble sort, lalu tampilkan 3 skor tertinggi, satu per baris.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        int scores[100] = {0};
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        return 0;
+    }
+  input: |-
+    5
+    70 95 60 85 75
+  answer: |-
+    95
+    85
+    75
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        int scores[100] = {0};
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        for (int i = 0; i < count - 1; i++) {
+            for (int j = 0; j < count - 1 - i; j++) {
+                if (scores[j] < scores[j + 1]) {
+                    int temp = scores[j];
+                    scores[j] = scores[j + 1];
+                    scores[j + 1] = temp;
+                }
+            }
+        }
+        for (int i = 0; i < 3; i++) {
+            printf("%d\n", scores[i]);
+        }
+
+        return 0;
+    }
+  check:
+    input: |-
+      4
+      1 4 2 3
+    answer: |-
+      4
+      3
+      2
+  explanation: >-
+    Untuk urutan dari besar ke kecil, tukar jika yang kiri lebih kecil: scores[j] < scores[j + 1]. Setelah itu, 3 skor tertinggi ada di indeks 0, 1, dan 2.
+  xp: 15
+
+- id: c-l11-q05
+  type: fill_in
+  prompt: Lengkapi kode agar dua elemen yang bersebelahan ditukar.
+  code: |
+    int scores[] = {30, 10, 20};
+    int count = 3;
+    for (int i = 0; i < count - 1; i++) {
+        for (int j = 0; j < count - 1 - i; j++) {
+            if (scores[j] > scores[j + 1]) {
+                int temp = scores[j];
+                scores[j] = scores[j + 1];
+                scores[j + 1] = ____;
+            }
+        }
+    }
+    printf("%d %d %d\n", scores[0], scores[1], scores[2]);
+  answer: "temp"
+  explanation: >-
+    temp menyimpan nilai lama scores[j] sebelum diganti. Setelah scores[j] diisi scores[j + 1], nilai lama itu dimasukkan ke scores[j + 1]. Kode ini menampilkan 10 20 30.
+  xp: 10
+
+- id: c-l11-q06
+  type: case_study
+  scenario: >-
+    Dina menulis bubble sort untuk 4 skor. Programnya tidak error, tetapi hasilnya kadang berisi angka aneh yang tidak pernah ia masukkan.
+  code: |
+    int scores[4] = {40, 10, 30, 20};
+    int count = 4;
+    for (int i = 0; i < count - 1; i++) {
+        for (int j = 0; j < count - i; j++) {
+            if (scores[j] > scores[j + 1]) {
+                int temp = scores[j];
+                scores[j] = scores[j + 1];
+                scores[j + 1] = temp;
+            }
+        }
+    }
+  prompt: Bagaimana cara memperbaikinya?
+  options:
+    - "Ganti j < count - i menjadi j < count - 1 - i"
+    - "Ganti scores[j + 1] menjadi scores[j - 1]"
+    - "Ganti > menjadi <"
+    - "Hapus variabel temp"
+  answer: "Ganti j < count - i menjadi j < count - 1 - i"
+  explanation: >-
+    Di putaran pertama, i bernilai 0, jadi j berjalan sampai 3, indeks terakhir array. Saat itu scores[j + 1] adalah scores[4], yang berada di luar array. C tidak menghentikan programnya, tetapi membaca nilai acak dari memori di luar array, dan nilai itu bisa ikut tertukar ke dalam array. Dengan count - 1 - i, j berhenti satu sebelum indeks terakhir. Mengganti > menjadi < hanya membalik urutannya, dan masalahnya tetap ada.
+  xp: 15
+
+- id: c-l11-q13
+  type: write_code
+  prompt: Program ini membaca nama dan XP pemain ke array players. Urutkan pemainnya sesuai abjad nama, dari A ke Z, sebelum pemainnya ditampilkan.
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        struct Player players[20];
+        for (int i = 0; i < count; i++) {
+            scanf("%19s", players[i].name);
+            scanf("%d", &players[i].xp);
+        }
+
+        for (int i = 0; i < count; i++) {
+            printf("%s %d\n", players[i].name, players[i].xp);
+        }
+
+        return 0;
+    }
+  input: |-
+    3
+    Siti 250
+    Budi 120
+    Rina 180
+  answer: |-
+    Budi 120
+    Rina 180
+    Siti 250
+  solution: |
+    #include <stdio.h>
+    #include <string.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        struct Player players[20];
+        for (int i = 0; i < count; i++) {
+            scanf("%19s", players[i].name);
+            scanf("%d", &players[i].xp);
+        }
+
+        for (int i = 0; i < count - 1; i++) {
+            for (int j = 0; j < count - 1 - i; j++) {
+                if (strcmp(players[j].name, players[j + 1].name) > 0) {
+                    struct Player temp = players[j];
+                    players[j] = players[j + 1];
+                    players[j + 1] = temp;
+                }
+            }
+        }
+
+        for (int i = 0; i < count; i++) {
+            printf("%s %d\n", players[i].name, players[i].xp);
+        }
+
+        return 0;
+    }
+  check:
+    input: |-
+      2
+      Zaki 10
+      Ani 90
+    answer: |-
+      Ani 90
+      Zaki 10
+  explanation: >-
+    strcmp(a, b) > 0 berarti a lebih belakang sesuai abjad, jadi kedua pemain ditukar. Tukar seluruh struct lewat struct Player temp, agar XP setiap pemain ikut pindah bersama namanya.
+  xp: 15
+
+- id: c-l11-q07
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        struct Player players[2] = {{"Budi", 90}, {"Siti", 150}};
+        if (players[0].xp < players[1].xp) {
+            int temp = players[0].xp;
+            players[0].xp = players[1].xp;
+            players[1].xp = temp;
+        }
+        printf("%s %d\n", players[0].name, players[0].xp);
+        printf("%s %d\n", players[1].name, players[1].xp);
+        return 0;
+    }
+  answer: |-
+    Budi 150
+    Siti 90
+  explanation: >-
+    Kode ini hanya menukar anggota xp, bukan seluruh struct. Nama pemainnya tetap di tempat, jadi Budi sekarang memiliki XP milik Siti. Untuk menukar pemainnya, tukar seluruh struct dengan struct Player temp = players[0];.
+  xp: 10
+
+- id: c-l11-q14
+  type: write_code
+  prompt: Program ini membaca data pemain, lalu menampilkan papan peringkat. Tulis fungsi sort_by_xp(struct Player players[], int count) yang mengurutkan pemainnya, agar pemain dengan XP terbesar ada di urutan pertama.
+  code: |
+    #include <stdio.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    // Tulis fungsi sort_by_xp di sini
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        struct Player players[20];
+        for (int i = 0; i < count; i++) {
+            scanf("%19s", players[i].name);
+            scanf("%d", &players[i].xp);
+        }
+
+        sort_by_xp(players, count);
+        for (int i = 0; i < count; i++) {
+            printf("%d. %s - %d XP\n", i + 1, players[i].name, players[i].xp);
+        }
+
+        return 0;
+    }
+  input: |-
+    3
+    Budi 120
+    Siti 250
+    Rina 180
+  answer: |-
+    1. Siti - 250 XP
+    2. Rina - 180 XP
+    3. Budi - 120 XP
+  solution: |
+    #include <stdio.h>
+
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    void sort_by_xp(struct Player players[], int count) {
+        for (int i = 0; i < count - 1; i++) {
+            for (int j = 0; j < count - 1 - i; j++) {
+                if (players[j].xp < players[j + 1].xp) {
+                    struct Player temp = players[j];
+                    players[j] = players[j + 1];
+                    players[j + 1] = temp;
+                }
+            }
+        }
+    }
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        struct Player players[20];
+        for (int i = 0; i < count; i++) {
+            scanf("%19s", players[i].name);
+            scanf("%d", &players[i].xp);
+        }
+
+        sort_by_xp(players, count);
+        for (int i = 0; i < count; i++) {
+            printf("%d. %s - %d XP\n", i + 1, players[i].name, players[i].xp);
+        }
+
+        return 0;
+    }
+  check:
+    input: |-
+      2
+      Ani 10
+      Zaki 90
+    answer: |-
+      1. Zaki - 90 XP
+      2. Ani - 10 XP
+  explanation: >-
+    Array yang dikirim ke fungsi bukan salinan, jadi sort_by_xp bisa mengurutkan array players milik main secara langsung. Tukar jika XP pemain di kiri lebih kecil, players[j].xp < players[j + 1].xp, agar XP terbesar ada di depan. Fungsinya tidak perlu mengembalikan apa pun, jadi tipe kembaliannya void.
+  xp: 15
+
+- id: c-l11-q08
+  type: fill_in
+  prompt: Lengkapi kode agar pemainnya diurutkan sesuai abjad nama, dari A ke Z.
+  code: |
+    struct Player {
+        char name[20];
+        int xp;
+    };
+
+    int main(void) {
+        struct Player players[3] = {{"Rina", 180}, {"Siti", 250}, {"Budi", 120}};
+        for (int i = 0; i < 2; i++) {
+            for (int j = 0; j < 2 - i; j++) {
+                if (strcmp(players[j].name, players[j + 1].name) ____ 0) {
+                    struct Player temp = players[j];
+                    players[j] = players[j + 1];
+                    players[j + 1] = temp;
+                }
+            }
+        }
+        for (int i = 0; i < 3; i++) {
+            printf("%s\n", players[i].name);
+        }
+        return 0;
+    }
+  answer: ">"
+  explanation: >-
+    strcmp(a, b) bernilai positif jika a lebih belakang dari b sesuai abjad. Pada saat itulah kedua pemain harus ditukar, jadi kondisinya > 0. Kode ini menampilkan Budi, Rina, lalu Siti. Dengan < 0, urutannya menjadi dari Z ke A.
+  xp: 10
+
+- id: c-l11-q15
+  type: write_code
+  prompt: Program ini membaca skor-skor ke array scores. Banyaknya skor selalu ganjil. Tampilkan nilai tengahnya, yaitu skor yang berada di tengah setelah semua skor diurutkan.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        int scores[100] = {0};
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        return 0;
+    }
+  input: |-
+    5
+    70 95 60 85 75
+  answer: "75"
+  solution: |
+    #include <stdio.h>
+
+    int main(void) {
+        int count = 0;
+        scanf("%d", &count);
+        int scores[100] = {0};
+        for (int i = 0; i < count; i++) {
+            scanf("%d", &scores[i]);
+        }
+
+        for (int i = 0; i < count - 1; i++) {
+            for (int j = 0; j < count - 1 - i; j++) {
+                if (scores[j] > scores[j + 1]) {
+                    int temp = scores[j];
+                    scores[j] = scores[j + 1];
+                    scores[j + 1] = temp;
+                }
+            }
+        }
+        printf("%d\n", scores[count / 2]);
+
+        return 0;
+    }
+  check:
+    input: |-
+      3
+      9 1 5
+    answer: "5"
+  explanation: >-
+    Setelah diurutkan, skornya menjadi 60 70 75 85 95. Untuk 5 skor, posisi tengahnya adalah indeks 5 / 2 = 2, yaitu 75. Tanpa diurutkan, scores[2] adalah 60, yang bukan nilai tengahnya.
+  xp: 15

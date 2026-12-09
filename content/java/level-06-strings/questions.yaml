@@ -191,7 +191,7 @@
     input: "CodeQuest"
     answer: "C-o-d-e-Q-u-e-s-t"
   explanation: >-
-    Susun hasilnya huruf demi huruf dengan +=, mulai dari teks kosong. Tanda - hanya ditambahkan jika hurufnya bukan yang terakhir, jadi tidak ada tanda - di akhir.
+    Susun hasilnya huruf demi huruf dengan +=, mulai dari string kosong. Tanda - hanya ditambahkan jika hurufnya bukan yang terakhir, jadi tidak ada tanda - di akhir.
   xp: 15
 
 - id: java-l6-q05
@@ -318,7 +318,7 @@
     System.out.println(count);
   answer: "3"
   explanation: >-
-    Perulangan memeriksa setiap karakter di banana. Huruf a muncul 3 kali, jadi count menjadi 3.
+    Loop memeriksa setiap karakter di banana. Huruf a muncul 3 kali, jadi count menjadi 3.
   xp: 10
 
 - id: java-l6-q17
@@ -354,7 +354,7 @@
     input: "siti"
     answer: "s**i"
   explanation: >-
-    Huruf di antara yang pertama dan terakhir ada di indeks 1 sampai username.length() - 2, jadi perulangannya dimulai dari 1 dan berhenti sebelum username.length() - 1. Isi String tidak bisa diubah, jadi susun teks baru dari huruf pertama, tanda * sebanyak itu, dan huruf terakhir.
+    Huruf di antara yang pertama dan terakhir ada di indeks 1 sampai username.length() - 2, jadi loop-nya dimulai dari 1 dan berhenti sebelum username.length() - 1. Isi String tidak bisa diubah, jadi susun string baru dari huruf pertama, tanda * sebanyak itu, dan huruf terakhir.
   xp: 15
 
 - id: java-l6-q08
@@ -367,7 +367,7 @@
     - "-1"
   answer: "4"
   explanation: >-
-    indexOf mengembalikan indeks pertama tempat Q ditemukan. Indeks dimulai dari 0, jadi Q ada di indeks 4. -1 hanya muncul jika teksnya tidak ditemukan.
+    indexOf mengembalikan indeks pertama tempat Q ditemukan. Indeks dimulai dari 0, jadi Q ada di indeks 4. -1 hanya muncul jika string-nya tidak ditemukan.
   xp: 5
 
 - id: java-l6-q18
@@ -409,7 +409,7 @@
     System.out.println(title.____("Java"));
   answer: "contains"
   explanation: >-
-    contains() memeriksa apakah sebuah teks ada di dalam teks lain, dan hasilnya true atau false.
+    contains() memeriksa apakah sebuah string ada di dalam string lain, dan hasilnya true atau false.
   xp: 10
 
 - id: java-l6-q19
@@ -510,3 +510,124 @@
   explanation: >-
     Ubah katanya menjadi huruf kecil dulu, karena K dan k dianggap berbeda. lower.charAt(i) + reversed menaruh setiap huruf di depan hasil sebelumnya, jadi katanya terbalik. Bandingkan seluruh kata dengan equals, bukan hanya huruf pertama dan terakhir. Kotak diawali dan diakhiri k, tetapi dibalik menjadi katok.
   xp: 15
+
+- id: java-l6-q21
+  type: multiple_choice
+  prompt: Kenapa StringBuilder lebih cocok daripada += untuk menyusun teks di dalam loop yang berjalan ribuan kali?
+  options:
+    - "Karena StringBuilder mengubah isinya langsung, sedangkan += membuat String baru setiap kali"
+    - "Karena += tidak bisa dipakai di dalam loop"
+    - "Karena StringBuilder otomatis menambahkan spasi"
+    - "Karena String tidak bisa berisi angka"
+  answer: "Karena StringBuilder mengubah isinya langsung, sedangkan += membuat String baru setiap kali"
+  explanation: >-
+    Isi String tidak bisa diubah, jadi text += "..." membuat String baru dan membuang yang lama di setiap putaran. StringBuilder menambahkan potongan barunya ke isi yang sama, jadi jauh lebih cepat untuk loop yang panjang. += tetap boleh dipakai di dalam loop.
+  xp: 5
+
+- id: java-l6-q22
+  type: write_code
+  prompt: Program ini membaca sebuah kata. Tampilkan Palindrom jika kata itu tetap sama saat dibalik, atau Bukan palindrom jika tidak.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String word = input.nextLine();
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: "katak"
+  answer: "Palindrom"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            String word = input.nextLine();
+            String reversed = new StringBuilder(word).reverse().toString();
+            if (word.equals(reversed)) {
+                System.out.println("Palindrom");
+            } else {
+                System.out.println("Bukan palindrom");
+            }
+        }
+    }
+  check:
+    input: "kuis"
+    answer: "Bukan palindrom"
+  explanation: >-
+    new StringBuilder(word).reverse() membalik kata itu, dan toString() mengubahnya kembali menjadi String. Bandingkan dengan equals, bukan ==. katak tetap katak saat dibalik, sedangkan kuis menjadi siuk.
+  xp: 15
+
+- id: java-l6-q23
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    StringBuilder sb = new StringBuilder("Java");
+    sb.append("!");
+    sb.insert(0, "Ayo ");
+    System.out.println(sb);
+    System.out.println(sb.length());
+    sb.reverse();
+    System.out.println(sb);
+  answer: |-
+    Ayo Java!
+    9
+    !avaJ oyA
+  explanation: >-
+    append("!") menambahkan tanda seru di akhir, lalu insert(0, "Ayo ") menyisipkan Ayo dan spasi di depan, jadi isinya Ayo Java!, yang berisi 9 karakter. reverse() membalik seluruh isinya, termasuk spasi dan tanda serunya.
+  xp: 10
+
+- id: java-l6-q24
+  type: write_code
+  prompt: Sebuah level berisi 10 soal. Program ini membaca banyaknya soal yang sudah selesai, dari 0 sampai 10. Tampilkan bar progres 10 karakter dengan StringBuilder, # untuk soal yang selesai dan - untuk yang belum, seperti ###-------.
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int done = input.nextInt();
+            // Tulis kodemu di bawah ini
+        }
+    }
+  input: "3"
+  answer: "###-------"
+  solution: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
+            int done = input.nextInt();
+            StringBuilder bar = new StringBuilder();
+            for (int i = 0; i < 10; i++) {
+                if (i < done) {
+                    bar.append('#');
+                } else {
+                    bar.append('-');
+                }
+            }
+            System.out.println(bar.toString());
+        }
+    }
+  check:
+    input: "7"
+    answer: "#######---"
+  explanation: >-
+    Loop berjalan 10 kali, sekali untuk setiap soal. Selama i masih di bawah done, tambahkan #, dan setelah itu tambahkan -. Dengan 3 soal selesai, i = 0, 1, dan 2 menjadi #, dan 7 sisanya menjadi -.
+  xp: 15
+
+- id: java-l6-q25
+  type: fill_in
+  prompt: Lengkapi kode agar kata kuis ditampilkan terbalik.
+  code: |
+    StringBuilder sb = new StringBuilder("kuis");
+    sb.____();
+    System.out.println(sb.toString());
+  answer: "reverse"
+  explanation: >-
+    reverse() membalik urutan isi StringBuilder secara langsung, jadi kode ini menampilkan siuk.
+  xp: 10

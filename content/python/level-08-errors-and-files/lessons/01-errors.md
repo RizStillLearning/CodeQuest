@@ -70,7 +70,7 @@ Berapa umurmu? 20
 Umurmu 20
 ```
 
-Jika `int()` berhasil, `break` menghentikan perulangan. Jika gagal, `break` dilewati, pesannya ditampilkan, dan pertanyaannya diulang.
+Jika `int()` berhasil, `break` menghentikan loop. Jika gagal, `break` dilewati, pesannya ditampilkan, dan pertanyaannya diulang.
 
 ## Ingat
 

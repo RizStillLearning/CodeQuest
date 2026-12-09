@@ -88,7 +88,7 @@ Setiap soal punya teks dan jawaban, jadi keduanya menjadi field di class `Questi
 
 `check` memakai `trim().equalsIgnoreCase(answer)`, jadi `PRINTLN`, `Println`, dan `println ` (dengan spasi) sama-sama dianggap benar. Ingat, `String` tidak boleh dibandingkan dengan `==`.
 
-Untuk menambah soal, cukup tambahkan satu baris `questions.add(...)`. Kode perulangannya tidak perlu diubah sama sekali.
+Untuk menambah soal, cukup tambahkan satu baris `questions.add(...)`. Kode loop-nya tidak perlu diubah sama sekali.
 
 ## Ingat
 

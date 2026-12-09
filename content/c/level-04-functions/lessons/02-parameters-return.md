@@ -38,9 +38,9 @@ Argumen dimasukkan ke parameter **sesuai urutannya**, dan jumlahnya harus sama: 
 
 ## `return`: mengembalikan hasil
 
-Kata sebelum nama fungsi adalah **tipe hasilnya** (return type):
+Kata sebelum nama fungsi adalah **return type**-nya (tipe nilai yang dikembalikan):
 
-| Tipe hasil | Artinya |
+| Return type | Artinya |
 |---|---|
 | `void` | tidak mengembalikan nilai |
 | `int` | mengembalikan bilangan bulat |
@@ -99,6 +99,6 @@ int main(void) {
 ## Ingat
 
 - Setiap parameter ditulis dengan tipenya, dan argumen dimasukkan sesuai urutan.
-- Tipe hasil menentukan jenis nilai yang dikembalikan. `void` berarti tidak ada hasil.
+- Return type menentukan jenis nilai yang dikembalikan. `void` berarti tidak ada hasil.
 - `return` mengembalikan hasil dan langsung menghentikan fungsi.
 - Jika bukan `void`, setiap jalur kode harus berakhir dengan `return`.

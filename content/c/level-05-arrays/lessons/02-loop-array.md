@@ -33,7 +33,7 @@ Soal 3: 70
 
 `i` dimulai dari 0 dan berhenti **sebelum** `count`, jadi `i` bernilai 0, 1, dan 2: semua indeks array ini. `i + 1` dipakai agar nomor soalnya dimulai dari 1.
 
-Pakai `i < count`, bukan `i <= count`. Dengan `<=`, perulangannya membaca `scores[3]`, yang berada di luar array, dan C tidak akan memperingatkanmu.
+Pakai `i < count`, bukan `i <= count`. Dengan `<=`, loop-nya membaca `scores[3]`, yang berada di luar array, dan C tidak akan memperingatkanmu.
 
 ## Menjumlahkan dan menghitung rata-rata
 

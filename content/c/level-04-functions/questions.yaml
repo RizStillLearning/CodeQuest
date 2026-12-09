@@ -8,7 +8,7 @@
     - "Fungsi ini hanya bisa dipanggil sekali"
   answer: "Fungsi ini tidak mengembalikan nilai dan tidak punya parameter"
   explanation: >-
-    void yang pertama adalah tipe hasilnya: tidak ada nilai yang dikembalikan. (void) di dalam tanda kurung berarti fungsi ini tidak menerima parameter.
+    void yang pertama adalah return type-nya: tidak ada nilai yang dikembalikan. (void) di dalam tanda kurung berarti fungsi ini tidak menerima parameter.
   xp: 5
 
 - id: c-l4-q11
@@ -52,7 +52,7 @@
       Level 9 terbuka!
       Level 10 terbuka!
   explanation: >-
-    show_level menerima satu parameter, int level, lalu menampilkan kalimatnya. Fungsi ini hanya menampilkan, jadi tipe hasilnya void. Panggilan pertama mengirim 3, dan panggilan kedua mengirim level + 1, yaitu 4. Tulis fungsinya di atas main agar sudah dikenal saat dipanggil.
+    show_level menerima satu parameter, int level, lalu menampilkan kalimatnya. Fungsi ini hanya menampilkan, jadi return type-nya void. Panggilan pertama mengirim 3, dan panggilan kedua mengirim level + 1, yaitu 4. Tulis fungsinya di atas main agar sudah dikenal saat dipanggil.
   xp: 15
 
 - id: c-l4-q02
@@ -122,7 +122,7 @@
       4
     answer: "30"
   explanation: >-
-    8 jawaban benar bernilai 80 poin, dan 2 jawaban salah mengurangi 10 poin, jadi skornya 70. Tipe hasilnya int, karena skornya bilangan bulat. Urutan parameternya harus sama dengan urutan argumennya, correct lalu wrong. Jika tertukar, 2 dianggap jawaban benar.
+    8 jawaban benar bernilai 80 poin, dan 2 jawaban salah mengurangi 10 poin, jadi skornya 70. Return type-nya int, karena skornya bilangan bulat. Urutan parameternya harus sama dengan urutan argumennya, correct lalu wrong. Jika tertukar, 2 dianggap jawaban benar.
   xp: 15
 
 - id: c-l4-q03
@@ -271,7 +271,7 @@
       C
       A
   explanation: >-
-    Tipe hasilnya char, karena yang dikembalikan satu huruf, misalnya 'A'. Periksa dari batas tertinggi dulu. return langsung menghentikan fungsi, jadi skor 90 berhenti di return 'A';. return 'D'; di akhir menangkap semua skor di bawah 55, sehingga setiap jalur berakhir dengan return.
+    Return type-nya char, karena yang dikembalikan satu huruf, misalnya 'A'. Periksa dari batas tertinggi dulu. return langsung menghentikan fungsi, jadi skor 90 berhenti di return 'A';. return 'D'; di akhir menangkap semua skor di bawah 55, sehingga setiap jalur berakhir dengan return.
   xp: 15
 
 - id: c-l4-q05
@@ -337,7 +337,7 @@
     input: "35"
     answer: "85"
   explanation: >-
-    Parameter xp hanya menerima salinan nilai my_xp, jadi mengubah xp tidak mengubah my_xp. Ganti tipe hasilnya dari void menjadi int, kembalikan nilai barunya dengan return xp + 50;, lalu simpan hasilnya dengan my_xp = add_bonus(my_xp);.
+    Parameter xp hanya menerima salinan nilai my_xp, jadi mengubah xp tidak mengubah my_xp. Ganti return type-nya dari void menjadi int, kembalikan nilai barunya dengan return xp + 50;, lalu simpan hasilnya dengan my_xp = add_bonus(my_xp);.
   xp: 15
 
 - id: c-l4-q06
@@ -411,7 +411,7 @@
       1
       Mulai!
   explanation: >-
-    Perulangan di dalam fungsi dimulai dari start, lalu berkurang 1 di setiap putaran selama angkanya masih 1 ke atas. Mulai! ditampilkan sekali setelah perulangan selesai, jadi tulis di luar perulangan. Fungsi ini hanya menampilkan, jadi tipe hasilnya void.
+    Loop di dalam fungsi dimulai dari start, lalu berkurang 1 di setiap putaran selama angkanya masih 1 ke atas. Mulai! ditampilkan sekali setelah loop selesai, jadi tulis di luar loop. Fungsi ini hanya menampilkan, jadi return type-nya void.
   xp: 15
 
 - id: c-l4-q07
@@ -497,7 +497,7 @@
     - "int add(int a, int b) { a + b; }"
   answer: "int add(int a, int b) { return a + b; }"
   explanation: >-
-    Fungsi yang mengembalikan int harus punya tipe hasil int, setiap parameter harus ditulis dengan tipenya, dan hasilnya harus dikembalikan dengan return. Tanpa return, hasil fungsinya menjadi nilai acak.
+    Fungsi yang mengembalikan int harus punya return type int, setiap parameter harus ditulis dengan tipenya, dan hasilnya harus dikembalikan dengan return. Tanpa return, hasil fungsinya menjadi nilai acak.
   xp: 5
 
 - id: c-l4-q18
@@ -564,7 +564,7 @@
     }
   answer: "void"
   explanation: >-
-    Baris pertama memperkenalkan fungsinya, jadi harus sama persis dengan fungsinya: tipe hasil, nama, dan parameternya. show_score tidak mengembalikan nilai, jadi tipe hasilnya void.
+    Baris pertama memperkenalkan fungsinya, jadi harus sama persis dengan fungsinya: return type, nama, dan parameternya. show_score tidak mengembalikan nilai, jadi return type-nya void.
   xp: 10
 
 - id: c-l4-q19
@@ -607,7 +607,7 @@
     input: "120500"
     answer: "6"
   explanation: >-
-    Setiap number / 10 membuang satu digit terakhir, karena pembagian int membuang desimalnya: 2026, 202, 20, 2, lalu 0. Perulangannya berjalan 4 kali, jadi count menjadi 4. Tulis return count; setelah perulangan selesai, bukan di dalamnya.
+    Setiap number / 10 membuang satu digit terakhir, karena pembagian int membuang desimalnya: 2026, 202, 20, 2, lalu 0. Loop-nya berjalan 4 kali, jadi count menjadi 4. Tulis return count; setelah loop selesai, bukan di dalamnya.
   xp: 15
 
 - id: c-l4-q10
@@ -683,5 +683,118 @@
     input: "5"
     answer: "1500"
   explanation: >-
-    Fungsi boleh memanggil fungsi lain. Perulangan di total_xp berjalan dari 1 sampai level, dan setiap putaran menambahkan xp_for_level(i) ke total, jadi 100 + 200 + 300 = 600. Pakai i <= level agar level terakhirnya ikut dijumlahkan. total_xp ditulis di bawah xp_for_level, jadi xp_for_level sudah dikenal saat dipanggil.
+    Fungsi boleh memanggil fungsi lain. Loop di total_xp berjalan dari 1 sampai level, dan setiap putaran menambahkan xp_for_level(i) ke total, jadi 100 + 200 + 300 = 600. Pakai i <= level agar level terakhirnya ikut dijumlahkan. total_xp ditulis di bawah xp_for_level, jadi xp_for_level sudah dikenal saat dipanggil.
   xp: 15
+
+- id: c-l4-q21
+  type: multiple_choice
+  prompt: Apa hasil dari ceil(23 / 5)?
+  options:
+    - "4.0"
+    - "5.0"
+    - "4.6"
+    - "5"
+  answer: "4.0"
+  explanation: >-
+    23 / 5 adalah pembagian dua int, jadi hasilnya sudah 4 sebelum dibulatkan. ceil(4) menghasilkan 4.0. Untuk mendapat 5.0, tulis ceil(23 / 5.0), agar pembagiannya menghasilkan 4.6.
+  xp: 5
+
+- id: c-l4-q22
+  type: write_code
+  prompt: Satu halaman latihan memuat 5 soal. Program ini membaca banyaknya soal. Tampilkan berapa halaman yang dibutuhkan, memakai ceil.
+  code: |
+    #include <stdio.h>
+    #include <math.h>
+
+    int main(void) {
+        int total = 0;
+        scanf("%d", &total);
+
+        return 0;
+    }
+  input: "23"
+  answer: "5"
+  solution: |
+    #include <stdio.h>
+    #include <math.h>
+
+    int main(void) {
+        int total = 0;
+        scanf("%d", &total);
+        int pages = (int) ceil(total / 5.0);
+        printf("%d\n", pages);
+
+        return 0;
+    }
+  check:
+    input: "40"
+    answer: "8"
+  explanation: >-
+    total / 5.0 menghasilkan 4.6, karena 5.0 adalah double. ceil membulatkannya ke atas menjadi 5.0, lalu (int) mengubahnya menjadi 5. Dengan total / 5, pembagian int sudah membuang desimalnya, jadi hasilnya 4.
+  xp: 15
+
+- id: c-l4-q23
+  type: predict_output
+  prompt: Apa output dari kode ini?
+  code: |
+    printf("%.0f\n", pow(3, 2));
+    printf("%.1f\n", sqrt(16));
+    printf("%.1f\n", fabs(4.0 - 10));
+    printf("%.0f\n", floor(2.9));
+  answer: |-
+    9
+    4.0
+    6.0
+    2
+  explanation: >-
+    pow(3, 2) adalah 9, dan %.0f menampilkannya tanpa angka di belakang titik. sqrt(16) adalah 4.0. 4.0 - 10 = -6.0, dan fabs membuang tanda minusnya. floor membulatkan 2.9 ke bawah menjadi 2.
+  xp: 10
+
+- id: c-l4-q24
+  type: write_code
+  prompt: Karakter di sebuah game berjalan a langkah ke kanan, lalu b langkah ke atas. Jarak lurus dari titik awalnya adalah akar dari a × a + b × b. Program ini membaca a dan b. Tampilkan jaraknya dengan 1 angka di belakang titik.
+  code: |
+    #include <stdio.h>
+    #include <math.h>
+
+    int main(void) {
+        int a = 0;
+        int b = 0;
+        scanf("%d", &a);
+        scanf("%d", &b);
+
+        return 0;
+    }
+  input: "3 4"
+  answer: "5.0"
+  solution: |
+    #include <stdio.h>
+    #include <math.h>
+
+    int main(void) {
+        int a = 0;
+        int b = 0;
+        scanf("%d", &a);
+        scanf("%d", &b);
+        double distance = sqrt(a * a + b * b);
+        printf("%.1f\n", distance);
+
+        return 0;
+    }
+  check:
+    input: "2 3"
+    answer: "3.6"
+  explanation: >-
+    3 × 3 + 4 × 4 = 25, dan sqrt(25) adalah 5.0. Hitung dulu a * a + b * b, lalu kirim hasilnya ke sqrt. %.1f menampilkan 1 angka di belakang titik.
+  xp: 15
+
+- id: c-l4-q25
+  type: fill_in
+  prompt: Lengkapi kode agar rata-ratanya dibulatkan ke atas, sehingga yang ditampilkan adalah 8.
+  code: |
+    double average = 7.2;
+    printf("%.0f\n", ____(average));
+  answer: "ceil"
+  explanation: >-
+    ceil membulatkan ke atas, jadi 7.2 menjadi 8.0, dan %.0f menampilkannya sebagai 8. round dan floor sama-sama menghasilkan 7.0 untuk 7.2.
+  xp: 10
