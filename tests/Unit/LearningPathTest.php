@@ -13,13 +13,13 @@ use Tests\TestCase;
 
 class LearningPathTest extends TestCase
 {
-    public function test_language_path_has_a_node_per_level_and_ends_with_coming_soon(): void
+    public function test_language_path_has_a_node_per_level_and_ends_at_the_last_level(): void
     {
         $path = $this->languagePath([$this->level(1, 'Dasar'), $this->level(2, 'Sintaks')]);
 
-        $this->assertSame(['level', 'level', 'soon'], array_column($path->steps, 'type'));
-        $this->assertSame(['Level 1', 'Level 2', 'Level 3'], array_column($path->steps, 'kind'));
-        $this->assertSame(['Dasar', 'Sintaks', 'Segera hadir'], array_column($path->steps, 'title'));
+        $this->assertSame(['level', 'level'], array_column($path->steps, 'type'));
+        $this->assertSame(['Level 1', 'Level 2'], array_column($path->steps, 'kind'));
+        $this->assertSame(['Dasar', 'Sintaks'], array_column($path->steps, 'title'));
         $this->assertSame('2 pelajaran · 2 soal · 55 XP', $path->steps[0]['meta']);
     }
 
@@ -27,10 +27,10 @@ class LearningPathTest extends TestCase
     {
         $path = $this->languagePath([$this->level(1), $this->level(2)]);
 
-        $this->assertSame([url('/belajar/python/1'), null, null], array_column($path->steps, 'url'));
-        $this->assertSame([false, true, true], array_column($path->steps, 'locked'));
-        $this->assertSame([true, false, false], array_column($path->steps, 'current'));
-        $this->assertSame(['play', 'flag', 'lock'], array_column($path->steps, 'icon'));
+        $this->assertSame([url('/belajar/python/1'), null], array_column($path->steps, 'url'));
+        $this->assertSame([false, true], array_column($path->steps, 'locked'));
+        $this->assertSame([true, false], array_column($path->steps, 'current'));
+        $this->assertSame(['play', 'flag'], array_column($path->steps, 'icon'));
         $this->assertSame('Mulai di sini', $path->steps[0]['badge']);
     }
 
@@ -83,7 +83,7 @@ class LearningPathTest extends TestCase
         ], $path->levelProgress['python-l3']);
     }
 
-    public function test_level_path_has_its_flag_lessons_practice_and_the_next_level(): void
+    public function test_level_path_has_its_flag_lessons_practice_and_the_next_level_if_any(): void
     {
         $language = $this->language([$this->level(1, 'Dasar'), $this->level(2, 'Sintaks')]);
         [$first, $last] = $language->levels;
@@ -95,8 +95,7 @@ class LearningPathTest extends TestCase
         $this->assertSame('+15 XP · 2 jenis soal', $path->steps[3]['meta']);
         $this->assertSame([$first], $path->levels);
 
-        $lastSteps = $this->levelPath($language, $last)->steps;
-        $this->assertSame('soon', end($lastSteps)['type']);
+        $this->assertSame(['level', 'lesson', 'lesson', 'practice'], array_column($this->levelPath($language, $last)->steps, 'type'));
     }
 
     public function test_without_progress_only_the_first_lesson_is_open(): void
@@ -197,7 +196,7 @@ class LearningPathTest extends TestCase
 
     public function test_line_passes_through_every_node_center(): void
     {
-        $language = $this->language();
+        $language = $this->language([$this->level(1), $this->level(2)]);
         $path = $this->levelPath($language, $language->levels[0]);
 
         // Nodes at x = 0, 18, 36, 18, 0 (% of width) and y = 50, 150, 250, 350, 450.

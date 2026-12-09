@@ -9,8 +9,7 @@ use App\Progress\LearnerProgress;
 /**
  * A learning path drawn as one winding line of nodes, at two zoom levels:
  * forLanguage() has a node per level, and forLevel() has one level's flag, its
- * lessons and practice, then the next level. After the last level the path
- * ends with a "coming soon" node.
+ * lessons and practice, then the next level if there is one.
  *
  * Steps the learner finished are marked done; the first open one that isn't
  * done is the current one, where they continue. Everything after it is locked
@@ -113,8 +112,6 @@ final class LearningPath
             $steps[] = self::levelStep($level, $url, done: $levelProgress[$level->id]['finished'], locked: $url === null);
         }
 
-        $steps[] = self::comingSoon($language->levels[array_key_last($language->levels)]);
-
         return new self($language, $language->levels, $steps, $levelProgress);
     }
 
@@ -129,18 +126,15 @@ final class LearningPath
         $levelProgress = self::levelProgress($materials, $continue['url']);
         $nextLevel = $language->levelAfter($level);
 
-        if ($nextLevel) {
-            $nextUrl = $progress->isLevelOpen($nextLevel) ? route('levels.show', [$language->key, $nextLevel->order]) : null;
-            $end = self::levelStep($nextLevel, $nextUrl, done: $progress->isLevelDone($nextLevel), locked: $nextUrl === null);
-        } else {
-            $end = self::comingSoon($level);
-        }
-
         $steps = [
             self::levelStep($level, null, done: $levelProgress['finished'], locked: ! $progress->isLevelOpen($level)),
             ...$materials,
-            $end,
         ];
+
+        if ($nextLevel) {
+            $nextUrl = $progress->isLevelOpen($nextLevel) ? route('levels.show', [$language->key, $nextLevel->order]) : null;
+            $steps[] = self::levelStep($nextLevel, $nextUrl, done: $progress->isLevelDone($nextLevel), locked: $nextUrl === null);
+        }
 
         return new self($language, [$level], $steps, [$level->id => $levelProgress]);
     }
@@ -226,20 +220,6 @@ final class LearningPath
             url: $url,
             done: $done,
             locked: $locked,
-        );
-    }
-
-    private static function comingSoon(Level $last): array
-    {
-        return self::step(
-            type: 'soon',
-            kind: 'Level '.($last->order + 1),
-            title: 'Segera hadir',
-            meta: 'Materinya sedang kami siapkan',
-            icon: 'lock',
-            url: null,
-            done: false,
-            locked: true,
         );
     }
 

@@ -28,7 +28,8 @@ class PathPageTest extends TestCase
         $this->actingAs(User::factory()->create());
 
         foreach (['python' => 'Python', 'java' => 'Java', 'c' => 'C'] as $key => $name) {
-            $levelCount = count(app(ContentRepository::class)->languages()[$key]->levels);
+            $levels = app(ContentRepository::class)->languages()[$key]->levels;
+            $last = end($levels);
 
             $this->get("/belajar/{$key}")
                 ->assertOk()
@@ -42,9 +43,11 @@ class PathPageTest extends TestCase
                     'is-level is-locked',
                     '(terkunci)',
                     'Hitung, Pilih, dan Ulangi',
-                    'is-soon is-locked',
-                    'Level '.($levelCount + 1),
+                    'Level '.$last->order,
+                    e($last->title),
                 ], false)
+                ->assertDontSee('is-soon', false)
+                ->assertDontSee('Segera hadir')
                 ->assertDontSee('is-lesson', false)
                 ->assertDontSee('is-practice', false)
                 ->assertDontSee('href="'.url("/belajar/{$key}/2").'"', false);
