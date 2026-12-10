@@ -15,17 +15,15 @@
             @if ($languages === [])
                 @include('partials.content-notice')
             @else
-                <div class="row g-4">
+                <div class="cq-lang-grid">
                     @foreach ($languages as $language)
-                        <div class="col-md-6 col-lg-4">
-                            <div class="cq-lang-card h-100 d-flex flex-column">
-                                @include('partials.language-summary', ['language' => $language])
-                                @include('partials.level-summary', ['level' => $progress[$language->key]->currentLevel()])
-                                <a href="{{ route('paths.show', $language->key) }}" class="btn btn-primary w-100 mt-auto cq-lang-start">
-                                    {{ $progress[$language->key]->hasStarted() ? 'Lanjutkan' : 'Mulai' }} belajar {{ $language->name }}
-                                    <i class="pixelart-icons-font-arrow-right" aria-hidden="true"></i>
-                                </a>
-                            </div>
+                        <div class="cq-lang-card">
+                            @include('partials.language-summary', ['language' => $language])
+                            @include('partials.level-summary', ['level' => $progress[$language->key]->currentLevel()])
+                            <a href="{{ route('paths.show', $language->key) }}" class="btn btn-primary w-100 mt-auto cq-lang-start">
+                                {{ $progress[$language->key]->hasStarted() ? 'Lanjutkan' : 'Mulai' }} belajar {{ $language->name }}
+                                <i class="pixelart-icons-font-arrow-right" aria-hidden="true"></i>
+                            </a>
                         </div>
                     @endforeach
                 </div>

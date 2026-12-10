@@ -1709,6 +1709,36 @@ small {
 .cq-lang-java { --lang-bg: var(--cq-coral); }
 .cq-lang-c { --lang-bg: var(--cq-lavender); }
 
+/* Every card spans the same four rows (name, tagline, level box, button), so its parts line
+   up with the other cards'. All 1fr rows get the tallest one's height, which keeps the level
+   boxes equal even when the cards wrap onto several rows or stack on phones. */
+.cq-lang-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto auto 1fr auto;
+    gap: 1.5rem;
+}
+
+.cq-lang-grid .cq-lang-card {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+}
+
+@media (min-width: 768px) {
+    .cq-lang-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 992px) {
+    .cq-lang-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
 /* Language cards sit side by side, so their buttons share one height: room for two
    lines, which the longest label ("Lanjutkan belajar Python") needs on narrow cards. */
 .cq-lang-start {
