@@ -1751,6 +1751,8 @@ small {
 }
 
 .cq-level-box {
+    display: flex;
+    flex-direction: column;
     margin: .5rem 0 1.5rem;
     padding: 1rem 1.25rem;
     border: 2px solid var(--cq-ink);
@@ -1758,6 +1760,7 @@ small {
 }
 
 .cq-level-box .cq-kicker {
+    align-self: flex-start;
     margin-bottom: .5rem;
     background: var(--cq-mint);
 }
@@ -1786,6 +1789,12 @@ small {
     display: inline-flex;
     align-items: center;
     gap: .375rem;
+}
+
+/* At the bottom of the box, so the counts line up across cards whose descriptions differ in length. */
+.cq-level-box .cq-stats {
+    margin-top: auto;
+    padding-top: .75rem;
 }
 
 .cq-level-list {
