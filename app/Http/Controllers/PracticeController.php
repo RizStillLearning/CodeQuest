@@ -11,7 +11,9 @@ use App\Models\Completion;
 use App\Models\XpAward;
 use App\Piston\Piston;
 use App\Piston\PistonUnavailable;
+use App\Piston\Run;
 use App\Progress\LearnerProgress;
+use App\ViewModels\TestCases;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -27,9 +29,10 @@ use Illuminate\View\View;
  * A write_code answer is a program: Piston runs it with the question's `input`, and
  * it's correct when it prints the question's `answer`. A question with a `check` then
  * runs it again with other input or other starting values, so a program that prints
- * the answer directly instead of computing it fails. Before answering, learners can
- * run their code, with input they type, to see what it prints and, when it read the
- * sample input, whether that matches the expected output; only the answer is graded.
+ * the answer directly instead of computing it fails. Learners see both runs as test
+ * cases, each with its output and whether it's right. Before answering, they can run
+ * their code through the same test cases, or with input they type just to see what it
+ * prints; only the answer is graded.
  */
 class PracticeController extends Controller
 {
@@ -44,6 +47,12 @@ class PracticeController extends Controller
         $this->ensureUnlocked(LearnerProgress::of($request->user(), $language)->isPracticeOpen($level), $language);
 
         $answers = $request->user()->answers()->whereIn('question_id', $level->questionIds())->get()->keyBy('question_id');
+        $attempt = $answers->get($question->id);
+        // How the learner's code did in each test case: their answer, or what run() just ran.
+        $tests = $attempt && $question->type->expectsProgram()
+            ? TestCases::results($question, $attempt->answer, ...$attempt->runs())
+            : $request->session()->get('tests');
+        $passed = array_column($tests ?? [], 'passed');
         $total = count($level->questions);
         $isLast = $number === $total;
 
@@ -54,7 +63,7 @@ class PracticeController extends Controller
             'number' => $number,
             'progressLabel' => "Soal {$number} dari {$total}",
             'progress' => intdiv($number * 100, $total),
-            'attempt' => $answers->get($question->id),
+            'attempt' => $attempt,
             'questions' => $this->review($language, $level, $answers),
             'answered' => $answers->count(),
             'nextUrl' => $isLast
@@ -63,14 +72,18 @@ class PracticeController extends Controller
             'nextLabel' => $isLast ? 'Lihat hasil' : 'Soal berikutnya',
             // Set by answer() only when this answer earned new XP.
             'xpEarned' => $request->session()->get('xpEarned'),
-            // Set by run(): what the learner's code printed, before they answer, and whether it
-            // matches the expected output (null when it read other input than the sample).
+            'tests' => $tests,
+            'passed' => count(array_filter($passed)),
+            // The sample's output is right but the check's isn't: likely printed instead of computed.
+            'onlyCheckFailed' => $passed === [true, false],
+            // Set by run() instead of the test cases when the code read other input than the sample.
             'run' => $request->session()->get('run'),
         ]);
     }
 
     /**
-     * Runs a write_code answer without grading it, so the learner can check it first.
+     * Runs a write_code answer without grading it, so the learner can check it first: through
+     * the test cases, or with the input they typed in the console instead of the sample.
      */
     public function run(Request $request, Piston $piston, Language $language, Level $level, int $number): RedirectResponse
     {
@@ -82,8 +95,10 @@ class PracticeController extends Controller
             'answer' => $this->answerRules($question),
             'input' => ['nullable', 'string', 'max:2000'],
         ]);
-        // Back to the editor, with the output right under it.
-        $back = redirect()->to(route('practice.show', [$language->key, $level->order, $number]).'#cq-editor')->withInput();
+        $page = route('practice.show', [$language->key, $level->order, $number]);
+        $back = redirect()->to("{$page}#cq-editor")->withInput();
+        // The buttons, with the output right under them.
+        $results = redirect()->to("{$page}#cq-run")->withInput();
         $limit = "code-runs:{$request->user()->id}";
 
         if (RateLimiter::tooManyAttempts($limit, self::RUNS_PER_MINUTE)) {
@@ -93,6 +108,11 @@ class PracticeController extends Controller
         RateLimiter::hit($limit);
 
         try {
+            if ($question->isSampleInput($data['input'] ?? null)) {
+                return $results->with('tests', TestCases::results($question, $data['answer'], ...$this->runTests($piston, $language, $question, $data['answer'])));
+            }
+
+            // Only the test cases' expected output is known, so this one can't be compared.
             $result = $piston->run($language->key, $data['answer'], $data['input'] ?? '');
         } catch (PistonUnavailable $e) {
             report($e);
@@ -100,12 +120,27 @@ class PracticeController extends Controller
             return $back->withErrors(['answer' => self::PISTON_DOWN]);
         }
 
-        // Output for other input can't be compared: only the sample's expected output is known.
-        $matches = $question->isSampleInput($data['input'] ?? null)
-            ? $result->error === null && $question->isCorrect($result->output)
-            : null;
+        return $results->with('run', ['output' => $result->output, 'error' => $result->error]);
+    }
 
-        return $back->with('run', ['output' => $result->output, 'error' => $result->error, 'matches' => $matches]);
+    /**
+     * Runs a program through the question's test cases. The check is left out when the
+     * program already hit an error, or changed the given code whose values it replaces.
+     *
+     * @return array{Run, ?Run} the run with the question's input, and the check's
+     *
+     * @throws PistonUnavailable
+     */
+    private function runTests(Piston $piston, Language $language, Question $question, string $program): array
+    {
+        $run = $piston->run($language->key, $program, $question->input ?? '');
+        $check = $question->check;
+
+        if ($check === null || $run->error !== null || $check->missing($program) !== []) {
+            return [$run, null];
+        }
+
+        return [$run, $piston->run($language->key, $check->program($program), $check->input ?? '')];
     }
 
     public function answer(Request $request, Piston $piston, Language $language, Level $level, int $number): RedirectResponse
@@ -133,14 +168,8 @@ class PracticeController extends Controller
             }
 
             try {
-                $result = $piston->run($language->key, $answer, $question->input ?? '');
-                $correct = $result->error === null && $question->isCorrect($result->output);
-
-                // A wrong output is wrong already; the check only catches a right one printed directly.
-                if ($correct && $question->check !== null) {
-                    $check = $piston->run($language->key, $question->check->program($answer), $question->check->input ?? '');
-                    $correct = $check->error === null && $question->passesCheck($check->output);
-                }
+                [$result, $check] = $this->runTests($piston, $language, $question, $answer);
+                $correct = $question->passes($result) && ($check === null || $question->passesCheck($check));
             } catch (PistonUnavailable $e) {
                 report($e);
 

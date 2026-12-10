@@ -36,14 +36,14 @@ class CheckSolutions extends Command
                     }
 
                     $run = $piston->run($language->key, $question->solution, $question->input ?? '');
-                    $results = [[$question->id, $run, $run->error === null && $question->isCorrect($run->output), $question->answer]];
+                    $results = [[$question->id, $run, $question->passes($run), $question->answer]];
 
                     if ($question->check !== null) {
                         $run = $piston->run($language->key, $question->check->program($question->solution), $question->check->input ?? '');
                         $name = "{$question->id} with ".($question->check->input !== null
                             ? 'input '.str_replace("\n", ' | ', $question->check->input)
                             : implode(', ', $question->check->replace));
-                        $results[] = [$name, $run, $run->error === null && $question->passesCheck($run->output), $question->check->answer];
+                        $results[] = [$name, $run, $question->passesCheck($run), $question->check->answer];
                     }
 
                     foreach ($results as [$name, $run, $passed, $expected]) {

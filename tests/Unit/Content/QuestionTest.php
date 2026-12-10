@@ -5,6 +5,7 @@ namespace Tests\Unit\Content;
 use App\Content\Check;
 use App\Content\Question;
 use App\Content\QuestionType;
+use App\Piston\Run;
 use PHPUnit\Framework\TestCase;
 
 class QuestionTest extends TestCase
@@ -53,8 +54,18 @@ class QuestionTest extends TestCase
         $question = new Question('q', 'python', QuestionType::WriteCode, 'Tambahkan 25.', '125', 'Karena.', 15,
             solution: "coins = 100\nprint(coins + 25)", check: new Check(['coins = 100' => 'coins = 37'], '62'));
 
-        $this->assertTrue($question->passesCheck("62  \r\n"));
-        $this->assertFalse($question->passesCheck('125'));
+        $this->assertTrue($question->passesCheck(new Run("62  \r\n")));
+        $this->assertFalse($question->passesCheck(new Run('125')));
+    }
+
+    public function test_a_run_that_hit_an_error_never_passes(): void
+    {
+        $question = new Question('q', 'python', QuestionType::WriteCode, 'Tambahkan 25.', '125', 'Karena.', 15,
+            check: new Check([], '62', '37'));
+
+        $this->assertTrue($question->passes(new Run("125\n")));
+        $this->assertFalse($question->passes(new Run("125\n", 'TypeError')));
+        $this->assertFalse($question->passesCheck(new Run("62\n", 'TypeError')));
     }
 
     public function test_a_run_with_the_sample_input_can_be_compared_with_the_answer(): void

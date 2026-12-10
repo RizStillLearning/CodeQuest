@@ -1,4 +1,4 @@
-{{-- Data comes from PracticeController@show. $attempt is the saved App\Models\Answer, or null until the question is answered; $questions and $answered feed the question numbers; $xpEarned is set right after an answer earned new XP; $run (output, error, matches: true, false, or null when it read other input than the sample) is set right after a write_code program was run. --}}
+{{-- Data comes from PracticeController@show. $attempt is the saved App\Models\Answer, or null until the question is answered; $questions and $answered feed the question numbers; $xpEarned is set right after an answer earned new XP; $tests (App\ViewModels\TestCases) is set for an answered write_code question and right after running one, $passed is how many of them are right, and $onlyCheckFailed is true when only the second one is wrong; $run (output, error) is set instead when the program read other input than the sample. --}}
 @extends('layouts.app')
 
 @section('title', 'Latihan soal · CodeQuest')
@@ -36,9 +36,9 @@
 
                         @if ($question->type->expectsProgram())
                             @if ($question->check?->input !== null)
-                                <p class="cq-editor-hint">Saat dikirim, programmu dijalankan dengan contoh input dan juga dengan input lain. Jadi jangan langsung menulis outputnya, tetapi buat kodemu menghitungnya dari input yang dibaca.</p>
+                                <p class="cq-editor-hint">Programmu diperiksa dengan 2 test case: dengan contoh input, lalu dengan input lain. Jadi jangan langsung menulis outputnya, tetapi buat kodemu menghitungnya dari input yang dibaca.</p>
                             @elseif ($question->check)
-                                <p class="cq-editor-hint">Saat dikirim, programmu juga dijalankan dengan nilai yang berbeda dari soal. Jadi jangan langsung menulis outputnya, tetapi buat kodemu yang menghasilkannya.</p>
+                                <p class="cq-editor-hint">Programmu diperiksa dengan 2 test case: seperti yang kamu tulis, lalu dengan nilai yang berbeda dari soal. Jadi jangan langsung menulis outputnya, tetapi buat kodemu yang menghasilkannya.</p>
                             @endif
                             {{-- No autocomplete="off": it would stop browsers from bringing the code back after a reload. --}}
                             <figure class="cq-code cq-editor" id="cq-editor">
@@ -105,34 +105,38 @@
                                 @error('input')
                                     <p class="invalid-feedback d-block" id="input-error">{{ $message }}</p>
                                 @enderror
-                                <p class="cq-editor-hint" id="cq-console-hint">Ini yang dibaca programmu saat kamu menekan Jalankan, satu baris untuk setiap input. Ganti isinya untuk mencoba input lain.</p>
+                                <p class="cq-editor-hint" id="cq-console-hint">Ini yang dibaca programmu saat kamu menekan Jalankan, satu baris untuk setiap input. Ganti isinya kalau kamu ingin mencoba input sendiri.</p>
                             @endif
 
-                            @if ($run)
-                                <div class="cq-run" role="status">
-                                    <p class="cq-answer-label">Output kodemu</p>
-                                    @include('partials.program-output', ['output' => $run['output'], 'error' => $run['error'], 'correct' => $run['matches']])
-                                    @if ($run['matches'] === true)
-                                        <p class="cq-run-verdict is-correct">
-                                            <i class="pixelart-icons-font-check" aria-hidden="true"></i> Output kodemu sudah sesuai dengan output yang diharapkan. Tekan Kirim jawaban untuk menilainya.
-                                        </p>
-                                    @elseif ($run['matches'] === false)
-                                        <p class="cq-run-verdict is-wrong">
-                                            <i class="pixelart-icons-font-close" aria-hidden="true"></i> Output kodemu belum sesuai dengan output yang diharapkan. Bandingkan keduanya, lalu perbaiki kodemu.
-                                        </p>
-                                    @else
-                                        <p class="cq-editor-hint">Input di konsol berbeda dari contoh input, jadi output kodemu tidak dibandingkan dengan output yang diharapkan. Pakai contoh input untuk memeriksanya.</p>
-                                    @endif
-                                </div>
-                            @endif
-
-                            <div class="cq-editor-actions">
+                            <div class="cq-editor-actions" id="cq-run">
                                 <button type="submit" class="btn btn-ghost btn-lg" formaction="{{ route('practice.run', [$language->key, $level->order, $number]) }}" data-loading-text="Menjalankan…">
                                     <i class="pixelart-icons-font-play" aria-hidden="true"></i> Jalankan
                                 </button>
                                 <button type="submit" class="btn btn-primary btn-lg" data-loading-text="Memeriksa…">Kirim jawaban</button>
                             </div>
-                            <p class="cq-editor-hint">Tekan Jalankan untuk melihat output kodemu. Jawabanmu baru dinilai saat kamu menekan Kirim jawaban.</p>
+
+                            @if ($tests)
+                                <div class="cq-run" role="status">
+                                    @if ($passed === count($tests))
+                                        <p class="cq-run-verdict is-correct">
+                                            <i class="pixelart-icons-font-check" aria-hidden="true"></i> Semua test case benar. Tekan Kirim jawaban untuk menilainya.
+                                        </p>
+                                    @else
+                                        <p class="cq-run-verdict is-wrong">
+                                            <i class="pixelart-icons-font-close" aria-hidden="true"></i> {{ $passed }} dari {{ count($tests) }} test case benar. Cek test case yang belum benar di bawah, lalu perbaiki kodemu.
+                                        </p>
+                                    @endif
+                                    @include('partials.test-cases', ['tests' => $tests])
+                                </div>
+                            @elseif ($run)
+                                <div class="cq-run" role="status">
+                                    <p class="cq-answer-label">Output kodemu</p>
+                                    @include('partials.program-output', ['output' => $run['output'], 'error' => $run['error'], 'correct' => null])
+                                    <p class="cq-editor-hint">Input di konsol berbeda dari contoh input, jadi output kodemu tidak diperiksa. Kembalikan ke contoh input untuk menjalankan semua test case.</p>
+                                </div>
+                            @else
+                                <p class="cq-editor-hint">Tekan Jalankan untuk melihat output kodemu di setiap test case. Jawabanmu baru dinilai saat kamu menekan Kirim jawaban.</p>
+                            @endif
                         @else
                             <button type="submit" class="btn btn-primary btn-lg mt-3" data-loading-text="Memeriksa…">Cek jawaban</button>
                         @endif
@@ -141,24 +145,7 @@
                     @if ($question->type->expectsProgram())
                         <p class="cq-answer-label">Kodemu</p>
                         @include('partials.code-block', ['code' => $attempt->answer, 'fileName' => $language->fileName])
-                        <p class="cq-answer-label">Output kodemu</p>
-                        @include('partials.program-output', ['output' => $attempt->output, 'error' => $attempt->error, 'correct' => $attempt->correct || $attempt->failedCheck()])
-                        @if ($attempt->failedCheck() && $question->check->input !== null)
-                            <p class="cq-answer-label">Input lain</p>
-                            <pre class="cq-answer cq-sample-input">{{ $question->check->input }}</pre>
-                            <p class="cq-answer-label">Output kodemu dengan input lain</p>
-                            @include('partials.program-output', ['output' => $attempt->check_output, 'error' => $attempt->check_error, 'correct' => false])
-                            <p class="cq-answer-label">Output yang diharapkan dengan input lain</p>
-                            <pre class="cq-answer is-correct">{{ $question->check->answer }}</pre>
-                        @elseif ($attempt->failedCheck())
-                            <p class="cq-answer-label">Output kodemu dengan nilai lain</p>
-                            @include('partials.program-output', ['output' => $attempt->check_output, 'error' => $attempt->check_error, 'correct' => false])
-                            <p class="cq-answer-label">Output yang diharapkan dengan nilai lain</p>
-                            <pre class="cq-answer is-correct">{{ $question->check->answer }}</pre>
-                        @elseif (! $attempt->correct)
-                            <p class="cq-answer-label">Output yang diharapkan</p>
-                            <pre class="cq-answer is-correct">{{ $question->answer }}</pre>
-                        @endif
+                        @include('partials.test-cases', ['tests' => $tests])
                     @elseif ($question->type->hasOptions())
                         <ul class="cq-choices">
                             @foreach ($question->options as $option)
@@ -191,9 +178,9 @@
                                 <i class="pixelart-icons-font-close" aria-hidden="true"></i> Belum tepat.
                             @endif
                         </p>
-                        @if ($attempt->failedCheck() && $question->check->input !== null)
+                        @if ($onlyCheckFailed && $question->check->input !== null)
                             <p>Outputmu sudah benar untuk contoh input, tetapi belum benar saat programmu membaca input lain di atas. Jangan langsung menulis outputnya, tetapi buat kodemu menghitungnya dari input yang dibaca.</p>
-                        @elseif ($attempt->failedCheck())
+                        @elseif ($onlyCheckFailed)
                             <p>Outputmu sudah benar untuk nilai di soal, tetapi belum benar saat programmu dijalankan lagi dengan <code>{{ implode(', ', $question->check->replace) }}</code>. Jangan langsung menulis outputnya, tetapi buat kodemu yang menghasilkannya.</p>
                         @endif
                         <p class="mb-0">{{ $question->explanation }}</p>

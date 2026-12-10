@@ -13,7 +13,7 @@ use Tests\TestCase;
 /**
  * "Tulis Kode" questions: learners write a program, run it on Piston (faked here)
  * as often as they need, and the answer is correct when the program prints the
- * expected output. Uses the real python-l1-q11 (question 2: print Halo, CodeQuest!);
+ * expected output in every test case. Uses the real python-l1-q11 (question 2: print Halo, CodeQuest!);
  * python-l1-q15 (question 10: read coins, add 25), graded with input 100 and checked
  * with input 37, which expects 62; and python-l1-q17 (question 14: print the types of
  * score = 85 and height = 1.68), whose check replaces them with 8.5 and 168.
@@ -65,7 +65,7 @@ class WriteCodeTest extends TestCase
         Http::fake(['*' => Http::response(['run' => $this->pistonStage("Halo, codequest!\n")])]);
 
         $this->post(self::URL.'/jalankan', ['answer' => 'print("Halo, codequest!")'])
-            ->assertRedirect(url(self::URL).'#cq-editor');
+            ->assertRedirect(url(self::URL).'#cq-run');
 
         $this->get(self::URL)
             ->assertSeeInOrder(['print(&quot;Halo, codequest!&quot;)</textarea>', 'Output kodemu', 'Halo, codequest!'], false)
@@ -81,8 +81,9 @@ class WriteCodeTest extends TestCase
         $this->post(self::URL.'/jalankan', ['answer' => self::SOLUTION]);
 
         $this->get(self::URL)
-            ->assertSeeInOrder(['Output kodemu', 'cq-answer is-correct', 'Halo, CodeQuest!', 'Output kodemu sudah sesuai dengan output yang diharapkan.'], false)
-            ->assertDontSee('belum sesuai');
+            ->assertSeeInOrder(['Semua test case benar.', 'Test case 1', 'Benar', 'Output kodemu', 'cq-answer is-correct', 'Halo, CodeQuest!'], false)
+            ->assertDontSee('Belum benar')
+            ->assertDontSee('Test case 2');
         $this->assertDatabaseCount('answers', 0);
     }
 
@@ -93,17 +94,52 @@ class WriteCodeTest extends TestCase
         $this->post(self::URL.'/jalankan', ['answer' => 'print("Halo, codequest!")']);
 
         $this->get(self::URL)
-            ->assertSeeInOrder(['Output kodemu', 'cq-answer is-wrong', 'Halo, codequest!', 'Output kodemu belum sesuai dengan output yang diharapkan.'], false)
-            ->assertDontSee('sudah sesuai');
+            ->assertSeeInOrder(['0 dari 1 test case benar.', 'Test case 1', 'Belum benar', 'Output kodemu', 'cq-answer is-wrong', 'Halo, codequest!', 'Output yang diharapkan', 'Halo, CodeQuest!'], false)
+            ->assertDontSee('Semua test case benar');
     }
 
-    public function test_running_with_the_sample_input_compares_the_output(): void
+    public function test_running_with_the_sample_input_shows_the_output_of_every_test_case(): void
     {
-        Http::fake(['*' => Http::response(['run' => $this->pistonStage("125\n")])]);
+        $this->fakeOutputs(['100' => "125\n", '37' => "62\n"]);
 
         $this->post(self::INPUT_URL.'/jalankan', ['answer' => "coins = int(input())\nprint(coins + 25)", 'input' => '100']);
 
-        $this->get(self::INPUT_URL)->assertSee('Output kodemu sudah sesuai dengan output yang diharapkan.');
+        $this->get(self::INPUT_URL)
+            ->assertSee('Semua test case benar.')
+            ->assertSeeInOrder([
+                'Test case 1: contoh input', 'Benar', '100', 'Output kodemu', '125', 'Output yang diharapkan', '125',
+                'Test case 2: input lain', 'Benar', '37', 'Output kodemu', '62', 'Output yang diharapkan', '62',
+            ])
+            ->assertDontSee('Belum benar');
+        $this->assertDatabaseCount('answers', 0);
+        $this->assertSame(0, $this->user->xpAwards()->where('type', XpAward::QUESTION)->count());
+    }
+
+    public function test_running_says_which_test_case_is_not_right_yet(): void
+    {
+        Http::fake(['*' => Http::response(['run' => $this->pistonStage("125\n")])]);
+
+        $this->post(self::INPUT_URL.'/jalankan', ['answer' => "coins = int(input())\nprint(125)", 'input' => '100']);
+
+        $this->get(self::INPUT_URL)->assertSeeInOrder([
+            '1 dari 2 test case benar.',
+            'Test case 1: contoh input', 'Benar',
+            'Test case 2: input lain', 'Belum benar', '37', 'Output kodemu', '125', 'Output yang diharapkan', '62',
+        ]);
+    }
+
+    public function test_running_with_a_changed_given_value_says_why_the_second_test_case_is_not_run(): void
+    {
+        Http::fake(['*' => Http::response(['run' => $this->pistonStage(self::TYPES)])]);
+
+        $this->post(self::VALUES_URL.'/jalankan', ['answer' => "score = 90\nheight = 1.68\nprint(type(score))"])
+            ->assertSessionHasNoErrors();
+
+        Http::assertSentCount(1);
+        $this->get(self::VALUES_URL)->assertSeeInOrder([
+            '1 dari 2 test case benar.',
+            'Test case 2: nilai lain', 'Belum diperiksa', 'Tidak dijalankan karena kode yang sudah diberikan berubah: score = 85.',
+        ]);
     }
 
     public function test_reset_button_keeps_the_starter_code_while_the_editor_shows_the_learners(): void
@@ -122,7 +158,7 @@ class WriteCodeTest extends TestCase
     {
         $this->get(self::INPUT_URL)
             ->assertSeeInOrder(['Contoh input', '100', 'Output yang diharapkan', '125', 'main.py', 'coins = int(input())', 'name="input"', '>100</textarea>', 'Jalankan'], false)
-            ->assertSee('Saat dikirim, programmu dijalankan dengan contoh input dan juga dengan input lain.');
+            ->assertSee('Programmu diperiksa dengan 2 test case: dengan contoh input, lalu dengan input lain.');
 
         $this->get(self::URL)
             ->assertDontSee('Contoh input')
@@ -134,14 +170,15 @@ class WriteCodeTest extends TestCase
         Http::fake(['*' => Http::response(['run' => $this->pistonStage("32\n")])]);
 
         $this->post(self::INPUT_URL.'/jalankan', ['answer' => "coins = int(input())\nprint(coins + 25)", 'input' => '7'])
-            ->assertRedirect(url(self::INPUT_URL).'#cq-editor');
+            ->assertRedirect(url(self::INPUT_URL).'#cq-run');
 
         Http::assertSent(fn (Request $request) => $request['stdin'] === '7');
         $this->get(self::INPUT_URL)
             ->assertSee('>7</textarea>', false)
-            ->assertSeeInOrder(['Output kodemu', '32', 'Input di konsol berbeda dari contoh input, jadi output kodemu tidak dibandingkan'])
-            ->assertDontSee('sudah sesuai')
-            ->assertDontSee('belum sesuai');
+            ->assertSeeInOrder(['Output kodemu', '32', 'Input di konsol berbeda dari contoh input, jadi output kodemu tidak diperiksa.'])
+            ->assertDontSee('Test case 1')
+            ->assertDontSee('test case benar');
+        Http::assertSentCount(1);
         $this->assertDatabaseCount('answers', 0);
     }
 
@@ -157,9 +194,7 @@ class WriteCodeTest extends TestCase
 
     public function test_program_that_reads_the_input_passes_with_the_sample_and_the_other_input(): void
     {
-        Http::fake(fn (Request $request) => Http::response([
-            'run' => $this->pistonStage(['100' => "125\n", '37' => "62\n"][$request['stdin']]),
-        ]));
+        $this->fakeOutputs(['100' => "125\n", '37' => "62\n"]);
 
         // The console holds other input; only the question's input is graded.
         $this->post(self::INPUT_URL, ['answer' => "coins = int(input())\ncoins += 25\nprint(coins)", 'input' => '5'])
@@ -171,8 +206,8 @@ class WriteCodeTest extends TestCase
         $this->assertDatabaseHas('answers', ['question_id' => 'python-l1-q15', 'output' => "125\n", 'check_output' => "62\n", 'correct' => true]);
         $this->assertDatabaseHas('xp_awards', ['type' => XpAward::QUESTION, 'content_id' => 'python-l1-q15']);
         $this->get(self::INPUT_URL)
-            ->assertSee('Tepat sekali!')
-            ->assertDontSee('Input lain');
+            ->assertSeeInOrder(['Test case 1: contoh input', 'Benar', '125', 'Test case 2: input lain', 'Benar', '37', '62', 'Tepat sekali!'])
+            ->assertDontSee('Belum benar');
     }
 
     public function test_program_that_prints_the_answer_directly_fails_with_the_other_input_and_shows_why(): void
@@ -186,7 +221,7 @@ class WriteCodeTest extends TestCase
         $this->assertDatabaseHas('answers', ['question_id' => 'python-l1-q15', 'output' => "125\n", 'check_output' => "125\n", 'correct' => false]);
         $this->assertSame(0, $this->user->xpAwards()->where('type', XpAward::QUESTION)->count());
         $this->get(self::INPUT_URL)
-            ->assertSeeInOrder(['Output kodemu', '125', 'Input lain', '37', 'Output kodemu dengan input lain', '125', 'Output yang diharapkan dengan input lain', '62', 'Belum tepat.'])
+            ->assertSeeInOrder(['Test case 1: contoh input', 'Benar', '125', 'Test case 2: input lain', 'Belum benar', '37', 'Output kodemu', '125', 'Output yang diharapkan', '62', 'Belum tepat.'])
             ->assertSee('belum benar saat programmu membaca input lain di atas');
     }
 
@@ -208,7 +243,7 @@ class WriteCodeTest extends TestCase
         $this->post(self::URL.'/jalankan', ['answer' => 'prin("Halo")']);
 
         $this->get(self::URL)
-            ->assertSeeInOrder(['Tidak ada output.', 'Pesan error', 'NameError: name &#039;prin&#039; is not defined', 'Output kodemu belum sesuai'], false);
+            ->assertSeeInOrder(['0 dari 1 test case benar.', 'Belum benar', 'Tidak ada output.', 'Pesan error', 'NameError: name &#039;prin&#039; is not defined'], false);
     }
 
     public function test_the_questions_own_solution_is_correct_and_earns_its_xp(): void
@@ -282,7 +317,7 @@ class WriteCodeTest extends TestCase
 
     public function test_question_with_given_values_says_the_program_also_runs_with_other_values(): void
     {
-        $hint = 'Saat dikirim, programmu juga dijalankan dengan nilai yang berbeda dari soal.';
+        $hint = 'Programmu diperiksa dengan 2 test case: seperti yang kamu tulis, lalu dengan nilai yang berbeda dari soal.';
 
         $this->get(self::VALUES_URL)->assertSee($hint)->assertDontSee('name="input"', false);
         $this->get(self::INPUT_URL)->assertDontSee($hint);
@@ -302,8 +337,8 @@ class WriteCodeTest extends TestCase
         $this->assertDatabaseHas('answers', ['question_id' => 'python-l1-q17', 'output' => self::TYPES, 'correct' => true]);
         $this->assertDatabaseHas('xp_awards', ['type' => XpAward::QUESTION, 'content_id' => 'python-l1-q17']);
         $this->get(self::VALUES_URL)
-            ->assertSee('Tepat sekali!')
-            ->assertDontSee('dengan nilai lain');
+            ->assertSeeInOrder(['Test case 1', 'Benar', 'Test case 2: nilai lain', 'Benar', 'score = 85 → score = 8.5', 'height = 1.68 → height = 168', 'Tepat sekali!'])
+            ->assertDontSee('Belum benar');
     }
 
     public function test_program_that_prints_the_answer_directly_fails_the_check_and_shows_why(): void
@@ -318,22 +353,59 @@ class WriteCodeTest extends TestCase
         $this->assertDatabaseHas('answers', ['question_id' => 'python-l1-q17', 'check_output' => self::TYPES, 'correct' => false]);
         $this->assertSame(0, $this->user->xpAwards()->where('type', XpAward::QUESTION)->count());
         $this->get(self::VALUES_URL)
-            ->assertSeeInOrder(['Output kodemu', 'Output kodemu dengan nilai lain', 'Output yang diharapkan dengan nilai lain', 'float', 'Belum tepat.'])
+            ->assertSeeInOrder(['Test case 1', 'Benar', 'Test case 2: nilai lain', 'Belum benar', 'Output yang diharapkan', 'float', 'Belum tepat.'])
             ->assertSee('belum benar saat programmu dijalankan lagi dengan <code>score = 8.5, height = 168</code>', false)
-            ->assertDontSee('Input lain');
+            ->assertDontSee('input lain');
     }
 
-    public function test_wrong_output_is_wrong_without_running_the_check(): void
+    public function test_wrong_output_still_runs_and_shows_the_other_test_case(): void
     {
-        Http::fake(['*' => Http::response(['run' => $this->pistonStage("120\n")])]);
+        $this->fakeOutputs(['100' => "120\n", '37' => "57\n"]);
 
         $this->post(self::INPUT_URL, ['answer' => "coins = int(input())\nprint(coins + 20)"]);
 
-        Http::assertSentCount(1);
-        $this->assertDatabaseHas('answers', ['question_id' => 'python-l1-q15', 'check_output' => null, 'correct' => false]);
+        $this->assertDatabaseHas('answers', ['question_id' => 'python-l1-q15', 'output' => "120\n", 'check_output' => "57\n", 'correct' => false]);
         $this->get(self::INPUT_URL)
-            ->assertSeeInOrder(['Output kodemu', '120', 'Output yang diharapkan', '125'])
-            ->assertDontSee('Input lain');
+            ->assertSeeInOrder([
+                'Test case 1: contoh input', 'Belum benar', '120', 'Output yang diharapkan', '125',
+                'Test case 2: input lain', 'Belum benar', '57', 'Output yang diharapkan', '62',
+                'Belum tepat.',
+            ])
+            ->assertDontSee('Outputmu sudah benar');
+    }
+
+    public function test_right_output_only_for_the_other_input_is_wrong(): void
+    {
+        $this->fakeOutputs(['100' => "120\n", '37' => "62\n"]);
+
+        $this->post(self::INPUT_URL, ['answer' => "coins = int(input())\nprint(62 if coins == 37 else 120)"]);
+
+        $this->assertDatabaseHas('answers', ['question_id' => 'python-l1-q15', 'correct' => false]);
+        $this->assertSame(0, $this->user->xpAwards()->where('type', XpAward::QUESTION)->count());
+    }
+
+    public function test_program_that_hits_an_error_is_not_run_again_for_the_other_test_case(): void
+    {
+        Http::fake(['*' => Http::response(['run' => $this->pistonStage('', 'RE', 'NameError')])]);
+
+        $this->post(self::INPUT_URL, ['answer' => 'print(coin + 25)']);
+
+        Http::assertSentCount(1);
+        $this->assertDatabaseHas('answers', ['question_id' => 'python-l1-q15', 'error' => 'NameError', 'check_output' => null, 'correct' => false]);
+        $this->get(self::INPUT_URL)->assertSeeInOrder([
+            'Test case 1: contoh input', 'Belum benar', 'NameError',
+            'Test case 2: input lain', 'Belum diperiksa', 'Tidak dijalankan karena programmu error di test case 1.',
+            'Belum tepat.',
+        ]);
+    }
+
+    public function test_answer_saved_before_the_other_test_case_was_kept_still_opens(): void
+    {
+        $this->user->answers()->create(['question_id' => 'python-l1-q15', 'answer' => 'print(120)', 'output' => "120\n", 'correct' => false]);
+
+        $this->get(self::INPUT_URL)
+            ->assertOk()
+            ->assertSeeInOrder(['Test case 2: input lain', 'Belum diperiksa', 'Tidak dijalankan untuk jawaban ini.']);
     }
 
     public function test_changing_a_given_value_is_not_graded_and_keeps_the_code_in_the_editor(): void
@@ -393,5 +465,15 @@ class WriteCodeTest extends TestCase
     {
         $this->post('/belajar/python/2/latihan/2/jalankan', ['answer' => 'print(1)'])
             ->assertRedirect(url('/belajar/python'));
+    }
+
+    /**
+     * Piston prints these outputs, by the input the program reads.
+     *
+     * @param  array<int|string, string>  $outputs
+     */
+    private function fakeOutputs(array $outputs): void
+    {
+        Http::fake(fn (Request $request) => Http::response(['run' => $this->pistonStage($outputs[$request['stdin']])]));
     }
 }

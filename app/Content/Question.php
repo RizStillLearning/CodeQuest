@@ -2,6 +2,8 @@
 
 namespace App\Content;
 
+use App\Piston\Run;
+
 final readonly class Question
 {
     /**
@@ -57,12 +59,20 @@ final readonly class Question
     }
 
     /**
-     * Whether what the program printed in the check run is the check's answer,
-     * compared like isCorrect().
+     * Whether a write_code program, run with the question's input, printed `answer`
+     * without hitting an error.
      */
-    public function passesCheck(string $output): bool
+    public function passes(Run $run): bool
     {
-        return self::normalize($this->check->answer) === self::normalize($output);
+        return $run->error === null && $this->isCorrect($run->output);
+    }
+
+    /**
+     * Whether it printed the check's answer in the check run, compared like passes().
+     */
+    public function passesCheck(Run $run): bool
+    {
+        return $run->error === null && self::normalize($this->check->answer) === self::normalize($run->output);
     }
 
     /**

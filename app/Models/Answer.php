@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Piston\Run;
 use Illuminate\Database\Eloquent\Model;
 
 class Answer extends Model
@@ -16,11 +17,16 @@ class Answer extends Model
     }
 
     /**
-     * Whether a write_code program printed the expected output but failed the check run
-     * with other starting values, which only runs after the first output is right.
+     * What a write_code program did when it was graded: the run with the question's
+     * input, and the check's, or null when the check didn't run.
+     *
+     * @return array{Run, ?Run}
      */
-    public function failedCheck(): bool
+    public function runs(): array
     {
-        return ! $this->correct && $this->check_output !== null;
+        return [
+            new Run($this->output, $this->error),
+            $this->check_output === null ? null : new Run($this->check_output, $this->check_error),
+        ];
     }
 }
