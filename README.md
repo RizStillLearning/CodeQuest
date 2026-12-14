@@ -135,7 +135,7 @@ Railway builds the app with Railpack: it detects Laravel, installs the Composer 
 
 Two parts need more than Railway:
 
-- **Piston** can't run on Railway, which doesn't allow `--privileged` containers, so it runs on a server of its own ([see below](#running-piston-on-a-vps)). Without it the rest of the site works, but "Tulis Kode" answers show an error.
+- **Piston** can't run on Railway, which doesn't allow `--privileged` containers, so it runs on a server of its own ([see below](#running-piston-on-a-vps)). Without it the rest of the site works, but "Tulis Kode" answers show an error. A [fallback server](#a-fallback-piston-server) can take over while that server is down.
 - **Email:** Railway blocks SMTP on its Free, Trial, and Hobby plans. Until a mailer is set up, `MAIL_MAILER` stays `log`, so password reset emails only show up in the logs. On the Pro plan, set the `MAIL_*` SMTP variables; on the other plans, use an email service with an HTTPS API instead.
 
 ### Running Piston on a VPS
@@ -202,6 +202,29 @@ Piston needs a server where Docker may run `--privileged` containers, such as an
    Then set `PISTON_URL=https://203-0-113-10.sslip.io/api/v2` and `PISTON_TOKEN` in your shell and run `php artisan content:check-solutions`, which runs every "Tulis Kode" solution on the server.
 
 5. Set the same `PISTON_URL` and `PISTON_TOKEN` in the Railway service's **Variables**.
+
+### A fallback Piston server
+
+With `PISTON_FALLBACK_URL` set next to `PISTON_URL`, a run goes to the fallback server whenever the main one can't be reached or answers with an error. After a failure the main server is skipped for a minute, so learners don't wait for its timeout on every run, and then it is tried again. Both servers take the same `PISTON_TOKEN`.
+
+When the app runs on the same computer as Piston, `PISTON_FALLBACK_URL=http://localhost:2000/api/v2` is enough. Railway can't reach `localhost` on your computer, though, so for a short stretch such as a demo during a VPS outage, give your computer's Piston a public address with a Cloudflare quick tunnel, which needs no account:
+
+1. Start Piston as in [Running learners' code](#running-learners-code-piston).
+2. Put the token check in front of it: run Caddy in Docker with [`piston/Caddyfile`](piston/Caddyfile) and the token from Railway's `PISTON_TOKEN`. Run it from the project folder; from anywhere else Docker can't find the file and mounts an empty folder in its place. The file stays out of the project root because Railpack would take a root `Caddyfile` as the site's own web server config.
+
+   ```bash
+   docker run -d --name piston_gate -p 127.0.0.1:8080:8080 --add-host=host.docker.internal:host-gateway -e PISTON_TOKEN=<token> -v "$PWD/piston/Caddyfile:/etc/caddy/Caddyfile" caddy:2
+   ```
+
+3. [Install cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/) (on Windows, `winget install --id Cloudflare.cloudflared`) and open the tunnel. It prints an address like `https://random-words.trycloudflare.com` and keeps it while the command runs; add `--protocol http2` if your network blocks it.
+
+   ```bash
+   cloudflared tunnel --url http://localhost:8080
+   ```
+
+4. Check it as in step 4 of [Running Piston on a VPS](#running-piston-on-a-vps), then set `PISTON_FALLBACK_URL=https://random-words.trycloudflare.com/api/v2` in the Railway service's **Variables**.
+
+The address changes every time cloudflared starts, so set the variable again after restarting it, and keep the computer awake while it serves the site. Afterwards, stop the tunnel and `docker stop piston_gate`.
 
 ## Commands
 

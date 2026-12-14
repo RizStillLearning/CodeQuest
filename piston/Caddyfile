@@ -1,0 +1,7 @@
+:8080 {
+    @authorized header Authorization "Bearer {$PISTON_TOKEN}"
+    handle @authorized {
+        reverse_proxy host.docker.internal:2000
+    }
+    respond 401
+}

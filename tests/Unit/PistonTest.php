@@ -6,6 +6,7 @@ use App\Piston\Piston;
 use App\Piston\PistonUnavailable;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Request;
+use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
@@ -15,7 +16,7 @@ class PistonTest extends TestCase
     {
         parent::setUp();
 
-        config(['services.piston.url' => 'http://piston.test/api/v2', 'services.piston.token' => null]);
+        config(['services.piston.url' => 'http://piston.test/api/v2', 'services.piston.fallback_url' => null, 'services.piston.token' => null]);
     }
 
     public function test_sends_the_code_to_the_server_and_returns_what_it_printed(): void
@@ -122,6 +123,65 @@ class PistonTest extends TestCase
     public function test_a_server_that_refuses_the_request_is_unavailable(): void
     {
         Http::fake(['piston.test/*' => Http::response(['message' => 'Unauthorized'], 401)]);
+
+        $this->expectException(PistonUnavailable::class);
+
+        app(Piston::class)->run('python', 'print(1)');
+    }
+
+    public function test_an_unreachable_main_server_hands_the_run_to_the_fallback_server(): void
+    {
+        Exceptions::fake();
+        config(['services.piston.fallback_url' => 'http://cadangan.test/api/v2', 'services.piston.token' => 'rahasia']);
+        Http::fake([
+            'piston.test/*' => fn () => throw new ConnectionException('Connection timed out'),
+            'cadangan.test/*' => Http::response(['run' => $this->pistonStage("Halo\n")]),
+        ]);
+
+        $this->assertSame("Halo\n", app(Piston::class)->run('python', 'print("Halo")')->output);
+        Http::assertSent(fn (Request $request) => $request->url() === 'http://cadangan.test/api/v2/execute'
+            && $request['files'] === [['name' => 'main.py', 'content' => 'print("Halo")']]
+            && $request->hasHeader('Authorization', 'Bearer rahasia'));
+        // The outage still shows up in the logs.
+        Exceptions::assertReported(PistonUnavailable::class);
+    }
+
+    public function test_a_working_main_server_is_used_even_with_a_fallback(): void
+    {
+        config(['services.piston.fallback_url' => 'http://cadangan.test/api/v2']);
+        Http::fake([
+            'piston.test/*' => Http::response(['run' => $this->pistonStage("utama\n")]),
+            'cadangan.test/*' => Http::response(['run' => $this->pistonStage("cadangan\n")]),
+        ]);
+
+        $this->assertSame("utama\n", app(Piston::class)->run('python', 'print(1)')->output);
+        Http::assertNotSent(fn (Request $request) => str_starts_with($request->url(), 'http://cadangan.test/'));
+    }
+
+    public function test_a_failed_main_server_is_skipped_for_a_minute(): void
+    {
+        config(['services.piston.fallback_url' => 'http://cadangan.test/api/v2']);
+        Http::fake([
+            'piston.test/*' => Http::response('Bad Gateway', 502),
+            'cadangan.test/*' => Http::response(['run' => $this->pistonStage("1\n")]),
+        ]);
+        $mainRuns = fn () => Http::recorded(fn (Request $request) => str_starts_with($request->url(), 'http://piston.test/'))->count();
+
+        app(Piston::class)->run('python', 'print(1)');
+        app(Piston::class)->run('python', 'print(1)');
+
+        $this->assertSame(1, $mainRuns());
+
+        $this->travel(61)->seconds();
+        app(Piston::class)->run('python', 'print(1)');
+
+        $this->assertSame(2, $mainRuns());
+    }
+
+    public function test_when_both_servers_are_down_it_is_unavailable(): void
+    {
+        config(['services.piston.fallback_url' => 'http://cadangan.test/api/v2']);
+        Http::fake(fn () => throw new ConnectionException('Connection refused'));
 
         $this->expectException(PistonUnavailable::class);
 
