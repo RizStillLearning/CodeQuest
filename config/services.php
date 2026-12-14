@@ -29,9 +29,11 @@ return [
     ],
 
     // Runs the code learners write in "Tulis Kode" questions. Self-hosted (see README.md);
-    // the token is only needed for a Piston server that asks for one.
+    // the token is only needed for a Piston server that asks for one. The fallback server,
+    // if set, runs the code while the main one is down and takes the same token.
     'piston' => [
         'url' => env('PISTON_URL', 'http://localhost:2000/api/v2'),
+        'fallback_url' => env('PISTON_FALLBACK_URL'),
         'token' => env('PISTON_TOKEN'),
     ],
 

@@ -5,6 +5,7 @@ namespace App\Piston;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\RequestException;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 
 /**
@@ -21,6 +22,9 @@ class Piston
     // so a class written above Main hides main and Java reports this in English.
     private const JAVA_FIRST_CLASS_WITHOUT_MAIN = "/^error: can't find main\\(String\\[\\]\\) method in class: (\\w+)$/";
 
+    // Cache key set while the main server is skipped in favor of the fallback.
+    private const MAIN_DOWN = 'piston.main-down';
+
     /**
      * @param  string  $language  language key from config/codequest.php, e.g. "python"
      * @param  string  $input  what the program reads, as if typed on the keyboard
@@ -29,28 +33,14 @@ class Piston
      */
     public function run(string $language, string $code, string $input = ''): Run
     {
-        $token = config('services.piston.token');
-
-        try {
-            $result = Http::baseUrl(config('services.piston.url'))
-                ->when($token, fn (PendingRequest $request) => $request->withToken($token))
-                ->connectTimeout(3)
-                // Room for compiling Java or C before the program itself runs.
-                ->timeout(20)
-                ->acceptJson()
-                ->post('execute', [
-                    'language' => config("codequest.languages.{$language}.piston"),
-                    'version' => '*',
-                    'files' => [['name' => config("codequest.languages.{$language}.file"), 'content' => $code]],
-                    // Browsers send a textarea's lines with \r\n, and a program reading a line would keep the \r.
-                    'stdin' => str_replace("\r\n", "\n", $input),
-                    'run_timeout' => self::RUN_SECONDS * 1000,
-                ])
-                ->throw()
-                ->json();
-        } catch (ConnectionException|RequestException $e) {
-            throw new PistonUnavailable("Piston could not run {$language} code: {$e->getMessage()}", previous: $e);
-        }
+        $result = $this->execute([
+            'language' => config("codequest.languages.{$language}.piston"),
+            'version' => '*',
+            'files' => [['name' => config("codequest.languages.{$language}.file"), 'content' => $code]],
+            // Browsers send a textarea's lines with \r\n, and a program reading a line would keep the \r.
+            'stdin' => str_replace("\r\n", "\n", $input),
+            'run_timeout' => self::RUN_SECONDS * 1000,
+        ]);
 
         // Only compiled languages (Java, C) have a compile stage.
         if (isset($result['compile']) && ($error = $this->problem($result['compile'])) !== null) {
@@ -58,6 +48,55 @@ class Piston
         }
 
         return new Run($result['run']['stdout'], $this->problem($result['run']));
+    }
+
+    /**
+     * Sends a run to the main server, or to the fallback server (e.g. a laptop's Piston
+     * during an outage of the main one) when the main one fails. A failed main server is
+     * skipped for a minute, so runs during an outage don't wait for its timeout each time.
+     *
+     * @throws PistonUnavailable
+     */
+    private function execute(array $payload): array
+    {
+        $fallback = config('services.piston.fallback_url');
+
+        if (! $fallback) {
+            return $this->post(config('services.piston.url'), $payload);
+        }
+
+        if (! Cache::has(self::MAIN_DOWN)) {
+            try {
+                return $this->post(config('services.piston.url'), $payload);
+            } catch (PistonUnavailable $e) {
+                report($e);
+                Cache::put(self::MAIN_DOWN, true, now()->addMinute());
+            }
+        }
+
+        return $this->post($fallback, $payload);
+    }
+
+    /**
+     * @throws PistonUnavailable when the server can't be reached or answers with an error
+     */
+    private function post(string $url, array $payload): array
+    {
+        $token = config('services.piston.token');
+
+        try {
+            return Http::baseUrl($url)
+                ->when($token, fn (PendingRequest $request) => $request->withToken($token))
+                ->connectTimeout(3)
+                // Room for compiling Java or C before the program itself runs.
+                ->timeout(20)
+                ->acceptJson()
+                ->post('execute', $payload)
+                ->throw()
+                ->json();
+        } catch (ConnectionException|RequestException $e) {
+            throw new PistonUnavailable("Piston at {$url} could not run {$payload['language']} code: {$e->getMessage()}", previous: $e);
+        }
     }
 
     /**
