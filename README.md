@@ -210,23 +210,10 @@ With `PISTON_FALLBACK_URL` set next to `PISTON_URL`, a run goes to the fallback 
 When the app runs on the same computer as Piston, `PISTON_FALLBACK_URL=http://localhost:2000/api/v2` is enough. Railway can't reach `localhost` on your computer, though, so for a short stretch such as a demo during a VPS outage, give your computer's Piston a public address with a Cloudflare quick tunnel, which needs no account:
 
 1. Start Piston as in [Running learners' code](#running-learners-code-piston).
-2. Put the token check in front of it. Save this as `Caddyfile`:
-
-   ```
-   :8080 {
-       @authorized header Authorization "Bearer {$PISTON_TOKEN}"
-       handle @authorized {
-           reverse_proxy host.docker.internal:2000
-       }
-       respond 401
-   }
-   ```
-
-   Then, in the same folder, run Caddy in Docker with the token from Railway's `PISTON_TOKEN`:
+2. Put the token check in front of it: run Caddy in Docker with [`piston/Caddyfile`](piston/Caddyfile) and the token from Railway's `PISTON_TOKEN`. Run it from the project folder; from anywhere else Docker can't find the file and mounts an empty folder in its place. The file stays out of the project root because Railpack would take a root `Caddyfile` as the site's own web server config.
 
    ```bash
-   docker run -d --name piston_gate -p 127.0.0.1:8080:8080 --add-host=host.docker.internal:host-gateway \
-     -e PISTON_TOKEN=<token> -v "$PWD/Caddyfile:/etc/caddy/Caddyfile" caddy:2
+   docker run -d --name piston_gate -p 127.0.0.1:8080:8080 --add-host=host.docker.internal:host-gateway -e PISTON_TOKEN=<token> -v "$PWD/piston/Caddyfile:/etc/caddy/Caddyfile" caddy:2
    ```
 
 3. [Install cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/) (on Windows, `winget install --id Cloudflare.cloudflared`) and open the tunnel. It prints an address like `https://random-words.trycloudflare.com` and keeps it while the command runs; add `--protocol http2` if your network blocks it.
