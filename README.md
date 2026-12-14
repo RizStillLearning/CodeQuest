@@ -207,7 +207,7 @@ Piston needs a server where Docker may run `--privileged` containers, such as an
 
 With `PISTON_FALLBACK_URL` set next to `PISTON_URL`, a run goes to the fallback server whenever the main one can't be reached or answers with an error. After a failure the main server is skipped for a minute, so learners don't wait for its timeout on every run, and then it is tried again. Both servers take the same `PISTON_TOKEN`.
 
-When the app runs on the same computer as Piston, `PISTON_FALLBACK_URL=http://localhost:2000/api/v2` is enough. Railway can't reach `localhost` on your computer, though, so for a short stretch such as a demo during a VPS outage, give your computer's Piston a public address with a Cloudflare quick tunnel, which needs no account:
+When the app runs on the same computer as Piston, `PISTON_FALLBACK_URL=http://localhost:2000/api/v2` is enough. Railway can't reach `localhost` on your computer, though, so for a short stretch such as a demo during a VPS outage, give your computer's Piston a public address with an ngrok tunnel. A free ngrok account comes with one fixed address, so the address in Railway stays the same when the tunnel restarts:
 
 1. Start Piston as in [Running learners' code](#running-learners-code-piston).
 2. Put the token check in front of it: run Caddy in Docker with [`piston/Caddyfile`](piston/Caddyfile) and the token from Railway's `PISTON_TOKEN`. Run it from the project folder; from anywhere else Docker can't find the file and mounts an empty folder in its place. The file stays out of the project root because Railpack would take a root `Caddyfile` as the site's own web server config.
@@ -216,15 +216,16 @@ When the app runs on the same computer as Piston, `PISTON_FALLBACK_URL=http://lo
    docker run -d --name piston_gate -p 127.0.0.1:8080:8080 --add-host=host.docker.internal:host-gateway -e PISTON_TOKEN=<token> -v "$PWD/piston/Caddyfile:/etc/caddy/Caddyfile" caddy:2
    ```
 
-3. [Install cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/) (on Windows, `winget install --id Cloudflare.cloudflared`) and open the tunnel. It prints an address like `https://random-words.trycloudflare.com` and keeps it while the command runs; add `--protocol http2` if your network blocks it.
+3. [Install ngrok](https://ngrok.com/download) (on Windows, `winget install ngrok -s msstore`) and sign up for a free account. Its dashboard shows your authtoken, a secret to keep out of the repo, and under **Domains** the account's address, like `https://your-name.ngrok-free.dev`. Connect the account once, then open the tunnel to the token check:
 
    ```bash
-   cloudflared tunnel --url http://localhost:8080
+   ngrok config add-authtoken <authtoken>
+   ngrok http 8080 --url https://your-name.ngrok-free.dev
    ```
 
-4. Check it as in step 4 of [Running Piston on a VPS](#running-piston-on-a-vps), then set `PISTON_FALLBACK_URL=https://random-words.trycloudflare.com/api/v2` in the Railway service's **Variables**.
+4. Check it as in step 4 of [Running Piston on a VPS](#running-piston-on-a-vps), then set `PISTON_FALLBACK_URL=https://your-name.ngrok-free.dev/api/v2` in the Railway service's **Variables**. On a free account ngrok shows browsers a warning page instead, but not the site's requests, so opening the address in a browser doesn't tell you whether it works.
 
-The address changes every time cloudflared starts, so set the variable again after restarting it, and keep the computer awake while it serves the site. Afterwards, stop the tunnel and `docker stop piston_gate`.
+The fallback only works while the computer is awake and `ngrok` runs. When you no longer need it, stop the tunnel and `docker stop piston_gate`.
 
 ## Commands
 
