@@ -90,7 +90,7 @@
                             @if ($review === [])
                                 <p class="mb-0">Belum ada soal yang salah. Mantap!</p>
                             @else
-                                <p>Baca lagi penjelasan di soal yang salah, lalu ulangi latihannya.</p>
+                                <p>Baca lagi penjelasan di soal yang salah, lalu kerjakan ulang soal-soal itu.</p>
                                 <ul class="cq-review">
                                     @foreach ($review as $item)
                                         <li @class(['cq-review-item', 'is-wrong' => ! $item['passed']])>

@@ -64,21 +64,31 @@ class XpTest extends TestCase
         $this->assertSame($lessonXp + $level->questions[6]->xp, $this->user->xp());
     }
 
-    public function test_retrying_a_practice_does_not_earn_its_xp_again(): void
+    public function test_retrying_wrong_answers_earns_only_the_xp_still_missing(): void
     {
         $level = $this->python(1);
         $this->readLessons('python', 1);
-        $this->answerQuestions('python', 1);
+        $this->answerQuestions('python', 1, correct: 16);
 
-        $this->assertSame($level->totalXp(), $this->user->xp());
+        $missing = array_sum(array_map(fn (Question $question) => $question->xp, array_slice($level->questions, 16)));
+        $this->assertSame($level->totalXp() - $missing, $this->user->xp());
 
         $this->post('/belajar/python/1/latihan/ulangi');
         $this->answerQuestions('python', 1);
 
         $this->assertSame($level->totalXp(), $this->user->xp());
+        $this->get('/belajar/python/1/latihan/22')->assertSee('cq-xp-earned', false);
         $this->get('/belajar/python/1/latihan/1')
             ->assertDontSee('cq-xp-earned', false)
             ->assertSee('XP soal ini sudah pernah kamu dapatkan.');
+    }
+
+    public function test_a_question_earns_its_xp_only_once(): void
+    {
+        $this->assertTrue($this->user->awardXp(XpAward::QUESTION, 'python-l1-q01', 10));
+        $this->assertFalse($this->user->awardXp(XpAward::QUESTION, 'python-l1-q01', 10));
+
+        $this->assertSame(10, $this->user->xp());
     }
 
     public function test_results_show_the_xp_collected_from_the_levels_questions(): void

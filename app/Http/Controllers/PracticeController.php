@@ -26,6 +26,8 @@ use Illuminate\View\View;
  * the browser, and each one is saved as soon as it's given. The practice is done,
  * and the next level unlocks, once every question is answered with at least the
  * level's minimum score. Each question gives its XP for its first correct answer.
+ * Once every question is answered, only the wrong ones can be answered again
+ * (User::questionsToRetry).
  * A write_code answer is a program: Piston runs it with the question's `input`, and
  * it's correct when it prints the question's `answer`. A question with a `check` then
  * runs it again with other input or other starting values, so a program that prints
@@ -54,7 +56,9 @@ class PracticeController extends Controller
             : $request->session()->get('tests');
         $passed = array_column($tests ?? [], 'passed');
         $total = count($level->questions);
-        $isLast = $number === $total;
+        $questions = $this->review($language, $level, $answers);
+        // The newest answer is the one that finished the run, once nothing is left to answer.
+        $next = $this->nextQuestion($questions, $number, isNewest: $attempt?->id === $answers->max('id'));
 
         return view('practice.show', [
             'language' => $language,
@@ -64,12 +68,10 @@ class PracticeController extends Controller
             'progressLabel' => "Soal {$number} dari {$total}",
             'progress' => intdiv($number * 100, $total),
             'attempt' => $attempt,
-            'questions' => $this->review($language, $level, $answers),
+            'questions' => $questions,
             'answered' => $answers->count(),
-            'nextUrl' => $isLast
-                ? route('practice.results', [$language->key, $level->order])
-                : route('practice.show', [$language->key, $level->order, $number + 1]),
-            'nextLabel' => $isLast ? 'Lihat hasil' : 'Soal berikutnya',
+            'nextUrl' => $next['url'] ?? route('practice.results', [$language->key, $level->order]),
+            'nextLabel' => $next ? 'Soal berikutnya' : 'Lihat hasil',
             // Set by answer() only when this answer earned new XP.
             'xpEarned' => $request->session()->get('xpEarned'),
             'tests' => $tests,
@@ -196,7 +198,7 @@ class PracticeController extends Controller
             $user->completions()->firstOrCreate(['type' => Completion::PRACTICE, 'content_id' => $level->id]);
         }
 
-        // A question's XP comes with its first correct answer, so retrying a practice doesn't earn it again.
+        // A question's XP comes with its first correct answer, so it can't be earned again.
         if ($correct && $user->awardXp(XpAward::QUESTION, $question->id, $question->xp)) {
             return $redirect->with('xpEarned', $question->xp);
         }
@@ -213,7 +215,7 @@ class PracticeController extends Controller
         $review = $this->review($language, $level, $answers);
         $states = array_column($review, 'state');
         $correct = count(array_keys($states, 'correct', true));
-        $unanswered = count(array_keys($states, 'unanswered', true));
+        $unanswered = array_keys($states, 'unanswered', true);
         $nextLevel = $language->levelAfter($level);
 
         return view('practice.results', [
@@ -222,9 +224,11 @@ class PracticeController extends Controller
             'review' => $review,
             'total' => count($review),
             'correct' => $correct,
-            'unanswered' => $unanswered,
+            'unanswered' => count($unanswered),
+            'continueUrl' => $unanswered !== [] ? $review[$unanswered[0]]['url'] : null,
+            'retryCount' => count($request->user()->questionsToRetry($level)),
             'required' => $level->requiredCorrect(),
-            'failed' => $unanswered === 0 && $correct < $level->requiredCorrect(),
+            'failed' => $unanswered === [] && $correct < $level->requiredCorrect(),
             'xp' => $request->user()->xpFor($level->questionIds()),
             'maxXp' => $level->questionXp(),
             // Shown once the next level is unlocked, which also covers a pass in an earlier run.
@@ -261,6 +265,32 @@ class PracticeController extends Controller
         return $review;
     }
 
+    /**
+     * Where "next" leads from a question, or null for the results: to the next
+     * unanswered question, passing over the correct ones a retry kept. Once all are
+     * answered, the last answer given leads to the results, and any other question to
+     * the one after it, to review them in order.
+     *
+     * @param  list<array{number: int, type: QuestionType, prompt: string, state: string, url: string}>  $questions  from review()
+     * @return ?array{number: int, type: QuestionType, prompt: string, state: string, url: string}
+     */
+    private function nextQuestion(array $questions, int $number, bool $isNewest): ?array
+    {
+        $after = array_slice($questions, $number);
+
+        if (! in_array('unanswered', array_column($questions, 'state'), true)) {
+            return $isNewest ? null : ($after[0] ?? null);
+        }
+
+        foreach ($after as $question) {
+            if ($question['state'] === 'unanswered') {
+                return $question;
+            }
+        }
+
+        return null;
+    }
+
     private function answerRules(Question $question): array
     {
         return match ($question->type) {
@@ -271,14 +301,25 @@ class PracticeController extends Controller
     }
 
     /**
-     * Starts a fresh run. The level's practice stays completed.
+     * Clears the wrong answers of a finished run, so those questions can be answered
+     * again. The level's practice stays completed if it already was.
      */
-    public function restart(Request $request, Language $language, Level $level): RedirectResponse
+    public function retry(Request $request, Language $language, Level $level): RedirectResponse
     {
-        $this->ensureUnlocked(LearnerProgress::of($request->user(), $language)->isPracticeOpen($level), $language);
+        $user = $request->user();
+        $this->ensureUnlocked(LearnerProgress::of($user, $language)->isPracticeOpen($level), $language);
 
-        $request->user()->answers()->whereIn('question_id', $level->questionIds())->delete();
+        $questionIds = $user->questionsToRetry($level);
 
-        return redirect()->route('practice.show', [$language->key, $level->order, 1]);
+        // An old results page can still have the button, e.g. after a double click.
+        if ($questionIds === []) {
+            return redirect()->route('practice.results', [$language->key, $level->order]);
+        }
+
+        $user->answers()->whereIn('question_id', $questionIds)->delete();
+
+        $first = array_search($questionIds[0], $level->questionIds(), true) + 1;
+
+        return redirect()->route('practice.show', [$language->key, $level->order, $first]);
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Content\Level;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Database\Factories\UserFactory;
@@ -121,8 +122,26 @@ class User extends Authenticatable
     }
 
     /**
-     * Gives the XP for a lesson or question once: reviewing a lesson or
-     * retrying a practice earns nothing more. Returns whether it's new XP.
+     * The questions of a level's practice the learner may answer again: the wrong
+     * ones, once every question is answered. Correct answers are kept, so there's
+     * nothing to retry when all of them are right.
+     *
+     * @return list<string> question ids, in the level's order
+     */
+    public function questionsToRetry(Level $level): array
+    {
+        $correct = $this->answers()->whereIn('question_id', $level->questionIds())->pluck('correct', 'question_id');
+
+        if ($correct->count() < count($level->questions)) {
+            return [];
+        }
+
+        return array_values(array_filter($level->questionIds(), fn (string $id) => ! $correct[$id]));
+    }
+
+    /**
+     * Gives the XP for a lesson or question once: opening a lesson or answering
+     * a question again earns nothing more. Returns whether it's new XP.
      */
     public function awardXp(string $type, string $contentId, int $xp): bool
     {

@@ -131,11 +131,11 @@ class ProgressTest extends TestCase
     public function test_retrying_practice_keeps_it_completed(): void
     {
         $this->readLessons('python', 1);
-        $this->answerQuestions('python', 1);
+        $this->answerQuestions('python', 1, correct: 16);
 
         $this->post('/belajar/python/1/latihan/ulangi');
 
-        $this->assertDatabaseCount('answers', 0);
+        $this->assertDatabaseCount('answers', 16);
         $this->assertDatabaseHas('completions', ['type' => Completion::PRACTICE, 'content_id' => 'python-l1']);
         $this->get('/belajar/python/2/pelajaran/1')->assertOk();
     }

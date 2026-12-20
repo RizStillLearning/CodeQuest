@@ -152,7 +152,9 @@ class PracticeTest extends TestCase
             ->assertOk()
             ->assertSee('1 dari 22 soal benar')
             ->assertSee('Masih ada 20 soal yang belum kamu jawab.')
-            ->assertSeeInOrder(['Soal 1', 'Benar', 'Soal 2', 'Belum dijawab', 'Soal 7', 'Salah']);
+            ->assertSeeInOrder(['Soal 1', 'Benar', 'Soal 2', 'Belum dijawab', 'Soal 7', 'Salah'])
+            ->assertSeeInOrder(['href="'.url('/belajar/python/1/latihan/2').'" class="btn btn-primary"', 'Lanjutkan latihan'], false)
+            ->assertDontSee('Ulangi yang salah');
     }
 
     public function test_passed_results_lead_to_the_next_level_or_back_to_the_path_after_the_last_one(): void
@@ -161,6 +163,7 @@ class PracticeTest extends TestCase
 
         $this->get('/belajar/python/1/latihan/hasil')
             ->assertSee('Sempurna! Semua jawabanmu benar.')
+            ->assertDontSee(route('practice.retry', ['python', 1]))
             ->assertSee('Lanjut ke Level 2')
             ->assertSee('href="'.url('/belajar/python/2').'"', false)
             ->assertSee('href="'.url('/belajar/python').'"', false);
@@ -197,6 +200,7 @@ class PracticeTest extends TestCase
         $this->get('/belajar/python/1/latihan/hasil')
             ->assertSee('16 dari 22 soal benar')
             ->assertSee('Latihan selesai!')
+            ->assertSee('Ulangi yang salah (6)')
             ->assertSee('Lanjut ke Level 2');
     }
 
@@ -207,7 +211,7 @@ class PracticeTest extends TestCase
         $this->get('/belajar/python/1/latihan/hasil')
             ->assertSee('15 dari 22 soal benar')
             ->assertSee('Kamu butuh minimal 16 jawaban benar (70%) untuk menyelesaikan latihan ini.')
-            ->assertSeeInOrder(['class="btn btn-primary"', 'Ulangi latihan'], false)
+            ->assertSeeInOrder(['class="btn btn-primary"', 'Ulangi yang salah (7)'], false)
             ->assertDontSee('Lanjut ke Level');
     }
 
@@ -219,14 +223,59 @@ class PracticeTest extends TestCase
             ->assertSee(url('/belajar/python/1/latihan/1'));
     }
 
-    public function test_restart_clears_the_answers(): void
+    public function test_retry_clears_only_the_wrong_answers(): void
     {
-        $this->post('/belajar/python/1/latihan/1', ['answer' => self::MULTIPLE_CHOICE_ANSWER]);
+        $this->answerQuestions('python', 1, correct: 16);
 
-        $this->post('/belajar/python/1/latihan/ulangi')->assertRedirect(url('/belajar/python/1/latihan/1'));
+        $this->post('/belajar/python/1/latihan/ulangi')->assertRedirect(url('/belajar/python/1/latihan/17'));
 
-        $this->assertDatabaseMissing('answers', ['question_id' => 'python-l1-q01']);
-        $this->get('/belajar/python/1/latihan/1')->assertSee('Cek jawaban');
+        $this->assertDatabaseCount('answers', 16);
+        $this->assertDatabaseMissing('answers', ['correct' => false]);
+        $this->get('/belajar/python/1/latihan/16')->assertSee('Tepat sekali!');
+        $this->get('/belajar/python/1/latihan/17')->assertSee('16 dari 22 soal dijawab')->assertDontSee('Belum tepat.');
+    }
+
+    public function test_retry_needs_every_question_answered(): void
+    {
+        $this->post('/belajar/python/1/latihan/7', ['answer' => '50']);
+
+        $this->post('/belajar/python/1/latihan/ulangi')->assertRedirect(url('/belajar/python/1/latihan/hasil'));
+
+        $this->assertDatabaseHas('answers', ['question_id' => 'python-l1-q04', 'correct' => false]);
+    }
+
+    public function test_practice_with_every_answer_right_has_nothing_to_retry(): void
+    {
+        $this->answerQuestions('python', 1);
+
+        $this->post('/belajar/python/1/latihan/ulangi')->assertRedirect(url('/belajar/python/1/latihan/hasil'));
+
+        $this->assertDatabaseCount('answers', 22);
+    }
+
+    public function test_next_passes_over_the_correct_answers_while_retrying(): void
+    {
+        $questions = app(ContentRepository::class)->languages()['python']->level(1)->questions;
+        $right = fn (int $number) => ['answer' => $questions[$number - 1]->solution ?? $questions[$number - 1]->answer];
+
+        // Wrong answers at 3 and 7; the rest stay right.
+        $this->post('/belajar/python/1/latihan/3', ['answer' => 'jawaban salah']);
+        $this->post('/belajar/python/1/latihan/7', ['answer' => '50']);
+        $this->answerQuestions('python', 1);
+
+        $this->post('/belajar/python/1/latihan/ulangi')->assertRedirect(url('/belajar/python/1/latihan/3'));
+
+        $this->post('/belajar/python/1/latihan/3', $right(3));
+        $this->get('/belajar/python/1/latihan/3')->assertViewHas('nextUrl', url('/belajar/python/1/latihan/7'));
+
+        // The last one to retry finishes the practice, though it isn't the last question.
+        $this->post('/belajar/python/1/latihan/7', $right(7));
+        $this->get('/belajar/python/1/latihan/7')
+            ->assertViewHas('nextUrl', url('/belajar/python/1/latihan/hasil'))
+            ->assertSee('Lihat hasil');
+
+        // Reviewing the others still goes one by one.
+        $this->get('/belajar/python/1/latihan/3')->assertViewHas('nextUrl', url('/belajar/python/1/latihan/4'));
     }
 
     public function test_question_number_outside_the_level_is_not_found(): void
