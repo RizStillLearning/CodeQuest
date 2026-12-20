@@ -135,7 +135,6 @@ class ProgressTest extends TestCase
 
         $this->post('/belajar/python/1/latihan/ulangi');
 
-        $this->assertDatabaseCount('answers', 16);
         $this->assertDatabaseHas('completions', ['type' => Completion::PRACTICE, 'content_id' => 'python-l1']);
         $this->get('/belajar/python/2/pelajaran/1')->assertOk();
     }

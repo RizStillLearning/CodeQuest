@@ -17,6 +17,7 @@ use App\ViewModels\TestCases;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -49,7 +50,9 @@ class PracticeController extends Controller
         $this->ensureUnlocked(LearnerProgress::of($request->user(), $language)->isPracticeOpen($level), $language);
 
         $answers = $request->user()->answers()->whereIn('question_id', $level->questionIds())->get()->keyBy('question_id');
-        $attempt = $answers->get($question->id);
+        $saved = $answers->get($question->id);
+        // A question being retried is answered from scratch, without its old feedback.
+        $attempt = $saved?->retrying ? null : $saved;
         // How the learner's code did in each test case: their answer, or what run() just ran.
         $tests = $attempt && $question->type->expectsProgram()
             ? TestCases::results($question, $attempt->answer, ...$attempt->runs())
@@ -154,7 +157,7 @@ class PracticeController extends Controller
         $redirect = redirect()->route('practice.show', [$language->key, $level->order, $number]);
 
         // The first answer counts: a resubmitted form (Back button, double click) doesn't replace it.
-        if ($user->answers()->where('question_id', $question->id)->exists()) {
+        if ($user->answers()->where('question_id', $question->id)->where('retrying', false)->exists()) {
             return $redirect;
         }
 
@@ -182,15 +185,19 @@ class PracticeController extends Controller
             $correct = $question->isCorrect($answer);
         }
 
-        $user->answers()->create([
-            'question_id' => $question->id,
-            'answer' => $answer,
-            'output' => $result?->output,
-            'error' => $result?->error,
-            'check_output' => $check?->output,
-            'check_error' => $check?->error,
-            'correct' => $correct,
-        ]);
+        DB::transaction(function () use ($user, $question, $answer, $result, $check, $correct) {
+            // A new row rather than an update, so the newest answer keeps the highest id (see show).
+            $user->answers()->where('question_id', $question->id)->where('retrying', true)->delete();
+            $user->answers()->create([
+                'question_id' => $question->id,
+                'answer' => $answer,
+                'output' => $result?->output,
+                'error' => $result?->error,
+                'check_output' => $check?->output,
+                'check_error' => $check?->error,
+                'correct' => $correct,
+            ]);
+        });
 
         $results = $user->answers()->whereIn('question_id', $level->questionIds())->pluck('correct');
 
@@ -215,7 +222,8 @@ class PracticeController extends Controller
         $review = $this->review($language, $level, $answers);
         $states = array_column($review, 'state');
         $correct = count(array_keys($states, 'correct', true));
-        $unanswered = array_keys($states, 'unanswered', true);
+        $unanswered = count(array_keys($states, 'unanswered', true));
+        $open = array_values(array_filter($review, fn (array $item) => $item['open']));
         $nextLevel = $language->levelAfter($level);
 
         return view('practice.results', [
@@ -224,11 +232,12 @@ class PracticeController extends Controller
             'review' => $review,
             'total' => count($review),
             'correct' => $correct,
-            'unanswered' => count($unanswered),
-            'continueUrl' => $unanswered !== [] ? $review[$unanswered[0]]['url'] : null,
+            'unanswered' => $unanswered,
+            'retrying' => count($open) - $unanswered,
+            'continueUrl' => $open[0]['url'] ?? null,
             'retryCount' => count($request->user()->questionsToRetry($level)),
             'required' => $level->requiredCorrect(),
-            'failed' => $unanswered === [] && $correct < $level->requiredCorrect(),
+            'failed' => $unanswered === 0 && $correct < $level->requiredCorrect(),
             'xp' => $request->user()->xpFor($level->questionIds()),
             'maxXp' => $level->questionXp(),
             // Shown once the next level is unlocked, which also covers a pass in an earlier run.
@@ -239,25 +248,28 @@ class PracticeController extends Controller
 
     /**
      * Every question of the level and how it was answered in the current run: the
-     * question numbers beside each question and the list on the results page.
+     * question numbers beside each question and the list on the results page. An open
+     * one can be answered: it's unanswered, or wrong and being retried.
      *
      * @param  Collection<string, Answer>  $answers  the level's answers, keyed by question id
-     * @return list<array{number: int, type: QuestionType, prompt: string, state: string, url: string}>
+     * @return list<array{number: int, type: QuestionType, prompt: string, state: string, open: bool, url: string}>
      */
     private function review(Language $language, Level $level, Collection $answers): array
     {
         $review = [];
 
         foreach ($level->questions as $index => $question) {
+            $answer = $answers->get($question->id);
             $review[] = [
                 'number' => $index + 1,
                 'type' => $question->type,
                 'prompt' => $question->prompt,
-                'state' => match ($answers->get($question->id)?->correct) {
+                'state' => match ($answer?->correct) {
                     true => 'correct',
                     false => 'wrong',
                     null => 'unanswered',
                 },
+                'open' => $answer === null || $answer->retrying,
                 'url' => route('practice.show', [$language->key, $level->order, $index + 1]),
             ];
         }
@@ -266,24 +278,24 @@ class PracticeController extends Controller
     }
 
     /**
-     * Where "next" leads from a question, or null for the results: to the next
-     * unanswered question, passing over the correct ones a retry kept. Once all are
-     * answered, the last answer given leads to the results, and any other question to
-     * the one after it, to review them in order.
+     * Where "next" leads from a question, or null for the results: to the next open
+     * question, passing over the ones a retry kept. Once none is open, the last answer
+     * given leads to the results, and any other question to the one after it, to review
+     * them in order.
      *
-     * @param  list<array{number: int, type: QuestionType, prompt: string, state: string, url: string}>  $questions  from review()
-     * @return ?array{number: int, type: QuestionType, prompt: string, state: string, url: string}
+     * @param  list<array{number: int, type: QuestionType, prompt: string, state: string, open: bool, url: string}>  $questions  from review()
+     * @return ?array{number: int, type: QuestionType, prompt: string, state: string, open: bool, url: string}
      */
     private function nextQuestion(array $questions, int $number, bool $isNewest): ?array
     {
         $after = array_slice($questions, $number);
 
-        if (! in_array('unanswered', array_column($questions, 'state'), true)) {
+        if (! in_array(true, array_column($questions, 'open'), true)) {
             return $isNewest ? null : ($after[0] ?? null);
         }
 
         foreach ($after as $question) {
-            if ($question['state'] === 'unanswered') {
+            if ($question['open']) {
                 return $question;
             }
         }
@@ -301,8 +313,9 @@ class PracticeController extends Controller
     }
 
     /**
-     * Clears the wrong answers of a finished run, so those questions can be answered
-     * again. The level's practice stays completed if it already was.
+     * Opens the wrong questions of a finished run again. They stay marked wrong until
+     * they get a new answer, so leaving halfway loses nothing, and the level's practice
+     * stays completed if it already was.
      */
     public function retry(Request $request, Language $language, Level $level): RedirectResponse
     {
@@ -311,12 +324,12 @@ class PracticeController extends Controller
 
         $questionIds = $user->questionsToRetry($level);
 
-        // An old results page can still have the button, e.g. after a double click.
+        // An old results page can still have the button, e.g. in another tab.
         if ($questionIds === []) {
             return redirect()->route('practice.results', [$language->key, $level->order]);
         }
 
-        $user->answers()->whereIn('question_id', $questionIds)->delete();
+        $user->answers()->whereIn('question_id', $questionIds)->update(['retrying' => true]);
 
         $first = array_search($questionIds[0], $level->questionIds(), true) + 1;
 

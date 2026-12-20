@@ -13,6 +13,8 @@ class Answer extends Model
     {
         return [
             'correct' => 'boolean',
+            // The question is open again; this wrong answer stays until a new one replaces it.
+            'retrying' => 'boolean',
         ];
     }
 

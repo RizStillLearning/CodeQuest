@@ -223,16 +223,49 @@ class PracticeTest extends TestCase
             ->assertSee(url('/belajar/python/1/latihan/1'));
     }
 
-    public function test_retry_clears_only_the_wrong_answers(): void
+    public function test_retry_reopens_only_the_wrong_questions(): void
     {
         $this->answerQuestions('python', 1, correct: 16);
 
         $this->post('/belajar/python/1/latihan/ulangi')->assertRedirect(url('/belajar/python/1/latihan/17'));
 
-        $this->assertDatabaseCount('answers', 16);
-        $this->assertDatabaseMissing('answers', ['correct' => false]);
         $this->get('/belajar/python/1/latihan/16')->assertSee('Tepat sekali!');
-        $this->get('/belajar/python/1/latihan/17')->assertSee('16 dari 22 soal dijawab')->assertDontSee('Belum tepat.');
+        $this->get('/belajar/python/1/latihan/17')
+            ->assertSee('action="'.route('practice.answer', ['python', 1, 17]).'"', false)
+            ->assertDontSee('Belum tepat.');
+    }
+
+    public function test_leaving_a_retry_keeps_the_questions_still_to_redo_marked_wrong(): void
+    {
+        $this->answerQuestions('python', 1, correct: 14);
+
+        $this->post('/belajar/python/1/latihan/ulangi');
+        $this->post('/belajar/python/1/latihan/15', ['answer' => $this->rightAnswer(15)]);
+
+        $response = $this->get('/belajar/python/1/latihan/1')->assertSee('22 dari 22 soal dijawab');
+        $this->assertSame(7, substr_count($response->getContent(), 'class="cq-question-number is-wrong"'));
+
+        $this->get('/belajar/python/1/latihan/hasil')
+            ->assertSee('15 dari 22 soal benar')
+            ->assertSee('Masih ada 7 soal salah yang belum kamu kerjakan ulang.')
+            ->assertSeeInOrder(['Soal 15', 'Benar', 'Soal 16', 'Salah'])
+            ->assertSeeInOrder(['href="'.url('/belajar/python/1/latihan/16').'" class="btn btn-primary"', 'Lanjutkan latihan'], false)
+            ->assertDontSee('Ulangi yang salah');
+    }
+
+    public function test_a_redone_question_replaces_its_wrong_answer_once(): void
+    {
+        $this->post('/belajar/python/1/latihan/7', ['answer' => '50']);
+        $this->answerQuestions('python', 1);
+        $this->post('/belajar/python/1/latihan/ulangi')->assertRedirect(url('/belajar/python/1/latihan/7'));
+
+        $this->post('/belajar/python/1/latihan/7', ['answer' => '60']);
+        $this->post('/belajar/python/1/latihan/7', ['answer' => '65']);
+
+        $this->assertDatabaseCount('answers', 22);
+        $this->assertDatabaseHas('answers', ['question_id' => 'python-l1-q04', 'answer' => '60', 'correct' => false]);
+        $this->get('/belajar/python/1/latihan/7')->assertSee('Belum tepat.');
+        $this->get('/belajar/python/1/latihan/hasil')->assertSee('Ulangi yang salah (1)');
     }
 
     public function test_retry_needs_every_question_answered(): void
@@ -255,9 +288,6 @@ class PracticeTest extends TestCase
 
     public function test_next_passes_over_the_correct_answers_while_retrying(): void
     {
-        $questions = app(ContentRepository::class)->languages()['python']->level(1)->questions;
-        $right = fn (int $number) => ['answer' => $questions[$number - 1]->solution ?? $questions[$number - 1]->answer];
-
         // Wrong answers at 3 and 7; the rest stay right.
         $this->post('/belajar/python/1/latihan/3', ['answer' => 'jawaban salah']);
         $this->post('/belajar/python/1/latihan/7', ['answer' => '50']);
@@ -265,11 +295,11 @@ class PracticeTest extends TestCase
 
         $this->post('/belajar/python/1/latihan/ulangi')->assertRedirect(url('/belajar/python/1/latihan/3'));
 
-        $this->post('/belajar/python/1/latihan/3', $right(3));
+        $this->post('/belajar/python/1/latihan/3', ['answer' => $this->rightAnswer(3)]);
         $this->get('/belajar/python/1/latihan/3')->assertViewHas('nextUrl', url('/belajar/python/1/latihan/7'));
 
         // The last one to retry finishes the practice, though it isn't the last question.
-        $this->post('/belajar/python/1/latihan/7', $right(7));
+        $this->post('/belajar/python/1/latihan/7', ['answer' => $this->rightAnswer(7)]);
         $this->get('/belajar/python/1/latihan/7')
             ->assertViewHas('nextUrl', url('/belajar/python/1/latihan/hasil'))
             ->assertSee('Lihat hasil');
@@ -291,5 +321,12 @@ class PracticeTest extends TestCase
             $this->readLessons($language, 1);
             $this->get("/belajar/{$language}/1/latihan/1")->assertOk()->assertSee('Soal 1 dari 22');
         }
+    }
+
+    private function rightAnswer(int $number): string
+    {
+        $question = app(ContentRepository::class)->languages()['python']->level(1)->questions[$number - 1];
+
+        return $question->solution ?? $question->answer;
     }
 }

@@ -85,7 +85,10 @@ class ProgressPageTest extends TestCase
             ->assertSeeInOrder(['Perlu diulang', 'Python · Level 1', 'Dasar Pemrograman', '7 salah', 'latihan belum lulus'])
             ->assertSee('href="'.url('/belajar/python/1/latihan/hasil').'"', false);
 
+        // Starting a retry and leaving it changes nothing here.
         $this->post('/belajar/python/1/latihan/ulangi');
+        $this->get('/progres')->assertSeeInOrder(['Perlu diulang', 'Python · Level 1', '7 salah']);
+
         $this->answerQuestions('python', 1);
 
         $this->get('/progres')->assertSee('Belum ada soal yang salah.');

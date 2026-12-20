@@ -23,6 +23,8 @@
                             Sempurna! Semua jawabanmu benar.
                         @elseif ($unanswered > 0)
                             Masih ada {{ $unanswered }} soal yang belum kamu jawab.
+                        @elseif ($retrying > 0)
+                            Masih ada {{ $retrying }} soal salah yang belum kamu kerjakan ulang.
                         @elseif ($failed)
                             Kamu butuh minimal {{ $required }} jawaban benar ({{ $level->minScore }}%) untuk menyelesaikan latihan ini.
                             Baca lagi penjelasan di soal yang salah, lalu kerjakan ulang soal-soal itu. Jawabanmu yang sudah benar tetap tersimpan.
